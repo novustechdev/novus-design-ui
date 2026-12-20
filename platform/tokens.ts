@@ -1,4 +1,4 @@
-// Novus design system 1.4.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.4.1. Made by tools/catalog.mjs from tokens.css. Do not edit.
 export const light = {
   bg: "#F3F5F9",
   surface: "#FFFFFF",

@@ -128,7 +128,22 @@
     }
     if (o.target) {
       make("line", { x1: left, x2: wide - right, y1: Y(o.target.value), y2: Y(o.target.value), "stroke-dasharray": "4 4", style: "stroke:var(--text-secondary)" }, svg);
-      make("text", { x: wide - right, y: Y(o.target.value) - 6, "text-anchor": "end", style: "fill:var(--text-secondary);font-size:13px" }, svg, o.target.name + " " + say(o.target.value));
+      // Its name stands at the end where the data is furthest from it: right or left, above or below. The ground behind it keeps it readable when there is no such place.
+      var words = o.target.name + " " + say(o.target.value), long = words.length * 7, line = Y(o.target.value), best = null;
+      [[1, -6], [0, -6], [1, 16], [0, 16]].forEach(function (c) {
+        var from = c[0] ? wide - right - long : left, high1 = line + c[1] - 12, low1 = line + c[1] + 3, room = 99;
+        if (high1 < 0 || low1 > head + tall) return;
+        for (var px = from; px <= from + long; px += 6) {
+          if (bars) { var b = Math.min(o.x.length - 1, Math.max(0, Math.floor((px - left) / slot))), most = stacked ? totals[b] : Math.max.apply(null, o.series.map(function (s) { return s.values[b] || 0; })); room = Math.min(room, Y(most) - low1); }
+          else o.series.forEach(function (s) {
+            var at = (px - left) / slot, i = Math.min(o.x.length - 2, Math.max(0, Math.floor(at))), v = s.values[i], w = s.values[i + 1]; if (v == null || w == null) return;
+            var y = Y(v + (w - v) * (at - i)); room = Math.min(room, y > low1 ? y - low1 : y < high1 ? high1 - y : -1);
+          });
+        }
+        if (!best || room > best.room && best.room < 4) best = { room: room, end: c[0], y: line + c[1] };
+      });
+      best = best || { end: 1, y: line - 6 };
+      make("text", { "class": "s-chart-target", x: best.end ? wide - right : left, y: best.y, "text-anchor": best.end ? "end" : "start", style: "fill:var(--text-secondary);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" }, svg, words);
     }
 
     var tip = make("div", { "class": "s-tip", role: "status", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;

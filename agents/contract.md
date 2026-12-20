@@ -18,8 +18,8 @@ npx novus-design-kit look <page>       pictures in both themes at both widths, a
 Work in this order:
 
 1. Say which kind of page it is: `dashboard`, `list`, `record`, `form`, `settings`, `approve` or `sign-in`. `add` it, as `.html`, `.tsx`, `.vue` or `.svelte`. Do not start from an empty file. Take out
-   the menu rows, links and sections this product does not have, and put in its own name.
-2. `show` each component before you use it, with `--jsx` in React. Copy its markup as it is. Change the words, the values and the rows.
+   the menu rows, links and sections this product does not have, and put in its own name. Keep "Sign out": `add signed-out` gives the page it opens.
+2. `show` each component before you use it, with `--jsx` in React. It shows a class (`s-sel`), a guide (`charts`) and a script (`charts.js`) too. Copy its markup as it is. Change the words, the values and the rows.
 3. `check` every file you changed, and fix it until nothing is found. Do not silence it with `novus-ok` unless the person agrees.
 4. Build its states too: `show loading`, `empty`, `no-match`, `error`, `not-allowed`.
 5. `look` at each page, and open the pictures it makes. Fix what touches, is cut or reads badly. If you cannot, say so in your answer.

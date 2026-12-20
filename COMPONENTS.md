@@ -798,7 +798,7 @@ phone layout shows beside the value.
 
 - A column the list can be sorted by has a button in its head (`s-sort`, with a chevron), and the
   head carries `aria-sort` while it is the order. Only one column at a time.
-- To act on several rows, the first column is a checkbox (`s-sel`) and the selection bar appears.
+- To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class="s-sel" scope="col"><input type="checkbox" aria-label="Choose every row shown"></th>` and each row `<td class="s-sel"><input type="checkbox" aria-label="Choose PAY-204391"></td>`.
 - `s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go
   by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.
 - `tabindex="0"` on a row makes it a row that opens. Enter opens the record and Space the drawer.
@@ -1654,11 +1654,11 @@ In a framework, call it in the place that runs after the page is drawn, and agai
   <ul class="s-legend"><li><i></i>Rules</li><li><i></i>Model</li><li><i></i>Both</li></ul>
   <div class="s-chart-plot">
     <svg viewBox="0 0 300 120" role="img" aria-label="Alerts by day, by what raised them">
-      <line x1="0" y1="110" x2="300" y2="110" style="stroke:var(--chart-axis)"/>
-      <line x1="0" y1="60" x2="300" y2="60" style="stroke:var(--chart-grid)"/>
-      <rect x="20" y="50" width="16" height="60" rx="3" style="fill:var(--chart-1)"/><rect x="38" y="80" width="16" height="30" rx="3" style="fill:var(--chart-2)"/><rect x="56" y="95" width="16" height="15" rx="3" style="fill:var(--chart-3)"/>
-      <rect x="120" y="30" width="16" height="80" rx="3" style="fill:var(--chart-1)"/><rect x="138" y="70" width="16" height="40" rx="3" style="fill:var(--chart-2)"/><rect x="156" y="88" width="16" height="22" rx="3" style="fill:var(--chart-3)"/>
-      <rect x="220" y="44" width="16" height="66" rx="3" style="fill:var(--chart-1)"/><rect x="238" y="76" width="16" height="34" rx="3" style="fill:var(--chart-2)"/><rect x="256" y="92" width="16" height="18" rx="3" style="fill:var(--chart-3)"/>
+      <line x1="0" y1="110" x2="300" y2="110" stroke="var(--chart-axis)"/>
+      <line x1="0" y1="60" x2="300" y2="60" stroke="var(--chart-grid)"/>
+      <rect x="20" y="50" width="16" height="60" rx="3" fill="var(--chart-1)"/><rect x="38" y="80" width="16" height="30" rx="3" fill="var(--chart-2)"/><rect x="56" y="95" width="16" height="15" rx="3" fill="var(--chart-3)"/>
+      <rect x="120" y="30" width="16" height="80" rx="3" fill="var(--chart-1)"/><rect x="138" y="70" width="16" height="40" rx="3" fill="var(--chart-2)"/><rect x="156" y="88" width="16" height="22" rx="3" fill="var(--chart-3)"/>
+      <rect x="220" y="44" width="16" height="66" rx="3" fill="var(--chart-1)"/><rect x="238" y="76" width="16" height="34" rx="3" fill="var(--chart-2)"/><rect x="256" y="92" width="16" height="18" rx="3" fill="var(--chart-3)"/>
     </svg>
   </div>
   <details class="s-det"><summary>Show as a table</summary><p class="s-muted">Each day, each series, with its number.</p></details>

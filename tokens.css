@@ -9,7 +9,7 @@
 
 :root{
   /* Which version these values are from. kit.js reads it and says so when two versions meet. */
-  --novus-kit:"1.4.0";
+  --novus-kit:"1.4.1";
 
   /* Ramps. Charts and the few marks that need a step of a hue read these; a component reads a
      role below and never a ramp. */

@@ -9,8 +9,11 @@ import { forFile, jsx } from "../tools/jsx.mjs";
 
 const [command = "help", ...rest] = process.argv.slice(2), flags = {}, words = [];
 const TAKES = new Set(["to", "accent", "name", "agents", "base", "out", "max", "width", "theme"]);
-for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=(.*))?$/); if (!m) words.push(rest[i]); else flags[m[1]] = m[2] ?? (TAKES.has(m[1]) ? rest[++i] : true); }
+for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=(.*))?$/); if (!m || /^(show|find)$/.test(command) && !/^(jsx|whole|help)$/.test(m[1])) words.push(rest[i]); // show --gap-peer: a token, not an option
+  else flags[m[1]] = m[2] ?? (TAKES.has(m[1]) ? rest[++i] : true); }
 const say = t => process.stdout.write(t + "\n"), stop = (t, code = 2) => { process.stderr.write(t + "\n"); process.exit(code); };
+// "| head" closes the pipe early. The work still ends, without a crash on the screen.
+for (const s of [process.stdout, process.stderr]) s.on("error", e => { if (e.code !== "EPIPE") throw e; });
 const ADDRESS = `https://github.com/novustechdev/novus-design-ui/releases/download/v${design.version}/novus-design-kit-${design.version}.tgz`;
 // Settings that start the kit by themselves use the copy in the product. Without one they name the release, never npm, where the name alone is the old design.
 const START_KIT = () => existsSync("node_modules/novus-design-kit/package.json") ? ["--no", "novus-design-kit"] : ["-y", ADDRESS];
@@ -21,8 +24,9 @@ const HELP = `novus-design-kit ${design.version}
   init [--to public/design]     copy the kit's files into this product, and tell its assistants about it
        [--agents all|none|claude,codex,cursor,copilot] [--mcp] [--hook]
   find <words>                  search components, rules, tokens, icons and pages, also by the names other kits use
-  show <name> [--jsx]           one component with its markup, one rule (C2), one token (--gap-peer), one page (list)
-  list <what>                   components, rules, tokens, icons, pages, classes
+  show <name> [--jsx]           one component with its markup, one rule (C2), one token (--gap-peer), one page (list),
+                                one class (s-sel), one guide (charts), one script (charts.js)
+  list <what>                   components, rules, tokens, icons, pages, guides, classes
   add <page> [file]             put a finished page into this product: list, record, form, settings, approve, dashboard,
                                 sign-in, empty, error and more. A file that ends in .tsx, .jsx, .vue or .svelte is written for that
   check <paths>                 say what is not in the kit, and what to write instead
