@@ -1,0 +1,139 @@
+# The menu
+
+The menu answers one question: where do I go for this? It is a map of the work, not of the code behind it. It is the same on every
+screen and for everyone, apart from rows a role may not open.
+
+```html frame tall
+<div class="s-app" data-rail="open">
+  <nav class="s-nav" aria-label="Example menu">
+    <div class="s-nav-head"><a class="s-logo" href="#" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a></div>
+    <div class="s-nav-list">
+      <ul class="s-navl"><li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#dashboard"/></svg></span><span class="s-navlink-t">Dashboard</span></a></li></ul>
+      <div class="s-navgroup"><span class="s-navhead" id="mx-1">Work</span>
+        <ul class="s-navl" aria-labelledby="mx-1">
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#transfer"/></svg></span><span class="s-navlink-t">Payments</span><span class="s-badge-n">12</span></a></li>
+        </ul></div>
+      <div class="s-navgroup"><span class="s-navhead" id="mx-2">Money</span>
+        <ul class="s-navl" aria-labelledby="mx-2">
+          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="true" aria-controls="mx-c1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bank"/></svg></span><span class="s-navlink-t">Settlement</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+            <ul class="s-navsub" id="mx-c1">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Files</span></a></li>
+              <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Differences</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Bank holidays</span></a></li>
+            </ul></li>
+          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="false" aria-controls="mx-c2"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#percent"/></svg></span><span class="s-navlink-t">Fees</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+            <ul class="s-navsub" id="mx-c2"><li><a class="s-navlink" href="#"><span class="s-navlink-t">Tables</span></a></li><li><a class="s-navlink" href="#"><span class="s-navlink-t">Exceptions</span></a></li></ul></li>
+        </ul></div>
+    </div>
+  </nav>
+  <main class="s-main"><div class="s-view"><div class="s-pg-head"><div class="s-pg-head-main"><h1 class="s-h1">Differences</h1></div></div></div></main>
+</div>
+```
+
+Press Settlement and Fees to open and close them. The same markup, ready to copy, is in `templates/shell.html`.
+
+## Its shape
+
+**M1. Two levels, never three.** A row, or a row with children. Under that a page uses tabs, and under those a segmented control. A third
+level in the menu cannot be drawn in 248 px or kept in anybody's head.
+
+**M2. A row, a child or a tab: decide by how people think of it.** Ask in this order.
+
+| Ask | Then it is |
+|---|---|
+| Is it the same list with a filter on, such as "Open" or "Mine"? | a tab or a filter, never in the menu |
+| Is it another side of one thing, read in the same visit? | a tab |
+| Is it a different thing, opened on its own, that belongs to a family? | a child |
+| Does somebody open it first thing in the morning? | a row of its own |
+| Is it used twice a year? | a child under set-up, or a section of Settings |
+| Is it an act, such as "New payment"? | a button on the page it belongs to |
+
+**M3. A row with children only opens.** It is a button, not a link. Nobody has to guess whether pressing it goes somewhere, and the first
+child is where its own page would have been. If the family needs a page of its own, that page is the first child, with its own name:
+"Overview" only when it truly is one.
+
+**M4. Two to seven children.** One child is not a family: make it the row. More than seven is two families, or one page with a list on it.
+
+**M5. The order follows the work.** Dashboard first, with no group name above it. Then what people do every day, then the people and
+things they do it for, then money and reports, then set-up at the end. Children go in the order the work passes through them, or by how
+often they are used. The order of the alphabet is only for names people look up, such as countries.
+
+**M6. Names are things, in the words people say.** One or two words, 18 characters at most, so nothing is cut short at 248 px. A noun:
+"Payments", not "Manage payments". Not the name of a module, a team or a project. A child does not repeat its parent: Settlement, then
+Files, not "Settlement files". Every name appears once in the whole menu, and it is the title of the page it opens (C5).
+
+| Not this | This |
+|---|---|
+| Transaction Management Module | Payments |
+| TM-Ops Console | Payments |
+| Master Data > Merchant Master | Merchants > Shops |
+| Settlement > Settlement Files | Settlement > Files |
+| View reports | Reports |
+| Misc, Others, General | put each where it belongs |
+
+## Its looks
+
+**M7. One row is filled: where the person is.** When a family is open, the child is filled and the parent is bold with its icon lit. When the
+family is closed or the menu is folded, the parent is filled, because the child cannot be seen. Never two filled rows.
+
+**M8. Every row of the first level has an icon, and no child has one.** The icon is for the folded menu and for finding a row by its shape.
+Children line up under their parent's word, 44 px in. Two rows never share an icon, and no icon stands for a group's name.
+
+**M9. A count is work that waits for this person.** Not how many there are. A closed family shows the sum of its children, an open one shows
+none and the children show their own. Blue on the row you are on, red when some of it is late. Nothing is shown for zero, and more than
+99 is "99+".
+
+| | Size |
+|---|---|
+| Open | 248 px wide |
+| Folded | 76 px |
+| A row | 36 px tall, 44 px on touch, 2 px between rows |
+| Between two groups | 16 px, and the group's name |
+| The sign for a family | a chevron at the right end: right when closed, down when open |
+
+## Its behaviour
+
+**M10. The family of the page you are on is open when the page loads.** Others stay as the person left them, on this device. Opening one never
+closes another, because people compare. Opening takes 180 ms and moves nothing above it.
+
+**M11. Folded, it still says everything.** Pointing at an icon, or reaching it with the keyboard, shows its name at once. Pressing a family
+opens a panel beside it with the family's name on top and its children under it. Escape, or a press anywhere else, closes the panel.
+The choice to fold is kept on this device, and the menu never folds by itself on a wide window.
+
+**M12. Below 1,100 px it is a drawer.** The menu button is the first thing in the header. The drawer comes from the left over a dimmed page,
+at most 85% of the width, with a button to close it. It closes after a choice, on Escape and on a press outside. It is the same menu
+with the same families, not a shorter one, and there is no second menu along the bottom.
+
+**M13. It works without a mouse and without eyes.** It is a `nav` with a name, holding real lists. A row is a link, a family is a button with
+`aria-expanded` and `aria-controls`. The row you are on has `aria-current="page"`. Tab goes through the rows, Enter and Space open.
+Escape closes the panel and gives the focus back. It is never `role="menu"`, which promises a screen reader something else. The first
+thing Tab reaches on the page is the link that jumps past it.
+
+## Its limits
+
+**M14. Five groups and fourteen rows, closed.** That fits a window 900 px tall without scrolling. A fifteenth row means one of the others is
+a child, a tab or not needed. A new row takes a decision, and is written down.
+
+**M15. What is not in the menu.** The person's own settings and sign out are in their menu in the header. Help, notices and search are in the
+header. Other Novus products are behind the product switcher. Links to other sites are on the page that needs them.
+
+**M16. A role changes what is shown, not where it stands.** A row a person may not open is left out, and a family with no child left goes too.
+The rows that stay keep their order. Somebody who follows an old link to a closed page gets "Not allowed" with who may open it, not a
+blank page. An address never changes when a screen moves in the menu.
+
+## Set one up, step by step
+
+1. Write down every screen on its own line. Beside each, write what somebody comes to do there, in their words.
+2. Strike out the ones that are the same list with another filter, or another side of one thing. They are tabs (M2).
+3. Put the rest in piles by the thing they are about. A pile of two to seven is a family. A pile of one is a row.
+4. Name each pile with the word people already use for it. If it takes "and" to name it, it is two piles.
+5. Put the piles in the order of the day (M5), and draw a group name over each run that shares a purpose.
+6. Count: five groups, fourteen rows, seven children. Over that, go back to step 2.
+7. Ask three people who do the work where they would go for five common tasks. If two of the three go wrong on one, rename or move it.
+
+## Moving a product onto this menu
+
+- Keep every address. Only the place in the menu changes (M16).
+- Move all of it in one release. A menu that changes a little every month is learned again every month.
+- Say it once, in the product, on the day: what moved and where it is now.
+- A product has one menu. No second one along the top, inside a page, or for "admin".

@@ -1,0 +1,17 @@
+{
+ "newest": "1",
+ "versions": [
+  {
+   "name": "1.x",
+   "version": "{{version}}",
+   "about": "The design now",
+   "href": "/"
+  },
+  {
+   "name": "0.x",
+   "version": "0.10.0",
+   "about": "The old design",
+   "href": "/v0/"
+  }
+ ]
+}

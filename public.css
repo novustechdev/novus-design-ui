@@ -1,0 +1,295 @@
+/* Novus product design system 1.4, public pages. The pages people read before they sign in: landing, product,
+   documentation, status, legal, not found, down for work (guides/PUBLIC.md, Q1 to Q20).
+   Load order: tokens.css, components.css, patterns.css, public.css, then the page's own. A console never loads this
+   file. Set class="s-pub" on the body. */
+
+/* 1. What only a public page has --------------------------------------------------------------- */
+:root{
+  /* Three sizes above the product's own (Q6). A console's largest type is --text-3xl. They follow the width of the
+     window, so there is one rule for a phone and a desktop. */
+  --text-hero:clamp(2.25rem,1.35rem + 3.1vw,3.75rem);
+  --text-head:clamp(1.625rem,1.35rem + 1vw,2.25rem);
+  --text-lead:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  /* The page's widths: everything, a column of reading, the head beside its content. */
+  --pub-wide:75rem;--pub-read:43rem;--pub-aside:20rem;
+  /* The space at the page's two sides, and above and below a band. */
+  --pub-side:clamp(var(--space-4),4vw,var(--space-7));
+  --pub-band:clamp(var(--space-8),8vw,7rem);
+  /* Between two columns of a band, above a page to read, above and below what stands in the foot. */
+  --pub-cols:var(--space-8);--pub-top:var(--space-7);--pub-foot:var(--space-8);
+  /* How far a real screen reaches down out of the hero (s-pub-hero--shot). */
+  --pub-rise:clamp(9rem,26vw,22rem);
+}
+html:has(.s-pub){height:auto;scroll-behavior:smooth;scroll-padding-top:calc(var(--nt-hdr) + var(--space-5))}
+.s-pub{height:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:visible;
+  font-size:var(--text-base);line-height:1.6;background:var(--surface)}
+.s-pub>main{flex:1 0 auto;display:block;min-width:0}
+.s-pub>main:focus{outline:none}
+.s-pub-in{width:min(var(--pub-wide),100% - 2 * var(--pub-side));margin-inline:auto;min-width:0}
+
+/* Navy ground: the header, the hero and the foot, in both themes, as the menu is in a product. */
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot){background:var(--rail);color:var(--rail-ink)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) .s-logo{color:var(--rail-ink)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) .s-logo-n>b{color:var(--rail-mark)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) .s-logo-m{stroke:var(--rail-mark)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) :focus-visible{outline-color:var(--rail-mark)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) .s-btn3{background:transparent;color:var(--rail-ink);box-shadow:none;
+  border-color:color-mix(in srgb,var(--rail-text) 45%,transparent)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) .s-btn3:hover{background:var(--rail-hover);color:var(--rail-ink);border-color:var(--rail-text)}
+:is(.s-pub-hdr,.s-pub-hero,.s-pub-foot) :is(.s-btn,.s-btn3,.s-icbtn):focus-visible{outline:var(--line-focus) solid var(--rail-mark);box-shadow:none}
+
+/* 2. Header and the line above it --------------------------------------------------------------- */
+.s-pub-top{background:var(--warning-subtle);color:var(--warning-text);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-top>.s-pub-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--gap-join) var(--gap-peer);
+  padding-block:var(--pad-list);text-align:center}
+.s-pub-top a{color:inherit;font-weight:var(--weight-bold);text-decoration:underline}
+.s-pub-hdr{position:sticky;top:0;z-index:var(--z-header)}
+.s-pub-hdr>.s-pub-in{display:flex;align-items:center;gap:var(--gap-field);min-height:var(--nt-hdr)}
+.s-pub-nav{display:none;align-items:center;gap:var(--gap-field);margin-inline-start:auto}
+.s-pub-nav a{display:inline-flex;align-items:center;min-height:var(--nt-ctl);color:var(--rail-text);font-size:var(--text-sm);
+  font-weight:var(--weight-medium);white-space:nowrap}
+.s-pub-nav a:is(:hover,[aria-current]){color:var(--rail-ink);text-decoration:none}
+.s-pub-nav a[aria-current]{box-shadow:inset 0 calc(var(--line-focus) * -1) 0 var(--rail-mark)}
+.s-pub-menu{position:relative;display:flex;margin-inline-start:auto}
+.s-pub-menu .s-menu-pop{color:var(--text);font-size:var(--text-sm)}
+.s-pub-menu .s-icbtn{color:var(--rail-ink)}
+.s-pub-menu .s-icbtn:hover{background:var(--rail-hover);color:var(--rail-ink)}
+/* A company's own logo is a picture, placed and never redrawn. A product's name is s-logo. */
+.s-pub-co{display:inline-flex;align-items:center;gap:var(--gap-peer);min-height:var(--nt-target);color:var(--rail-ink);font-weight:var(--weight-medium)}
+.s-pub-co:hover{text-decoration:none}
+.s-pub-co img{display:block;width:auto;height:1.125rem}
+@media (min-width:900px){
+  .s-pub-nav{display:flex}
+  .s-pub-menu{display:none}
+}
+
+/* Without scripts the menu button could do nothing, so the links stand in the header at every width. */
+@media (max-width:899px) and (scripting:none){
+  .s-pub-hdr{position:static}
+  .s-pub-hdr>.s-pub-in{flex-wrap:wrap;gap:var(--gap-tight) var(--gap-field);padding-block:var(--pad-cell)}
+  .s-pub-nav{display:flex;flex-wrap:wrap;gap:var(--gap-join) var(--gap-field);margin-inline-start:0}
+  .s-pub-menu{display:none}
+}
+
+/* 3. The first screenful ------------------------------------------------------------------------ */
+.s-hero.s-pub-hero{display:block;min-height:0;padding:0}
+/* The light stands behind the art and fades out before the header, so the two read as one ground. */
+.s-pub-hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(46% 62% at 78% 58%,color-mix(in srgb,var(--rail-mark) 11%,transparent),transparent 78%)}
+.s-pub-hero>.s-pub-in{position:relative;display:grid;gap:var(--gap-group);align-items:center;padding-block:var(--pub-band)}
+.s-pub-hero-t{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-field);min-width:0}
+.s-pub-h1{font-size:var(--text-hero);line-height:1.06;letter-spacing:-.03em;text-wrap:balance;max-width:15ch}
+.s-pub-hero .s-pub-lede{color:var(--rail-text);max-width:42ch}
+.s-pub-lede{font-size:var(--text-lead);line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
+.s-pub-acts{display:flex;flex-wrap:wrap;gap:var(--gap-peer)}
+.s-pub-acts :is(.s-btn,.s-btn3){min-height:3rem;padding-inline:var(--pad-section);font-size:var(--text-base)}
+/* One command to copy. */
+.s-pub-line{display:flex;align-items:center;gap:var(--gap-tight);max-width:100%;padding-inline-start:var(--pad-panel);
+  border:var(--line) solid var(--rail-on);border-radius:var(--radius-md);background:var(--rail-hover);color:var(--rail-text)}
+.s-pub-line code{min-width:0;padding-block:var(--pad-cell);font-family:var(--font-mono);font-size:var(--text-sm);line-height:var(--lh-sm);overflow-wrap:anywhere}
+.s-pub-line .s-icbtn{flex:0 0 auto;color:var(--rail-text)}
+.s-pub-line .s-icbtn:hover{background:var(--rail-on);color:var(--rail-ink)}
+
+/* The art beside the words: drawn from the cover's five parts (S3 to S5), with tiles and names when it shows how
+   things are built. It is there only where its names are 13 px or more; below that the words say it. The size of a name is an attribute of
+   the drawing, font-size="19" on a drawing 604 wide. */
+.s-pub-art{display:none;width:100%;height:auto;overflow:visible}
+.s-pub-art-b{fill:var(--rail-hover);stroke:var(--rail-on);stroke-width:1}
+.s-pub-art-m{fill:none;stroke:var(--rail-mark);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.s-pub-art-t{fill:var(--rail-ink);font-family:var(--font-sans);font-weight:var(--weight-bold);letter-spacing:-.01em}
+.s-pub-art-t>tspan{fill:var(--rail-mark)}
+.s-pub-hero .s-hero-flow{inset:0 0 0 auto;width:64%;mask-image:linear-gradient(90deg,transparent 22%,var(--rail) 62%);mask-composite:add}
+.s-pub-hero .s-hero-pause{display:none;right:var(--pub-side);bottom:var(--space-4)}
+@media (min-width:860px){.s-pub-hero:has(>.s-hero-flow) .s-hero-pause{display:grid}}
+@media (min-width:1040px){
+  .s-pub-hero:has(.s-pub-art)>.s-pub-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:var(--pub-cols)}
+  .s-pub-art{display:block}
+  .s-pub-hero:has(.s-pub-art) .s-hero-pause{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  html:has(.s-pub){scroll-behavior:auto}
+  .s-pub-hero .s-hero-pause{display:none!important}
+}
+
+/* A real screen that stands half in the hero and half on the page under it. */
+.s-pub-hero--shot>.s-pub-in{padding-block-end:var(--pub-rise)}
+.s-pub-hero--shot+.s-pub-rise{margin-block-start:calc(var(--pub-rise) * -1 + var(--gap-group))}
+.s-pub-rise{position:relative;z-index:var(--z-head)}
+
+/* 4. Bands -------------------------------------------------------------------------------------- */
+/* A page is a pile of bands, full width, white and tinted in turn. Space parts them, never a line. */
+.s-pub-band{padding-block:var(--pub-band)}
+.s-pub-band--tint{background:var(--bg)}
+.s-pub-band>.s-pub-in{display:grid;gap:var(--gap-group);align-items:start}
+.s-pub-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-peer);max-width:var(--pub-read);min-width:0}
+.s-pub-h2{font-size:var(--text-head);line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+.s-pub-h3{font-size:var(--text-lg);line-height:var(--lh-lg);font-weight:var(--weight-bold)}
+.s-pub-stack{display:flex;flex-direction:column;gap:var(--gap-group);min-width:0}
+/* The head on the left, what it heads on the right: one edge for the eye to run down. */
+@media (min-width:1040px){
+  .s-pub-band--side>.s-pub-in{grid-template-columns:var(--pub-aside) minmax(0,1fr);gap:var(--pub-cols)}
+  .s-pub-band--side .s-pub-head--stay{position:sticky;top:calc(var(--nt-hdr) + var(--space-6))}
+}
+
+/* Rows: one thing each, its name on the left and what it does on the right. */
+.s-pub-rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.s-pub-row{display:grid;gap:var(--gap-peer) var(--gap-group);padding-block:var(--pad-dialog);border-top:var(--line) solid var(--border)}
+.s-pub-row:first-child{padding-block-start:0;border-top:0}
+.s-pub-row:last-child{padding-block-end:0}
+.s-pub-row>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-peer);min-width:0}
+.s-pub-row .s-logo{align-self:start}
+.s-pub-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:var(--gap-join) var(--gap-field);width:100%;
+  margin:0;padding:0;list-style:none;color:var(--text-secondary)}
+@media (min-width:700px){.s-pub-row{grid-template-columns:11rem minmax(0,1fr)}}
+
+/* Parts three across, when each is only a name and a line. One that goes under all the others is as wide as the row. */
+.s-pub-parts{display:grid;gap:var(--gap-peer);margin:0;padding:0;list-style:none}
+@media (min-width:700px){.s-pub-parts{grid-template-columns:repeat(3,minmax(0,1fr))}.s-pub-parts-w{grid-column:1/-1}}
+.s-pub-parts>li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-tight);padding:var(--pad-section);border-radius:var(--radius-lg);
+  background:var(--bg);color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-band--tint .s-pub-parts>li{background:var(--surface);box-shadow:var(--shadow-1)}
+
+/* Places to go: a name, one line, and the arrow that says it leads away. */
+.s-pub-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:var(--gap-peer);margin:0;padding:0;list-style:none}
+.s-pub-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;gap:var(--gap-join) var(--gap-peer);height:100%;padding:var(--pad-section);
+  border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1);color:var(--text);
+  transition:background var(--dur-fast) var(--ease-out)}
+.s-pub-links a:hover{background:var(--accent-subtle);text-decoration:none}
+.s-pub-links b{font-weight:var(--weight-bold)}
+.s-pub-links span{grid-column:1;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-links .ico{grid-area:1/2/3/3;color:var(--text-muted)}
+.s-pub-links a:hover .ico{color:var(--accent-text)}
+.s-pub-band:not(.s-pub-band--tint) .s-pub-links a{background:var(--bg);box-shadow:none}
+.s-pub-band:not(.s-pub-band--tint) .s-pub-links a:hover{background:var(--accent-subtle)}
+
+/* A short row of links under a head. */
+.s-pub-more{display:flex;flex-wrap:wrap;gap:var(--gap-tight) var(--gap-field);margin:0;padding:0;list-style:none;font-size:var(--text-sm);font-weight:var(--weight-medium)}
+.s-pub-more a{display:inline-flex;align-items:center;min-height:var(--space-5)}
+
+/* A screen of the product: a true one, drawn light and dark, with no laptop around it. */
+.s-pub-shot{display:flex;flex-direction:column;gap:var(--gap-peer);margin:0;min-width:0}
+.s-pub-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:var(--shadow-2)}
+.s-pub-shot figcaption{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--lh-sm)}
+/* On a phone the picture is the product's own phone screen, at its true size. */
+@media (max-width:699px){.s-pub-shot img{width:auto;max-width:100%;margin-inline:auto}}
+.s-pub-shot .is-dark{display:none}
+[data-theme="dark"] .s-pub-shot .is-dark{display:block}
+[data-theme="dark"] .s-pub-shot .is-light{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .s-pub-shot .is-dark{display:block}
+  :root:not([data-theme]) .s-pub-shot .is-light{display:none}
+}
+
+/* A few figures that are true. They do not count up. */
+.s-pub-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-field) var(--gap-group);margin:0}
+@media (min-width:700px){.s-pub-facts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none}}
+.s-pub-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--gap-join)}
+.s-pub-facts dt{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-facts dd{margin:0;font-size:var(--text-head);line-height:1.15;font-weight:var(--weight-bold);letter-spacing:-.022em;font-variant-numeric:tabular-nums}
+
+/* Places, drawn where they are. */
+.s-pub-plot{display:none;width:100%;height:auto}
+.s-pub-plot-d{fill:var(--border)}
+.s-pub-plot-l{fill:none;stroke:var(--border-strong);stroke-width:1.25}
+.s-pub-plot-n{fill:var(--surface);stroke:var(--accent);stroke-width:1.75}
+.s-pub-plot-h{fill:var(--accent)}
+.s-pub-band--tint .s-pub-plot-n{fill:var(--bg)}
+.s-pub-plot text{fill:var(--text);font-family:var(--font-sans);font-weight:var(--weight-medium)}
+.s-pub-plot .s-pub-plot-q{fill:var(--text-muted);font-weight:var(--weight-regular)}
+@media (min-width:760px){.s-pub-plot{display:block}}
+
+/* How to reach somebody. */
+.s-pub-reach{display:grid;gap:var(--gap-field) var(--gap-group);margin:0}
+@media (min-width:700px){.s-pub-reach{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.s-pub-reach dt{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-reach dd{margin:0;font-weight:var(--weight-medium)}
+
+/* 5. Foot -------------------------------------------------------------------------------------- */
+.s-pub-foot{font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--rail-text)}
+.s-pub-foot>.s-pub-in{display:flex;flex-direction:column;gap:var(--gap-group);padding-block:var(--pub-foot) var(--pad-dialog)}
+.s-pub-foot a{color:var(--rail-text)}
+.s-pub-foot a:hover{color:var(--rail-ink)}
+.s-pub-foot-c{display:grid;gap:var(--gap-group) var(--gap-field)}
+@media (min-width:560px){.s-pub-foot-c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.s-pub-foot-c{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}}
+.s-pub-foot-c h2{font-size:var(--text-sm);line-height:var(--lh-sm);letter-spacing:0;color:var(--rail-ink)}
+.s-pub-foot-c>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-tight)}
+.s-pub-foot-c ul{display:flex;flex-direction:column;gap:var(--gap-join);margin:0;padding:0;list-style:none}
+.s-pub-foot-c li a{display:inline-flex;align-items:center;min-height:1.75rem}
+.s-pub-foot-c address{max-width:24ch;font-style:normal}
+.s-pub-foot-logo{display:block;width:auto;height:3rem}
+.s-pub-foot-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gap-field)}
+.s-pub-foot-b>div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-peer) var(--gap-field)}
+.s-pub-set{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight)}
+.s-pub-foot .s-viewsw{background:var(--rail-hover)}
+.s-pub-foot .s-viewsw-s{color:var(--rail-text)}
+.s-pub-foot .s-viewsw-s:hover{color:var(--rail-ink)}
+.s-pub-foot .s-viewsw-s:is([aria-current],:has(input:checked)){background:var(--rail-on);color:var(--rail-ink);box-shadow:none}
+.s-pub-foot .s-viewsw-s:is(:focus-visible,:has(input:focus-visible)){outline:var(--line-focus) solid var(--rail-mark);outline-offset:0;box-shadow:none}
+
+/* 6. A page to read: documentation, a legal text, a notice ---------------------------------------- */
+.s-pub-doc{display:grid;gap:var(--gap-field);padding-block:var(--pad-dialog) var(--pub-band)}
+.s-pub-doc>*{min-width:0}
+.s-pub-doc-nav{font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-doc-nav>summary{display:flex;align-items:center;justify-content:space-between;min-height:var(--nt-target);padding-inline:var(--pad-panel);
+  border-radius:var(--radius-md);background:var(--bg);font-weight:var(--weight-bold);cursor:pointer;list-style:none}
+.s-pub-doc-nav>summary::-webkit-details-marker{display:none}
+.s-pub-doc-nav[open]>summary .ico{transform:rotate(180deg)}
+.s-pub-doc-g{display:flex;flex-direction:column;gap:var(--gap-field);padding-block:var(--pad-panel)}
+.s-pub-doc-g h2{padding-inline:var(--pad-cell);font-size:var(--text-xs);line-height:var(--lh-xs);letter-spacing:0;color:var(--text-secondary)}
+.s-pub-doc-g section{display:flex;flex-direction:column;gap:var(--gap-join)}
+.s-pub-doc-g ul{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.s-pub-doc-g a{display:flex;align-items:center;min-height:var(--nt-target);padding-inline:var(--pad-cell);border-radius:var(--radius-sm);color:var(--text-secondary)}
+.s-pub-doc-g a:hover{background:var(--bg-muted);color:var(--text);text-decoration:none}
+.s-pub-doc-g a[aria-current]{background:var(--accent-subtle);color:var(--accent-text);font-weight:var(--weight-bold)}
+.s-pub-toc{display:none}
+.s-pub-prose{display:flex;flex-direction:column;gap:var(--gap-field);width:100%;max-width:var(--pub-read)}
+.s-pub-prose>*{margin:0;min-width:0}
+.s-pub-prose h1{font-size:var(--text-head);line-height:1.15;letter-spacing:-.022em}
+.s-pub-prose h2{padding-block-start:var(--pad-section);font-size:var(--text-xl);line-height:var(--lh-xl)}
+.s-pub-prose h3{font-size:var(--text-md);line-height:var(--lh-md)}
+.s-pub-prose>:is(h2,h3)+*{margin-block-start:calc((var(--gap-field) - var(--gap-peer)) * -1)}
+.s-pub-prose :is(ul,ol){display:grid;gap:var(--gap-tight);padding-inline-start:1.375em}
+.s-pub-prose :is(p,li) a{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.s-pub-prose :is(p,li,td)>code{padding:1px var(--space-1);border-radius:var(--radius-sm);background:var(--bg-muted);font-family:var(--font-mono);font-size:max(.94em,var(--text-xs));overflow-wrap:anywhere}
+.s-pub-prose .s-code-b{white-space:pre;overflow:auto}
+.s-pub-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--gap-peer) var(--gap-field);padding-block-start:var(--pad-section);border-top:var(--line) solid var(--border);
+  font-weight:var(--weight-medium)}
+.s-pub-next a{display:inline-flex;align-items:center;gap:var(--gap-tight);min-height:var(--nt-target)}
+.s-pub-toc{flex-direction:column;gap:var(--gap-tight);font-size:var(--text-sm);line-height:var(--lh-sm)}
+.s-pub-toc b{font-weight:var(--weight-bold)}
+.s-pub-toc ol{display:flex;flex-direction:column;gap:var(--gap-join);margin:0;padding:0;list-style:none}
+.s-pub-toc a{display:block;padding-block:var(--gap-join);color:var(--text-secondary)}
+.s-pub-toc a[aria-current]{color:var(--accent-text);font-weight:var(--weight-bold)}
+@media (min-width:960px){
+  .s-pub-doc{grid-template-columns:14rem minmax(0,1fr);gap:var(--pub-cols);padding-block-start:var(--pub-top)}
+  .s-pub-doc--plain{grid-template-columns:minmax(0,1fr)}
+  .s-pub-doc-nav{position:sticky;top:calc(var(--nt-hdr) + var(--space-5));align-self:start;max-height:calc(100dvh - var(--nt-hdr) - var(--space-6));overflow-y:auto}
+  .s-pub-doc-nav>summary{display:none}
+  .s-pub-doc-nav::details-content{content-visibility:visible;block-size:auto;display:block}
+  .s-pub-doc-g{padding-block:0}
+  .s-pub-doc-g a{min-height:var(--nt-ctl-sm)}
+}
+@media (min-width:1240px){
+  .s-pub-doc:has(.s-pub-toc){grid-template-columns:14rem minmax(0,1fr) 12rem}
+  .s-pub-toc{display:flex;position:sticky;top:calc(var(--nt-hdr) + var(--space-5));align-self:start}
+}
+
+/* 7. A page that is one message: not found, down for work ----------------------------------------- */
+.s-pub-msg{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-field);padding-block:var(--pub-band);max-width:var(--pub-read)}
+.s-pub-msg h1{font-size:var(--text-head);line-height:1.15;letter-spacing:-.022em}
+
+@media (forced-colors:active){
+  .s-pub-hdr,.s-pub-top{border-bottom:var(--line) solid CanvasText}
+  .s-pub-foot{border-top:var(--line) solid CanvasText}
+  .s-pub-shot img,.s-pub-links a,.s-pub-parts>li,.s-pub-line,.s-pub-foot .s-viewsw{border:var(--line) solid CanvasText}
+  .s-pub-co img,.s-pub-foot-logo{background:var(--rail);forced-color-adjust:none}
+  .s-pub-art-b{fill:Canvas;stroke:CanvasText}
+  .s-pub-art-t,.s-pub-art-t>tspan,.s-pub-plot text{fill:CanvasText}
+  .s-pub-art-m,.s-pub-hero .s-hero-track{stroke:CanvasText}
+  .s-pub-nav a[aria-current],.s-pub-foot .s-viewsw-s:is([aria-current],:has(input:checked)){outline:var(--line-focus) solid Highlight}
+}
+@media print{
+  .s-pub-hdr,.s-pub-foot,.s-pub-doc-nav,.s-pub-toc,.s-pub-next,.s-hero-pause{display:none}
+  .s-pub-hero{background:none;color:var(--text)}
+}

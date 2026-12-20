@@ -1,0 +1,60 @@
+title: PAY-204418
+nav: list.html
+says: A record. It opens on its state and the reason for it. Evidence, related things and history follow in that order.
+---
+<div class="s-record">
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="list.html">Payments</a></li></ol></nav>
+  <header class="s-record-head">
+    <div class="s-record-t"><h1 class="s-h1">PAY-204418</h1><span class="s-record-pills"><span class="s-tag s-tag--wait">On hold</span></span></div>
+    <div class="s-record-acts">
+      <button class="s-btn s-btn3" type="button">Reassign</button>
+      <div class="s-more"><button class="s-btn s-btn3" type="button" data-pop="rec-more" aria-haspopup="menu" aria-expanded="false">More</button>
+        <div class="s-more-menu" id="rec-more" role="menu" hidden><button class="s-more-i" type="button" role="menuitem">{{i:print}}Print</button><button class="s-more-i" type="button" role="menuitem">{{i:link}}Copy the address</button><hr class="s-more-sep"><button class="s-more-i s-more-i--danger" type="button" role="menuitem" data-open="return">{{i:undo}}Return to sender</button></div></div>
+      <button class="s-btn" type="button" data-toast="Sent to a supervisor">Send for approval</button>
+    </div>
+  </header>
+  <div class="s-record-grid">
+    <div class="s-record-main">
+      <div class="s-gate">
+        <b>Needs a second person</b>
+        <p class="s-gate-note">The amount is above the LKR 5,000,000 limit for one officer.</p>
+        <p class="s-gate-who">Anusha Fernando or another supervisor releases it after you send it.</p>
+      </div>
+      <section class="s-card">
+        <header><div class="s-card-head"><h2>Why it is on hold</h2></div></header>
+        <div class="s-pad">
+          <div class="s-rc"><span class="code">LIM_DAY</span><span>Above the daily limit of the account</span><span class="w">LKR 1,250,000 over</span></div>
+          <div class="s-rc"><span class="code">PAYEE_NEW</span><span>First payment to this payee</span><span class="w">Added today</span></div>
+        </div>
+      </section>
+      <section class="s-card">
+        <header><div class="s-card-head"><h2>Payment</h2></div></header>
+        <div class="s-pad"><dl class="s-kv"><dt>Amount</dt><dd>LKR 6,250,000.00</dd><dt>From</dt><dd>ACC-004108, Nuwan Silva</dd><dt>To</dt><dd>ACC-771203, Lanka Steel (Pvt) Ltd</dd><dt>Reference</dt><dd>Invoice 2291</dd><dt>Sent</dt><dd>18 Dec 2026, 09:12</dd></dl></div>
+      </section>
+      <section class="s-card">
+        <header><div class="s-card-head"><h2>Earlier payments</h2><div class="s-card-meta"><span class="s-count">3</span></div></div></header>
+        <ul class="s-rows">
+          <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-198220</span><span class="s-rows-s">2 Dec 2026, to Lanka Steel (Pvt) Ltd</span></span><span class="s-rows-e">LKR 410,000.00</span></a></li>
+          <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-191754</span><span class="s-rows-s">18 Nov 2026, to Colombo Freight</span></span><span class="s-rows-e">LKR 96,400.00</span></a></li>
+          <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-188031</span><span class="s-rows-s">7 Nov 2026, to Ceylon Electricity Board</span></span><span class="s-rows-e">LKR 38,115.50</span></a></li>
+        </ul>
+      </section>
+      <section class="s-card">
+        <header><div class="s-card-head"><h2>History</h2></div></header>
+        <div class="s-pad"><ol class="s-timeline"><li data-tone="now"><time>18 Dec 2026, 10:05</time><b>Assigned to Nuwan Perera</b><p>By the queue</p></li><li><time>18 Dec 2026, 09:12</time><b>Put on hold</b><p>By the daily limit</p></li><li><time>18 Dec 2026, 09:12</time><b>Received</b><p>From internet banking</p></li></ol></div>
+      </section>
+    </div>
+    <aside class="s-record-props" aria-label="Facts"><dl class="s-props-l">
+      <div class="s-props-r"><dt class="s-props-k">Owner</dt><dd class="s-props-v">Nuwan Perera</dd></div>
+      <div class="s-props-r"><dt class="s-props-k">Due</dt><dd class="s-props-v">Today, 17:00</dd></div>
+      <div class="s-props-r"><dt class="s-props-k">Customer</dt><dd class="s-props-v"><a href="#">Nuwan Silva</a></dd></div>
+      <div class="s-props-r"><dt class="s-props-k">Channel</dt><dd class="s-props-v">Internet banking</dd></div>
+      <div class="s-props-r"><dt class="s-props-k">Branch</dt><dd class="s-props-v">Kandy</dd></div>
+    </dl></aside>
+  </div>
+</div>
+<dialog class="s-dialog" id="return" aria-labelledby="return-h">
+  <div class="s-dialog-head"><h2 id="return-h">Return this payment?</h2><button class="s-icbtn" type="button" data-close aria-label="Close">{{i:close}}</button></div>
+  <p>LKR 6,250,000.00 goes back to ACC-004108 today, and Nuwan Silva is told. It cannot be undone.</p>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep on hold</button><button class="s-btn s-btn--danger" type="button" data-close data-toast="Returned to sender">Return payment</button></div>
+</dialog>

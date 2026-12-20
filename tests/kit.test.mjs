@@ -1,0 +1,88 @@
+/* npm test. The kit's own promises: the checker finds what it must, stays quiet on what is right, and the command does what it says. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync, spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { checkText, contrast, design, ROOT } from "../tools/check.mjs";
+import { find, show } from "../tools/lookup.mjs";
+import { theme } from "../tools/theme.mjs";
+const BIN = join(ROOT, "bin/novus.mjs"), codes = (code, file = "a.html") => checkText(code, file).map(h => h.code), run = (args, cwd) => spawnSync("node", [BIN, ...args], { cwd, encoding: "utf8" });
+
+test("the checker finds what is not in the kit", () => {
+  const bad = [
+    ['<button class="s-button">Save</button>', "C1"], ['<button class="btn btn--primary">Save</button>', "OLD"], ["<button>Save</button>", "C2"], ['<i class="s-btn3" style="color:red">a</i>', "C1"],
+    ['<svg><use href="/design/icons.svg#trash-can"/></svg>', "I1"], ['<button class="s-icbtn"><svg></svg></button>', "Y2"], ['<img src="a.png">', "Y5"], ['<input class="s-input" name="a">', "F4"],
+    ['<button class="s-btn">Save</button><button class="s-btn">Send</button>', "C2"], ['<div class="s-card"><div class="s-card"></div></div>', "E5"], ['<script src="https://cdn.example.com/a.js"></script>', "C10"],
+    ['<p class="s-hint">Please enter a valid amount</p>', "W8"], ["<p>Wait \u2014 then go</p>", "W9"], ['<h1 class="s-h1">A very long title for a small page</h1>', "W2"], ['<select name="a"></select>', "C10"]];
+  for (const [code, want] of bad) assert.ok(codes(code).includes(want), `${want} was not found in ${code}: ${codes(code)}`);
+  const css = [["color:#0B5FB8", "C1"], ["gap:10px", "L1"], ["padding:14px", "L11"], ["margin-top:8px", "L2"], ["border-radius:6px", "E3"], ["box-shadow:0 2px 4px #000", "E4"], ["z-index:99", "E6"], ["border-left:4px solid var(--accent)", "E2"], ["text-transform:uppercase", "C4"], ["font-size:14px", "C1"], ["font-family:Inter", "C1"], ["color:var(--text-grey)", "C1"], ["transition:all .3s", "V2"], ["background:linear-gradient(red,blue)", "E5"]];
+  for (const [rule, want] of css) assert.ok(codes(`.x{${rule}}`, "a.css").includes(want), `${want} was not found in ${rule}`);
+  assert.ok(codes(".s-btn{color:var(--text)}", "a.css").includes("C1"), "a component written again");
+});
+test("it reads JSX, Vue and class lists in scripts", () => {
+  assert.ok(codes('export const A = () => <button className="s-buton" onClick={() => a > b}>Go</button>;', "a.tsx").includes("C1"));
+  assert.ok(codes('el.classList.add("s-hiden")', "a.js").includes("C1"));
+  assert.deepEqual(codes('export const A = ({ on }) => <button type="button" className={on ? "s-btn" : "s-btn s-btn3"} onClick={() => go(a > b)}>Release payment</button>;', "a.tsx"), []);
+});
+test("it says what to write instead", () => {
+  assert.match(checkText('<button class="s-button">Save</button>', "a.html")[0].fix, /s-btn/);
+  assert.match(checkText(".x{gap:10px}", "a.css")[0].fix, /--gap-peer/);
+});
+test("novus-ok passes one line and no other", () => {
+  assert.deepEqual(codes(".x{gap:10px} /* novus-ok: the map needs it */", "a.css"), []);
+  assert.equal(codes(".x{gap:10px} /* novus-ok */\n.y{gap:10px}", "a.css").length, 1);
+});
+test("every example in the guides and every finished page is clean", () => {
+  for (const c of design.components) for (const m of c.markup) assert.deepEqual(checkText(m, "part.html").filter(h => !["C2", "F4", "Y7", "P4"].includes(h.code)).map(h => `${h.line} ${h.what} ${h.sample}`), [], c.name);
+  for (const f of readdirSync(join(ROOT, "pages"))) assert.deepEqual(checkText(readFileSync(join(ROOT, "pages", f), "utf8"), f).map(h => `${h.line} ${h.what} ${h.sample}`), [], f);
+  for (const f of readdirSync(join(ROOT, "pages"))) assert.doesNotMatch(readFileSync(join(ROOT, "pages", f), "utf8"), /\{\{/, f);
+});
+test("every ink can be read on its ground", () => assert.deepEqual(contrast().low, []));
+test("what a component cites exists", () => {
+  for (const [name, to] of Object.entries(design.aliases)) assert.ok(to.length, name);
+  for (const c of design.components) { assert.ok(c.about, `${c.name} has no first line`); assert.ok(c.markup.length || c.table || c.rules.length || c.about.length > 40, `${c.name} shows nothing`); }
+});
+test("names from other kits lead somewhere", () => {
+  assert.match(find("modal"), /Dialog/); assert.match(show("snackbar"), /s-toast/); assert.match(show("c2"), /solid/); assert.match(show("--gap-peer"), /gap/); assert.match(show("list"), /<main/);
+  assert.match(find("zzzqqq"), /Do not invent/); assert.equal(show("zzzqqq"), null);
+});
+test("an accent is made, or refused with a reason", () => {
+  for (const a of ["#0F766E", "#1D4ED8", "#0369A1", "#BE185D"]) { const r = theme(a); assert.deepEqual(r.problems, []); assert.deepEqual(contrast({ light: r.light, dark: r.dark }).low, []); }
+  for (const a of ["#16A34A", "#DC2626", "#7C3AED", "#F59E0B", "#888888", "blue"]) assert.ok(theme(a).problems.length, a);
+});
+test("init, add, check and doctor in an empty product", () => {
+  const dir = mkdtempSync(join(tmpdir(), "novus-")); writeFileSync(join(dir, "CLAUDE.md"), "# My product\n\nMy own words.\n");
+  let r = run(["init", "--to", "public/design", "--mcp", "--hook"], dir); assert.equal(r.status, 0, r.stderr);
+  for (const f of ["public/design/tokens.css", "public/design/icons.svg", "public/design/fonts/geist.woff2", "AGENTS.md", ".claude/skills/novus-design/SKILL.md", ".cursor/rules/novus-design.mdc", ".github/copilot-instructions.md", ".mcp.json", ".claude/settings.json"]) assert.ok(existsSync(join(dir, f)), f);
+  run(["init", "--to", "public/design", "--mcp", "--hook"], dir);
+  const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8"); assert.match(claude, /My own words\./); assert.equal(claude.split("novus-design-kit: start").length, 2); assert.doesNotMatch(claude, /\{\{/);
+  assert.equal(JSON.parse(readFileSync(join(dir, ".claude/settings.json"), "utf8")).hooks.PostToolUse.length, 1);
+  r = run(["add", "list", "public/payments.html"], dir); assert.equal(r.status, 0, r.stderr); assert.equal(run(["add", "list", "public/payments.html"], dir).status, 2, "it must not write over a file");
+  r = run(["check", "public"], dir); assert.equal(r.status, 0, r.stdout); r = run(["doctor"], dir); assert.equal(r.status, 0, r.stdout);
+  writeFileSync(join(dir, "public/design/components.css"), readFileSync(join(dir, "public/design/components.css"), "utf8") + "\n.s-btn{color:red}\n"); assert.equal(run(["doctor"], dir).status, 1);
+  writeFileSync(join(dir, "public/old.html"), '<button class="btn btn--primary">Save</button>'); assert.match(run(["doctor"], dir).stdout, /0\.x design is still used/);
+});
+test("the hook tells an assistant what to fix", () => {
+  const dir = mkdtempSync(join(tmpdir(), "novus-")), f = join(dir, "a.html"); writeFileSync(f, '<button class="s-button">Save</button>');
+  const r = spawnSync("node", [BIN, "hook"], { input: JSON.stringify({ tool_input: { file_path: f } }), encoding: "utf8" }); assert.equal(r.status, 2); assert.match(r.stderr, /s-btn/);
+  writeFileSync(f, "<p>Fine</p>"); assert.equal(spawnSync("node", [BIN, "hook"], { input: JSON.stringify({ tool_input: { file_path: f } }), encoding: "utf8" }).status, 0);
+});
+test("the tool server answers", async () => {
+  const p = spawn("node", [BIN, "mcp"]), lines = []; let rest = "";
+  p.stdout.on("data", d => { rest += d; const all = rest.split("\n"); rest = all.pop(); lines.push(...all.map(l => JSON.parse(l))); });
+  const ask = [{ id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } }, { method: "notifications/initialized" }, { id: 2, method: "tools/list" }, { id: 3, method: "tools/call", params: { name: "show", arguments: { name: "modal" } } }, { id: 4, method: "tools/call", params: { name: "check", arguments: { file: "a.html", code: '<a class="s-link">x</a>' } } }, { id: 5, method: "nope" }, { id: 6, method: "tools/call", params: { name: "find", arguments: {} } }];
+  for (const m of ask) p.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...m }) + "\n"); p.stdin.end(); await new Promise(done => p.on("close", done));
+  const by = Object.fromEntries(lines.map(l => [l.id, l])); assert.equal(lines.length, 6); assert.equal(by[1].result.protocolVersion, "2025-06-18"); assert.equal(by[2].result.tools.length, 6);
+  assert.match(by[3].result.content[0].text, /s-dialog/); assert.match(by[4].result.content[0].text, /not a class of the kit/); assert.equal(by[5].error.code, -32601); assert.equal(by[6].result.isError, true);
+});
+test("the version is one number everywhere", () => {
+  const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version; assert.equal(design.version, v);
+  for (const f of ["tokens.css", "kit.js"]) assert.ok(readFileSync(join(ROOT, f), "utf8").includes(`"${v}"`), f); assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`^## ${v.replaceAll(".", "\\.")}`, "m"));
+});
+test("nothing that belongs inside is in the package", () => {
+  const files = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: ROOT, encoding: "utf8" }))[0].files.map(f => f.path);
+  assert.ok(files.length > 60); assert.equal(files.filter(f => /^(pilot|novatrace|site|LOCAL)/.test(f)).length, 0);
+  for (const f of files) if (/\.(md|css|js|mjs|html|json|txt)$/.test(f)) assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /\/home\/\w|\/Users\/\w/, f);
+});

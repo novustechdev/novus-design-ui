@@ -1,0 +1,620 @@
+/* Novus product design system 1.4, patterns. Compositions of the components for one job each:
+   waiting, failure, reasons, steps, a model's work, the reading of a form, the condition builder and
+   its field picker, and code. Load order: tokens.css, components.css, patterns.css, then the
+   product's own. */
+
+/* A product that does not use the shell (s-app) scrolls as an ordinary page. */
+body:not(:has(.s-app)){overflow:auto}
+
+.s-muted{color:var(--text-secondary)}
+.s-mono{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-secondary)}
+
+/* Loading holds the shape of what is coming. */
+.s-skel{border-radius:var(--radius-md);background:var(--bg-muted);min-height:var(--nt-ctl-sm)}
+.s-skel-panel{min-height:9rem}
+.s-skel-tall{min-height:22.5rem}
+
+/* A request that failed: what happened, what to do, and the reference to quote. */
+.s-err{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-tight);padding:var(--space-4) var(--space-5);
+  border-radius:var(--radius-md);background:var(--danger-subtle);color:var(--danger-text)}
+.s-err>*{margin:0}
+.s-err-h{display:flex;align-items:center;gap:var(--gap-tight);font-size:var(--text-base);font-weight:var(--weight-bold)}
+.s-err-c{font-size:var(--text-xs);overflow-wrap:anywhere}
+
+/* Reasons: the sentence and its weight first, the code it came from in small print. */
+.s-rc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap-join) var(--gap-field);padding:var(--space-3) 0;
+  border-bottom:1px solid var(--border)}
+.s-rc:last-child{border-bottom:0}
+.s-rc .w{font-weight:var(--weight-bold);font-variant-numeric:tabular-nums}
+.s-rc .code{order:3;grid-column:1/-1;font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--lh-xs);
+  color:var(--text-muted);overflow-wrap:anywhere}
+
+/* Steps of a process somebody goes through once, such as loading a file. The marks are the form
+   page's marks (C6). A form people use often is one page with an index, not steps (L8). */
+.s-steps{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight) var(--gap-field);margin:0;padding:0;list-style:none}
+.s-steps li{display:flex;align-items:center;gap:var(--gap-tight);color:var(--text-secondary);font-weight:var(--weight-medium)}
+.s-steps li[aria-current="step"]{color:var(--text);font-weight:var(--weight-bold)}
+
+/* A model's work: violet, named, and never mixed into text a person wrote. */
+.s-ai-draft{display:flex;flex-direction:column;gap:var(--gap-peer);padding:var(--space-4) var(--space-5);
+  border-radius:var(--radius-md);background:var(--ai-wash);box-shadow:inset 0 0 0 1px var(--ai-ring)}
+.s-ai-draft>*{margin:0}
+.s-ai-head2{display:flex;align-items:center;gap:var(--gap-tight);flex-wrap:wrap;font-weight:var(--weight-bold)}
+.s-ai-prose{max-width:var(--nt-measure);line-height:1.55;overflow-wrap:anywhere}
+.s-btn.s-btn--ai{background:transparent;color:var(--ai-ink);border-color:var(--ai-edge);box-shadow:none}
+.s-btn.s-btn--ai:hover{background:var(--ai-wash);border-color:var(--ai-ink)}
+/* The line that says a model proposed what follows, plain text on the section (C9). */
+.s-ai-line{display:flex;align-items:flex-start;gap:var(--gap-tight);color:var(--text-secondary);max-width:var(--nt-measure)}
+.s-ai-line>svg{flex:0 0 auto;margin-top:1px;color:var(--ai-ink)}
+.s-ai-line b{color:var(--ai-badge-ink);font-weight:var(--weight-bold)}
+/* The mark on each thing a model proposed, until a person changes it (B6). */
+.s-ai-mark{display:inline-flex;align-items:center;gap:var(--gap-join);color:var(--ai-badge-ink);font-size:var(--text-xs);
+  line-height:var(--lh-xs);font-weight:var(--weight-medium);white-space:nowrap}
+.s-ai-mark svg{flex:0 0 auto;width:.875rem;height:.875rem;color:var(--ai-ink)}
+
+/* The reading of a form: what it will save, said in words, beside the form. A word that stands for
+   a field takes the person to that field (B7). */
+.s-readback{display:flex;flex-direction:column;gap:var(--gap-peer);padding:var(--space-4) var(--space-5) var(--space-5);
+  border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1)}
+.s-readback>*{margin:0}
+.s-readback h3{font-size:var(--text-sm);line-height:var(--lh-sm);font-weight:var(--weight-bold)}
+.s-readback-t{font-size:var(--text-sm);line-height:1.7;color:var(--text-secondary)}
+.s-readback-v{margin:0 -2px;padding:1px 2px;border-radius:var(--radius-sm);color:var(--text);font-weight:var(--weight-medium);
+  cursor:pointer;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.s-readback-v:hover,.s-readback-v.is-on{background:var(--accent-subtle);color:var(--accent-text)}
+.s-readback-todo{color:var(--warning-text)}
+.s-readback-foot{display:flex;flex-direction:column;gap:var(--gap-join);padding-top:var(--gap-peer);border-top:1px solid var(--border);
+  font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary)}
+.s-readback-foot b{color:var(--text);font-weight:var(--weight-bold)}
+.s-readback--inline{display:none;padding:var(--space-4);background:var(--bg-subtle);border-radius:var(--radius-md);box-shadow:none}
+@container s-main (max-width:68rem){.s-readback--inline{display:flex}}
+
+/* Code a person reads and copies: an expression, a payload. Never edited here. One frame: a strip
+   with what it is and Copy, then the code, which wraps or scrolls inside its frame and never pushes
+   the page wide. Highlight only what helps reading. */
+.s-code{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-subtle)}
+.s-code-h{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);min-height:var(--nt-ctl);
+  padding:0 var(--space-1) 0 var(--space-4);border-bottom:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:var(--text-sm)}
+.s-code-l{font-weight:var(--weight-medium)}
+.s-code-h .s-btn{min-height:var(--nt-ctl-sm);box-shadow:none;border-color:transparent}
+.s-code-b{margin:0;padding:var(--space-4);color:var(--text);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.75;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.s-code-b--scroll{white-space:pre;overflow:auto}
+.s-code-b .c-f{color:var(--accent-text)}
+.s-code-b :is(.c-o,.c-k){color:var(--text-secondary);font-weight:var(--weight-bold)}
+.s-code-b .c-p{color:var(--text-muted);font-family:var(--font-sans)}
+.s-code-note{color:var(--warning-text)}
+.s-code-note[hidden]{display:none}
+
+/* The condition builder (B1 to B8). One list joined by all or any, said once above it. Each
+   condition after the first starts with the joining word; each is one control: what it checks on
+   the top line, the test and the value on the line under it, in one frame, with its actions in one
+   menu at the end of the row. */
+.s-cb{--cb-lead:2.5rem;position:relative;display:flex;flex-direction:column;gap:var(--gap-field);min-width:0}
+.s-cb>*{margin:0}
+.s-cb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gap-peer)}
+.s-cb-join{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight);min-width:0;margin:0;padding:0;border:0;
+  color:var(--text-secondary)}
+.s-cb-view{display:flex;flex-direction:column;gap:var(--gap-field);min-width:0}
+.s-cb-view[hidden]{display:none}
+.s-cb-list{display:flex;flex-direction:column;gap:var(--gap-field);margin:0;padding:0;list-style:none}
+.s-cb-list:empty{display:none}
+.s-cb-row{position:relative;display:grid;grid-template-columns:var(--cb-lead) minmax(0,1fr) auto;column-gap:var(--gap-peer);align-items:start}
+.s-cb-lead{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:flex-end;min-height:var(--nt-ctl);
+  color:var(--text-secondary);font-weight:var(--weight-medium)}
+.s-cb-row:focus-within>.s-cb-lead{color:var(--accent-text)}
+.s-cb-more{grid-column:3;grid-row:1}
+.s-cb-more[aria-expanded="true"]{background:var(--bg-muted);color:var(--text)}
+.s-cb-need{grid-column:2;grid-row:2;display:none;align-items:center;gap:var(--gap-tight);margin:var(--gap-tight) 0 0;color:var(--warning-text)}
+.s-cb-need svg{flex:0 0 auto}
+.s-cb-row.is-todo:not(:focus-within) .s-cb-need{display:flex}
+
+.s-cb-box{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,var(--nt-w-s)) minmax(0,1fr);min-width:0;
+  border:1px solid var(--field-edge);border-radius:var(--radius-md);background:var(--field);box-shadow:var(--field-lift);
+  transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.s-cb-box:hover{border-color:var(--field-edge-hover)}
+.s-cb-box:focus-within{border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-cb-row.is-todo:not(:focus-within)>.s-cb-box{border-color:color-mix(in srgb,var(--warning) 60%,var(--field-edge))}
+.s-cb-row.is-invalid>.s-cb-box{border-color:var(--danger);box-shadow:var(--error-ring)}
+.s-cb-row.is-invalid .s-cb-need{display:flex;color:var(--danger-text)}
+.s-cb-test{display:contents}
+.s-cb-box :is(.s-cb-field,.s-cb-op,.s-cb-val){width:auto;max-width:none;border:0;border-radius:0;box-shadow:none;background-color:transparent}
+.s-cb-box :is(.s-cb-field,.s-cb-op,.s-cb-val):is(:focus,:focus-within){background-color:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
+.s-cb-box>.s-cb-field{grid-column:1/-1;display:flex;align-items:center;gap:var(--gap-tight);
+  border-bottom:var(--field-split-w) solid var(--field-split);border-radius:calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0}
+.s-cb-box .s-cb-op{border-right:var(--field-split-w) solid var(--field-split);border-radius:0 0 0 calc(var(--radius-md) - 1px)}
+.s-cb-box .s-cb-val{border-radius:0 0 calc(var(--radius-md) - 1px) 0}
+.s-cb-box .s-cb-val:not(.s-tagin)>input{flex:0 1 auto;width:auto;min-width:1ch;field-sizing:content}
+.s-cb-glyph{flex:0 0 auto;color:var(--accent-text)}
+.s-cb-box.is-empty .s-cb-glyph{color:var(--text-muted)}
+.s-cb-name{min-width:0;font-weight:var(--weight-medium)}
+.s-cb-name.is-ph{color:var(--text-muted);font-weight:var(--weight-regular)}
+.s-cb-field>.s-ai-mark{margin-left:auto}
+.s-cb-wait{grid-column:1/-1;display:flex;align-items:center;min-height:calc(var(--nt-ctl) - 2px);padding:0 var(--space-3);color:var(--text-muted)}
+.s-cb-is{display:flex;align-items:center;min-height:var(--nt-ctl);padding:0 var(--space-3);border-right:var(--field-split-w) solid var(--field-split)}
+.s-cb-yn{display:flex;align-items:center;min-height:var(--nt-ctl);padding:0 var(--space-2)}
+.s-cb-yn .s-viewsw{padding:2px}
+.s-cb-yn .s-viewsw-s{min-height:calc(var(--nt-ctl) - 14px);padding:0 var(--space-4)}
+@media (pointer:coarse){.s-cb-yn .s-viewsw-s{min-height:calc(var(--nt-target) - 6px)}}
+.s-cb>.s-add,.s-cb-view>.s-add{margin-left:calc(var(--cb-lead) + var(--gap-peer))}
+
+/* The line under the list: how many conditions, and the last measured result. A change marks the
+   result old; it is never estimated (B8). */
+.s-cb-result{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight) var(--gap-peer);padding:var(--space-3) var(--space-4);
+  border-radius:var(--radius-md);background:var(--bg-subtle);color:var(--text-secondary)}
+.s-cb-result>svg{flex:0 0 auto;color:var(--text-muted)}
+.s-cb-result.is-stale>svg{color:var(--warning-text)}
+.s-cb-result-t{flex:1 1 16rem;min-width:0}
+.s-cb-result-t b{color:var(--text)}
+.s-cb-count{color:var(--text);font-weight:var(--weight-medium)}
+.s-cb-count:not(:empty)::after{content:" "}
+.s-cb-count:empty{display:none}
+.s-cb-result-a{font-weight:var(--weight-medium);white-space:nowrap}
+
+/* The field picker: what a condition checks, picked and never typed (B4). A search, the groups on
+   the left, the fields on the right, each with its code in small type under its name. */
+.s-pick{position:absolute;z-index:var(--z-pop);left:calc(var(--cb-lead) + var(--gap-peer));right:calc(var(--nt-ctl) + var(--gap-peer));
+  display:flex;flex-direction:column;border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-2);
+  overflow:hidden;animation:s-pop var(--dur-fast) var(--ease-out) both}
+.s-pick[hidden]{display:none}
+.s-pick.is-static{position:static;animation:none}
+.s-pick-head{display:flex;align-items:center;gap:var(--gap-peer);padding:var(--space-3);border-bottom:1px solid var(--border)}
+.s-pick-head>.s-ctl{flex:1 1 auto}
+.s-pick-count{flex:0 0 auto;color:var(--text-muted);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-pick-count:empty{display:none}
+.s-pick-body{display:grid;grid-template-columns:12rem minmax(0,1fr);height:min(22rem,60vh)}
+.s-pick-nav{display:flex;flex-direction:column;gap:2px;padding:var(--space-2);border-right:1px solid var(--border);
+  background:var(--bg-subtle);overflow:auto;transition:opacity var(--dur-fast) var(--ease-out)}
+.s-pick-nav.is-dim{opacity:.45}
+.s-pick-nh{margin:var(--space-3) var(--space-2) var(--space-1);color:var(--text-muted);font-size:var(--text-xs);
+  line-height:var(--lh-xs);font-weight:var(--weight-bold)}
+.s-pick-cat{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);min-height:2rem;padding:0 var(--space-2);
+  border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;text-align:left;cursor:pointer}
+.s-pick-cat:hover{background:var(--bg-muted);color:var(--text)}
+.s-pick-cat.is-on{background:var(--accent-subtle);color:var(--accent-text);font-weight:var(--weight-medium)}
+.s-pick-n{color:var(--text-muted);font-size:var(--text-xs);font-variant-numeric:tabular-nums}
+.s-pick-cat.is-on .s-pick-n{color:inherit}
+.s-pick-opts{display:flex;flex-direction:column;gap:2px;margin:0;padding:var(--space-2);list-style:none;overflow:auto;overscroll-behavior:contain}
+.s-pick-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--gap-peer);align-items:start;
+  padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);cursor:pointer}
+.s-pick-opt:hover,.s-pick-opt.is-act{background:var(--bg-muted)}
+.s-pick-opt>svg{margin-top:2px;color:var(--accent-text)}
+.s-pick-t{display:flex;flex-direction:column;min-width:0}
+.s-pick-l{color:var(--text)}
+.s-pick-r{overflow:hidden;color:var(--text-muted);font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--lh-xs);
+  text-overflow:ellipsis;white-space:nowrap}
+.s-pick-k{display:inline-flex;align-items:center;gap:var(--gap-join);margin-top:2px;color:var(--text-secondary);font-size:var(--text-xs);
+  line-height:var(--lh-xs);white-space:nowrap}
+.s-pick-opt.is-cur .s-pick-k{color:var(--accent-text);font-weight:var(--weight-medium)}
+.s-pick-none{padding:var(--space-4);color:var(--text-muted)}
+.s-pick-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight) var(--gap-peer);padding:var(--space-2) var(--space-3);
+  border-top:1px solid var(--border);color:var(--text-muted);font-size:var(--text-xs);line-height:var(--lh-xs)}
+.s-pick-legend{display:inline-flex;flex-wrap:wrap;gap:var(--gap-peer);margin-left:auto}
+.s-pick-legend>span{display:inline-flex;align-items:center;gap:var(--gap-join)}
+.s-pick-legend svg{color:var(--accent-text)}
+
+@container s-main (max-width:40rem){
+  .s-cb{--cb-lead:1.75rem}
+  .s-cb-row{column-gap:var(--gap-tight)}
+  .s-cb>.s-add,.s-cb-view>.s-add{margin-left:calc(var(--cb-lead) + var(--gap-tight))}
+  .s-cb-box{grid-template-columns:minmax(0,1fr)}
+  .s-cb-box .s-cb-op{border-right:0;border-bottom:var(--field-split-w) solid var(--field-split);border-radius:0}
+  .s-cb-box .s-cb-val{border-radius:0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px)}
+  .s-cb-box.is-bool{grid-template-columns:auto minmax(0,1fr)}
+  .s-cb-field>.s-ai-mark>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .s-cb-more{width:2rem;min-width:2rem}
+  .s-pick{left:0;right:0}
+  .s-pick-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(26rem,70vh)}
+  .s-pick-nav{flex-direction:row;gap:var(--gap-join);border-right:0;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden}
+  .s-pick-nh{display:none}
+  .s-pick-cat{flex:0 0 auto;white-space:nowrap}
+  .s-pick-foot{display:none}
+}
+
+/* ---- Shared parts the products already draw, brought into the kit in 1.2 ---------------------- */
+
+/* One count look (C7): a number in a soft pill, in a tab, a menu row or the tray. It turns blue when
+   the work it counts is waiting for this person, and red when some of it is late. A count of zero is
+   not printed: hide it. The menu's own count, on navy, is s-badge-n. */
+.s-tab-n,.s-tray-n{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:1.5rem;height:1.25rem;
+  padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--bg-muted);color:var(--text-secondary);
+  font-size:var(--text-xs);line-height:1;font-weight:var(--weight-bold);font-variant-numeric:tabular-nums}
+:is(.s-tab-n,.s-tray-n)[data-mine]{background:var(--accent);color:var(--text-on-accent)}
+:is(.s-tab-n,.s-tray-n)[data-late]{background:var(--danger);color:var(--text-on-accent)}
+:is(.s-tab-n,.s-tray-n)[hidden]{display:none}
+
+/* A tooltip says what an unlabelled thing is, in a few words. Navy in both themes, like the menu. */
+.s-info-tip,.s-tip{background:var(--rail);color:var(--rail-ink)}
+.s-tip{position:absolute;z-index:var(--z-tip);width:max-content;max-width:min(18rem,calc(100vw - 2rem));padding:var(--space-2) var(--space-3);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-2);font-size:var(--text-xs);line-height:var(--lh-xs);pointer-events:none}
+
+/* An identifier somebody may copy: shortened in a list, whole in its title, with Copy on hover. */
+.s-id{display:inline-flex;align-items:baseline;gap:var(--gap-join);min-width:0}
+.s-id-t{font-family:var(--font-mono);font-size:var(--text-sm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-id-copy{flex:0 0 auto;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+.s-id:is(:hover,:focus-within) .s-id-copy{opacity:1}
+@media (hover:none){.s-id-copy{opacity:1}}
+
+/* Meter: a share or a score as one bar. A single fill is scaled, a composition is a row of fills
+   2 px apart. --f is the share, 0 to 100. The fill is the first chart colour unless data-tone gives
+   it a state; the words beside it carry the number, so colour is never the only signal. */
+.s-meter{display:flex;gap:2px;height:.375rem;border-radius:var(--radius-pill);background:var(--chart-track);overflow:hidden}
+.s-meter>i{display:block;height:100%;flex:0 0 calc(var(--f,0) * 1%);background:var(--chart-1)}
+.s-meter>i:nth-child(2){background:var(--chart-2)}
+.s-meter>i:nth-child(3){background:var(--chart-3)}
+.s-meter>i:nth-child(4){background:var(--chart-4)}
+.s-meter--fill>i{flex:1 1 auto;transform-origin:left;transform:scaleX(calc(var(--f,0) / 100));transition:transform var(--dur-slow) var(--ease-out)}
+.s-meter>i[data-tone="good"]{background:var(--success)}
+.s-meter>i[data-tone="warn"]{background:var(--warning)}
+.s-meter>i[data-tone="bad"]{background:var(--danger)}
+
+/* Charts. The colours a chart may use are tokens: four series in a fixed order, then Other; one
+   hue from light to dark for an amount; grid and axis that stay quiet. Green, amber and red are
+   states and violet is a model's, so none of them is a series. The chart itself is drawn by the
+   product; the frame, the legend and the table view are the kit's. */
+.s-chart{display:flex;flex-direction:column;gap:var(--gap-tight);min-width:0;margin:0}
+.s-chart-plot{position:relative;min-height:12rem}
+.s-legend{display:flex;flex-wrap:wrap;gap:var(--gap-tight) var(--gap-peer);margin:0;padding:0;list-style:none;
+  font-size:var(--text-xs);color:var(--text-secondary)}
+.s-legend>li{display:inline-flex;align-items:center;gap:var(--gap-join)}
+.s-legend i{width:.625rem;height:.625rem;border-radius:2px;background:var(--chart-1)}
+.s-legend>li:nth-child(2) i{background:var(--chart-2)}
+.s-legend>li:nth-child(3) i{background:var(--chart-3)}
+.s-legend>li:nth-child(4) i{background:var(--chart-4)}
+.s-legend>li.is-other i{background:var(--chart-other)}
+.s-chart-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* History: what happened to one record, newest first. Each entry has its time, what happened, and
+   who; the dot is neutral, blue for where it is now, and takes a state only when the entry was one. */
+.s-timeline{display:flex;flex-direction:column;gap:var(--gap-field);margin:0;padding:0;list-style:none;max-width:40rem}
+.s-timeline>li{position:relative;display:flex;flex-direction:column;gap:var(--gap-join);padding-inline-start:var(--space-5)}
+.s-timeline>li::before{content:"";position:absolute;left:0;top:.3125rem;z-index:1;width:.625rem;height:.625rem;
+  border-radius:var(--radius-pill);background:var(--text-muted);box-shadow:var(--nt-halo)}
+.s-timeline>li::after{content:"";position:absolute;left:calc(.3125rem - .5px);top:.3125rem;bottom:calc(-1 * var(--gap-field));
+  width:1px;background:var(--border-strong)}
+.s-timeline>li:last-child::after{display:none}
+.s-timeline>li[data-tone="now"]::before{background:var(--accent)}
+.s-timeline>li[data-tone="good"]::before{background:var(--success)}
+.s-timeline>li[data-tone="bad"]::before{background:var(--danger)}
+.s-timeline>li[data-tone="ai"]::before{background:var(--ai-ink)}
+.s-timeline time{font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.s-timeline b{font-size:var(--text-sm);font-weight:var(--weight-bold);color:var(--text)}
+.s-timeline p{font-size:var(--text-sm);color:var(--text-secondary)}
+
+/* Activity: a record's own changes as rows, with the audit entries for the same thing under them. */
+.s-activity{display:flex;flex-direction:column;gap:var(--gap-field)}
+.s-activity-l{display:flex;flex-direction:column;gap:var(--gap-peer);margin:0;padding:0;list-style:none}
+.s-activity-i{display:flex;flex-direction:column;gap:var(--gap-join);padding-bottom:var(--gap-peer);border-bottom:1px solid var(--border)}
+.s-activity-i:last-child{padding-bottom:0;border-bottom:0}
+.s-activity-w{font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.s-activity-who{font-weight:var(--weight-bold)}
+.s-activity-why,.s-activity-none{color:var(--text-secondary)}
+
+/* File drop: a target that is also a button, because most people still choose a file. */
+.s-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-tight);padding:var(--space-5);
+  border:1px dashed var(--field-edge-hover);border-radius:var(--radius-lg);background:transparent;color:var(--text-secondary);
+  text-align:center;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.s-drop .ico{width:1.5rem;height:1.5rem;color:var(--text-muted)}
+.s-drop:hover{border-color:var(--accent);background:var(--accent-subtle)}
+.s-drop:focus-within{outline:none;border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-drop.s-drop-over{border-style:solid;border-color:var(--accent);background:var(--accent-subtle)}
+.s-drop-t{color:var(--text);font-weight:var(--weight-medium)}
+
+/* The work tray: what waits for this person, behind the header's bell. A popover: a shadow, no line. */
+.s-tray-btn{position:relative}
+.s-tray-btn .s-tray-n{position:absolute;top:-2px;inset-inline-end:-4px;min-width:1rem;height:1rem;padding:0 var(--space-1)}
+.s-tray{position:absolute;inset-inline-end:0;top:calc(100% + var(--space-2));z-index:var(--z-pop);width:min(22rem,calc(100vw - 2rem));
+  background:var(--surface-raised);border-radius:var(--radius-md);box-shadow:var(--shadow-2);animation:s-pop var(--dur) var(--ease-out) both}
+.s-tray-h,.s-tray-f{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-peer);padding:var(--space-3) var(--space-4)}
+.s-tray-h{font-weight:var(--weight-bold);border-bottom:1px solid var(--border)}
+.s-tray-f{border-top:1px solid var(--border);font-size:var(--text-sm)}
+.s-tray-b{max-height:min(26rem,60vh);overflow:auto;padding:var(--space-2) 0}
+.s-tray-sec-h{display:flex;align-items:center;gap:var(--gap-tight);padding:var(--space-2) var(--space-4);
+  font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--text-secondary)}
+.s-tray-row{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-4);color:var(--text);text-decoration:none}
+.s-tray-row:hover,.s-tray-row:focus-visible{background:var(--bg-subtle)}
+.s-tray-row-t{font-size:var(--text-sm)}
+.s-tray-row-m,.s-tray-empty{font-size:var(--text-xs);color:var(--text-secondary)}
+.s-tray-empty{padding:var(--space-2) var(--space-4)}
+
+/* The command menu: every screen and record one search away. The browser's own dialog holds the
+   focus and Escape. A sheet from the bottom on a phone. */
+.s-cmd{width:min(38rem,calc(100% - 2rem));max-height:72vh;margin:12vh auto auto;padding:0;display:flex;flex-direction:column;overflow:hidden;
+  color:var(--text);background:var(--surface-raised);border:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-3)}
+.s-cmd:not([open]){display:none}
+.s-cmd::backdrop{background:var(--scrim)}
+.s-cmd-q{display:flex;align-items:center;gap:var(--gap-peer);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-bottom:1px solid var(--border);color:var(--text-muted)}
+.s-cmd-in{flex:1 1 auto;min-width:0;min-height:var(--nt-ctl);border:0;background:transparent;color:var(--text);font:inherit;font-size:var(--text-md);outline:none}
+.s-cmd-list{overflow-y:auto;padding:var(--space-2)}
+.s-cmd-g{padding:var(--space-3) var(--space-2) var(--space-1);font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--text-secondary)}
+.s-cmd-i{display:grid;grid-template-columns:1.25rem minmax(0,1fr) auto;align-items:center;gap:var(--gap-peer);width:100%;min-height:var(--nt-ctl);
+  padding:0 var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--text);font:inherit;font-size:var(--text-sm);text-align:left;cursor:pointer}
+.s-cmd-i.on,.s-cmd-i:hover{background:var(--accent-subtle)}
+.s-cmd-ic{display:grid;place-items:center;color:var(--text-muted)}
+.s-cmd-l{display:flex;flex-direction:column;gap:2px;min-width:0;padding:var(--space-1) 0}
+.s-cmd-s{font-size:var(--text-xs);color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-cmd-h{font-size:var(--text-xs);color:var(--text-muted)}
+.s-cmd-none{padding:var(--space-4);font-size:var(--text-sm);color:var(--text-secondary)}
+.s-cmd-foot{display:flex;gap:var(--gap-peer);padding:var(--space-2) var(--space-4);border-top:1px solid var(--border);font-size:var(--text-xs);color:var(--text-secondary)}
+@media (max-width:760px){.s-cmd{width:100%;max-width:none;max-height:86vh;margin:auto 0 0;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+
+/* Sign-in (S1 to S14). The cover, in the menu's navy, on one side and one card on the other. The fields
+   are ordinary fields at the touch height on every device, because the page is often opened on a
+   phone and it is the first thing a person sees. On a phone the cover is a band with the lockup. */
+.s-signin{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;
+  background:var(--surface);--nt-ctl:var(--nt-target)}
+.s-signin-panel{display:grid;align-content:center;justify-items:center;padding:var(--space-6) var(--space-5);min-width:0}
+.s-signin-card{position:relative;display:flex;flex-direction:column;gap:var(--gap-field);width:min(24rem,100%)}
+.s-signin-card>*,.s-signin-card form>*{margin:0}
+.s-signin-card form{display:flex;flex-direction:column;gap:var(--gap-field)}
+.s-signin-card form>:empty{display:none}
+.s-signin-head{display:flex;flex-direction:column;gap:var(--gap-tight);padding-inline-end:calc(var(--nt-target) + var(--gap-tight))}
+.s-signin-card h1{font-size:var(--text-2xl);line-height:var(--lh-2xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight)}
+.s-signin-card .s-lede{color:var(--text-secondary);overflow-wrap:anywhere}
+.s-signin-card :is(.s-btn,.s-btn3){width:100%}
+.s-signin-sso{display:flex;flex-direction:column;gap:var(--gap-peer)}
+.s-signin-or{display:flex;align-items:center;gap:var(--gap-peer);font-size:var(--text-xs);color:var(--text-secondary)}
+.s-signin-or::before,.s-signin-or::after{content:"";flex:1 1 auto;height:1px;background:var(--border)}
+/* Below a solid sign-in button, the password's own button is a blue tint: white, it would read as a
+   third field. The only place this button exists. */
+.s-signin-or~form .s-btn[type="submit"]{background:var(--accent-subtle);color:var(--accent-text)}
+.s-signin-or~form .s-btn[type="submit"]:hover{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.s-signin-pw{position:relative;display:flex;min-width:0}
+.s-signin-pw .s-input{flex:1 1 auto;width:100%;padding-inline-end:3rem}
+.s-signin-eye{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%)}
+.s-signin-eye:active{transform:translateY(-50%) scale(.97)}
+.s-signin-theme{position:absolute;top:calc((var(--lh-2xl) - var(--nt-target)) / 2);inset-inline-end:0}
+.s-signin-row{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight) var(--gap-field);flex-wrap:wrap}
+.s-signin-row a{display:inline-flex;align-items:center;min-height:1.5rem}
+.s-signin-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap-tight) var(--gap-field);font-size:var(--text-xs);
+  line-height:var(--lh-xs);color:var(--text-secondary)}
+.s-otp{max-width:11rem;font-family:var(--font-mono);font-size:var(--text-xl);letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.s-signin-list{margin:0;padding:0;list-style:none;border-radius:var(--radius-md);box-shadow:var(--shadow-1);overflow:hidden}
+.s-signin-list>li+li{border-top:1px solid var(--border)}
+
+/* The cover. Four things stand on it: the lockup, the art, one headline and one line. The art is
+   drawn from shared parts, so every product's cover is the same hand: a track is a still line, a
+   pulse is light travelling along it, a node is where lines meet, a ring leaves a node, a tile lights
+   in its turn. All of it is decoration: aria-hidden, behind the words, and it can be paused (S5). */
+.s-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:4.5rem;
+  padding:var(--space-4) var(--space-5);background:var(--rail);color:var(--rail-ink)}
+.s-hero-body{display:none;min-width:0;flex-direction:column;gap:var(--gap-peer)}
+.s-hero-body>*{margin:0}
+.s-hero-headline{font-size:var(--text-3xl);line-height:1.15;font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);max-width:14ch}
+.s-hero-caption{font-size:var(--text-md);line-height:var(--lh-md);color:var(--rail-text);max-width:34ch}
+.s-hero-flow,.s-hero-art,.s-hero-pause{display:none}
+.s-hero-track{fill:none;stroke:var(--rail-on);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.s-hero-pulse{fill:none;stroke:var(--rail-mark);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 220;
+  stroke-dashoffset:9;animation:s-hero-pulse var(--t,12s) linear var(--d,0s) var(--loops,6)}
+.s-hero-node{fill:var(--rail);stroke:var(--rail-text);stroke-width:1.25}
+.s-hero-ring{fill:none;stroke:var(--rail-mark);stroke-width:1.25;opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:s-hero-ring var(--t,5s) var(--ease-out) var(--d,0s) var(--loops,14)}
+.s-hero-tile{fill:var(--rail-mark);opacity:0;animation:s-hero-tile var(--t,8s) ease-in-out var(--d,0s) var(--loops,9)}
+@keyframes s-hero-pulse{to{stroke-dashoffset:-101}}
+@keyframes s-hero-ring{0%{transform:scale(.6);opacity:0}12%{opacity:.9}70%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+@keyframes s-hero-tile{0%,60%,100%{opacity:0}20%,36%{opacity:var(--o,.22)}}
+@keyframes s-hero-glow{to{transform:translate(10%,-8%)}}
+@keyframes s-hero-draw{from{opacity:0}to{opacity:1}}
+@media (min-width:860px){
+  .s-signin{grid-template-columns:minmax(0,1fr) clamp(26rem,44%,44rem);grid-template-rows:auto}
+  .s-signin-panel{padding:var(--space-7)}
+  .s-hero{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--gap-group);padding:var(--space-8)}
+  .s-hero-body{display:flex;animation:s-in .6s var(--ease-out) both}
+  .s-hero::before{content:"";position:absolute;inset:-25%;z-index:-2;pointer-events:none;
+    background:radial-gradient(38% 32% at 28% 72%,color-mix(in srgb,var(--rail-mark) 20%,transparent),transparent 70%),
+      radial-gradient(30% 26% at 78% 22%,color-mix(in srgb,var(--rail-mark) 12%,transparent),transparent 70%);
+    animation:s-hero-glow 22s ease-in-out 4 alternate}
+  /* The art thins out behind the mark and the headline, so a light never runs through a word. */
+  .s-hero-flow{display:block;position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;
+    mask-image:radial-gradient(70% 26% at 14% 90%,transparent 45%,var(--rail) 100%),radial-gradient(34% 12% at 10% 6%,transparent 40%,var(--rail) 100%);
+    mask-composite:intersect;
+    animation:s-hero-draw 1.2s var(--ease-out) both}
+  .s-hero-art{display:block;position:absolute;z-index:-2;right:-14%;top:6%;width:min(44rem,96%);height:auto;pointer-events:none;
+    fill:none;stroke:var(--rail-hover);stroke-width:var(--art-w,1.1);stroke-linecap:round;stroke-linejoin:round}
+  .s-hero-pause{display:grid;position:absolute;right:var(--space-5);bottom:var(--space-5);color:var(--rail-text)}
+  .s-hero-pause:hover{background:var(--rail-on);color:var(--rail-ink)}
+}
+.s-hero-pause:focus-visible{outline-color:var(--rail-mark)}
+.s-hero-pause .is-play,.s-hero[data-paused] .s-hero-pause .is-pause{display:none}
+.s-hero[data-paused] .s-hero-pause .is-play{display:block}
+.s-hero[data-paused],.s-hero[data-paused] *,.s-hero[data-paused]::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .s-hero::before,.s-hero :is(.s-hero-pulse,.s-hero-ring,.s-hero-tile,.s-hero-body,.s-hero-flow){animation:none}
+  .s-hero-pulse{stroke-dasharray:none;opacity:.25}
+  .s-hero-tile{opacity:calc(var(--o,.22) / 2)}
+  .s-hero-pause{display:none}
+}
+
+/* Long work that runs while the person does something else: what, how far, how long, and a way to stop. */
+.s-job{display:flex;flex-direction:column;gap:var(--gap-tight);min-width:0}
+.s-job>*{margin:0}
+.s-job-h,.s-job-f{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight) var(--gap-peer);flex-wrap:wrap}
+.s-job-h b{font-weight:var(--weight-medium)}
+.s-job-h span{font-variant-numeric:tabular-nums}
+.s-job-f{color:var(--text-secondary)}
+
+/* A button that is working: its words say what it is doing, and it cannot be pressed twice. */
+:is(.s-btn,.s-btn3)[aria-busy="true"]{cursor:progress;pointer-events:none}
+:is(.s-btn,.s-btn3)[aria-busy="true"]::before{content:"";width:.875rem;height:.875rem;border-radius:50%;
+  border:2px solid currentColor;border-right-color:transparent;animation:s-spin .8s linear infinite}
+@keyframes s-spin{to{transform:rotate(360deg)}}
+
+/* A column a list can be sorted by: the head is a button, and the mark says which way. */
+.s-sort{display:inline-flex;align-items:center;gap:var(--gap-join);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.s-sort .ico{width:.875rem;height:.875rem;color:var(--text-muted);transition:transform var(--dur-fast) var(--ease-out)}
+th[aria-sort="ascending"] .s-sort .ico{transform:rotate(180deg)}
+th[aria-sort] .s-sort .ico{color:var(--accent-text)}
+
+/* The column that selects rows, for the selection bar. */
+.s-tbl :is(th,td).s-sel{width:2.75rem;padding-inline-end:0}
+
+/* 1.4 ----------------------------------------------------------------------------------------- */
+/* Two buttons that are one: the usual act, and the other ways to do it behind the chevron. */
+.s-btns{display:inline-flex;gap:1px}
+.s-btns>:is(.s-btn,.s-btn3):not(:last-child){border-start-end-radius:0;border-end-end-radius:0}
+.s-btns>:is(.s-btn,.s-btn3):not(:first-child){border-start-start-radius:0;border-end-start-radius:0;padding-inline:var(--space-2)}
+.s-btns>.s-more>:is(.s-btn,.s-btn3){border-start-start-radius:0;border-end-start-radius:0;padding-inline:var(--space-2)}
+
+/* A number chosen by feel, between two ends. The exact number is always written beside it. */
+.s-range{display:flex;align-items:center;gap:var(--gap-peer);min-height:var(--nt-ctl);max-width:100%}
+.s-range>input{appearance:none;flex:1 1 auto;min-width:6rem;height:var(--nt-ctl-sm);margin:0;background:none;cursor:pointer}
+.s-range>input::-webkit-slider-runnable-track{height:.25rem;border-radius:var(--radius-pill);
+  background:linear-gradient(var(--accent),var(--accent)) 0/var(--at,50%) 100% no-repeat var(--chart-track)}
+.s-range>input::-moz-range-track{height:.25rem;border-radius:var(--radius-pill);background:var(--chart-track)}
+.s-range>input::-moz-range-progress{height:.25rem;border-radius:var(--radius-pill);background:var(--accent)}
+.s-range>input::-webkit-slider-thumb{appearance:none;width:1.25rem;height:1.25rem;margin-top:-.5rem;border:var(--line-firm) solid var(--control-edge);
+  border-radius:50%;background:var(--field);box-shadow:var(--shadow-1)}
+.s-range>input::-moz-range-thumb{width:1.125rem;height:1.125rem;border:var(--line-firm) solid var(--control-edge);border-radius:50%;background:var(--field)}
+.s-range>input:focus-visible{outline:none}
+.s-range>input:focus-visible::-webkit-slider-thumb{border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-range>input:focus-visible::-moz-range-thumb{border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-range>output{min-width:3rem;text-align:end;font-weight:var(--weight-medium);font-variant-numeric:tabular-nums}
+
+/* Files that are attached or on their way: name, size, how far, and a way to take one out. */
+.s-files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.s-files>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--gap-join) var(--gap-peer);padding:var(--space-2) 0;
+  border-bottom:1px solid var(--border)}
+.s-files>li:last-child{border-bottom:0}
+.s-files>li>.ico{color:var(--text-muted)}
+.s-files b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--weight-medium)}
+.s-files small{display:block;color:var(--text-secondary);font-size:var(--text-xs);line-height:var(--lh-xs)}
+.s-files .s-meter{grid-column:2/-1}
+.s-files>[data-state="bad"] small{color:var(--danger-text)}
+
+/* A value that turns into its field where it stands. */
+.s-edit{display:inline-flex;align-items:center;gap:var(--gap-tight);min-height:var(--nt-ctl-sm);max-width:100%;padding:0 var(--space-2);margin-inline-start:calc(var(--space-2) * -1);
+  border:0;border-radius:var(--radius-sm);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.s-edit .ico{flex:0 0 auto;width:.875rem;height:.875rem;color:var(--text-muted)}
+.s-edit:hover{background:var(--bg-muted)}
+
+/* A person: initials, name and what they are. Several together overlap, and the rest are counted. */
+.s-person{display:inline-flex;align-items:center;gap:var(--gap-tight);min-width:0}
+.s-person>span:last-child{display:flex;flex-direction:column;min-width:0}
+.s-person b{font-weight:var(--weight-medium)}
+.s-person small{color:var(--text-secondary);font-size:var(--text-xs);line-height:var(--lh-xs)}
+.s-av--sm{width:1.75rem;height:1.75rem;font-size:var(--text-xs)}
+.s-avs{display:inline-flex;align-items:center}
+.s-avs>.s-av{box-shadow:var(--nt-halo)}
+.s-avs>.s-av+.s-av{margin-inline-start:calc(var(--space-2) * -1)}
+
+/* Things inside things: branches, accounts under a customer, a chart of accounts. */
+.s-tree,.s-tree ul{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.s-tree ul{padding-inline-start:var(--space-5)}
+.s-tree-i{display:flex;align-items:center;gap:var(--gap-tight);width:100%;min-height:var(--nt-ctl-sm);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);
+  background:none;color:var(--text);font:inherit;font-size:var(--text-sm);text-align:start;cursor:pointer}
+.s-tree-i:hover{background:var(--bg-muted)}
+.s-tree-i[aria-selected="true"],.s-tree-i[aria-current]{background:var(--accent-subtle);color:var(--accent-text);font-weight:var(--weight-medium)}
+.s-tree-i>.ico:first-child{width:1rem;height:1rem;color:var(--text-muted);transition:transform var(--dur) var(--ease-out)}
+.s-tree-i[aria-expanded="true"]>.ico:first-child{transform:rotate(90deg)}
+.s-tree-i[aria-expanded="false"]+ul{display:none}
+.s-tree-i:not([aria-expanded]){padding-inline-start:calc(var(--space-2) + 1rem + var(--gap-tight))}
+.s-tree-e{margin-inline-start:auto;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+
+/* What people said about a record, oldest first, and the box to add to it. */
+.s-remarks{display:flex;flex-direction:column;gap:var(--gap-field);margin:0;padding:0;list-style:none}
+.s-remarks>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap-join) var(--gap-peer)}
+.s-remarks>li>.s-av{grid-row:1/span 2}
+.s-remarks-h{display:flex;align-items:baseline;gap:var(--gap-tight);flex-wrap:wrap}
+.s-remarks-h time{color:var(--text-secondary);font-size:var(--text-xs)}
+.s-remarks p{margin:0;max-width:var(--nt-measure);overflow-wrap:anywhere}
+
+/* A list that stays while its records open beside it, on a wide window (U6). */
+.s-beside{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap-field);align-items:start}
+@container s-main (min-width:62rem){
+  .s-beside{grid-template-columns:21rem minmax(0,1fr)}
+  .s-beside-l{position:sticky;top:0;max-height:calc(100dvh - var(--nt-hdr) - var(--space-7));overflow-y:auto}
+}
+@container s-main (max-width:62rem){.s-beside:has(.s-beside-r) .s-beside-l{display:none}}
+.s-beside .s-rows-i[aria-current]{background:var(--accent-subtle)}
+
+/* A document shown inside the product: its bar, and the paper. */
+.s-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:var(--gap-peer);margin:0;padding:0;list-style:none}
+.s-pics>li{display:flex;flex-direction:column;gap:var(--gap-join);min-width:0;color:var(--text-secondary);font-size:var(--text-xs);line-height:var(--lh-xs);overflow-wrap:anywhere}
+.s-pics button{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-muted);cursor:pointer}
+.s-pics img{display:block;width:100%;height:100%;object-fit:cover}
+.s-pics button:hover{box-shadow:0 0 0 var(--line-focus) var(--accent)}
+.s-doc{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1)}
+.s-doc-h{display:flex;align-items:center;gap:var(--gap-tight);min-height:3rem;padding:0 var(--space-4);border-bottom:1px solid var(--border)}
+.s-doc-h>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--weight-medium)}
+.s-doc-b{display:grid;justify-items:center;gap:var(--gap-peer);max-height:var(--h,34rem);padding:var(--space-5);overflow:auto;background:var(--bg-muted)}
+.s-doc-b>:is(img,iframe,div){width:100%;max-width:38rem;border:0;background:#fff;box-shadow:var(--shadow-1)}
+
+/* One line across the top of everything: a test system, work planned tonight, no connection. */
+.s-banner{display:flex;align-items:center;justify-content:center;gap:var(--gap-join) var(--gap-peer);flex-wrap:wrap;min-height:2.25rem;padding:var(--space-1) var(--space-4);
+  background:var(--bg-muted);color:var(--text);font-size:var(--text-sm);text-align:center}
+.s-banner--attention{background:var(--warning-subtle);color:var(--warning-text)}
+.s-banner--danger{background:var(--danger);color:var(--text-on-accent)}
+.s-banner a{color:inherit;font-weight:var(--weight-medium);text-decoration:underline}
+body:has(>.s-banner){display:flex;flex-direction:column;height:100dvh}
+body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
+
+/* Waiting, in a place too small for the shape of what is coming. */
+.s-spinner{display:inline-block;width:1rem;height:1rem;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;animation:s-spin .8s linear infinite}
+
+/* Something new, shown once where it is (U18). */
+.s-new{display:inline-flex;align-items:center;gap:var(--gap-join);color:var(--accent-text);font-size:var(--text-xs);font-weight:var(--weight-medium)}
+.s-new::before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--accent)}
+
+/* Talking with the assistant: what was asked, what it answered, and what it used (C9, U15). */
+.s-chat{display:flex;flex-direction:column;gap:var(--gap-field);min-width:0}
+.s-chat-q{align-self:flex-end;max-width:min(34rem,85%);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--bg-muted);overflow-wrap:anywhere}
+.s-chat-a{display:flex;flex-direction:column;gap:var(--gap-peer);max-width:var(--nt-measure);overflow-wrap:anywhere}
+.s-chat-a>*,.s-chat-q>*{margin:0}
+.s-chat-acts{display:flex;align-items:center;gap:var(--gap-join)}
+.s-chat-in{display:flex;flex-direction:column;gap:var(--gap-tight);padding:var(--space-3);border:1px solid var(--field-edge);border-radius:var(--radius-lg);background:var(--field);box-shadow:var(--field-lift)}
+.s-chat-in:focus-within{border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-chat-in>textarea{width:100%;min-height:2.75rem;max-height:12rem;padding:0 var(--space-1);border:0;outline:0;background:none;color:inherit;font:inherit;font-size:var(--text-sm);line-height:1.5;resize:none;field-sizing:content}
+.s-chat-in>div{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight)}
+.s-ref{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 var(--space-1);border-radius:var(--radius-pill);background:var(--ai-badge-wash);color:var(--ai-badge-ink);
+  font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:1;text-decoration:none;vertical-align:text-bottom}
+.s-srcs{display:flex;flex-direction:column;gap:var(--gap-join);margin:0;padding:0;list-style:none;font-size:var(--text-sm)}
+.s-srcs>li{display:flex;align-items:baseline;gap:var(--gap-tight)}
+.s-srcs small{color:var(--text-secondary);font-size:var(--text-xs)}
+
+/* Amounts compared, as rows: the name, the bar, the number. No script is needed. */
+.s-hbars{display:grid;grid-template-columns:minmax(6rem,auto) minmax(0,1fr) auto;align-items:center;gap:var(--gap-tight) var(--gap-peer);margin:0;padding:0;list-style:none}
+.s-hbars>li{display:contents}
+.s-hbars i{display:block;height:.75rem;width:calc(var(--f) * 1%);min-width:2px;border-radius:0 3px 3px 0;background:var(--chart-1)}
+.s-hbars i[data-tone="other"]{background:var(--chart-other)}
+.s-hbars b{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;text-align:end}
+/* The shape of the last weeks beside a number. */
+.s-spark{display:inline-block;width:6rem;height:1.5rem;vertical-align:middle;overflow:visible}
+.s-spark path{fill:none;stroke:var(--chart-1);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+/* An amount in two directions, such as the hour and the day. */
+.s-heat{border-collapse:separate;border-spacing:2px;font-size:var(--text-xs)}
+.s-heat th{padding:0 var(--space-1);color:var(--text-secondary);font-weight:var(--weight-regular);text-align:start}
+.s-heat td{width:2rem;height:1.75rem;border-radius:var(--radius-sm);background:color-mix(in oklab,var(--chart-seq-hi) calc(var(--f) * 1%),var(--chart-seq-lo));text-align:center}
+.s-heat td[data-none]{background:var(--chart-track)}
+
+/* Movement (V1 to V12). Each is for one moment, runs once, and ends where it began. */
+.s-enter{animation:s-in var(--dur) var(--ease-out) both}
+.s-leave{animation:s-leave var(--dur-fast) var(--ease-in-out) both}
+.s-flash{animation:s-flash 1.6s var(--ease-out) both}
+.s-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+.s-fold>*{min-height:0;overflow:hidden}
+.s-fold[data-open]{grid-template-rows:1fr;opacity:1}
+.s-fold:not([data-open])>*{visibility:hidden}
+.s-live{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--success);animation:s-live 2s var(--ease-in-out) infinite}
+.s-caret::after{content:"";display:inline-block;width:.5rem;height:1em;margin-inline-start:2px;border-radius:2px;background:var(--ai-ink);vertical-align:text-bottom;animation:s-live 1.2s steps(2) infinite}
+.s-draw{stroke-dasharray:1;animation:s-draw .5s var(--ease-out) both}
+.s-rise{transform-box:fill-box;transform-origin:bottom;animation:s-rise var(--dur-slow) var(--ease-out) both}
+.s-lift{box-shadow:var(--shadow-2);cursor:grabbing}
+@keyframes s-leave{to{opacity:0;transform:translateY(-4px)}}
+@keyframes s-flash{from{background-color:var(--accent-subtle)}60%{background-color:var(--accent-subtle)}}
+@keyframes s-live{50%{opacity:.35}}
+@keyframes s-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes s-rise{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){
+  .s-enter,.s-leave,.s-flash,.s-live,.s-caret::after,.s-draw,.s-rise{animation:none}
+  .s-fold{transition:none}
+}
+
+/* A toast with a way back. */
+.s-toast:has(button){display:inline-flex;align-items:center;gap:var(--gap-peer)}
+.s-toast button{min-height:1.75rem;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:none;color:inherit;font:inherit;font-weight:var(--weight-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+@media (forced-colors:active){
+  .s-err,.s-ai-draft,.s-readback,.s-code,.s-cb-box,.s-pick,.s-cb-result,.s-tray,.s-cmd,.s-tip,.s-drop,.s-meter{border:1px solid CanvasText}
+  .s-timeline>li::before,.s-legend i,.s-meter>i{forced-color-adjust:none}
+  .s-cb-box:focus-within{outline:2px solid Highlight}
+}

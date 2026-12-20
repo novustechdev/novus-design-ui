@@ -1,0 +1,1874 @@
+# Components
+
+Version 1.4, 20 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
+`DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
+
+An inline `style` in an example is only there to fit this page, and is never part of the component: leave it out.
+
+If nothing here fits, combine what is here before you invent. If that fails too, add the component to `components.css` or
+`patterns.css` and to this file first, and then use it.
+
+An icon is `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg>`, where `/design/` is the folder the
+product serves the kit from. The names are in `icons/names.tsv`. It is 18 px on its own, 16 px inside a field or a menu row, 14 px inside a
+token, and no icon where the word is enough (I3).
+
+`kit.js` gives the components their behaviour in a product without a framework: an attribute that begins with `data-` in an example is one it
+reads. A product in React, Vue or Svelte does the same in its own code and leaves the file out.
+
+## 1. Page
+
+### Page head
+
+Every page starts with one. The title is one or two words and matches the menu. The subtitle is one
+line, and only where the title does not already say it. The page's one solid button stands here,
+except on a form page, where it stands in the save bar.
+
+```html
+<div class="s-pg-head">
+  <div class="s-pg-head-main">
+    <div class="s-h1-row"><h1 class="s-h1">Alerts</h1></div>
+    <div class="s-subtitle">Payments the rules or the model flagged</div>
+  </div>
+  <div class="s-pg-actions">
+    <button class="s-btn s-btn3" type="button">Export</button>
+    <button class="s-btn" type="button">Create rule</button>
+  </div>
+</div>
+```
+
+- Do not write a paragraph under the title. How a page works belongs in its help, one press away.
+- Do not put a second solid button on the page (C2).
+
+### Way back
+
+The pages above this one, over the title, on a page that stands under another. It does not repeat the page's own name, because the title says it. On a
+phone only the nearest page is left, with an arrow back.
+
+```html
+<div class="s-pg-head"><div class="s-pg-head-main">
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Merchants</a></li><li><a href="#">Shops</a></li></ol></nav>
+  <div class="s-h1-row"><h1 class="s-h1">Lanka Steel, Kandy</h1><span class="s-tag s-tag--good">Open</span></div>
+</div></div>
+```
+
+- A page in the menu has none. The way back keeps the list's filters.
+
+### Section
+
+A white sheet on the tinted page. The ground separates it, so it has no drawn frame, and nothing
+inside it is framed again. Its title says what it holds, and its own actions sit on the title's line.
+
+```html
+<section class="s-card">
+  <header>
+    <div class="s-card-head"><h2>Linked accounts</h2>
+      <div class="s-card-meta"><span class="s-count">4</span></div></div>
+    <div class="s-card-acts"><button class="s-btn s-btn3" type="button">Add account</button></div>
+  </header>
+  <div class="s-pad">Content sits 24 px from the edge.</div>
+</section>
+```
+
+- Stack sections in `<div class="s-view">`, or in any plain `<div>` inside it. Both keep them 24 px
+  apart, so never set a margin between two sections.
+- Put a table straight inside the section, without `s-pad`. The table carries its own inset.
+- Do not put a section inside a section to make a group. Use a group heading (`s-group`).
+- A label that names a part of a section is `s-lbl`. The parent's gap stands it off what is above.
+
+### Section that says what it is for
+
+In a form, each section opens the same way: its title, one line under it that says what it is for,
+then its content 24 px below (L7). The body is a stack, so its fields and blocks are 24 px apart.
+
+```html
+<section class="s-card">
+  <header class="s-head2">
+    <div class="s-head2-row"><h2>Scoring</h2><button class="s-btn s-btn3" type="button">Reset</button></div>
+    <p class="s-card-desc">What the rule does to a payment it fires on.</p>
+  </header>
+  <div class="s-card-body">
+    <div class="s-field">
+      <div class="s-field-q"><label for="sc-pts">Points</label><p class="s-hint" id="sc-pts-h">Added to the score, 0 to 1,000.</p></div>
+      <div class="s-ctl s-w-unit"><input id="sc-pts" class="s-num" value="300" aria-describedby="sc-pts-h sc-pts-u"><span class="s-ctl-ad" id="sc-pts-u">points</span></div>
+    </div>
+  </div>
+</section>
+```
+
+- The line under the title says what the section is for. It never explains how to use it (C3).
+- A section that holds a list, a popover or a picker lets it out: the sheet never cuts a list that
+  opened inside it. This happens by itself.
+
+### Layout
+
+Five parts carry every gap on a page, so a component never needs a margin (L2). `--gap` on
+`s-stack` and `s-cluster` picks the step: `s-stack--tight` (8), `s-stack--peer` (12),
+`s-stack--group` (48); a stack is 24 by default and a cluster 12.
+
+| Part | What it is | Use it for |
+|---|---|---|
+| `s-stack` | a column with one gap | every list of blocks |
+| `s-cluster` | a row that wraps, with one gap | buttons, tags, a label beside its control |
+| `s-form` | the form's column: one field per row, 24 apart, at most 46rem wide | a form |
+| `s-pair` | two short fields on one row, sharing the row's lines | category and type, from and to (L5) |
+| `s-group` | fields under a small heading, inside a section | groups 48 apart: put them in `s-stack--group` |
+| `s-toolbar` | a row of compact controls, 12 apart, 36 px tall | the actions above a table, inside a section |
+
+```html
+<section class="s-card"><div class="s-card-body">
+  <div class="s-stack s-stack--group">
+    <div class="s-group">
+      <h3 class="s-group-h">Where it applies</h3>
+      <div class="s-pair">
+        <div class="s-field"><label for="ly-cat">Category</label><select class="s-select" id="ly-cat"><option>Card fraud</option></select></div>
+        <div class="s-field"><label for="ly-ev">Event type</label><select class="s-select" id="ly-ev"><option>Transaction</option></select></div>
+      </div>
+    </div>
+    <div class="s-group">
+      <h3 class="s-group-h">Who is told</h3>
+      <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Notify the branch</span></label>
+      <div class="s-cluster"><button class="s-btn s-btn3" type="button">Run the test</button><button class="s-btn s-btn3" type="button">Clear the result</button></div>
+    </div>
+  </div>
+</div></section>
+```
+
+- Measure a gap from what you see to what you see (L1). A target that is bigger than its shape
+  reaches out invisibly and never pushes its neighbours away (L3).
+- `margin-left: auto` to push the last item of a row to its end is placement, not space, and is fine.
+
+### Columns
+
+`s-grid` with `s-g2`, `s-g3` or `s-g4` for equal columns, `s-split` for a main column and a side one.
+They are 24 px apart and fold by themselves when the page is narrow.
+
+```html
+<div class="s-grid s-g2">
+  <section class="s-card"><header><div class="s-card-head"><h2>Alerts by day</h2></div></header><div class="s-pad">A chart</div></section>
+  <section class="s-card"><header><div class="s-card-head"><h2>Cases by queue</h2></div></header><div class="s-pad">A chart</div></section>
+</div>
+```
+
+### Settings rows
+
+One row for each setting: its name and what it does on the left, its control on the right. Under 640 px a field goes under its name, and a switch stays
+at the right.
+
+```html
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Sign-in</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><label for="st-1">Sign out after no activity</label><p class="s-hint" id="st-1h">A person is warned two minutes before.</p></div><div class="s-set-a"><div class="s-ctl s-w-unit"><input class="s-num" id="st-1" value="15" inputmode="numeric" aria-describedby="st-1h st-1u"><span class="s-ctl-ad" id="st-1u">minutes</span></div></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b id="st-2">Second person above a limit</b><p class="s-hint">Off means one officer can release any amount.</p></div><div class="s-set-a"><label class="s-switch"><input type="checkbox" role="switch" checked aria-labelledby="st-2"></label></div></div>
+  </div>
+</section>
+```
+
+- The page saves in one way: each control at once, or one bar for all. Never both.
+
+### Figures
+
+At most four, each a number somebody acts on, with a way to the list behind it. The note says what
+the number is compared with.
+
+```html
+<div class="s-figures">
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">128</span><span class="s-figure-k">Open alerts</span><span class="s-figure-n">14 past their deadline</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">36</span><span class="s-figure-k">Open cases</span><span class="s-figure-n">5 unassigned</span></a></div>
+  <div class="s-figure"><span class="s-figure-v">LKR 4.2M</span><span class="s-figure-k">Value held</span><span class="s-figure-n">today</span></div>
+</div>
+```
+
+- Do not show a figure nobody acts on, and do not colour one to decorate it.
+
+## 2. Actions
+
+### Button
+
+Two looks. Solid is the one thing this page is for. Outlined is everything else, the assistant's
+and the test's too: it has the field's soft edge and lift, and its bold label is what says it is a
+button. Both are 40 px tall, 44 px on touch, and 36 px inside a table or a toolbar, which happens by
+itself.
+
+```html
+<div class="s-cluster">
+  <button class="s-btn" type="button">Assign to me</button>
+  <button class="s-btn s-btn3" type="button">Export</button>
+  <button class="s-btn s-btn3" type="button" disabled>Export</button>
+  <button class="s-btn s-btn--danger" type="button">Delete rule</button>
+</div>
+```
+
+- The label is a verb and its object: "Assign to me", "Save rule". Not "Submit", "OK" or "Yes".
+- The red button appears only in the dialog that confirms the act. On the page the same act is an
+  outlined button.
+- A disabled button needs a reason somebody can read near it. If there is none, hide the button.
+  The save button is never disabled to say a form is incomplete: pressing it shows what is missing (F9).
+- While its act is running, the button says what it is doing ("Saving") and carries
+  `aria-busy="true"`, which shows a small spinner and stops a second press.
+- A link goes somewhere and a button does something. Use `<a>` and `<button>` that way.
+
+### Split button
+
+The usual act, and the other ways to do it behind the chevron. Only when one way is right nine times in ten.
+
+```html
+<div class="s-btns">
+  <button class="s-btn" type="button">Approve</button>
+  <button class="s-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Other ways to approve"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+</div>
+```
+
+- The menu behind it is a [menu of actions](#menu-of-actions). If the ways are equal, use two buttons.
+
+### Add one more
+
+The one button without a frame. It adds one more of the rows above it, so it stands where the new
+row will appear: under them, on their left edge (L10). Blue words and a plus.
+
+```html
+<button class="s-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#plus"/></svg><span>Add condition</span></button>
+```
+
+- Use it only for a list that grows in place: conditions, values, accounts on a case. Anything else
+  is an outlined button.
+
+### Icon button
+
+For an act everybody knows from its picture: close, menu, search, more. It always carries
+`aria-label`. It is 40 px, 44 px on touch, and 36 px in a toolbar or a table row.
+
+```html
+<button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button>
+```
+
+### Menu of actions
+
+When a row or a page has more than two secondary acts, the rest go in one menu. Put `hidden` on
+`s-more-menu` while it is closed, and keep `aria-expanded` on the button true to what is shown. An act
+that removes something comes last, after a line, in red.
+
+```html
+<div class="s-more">
+  <button class="s-btn s-btn3" type="button" aria-haspopup="menu" aria-expanded="true">More</button>
+  <div class="s-more-menu" role="menu">
+    <button class="s-more-i" type="button" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg>Duplicate</button>
+    <button class="s-more-i" type="button" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-up"/></svg>Move up</button>
+    <button class="s-more-i" type="button" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-down"/></svg>Move down</button>
+    <hr class="s-more-sep">
+    <button class="s-more-i s-more-i--danger" type="button" role="menuitem"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#trash"/></svg>Remove</button>
+  </div>
+</div>
+```
+
+- The arrows move through the items, Home and End go to the first and the last, Escape closes the
+  menu and gives the focus back to its button. With `kit.js`: `data-pop` on the button names the menu's id.
+- An item that is on or off is `role="menuitemcheckbox"` with `aria-checked`, and shows a tick, such as the columns of a list.
+- The menu opens toward the room, not off it. Near the fold it turns above its button (`s-up`); near
+  the edge of the window it aligns to the other side (`s-in`); taller than the room, it is capped
+  and scrolled. A product that opens it measures it once it is shown and sets the class.
+
+## 3. Fields
+
+### Choosing a control
+
+Choose the control by the answer (F10).
+
+| The answer | The control |
+|---|---|
+| One line of text | Text field |
+| Several lines | Long text, which grows as it is written |
+| A number, an amount or a duration | Number field, with its unit inside |
+| One of two to four short answers | Radio buttons |
+| One of two to four, each needing a sentence | Choice cards |
+| One of five or more, or a list the organisation defines | Dropdown |
+| One of many, or one that can be new | Combobox: type to narrow, a description on each |
+| Several from a list | Checkboxes up to about six; values in a field beyond that |
+| On or off, saved with the form | Checkbox |
+| On or off, acting at once | Switch |
+| A view or a mode, switched at once | Segmented control |
+| A date | Date, which can be typed or picked |
+| A period of time | A choice of periods, such as "Last 7 days" |
+
+### Field
+
+A field is a soft frame (F1): a white well, one even 1 px light edge the same all round, a 1 px lift
+under it, 40 px tall on a desktop and 44 px on touch. Its question stands above it: the label, and
+the hint between the label and the control, so it is read before typing and nothing covers it. The
+error stands under the control and says what to change (F4, F5).
+
+```html
+<div class="s-form">
+  <div class="s-field">
+    <div class="s-field-q"><label for="f-name">Rule name</label><p class="s-hint" id="f-name-h">Analysts see this on every alert the rule raises.</p></div>
+    <input class="s-input s-w-l" id="f-name" placeholder="Large transfer to a new payee" aria-describedby="f-name-h">
+  </div>
+  <div class="s-field s-field--error">
+    <label for="f-limit">Limit</label>
+    <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="f-limit-u">LKR</span><input id="f-limit" class="s-num" value="-500" aria-invalid="true" aria-describedby="f-limit-u f-limit-e"></div>
+    <p class="s-field__error" id="f-limit-e"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter an amount above zero.</span></p>
+  </div>
+  <div class="s-field">
+    <label for="f-code">Reason code <span class="s-optional">optional</span></label>
+    <input class="s-input s-mono s-w-s" id="f-code" placeholder="CARD_TEST_01">
+  </div>
+</div>
+```
+
+States, the same on every control (F2, F3, C8):
+
+| State | How it looks |
+|---|---|
+| At rest | white well, light edge, 1 px lift |
+| Pointed at | the edge darkens |
+| Working in it | the well turns the section's colour, a blue edge and a soft blue glow |
+| A mistake | a red edge, a faint red glow, and the reason under it after an icon |
+| Not now (`disabled`) | the well goes: a dashed outline is left, and the hint says why |
+| Read only | it is not a field: write the value as text (`s-value`) |
+
+Widths: a field is as wide as its answer (F6). The field fills its column unless it carries one of
+these, on the control or on the whole `s-field`.
+
+| Class | Width | For |
+|---|---|---|
+| `s-w-xs` | 7rem | a count |
+| `s-w-unit` | 9rem | a count with its unit |
+| `s-w-s` | 11rem | an amount, a code, a date |
+| `s-w-m` | 20rem | a pick from a list |
+| `s-w-l` | 30rem | a name, a long code, a list the organisation defines |
+| `s-w-full` | the column | a sentence |
+
+- Never use the placeholder as the label or the instructions. It is an example and it disappears.
+- Mark the optional fields with "optional", not the required ones with a star (F8).
+- Check when the person leaves the field, then on every key while its error shows, and everything
+  again on save (F9).
+- A code a person copies or matches is in mono (`s-mono`). Everything else is in the body face.
+- At phone width the 20rem and 30rem fields fill the column.
+
+### Number with its unit
+
+The unit is inside the field, so a person types the number only (F7). The field points to the unit
+with `aria-describedby`, because a screen reader does not read it.
+
+```html
+<div class="s-cluster">
+  <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="n-amt-u">LKR</span><input class="s-num" value="500,000" aria-label="Amount" aria-describedby="n-amt-u"></div>
+  <div class="s-ctl s-w-unit"><input class="s-num" value="300" aria-label="Points" aria-describedby="n-pts-u"><span class="s-ctl-ad" id="n-pts-u">points</span></div>
+  <div class="s-ctl s-w-unit"><input class="s-num" value="15" aria-label="Window" aria-describedby="n-min-u"><span class="s-ctl-ad" id="n-min-u">minutes</span></div>
+</div>
+```
+
+- No number spinner (C10): use `type="number"` only inside `s-ctl`, which hides it, or a text input
+  with `inputmode="decimal"`.
+
+### Date
+
+A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think "next Friday" press.
+What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026".
+
+```html
+<div class="s-field s-w-m">
+  <div class="s-field-q"><label for="f-from">From</label><p class="s-hint" id="f-from-h">Day, month, year: 14 03 2026</p></div>
+  <div class="s-date">
+    <div class="s-ctl"><input id="f-from" autocomplete="off" aria-describedby="f-from-h"><button class="s-ctl-btn" type="button" data-pop="f-from-cal" aria-expanded="false" aria-label="Choose the date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#calendar"/></svg></button></div>
+    <div class="s-cal" id="f-from-cal" role="dialog" aria-label="From" data-min="1 Jan 2026" hidden></div>
+  </div>
+</div>
+```
+
+- `kit.js` draws the month. `data-min` and `data-max` close the days outside them. The week starts on Monday.
+- The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.
+- A date of birth, or any date years away, has no month to press: leave the button out.
+- A period of time is a choice of periods in the filter bar, such as "Last 7 days". Two dates only for "Other dates".
+- The browser's own date control is not used, because its look cannot be made the kit's (C10).
+
+### Amount
+
+Money is typed as plain digits and shown with commas when the person leaves the field. The currency stands inside the field, before the number, as its three letters (W11).
+
+```html
+<div class="s-field s-w-m">
+  <div class="s-field-q"><label for="am-1">Amount</label><p class="s-hint" id="am-1h">At most LKR 5,000,000 without a second person.</p></div>
+  <div class="s-ctl"><span class="s-ctl-ad" id="am-1u">LKR</span><input class="s-num" id="am-1" inputmode="decimal" autocomplete="off" value="1,250,000.00" aria-describedby="am-1u am-1h"></div>
+</div>
+```
+
+- It takes what people paste: "LKR 1 250 000", "1,250,000.00" and "1250000" are the same amount. It never rounds.
+- If the currency can be chosen, the dropdown stands before the amount as its own field, in an `s-pair`.
+
+### Time, phone and other short formats
+
+A short format is one field with an example in its hint. It is not split into boxes, and the product puts in the spaces.
+
+```html
+<div class="s-form">
+  <div class="s-field s-w-s"><div class="s-field-q"><label for="tm-1">Cut-off time</label><p class="s-hint" id="tm-1h">24 hours: 16:30</p></div><input class="s-input" id="tm-1" inputmode="numeric" value="16:30" aria-describedby="tm-1h"></div>
+  <div class="s-field s-w-m"><div class="s-field-q"><label for="ph-1">Mobile number</label><p class="s-hint" id="ph-1h">With or without the country code</p></div><div class="s-ctl"><span class="s-ctl-ad">+94</span><input id="ph-1" type="tel" autocomplete="tel-national" value="77 123 4567" aria-describedby="ph-1h"></div></div>
+  <div class="s-pair">
+    <div class="s-field"><label for="fr-1">From</label><input class="s-input" id="fr-1" value="1 Dec 2026"></div>
+    <div class="s-field"><label for="to-1">To</label><input class="s-input" id="to-1" value="31 Dec 2026"></div>
+  </div>
+</div>
+```
+
+- A code sent by message is one field of the length of the code (`s-otp`), never six boxes.
+
+### Slider
+
+A number people choose by feel, between two ends they know, such as a threshold they watch a result for. If the exact number matters, it is a field.
+
+```html narrow
+<div class="s-field"><label for="rg-1">Hold over this score</label>
+  <div class="s-range"><input id="rg-1" type="range" min="0" max="100" value="70"><output for="rg-1">70</output></div></div>
+```
+
+- The number always stands beside it. `data-unit` adds what it is a number of. The arrows move it by one step.
+
+### Value edited in place
+
+One value on a record that people change often. Pressing it turns it into its field, with Save and Cancel beside it. Enter saves, Escape puts the old value back.
+
+```html
+<div class="s-cluster">
+  <button class="s-edit" type="button" aria-label="Change the owner, Nuwan Perera">Nuwan Perera<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button>
+  <div class="s-cluster s-cluster--tight"><input class="s-input s-w-m" aria-label="Owner" value="Nuwan Perera"><button class="s-btn s-btn3" type="button">Save</button><button class="s-btn s-btn3" type="button">Cancel</button></div>
+</div>
+```
+
+- For one value at a time. Three or more on one record are an Edit page, and anything a second person must approve is never edited in place (U4).
+
+### Dropdown
+
+Five or more fixed answers, or a list the organisation defines. For two to four, show them as radio
+buttons or choice cards.
+
+```html
+<div class="s-field s-w-m">
+  <label for="f-queue">Queue</label>
+  <select class="s-select" id="f-queue"><option>Card fraud</option><option>Account takeover</option><option>Mule accounts</option></select>
+</div>
+```
+
+### Combobox
+
+A long list, or one that takes a new value: type to narrow, a description on each answer. The list
+is a listbox under the field; the arrows move through it, Enter picks, Escape closes.
+
+```html
+<div class="s-field s-w-l">
+  <label for="cb-set">Rule set</label>
+  <div class="s-combo">
+    <div class="s-ctl"><input id="cb-set" role="combobox" aria-expanded="true" aria-controls="cb-set-l" aria-autocomplete="list" value="Card"></div>
+    <ul class="s-listbox is-static" id="cb-set-l" role="listbox">
+      <li class="s-opt is-active" role="option" aria-selected="true"><span class="s-opt-t">Card fraud rules</span><span class="s-opt-c">RS-CARD</span><span class="s-opt-k">Live</span></li>
+      <li class="s-opt" role="option" aria-selected="false"><span class="s-opt-t">Card not present</span><span class="s-opt-c">RS-CNP</span></li>
+      <li class="s-opt s-opt-new" role="option" aria-selected="false"><span class="s-opt-t">Create "Card" as a new set</span></li>
+    </ul>
+  </div>
+</div>
+```
+
+- `is-static` is for this page only, so the list shows in place. In a product the list floats over
+  what follows and opens only while the field is in use.
+
+### Values in a field
+
+Several values from a list, each a token: a blue tint inside a blue edge, so it stands off a soft
+or clear field in both themes (on a filled field the tint and its words carry it). Each token has its own remove button. The field still takes
+a new value where its list allows one.
+
+```html
+<div class="s-field s-w-l">
+  <label for="tv-ch">Channel</label>
+  <div class="s-ctl s-tagin">
+    <span class="s-tok s-mono">card_ecom<button type="button" aria-label="Remove card_ecom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
+    <span class="s-tok s-mono">card_pos<button type="button" aria-label="Remove card_pos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
+    <input id="tv-ch" placeholder="Add a value" role="combobox" aria-expanded="false" aria-autocomplete="list">
+  </div>
+</div>
+```
+
+- Blue means chosen. A token is never violet (that is a model's) and never a state colour.
+- A value people match exactly stays a code, in mono. A value people read is in words.
+
+### Long text
+
+It grows as it is written, up to about twelve lines, and has no resize handle.
+
+```html
+<div class="s-field">
+  <div class="s-field-q"><label for="f-note">Reason</label><p class="s-hint" id="f-note-h">What you checked and what you found.</p></div>
+  <textarea class="s-input" id="f-note" aria-describedby="f-note-h"></textarea>
+</div>
+```
+
+### Checkbox
+
+One fact that is on or off and saved with the form, its label on the right. The whole line is the
+target. Checkboxes and radio buttons keep a firm edge in every look, because an empty one must still
+be found. A bare `input type="checkbox"` takes the same look.
+
+```html
+<div class="s-stack s-stack--peer">
+  <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Notify the branch</span></label>
+  <label class="s-check"><input class="s-box" type="checkbox"><span class="s-check-t">The rule is on</span><span class="s-hint">A rule that is off stays in the set and never fires.</span></label>
+</div>
+```
+
+### Radio buttons
+
+Two to four short answers. The question is the legend.
+
+```html
+<fieldset class="s-fieldset">
+  <legend>Fire when</legend>
+  <div class="s-radios">
+    <label class="s-check"><input class="s-dot-i" type="radio" name="rb-j" checked><span class="s-check-t">All of these</span></label>
+    <label class="s-check"><input class="s-dot-i" type="radio" name="rb-j"><span class="s-check-t">Any of these</span></label>
+  </div>
+</fieldset>
+```
+
+### Choice cards
+
+Two to four answers that each need a sentence to be chosen well. Two columns, one on a phone.
+
+```html
+<fieldset class="s-choices">
+  <legend>Outcome</legend>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Add points only</span><span class="s-choice-d">The policy decides from the total score.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o" checked><span class="s-choice-t">Send it to review</span><span class="s-choice-d">An analyst looks at it before it goes through.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Ask the customer to confirm</span><span class="s-choice-d">The customer proves it is them before it goes through.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Decline</span><span class="s-choice-d">The payment is refused.</span></label>
+</fieldset>
+```
+
+### Switch
+
+On or off, acting at once, with no Save. In a form that is saved, use a checkbox.
+
+```html
+<label class="s-switch"><input type="checkbox" role="switch" checked>Live updates</label>
+```
+
+### Clearer edges
+
+A person's setting, and on by itself when the device asks for more contrast. Every field,
+filled field and outlined button edge then meets 3:1 against its section (WCAG 1.4.11): 3.5:1 in
+light and 3.9:1 in dark. The soft edge is 1.6:1 in light and 1.8:1 in dark, which is why the setting exists.
+
+Turn it on with `data-edges="clear"` on `<html>`. The button at the top of this page does the same.
+
+- Set `data-edges="clear"` on `<html>` before the first paint and remember the choice, like the theme.
+- `data-edges="soft"` keeps the soft edge even when the device asks for more contrast. Offer it only
+  as the other half of the same setting.
+
+### Filter bar
+
+One line above a list: a search, then one menu for each question. The search and the menus are
+filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its
+question and its answer together, and turns blue when it is narrowing the list.
+
+```html
+<div class="s-filterbar">
+  <div class="s-filterbar-search">
+    <label class="s-sr" for="f-q">Search</label>
+    <input class="s-input" id="f-q" type="search" placeholder="Account, customer or alert id">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
+  </div>
+  <details class="s-filterbar-g s-fsel" data-set="true">
+    <summary><span class="s-filterbar-l">Status</span><span class="s-fsel-v">Open</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c">
+      <button class="s-chip" type="button" aria-pressed="false">Any</button>
+      <button class="s-chip" type="button" aria-pressed="true">Open</button>
+      <button class="s-chip" type="button" aria-pressed="false">Closed</button>
+    </div>
+  </details>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Severity</span><span class="s-fsel-v">Any</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c">
+      <button class="s-chip" type="button" aria-pressed="true">Any</button>
+      <button class="s-chip" type="button" aria-pressed="false">High</button>
+      <button class="s-chip" type="button" aria-pressed="false">Medium</button>
+    </div>
+  </details>
+</div>
+```
+
+- Set `data-set="true"` while the menu is narrowing the list, and `"false"` on its "Any" answer.
+- Close an open menu when somebody picks, clicks elsewhere or presses Escape.
+- More than four questions: keep the four most used and put the rest behind "More filters"
+  (`s-fmore`).
+- Keep the filters in the address, so a filtered list can be shared and the back button works.
+- A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.
+- Filled is only for a search and a toolbar filter. A field in a form is never filled.
+
+### Chip
+
+One fact about the list that is on or off. Round, so it is not read as a button or a field. A choice
+out of several is a menu, not a row of chips.
+
+```html
+<div class="s-chipbar">
+  <button class="s-chip" type="button" aria-pressed="true">Assigned to me</button>
+  <button class="s-chip" type="button" aria-pressed="false">Past deadline</button>
+</div>
+```
+
+## 4. Moving around
+
+### Tabs
+
+The parts of one page. One row on a page and never two. Each tab is a link with its own address.
+
+```html
+<nav class="s-tabs" aria-label="Sections of Rules">
+  <ul class="s-tabs-list">
+    <li class="s-tab-i"><a class="s-tab s-tab-on" href="#" aria-current="page"><span>Rules</span><span class="s-tab-n">46</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Performance</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Simulations</span></a></li>
+  </ul>
+</nav>
+```
+
+- Two to seven tabs, one or two words each. No icons in them.
+- A count stands in a tab only when it tells somebody where the work is.
+
+### Segmented control
+
+Two to four ways of looking at the same thing, switched at once: it stands in the page head or on a
+section's title line, 36 px tall. Inside a condition or a sentence it may hold a saved answer of two
+or three single words, such as All or Any, Yes or No; it is then built from radio buttons, so it is
+read as a choice (F10).
+
+```html
+<div class="s-cluster">
+  <div class="s-viewsw" role="group" aria-label="View">
+    <a class="s-viewsw-s s-viewsw-on" href="#" aria-current="true">Table</a>
+    <a class="s-viewsw-s" href="#">Chart</a>
+  </div>
+  <div class="s-viewsw" role="radiogroup" aria-label="Fire when">
+    <label class="s-viewsw-s"><input type="radio" name="sg-j" value="all" checked>All</label>
+    <label class="s-viewsw-s"><input type="radio" name="sg-j" value="any">Any</label>
+  </div>
+</div>
+```
+
+- When a tab needs a second choice inside it, use this and not another row of tabs.
+- A control built from buttons gives the chosen one `aria-checked="true"` (or `aria-pressed`), keeps
+  only it in the tab order, and moves with the arrows, Home and End.
+
+### Shell
+
+The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its
+scripts, is `templates/shell.html`. The rules of the menu are in [the menu guide](guides/MENU.md).
+
+```html
+<div class="s-app">
+  <nav class="s-nav" aria-label="Main">
+    <div class="s-nav-head"><a class="s-logo" href="#" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a></div>
+    <div class="s-nav-list">
+      <div class="s-nav-landmarks"><a class="s-navlink" href="#"><span class="s-navlink-t">Dashboard</span></a></div>
+      <div class="s-navgroup"><span class="s-navhead">Investigate</span>
+        <a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Alerts</span><span class="s-badge-n">12</span></a>
+        <a class="s-navlink" href="#"><span class="s-navlink-t">Cases</span></a>
+      </div>
+    </div>
+  </nav>
+  <header class="s-hdr">
+    <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
+    <div class="s-hdr-sp"><button class="s-who" type="button"><span class="s-av">NP</span><span class="s-who-n">Analyst</span></button></div>
+  </header>
+  <main class="s-main"><div class="s-view"><div class="s-pg-head"><div class="s-pg-head-main"><h1 class="s-h1">Alerts</h1></div></div></div></main>
+</div>
+```
+
+- The real shell is the height of the window. Leave out the `height` in this example.
+- Below 1100 px the menu becomes a drawer. Open it with `data-rail="open"` on `s-app`, give the
+  header a menu button (`s-navtoggle`, with `data-nav-toggle`), and add `s-navscrim` behind it. `data-rail="closed"` folds a
+  wide menu to its icons.
+- The first thing in the body is `<a class="s-skip" href="#main">Skip to the page</a>`. It shows when the Tab key reaches it.
+- `s-main` has `tabindex="0"`: it is the part that scrolls, so the arrows and Page Down must reach it without a mouse.
+- On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.
+- `data-col="split"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.
+- A new screen is a tab of the row that owns its job. A new row needs a decision (M14).
+
+### Menu with children
+
+A family of two to seven screens under one row (M3, M4). The row is a button and only opens. Put it in the menu's list like any other row.
+
+```html frame
+<div class="s-app" data-rail="open"><nav class="s-nav" aria-label="Example"><div class="s-nav-list">
+  <ul class="s-navl">
+    <li class="s-navp">
+      <button class="s-navlink" type="button" aria-expanded="true" aria-controls="nc-1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#store"/></svg></span><span class="s-navlink-t">Merchants</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+      <ul class="s-navsub" id="nc-1">
+        <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Shops</span></a></li>
+        <li><a class="s-navlink" href="#"><span class="s-navlink-t">Terminals</span><span class="s-badge-n">4</span></a></li>
+      </ul>
+    </li>
+    <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#report"/></svg></span><span class="s-navlink-t">Reports</span></a></li>
+  </ul></div></nav></div>
+```
+
+- Set `aria-expanded` and nothing else: it shows the children, turns the chevron and hides the family's own count.
+- Folded, pressing the row adds `is-fly` to `s-navp` and the children open beside the icon, with `data-name` on `s-navsub` as their title and `--fly-y` as
+  their height on the page. Pointing at a plain row adds `is-tip`. `kit.js` does all of it, remembers what is open, and opens the family of the current page.
+- A menu without icons has `data-icons="none"` on `s-nav`, and is not folded.
+
+### Product switcher
+
+The other Novus products this person may open, behind a button at the left of the header. Only for people with more than one.
+
+```html still
+<div class="s-apps-panel">
+  <div class="s-apps-h">Novus products</div>
+  <ul class="s-apps-grid">
+    <li><a class="s-apps-tile" href="#" aria-current="true"><span class="s-apps-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg></span><span>novasample</span></a></li>
+    <li><a class="s-apps-tile" href="#"><span class="s-apps-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#card"/></svg></span><span>novaother</span></a></li>
+  </ul>
+</div>
+```
+
+- In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.
+
+### Pages of a list
+
+The pages of a long list, at the right of its foot, with the count at the left. The first, the last, the one you are on and its neighbours.
+
+```html
+<div class="s-listfoot"><span class="s-listfoot-n">51 to 75 of 1,204</span>
+  <nav class="s-pager" aria-label="Pages"><button class="s-icbtn" type="button" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-left"/></svg></button><a class="s-pager-i" href="#">1</a><a class="s-pager-i" href="#">2</a><a class="s-pager-i" href="#" aria-current="page">3</a><a class="s-pager-i" href="#">4</a><span class="s-pager-gap" aria-hidden="true">...</span><a class="s-pager-i" href="#">49</a><button class="s-icbtn" type="button" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button></nav>
+</div>
+```
+
+- On a phone only the page you are on is left, between the two arrows.
+- Not shown for one page. "Show more" instead only where nobody needs to come back to a place in the list, such as a history.
+
+### Previous and next
+
+On a record opened from a list: the one before and the one after, in the order of that list, and where this one is (U6).
+
+```html
+<div class="s-cluster s-cluster--tight">
+  <span class="s-muted">3 of 12 on hold</span>
+  <button class="s-icbtn" type="button" aria-label="Previous payment"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-left"/></svg></button>
+  <button class="s-icbtn" type="button" aria-label="Next payment"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button>
+</div>
+```
+
+### List beside the record
+
+For working down a pile on a wide window: the list stays, and each record opens beside it. Under 62rem the record takes the page, and the way back is the list.
+
+```html
+<div class="s-beside">
+  <section class="s-card s-beside-l"><ul class="s-rows">
+    <li><a class="s-rows-i" href="#" aria-current="true"><span class="s-rows-m"><span class="s-rows-t">PAY-204418</span><span class="s-rows-s">Over the daily limit</span></span><span class="s-rows-e">17:00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-204397</span><span class="s-rows-s">Name does not match</span></span><span class="s-rows-e">17:00</span></a></li>
+  </ul></section>
+  <section class="s-card s-beside-r"><header><div class="s-card-head"><h2>PAY-204418</h2><span class="s-tag s-tag--wait">On hold</span></div></header><div class="s-card-body"><p>Over the daily limit by LKR 1,250,000.</p></div></section>
+</div>
+```
+
+## 5. Data
+
+### Table
+
+The first column identifies the row and opens it. Six columns is comfortable and eight is the limit.
+Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the
+phone layout shows beside the value.
+
+```html
+<section class="s-card">
+  <header><div class="s-card-head"><h2>Alerts</h2></div></header>
+  <div class="s-scroll s-scroll--page">
+    <table class="s-tbl">
+      <thead><tr><th>Account</th><th>Reason</th><th class="s-num">Amount</th><th>Severity</th><th class="s-col-low">Queue</th></tr></thead>
+      <tbody>
+        <tr tabindex="0"><td><a href="#">ACC-004108</a></td><td data-label="Reason">New device, then a large transfer</td><td class="s-num" data-label="Amount">LKR 250,000</td><td data-label="Severity"><span class="s-tag s-tag--bad">High</span></td><td class="s-col-low" data-label="Queue">Takeover</td></tr>
+        <tr tabindex="0"><td><a href="#">ACC-000359</a></td><td data-label="Reason">Six transfers in an hour</td><td class="s-num" data-label="Amount">LKR 84,500</td><td data-label="Severity"><span class="s-tag s-tag--wait">Medium</span></td><td class="s-col-low" data-label="Queue">Mule accounts</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="s-listfoot"><span class="s-listfoot-n">2 of 128 shown</span><button class="s-btn s-btn3" type="button">Show more</button></div>
+</section>
+```
+
+- A column the list can be sorted by has a button in its head (`s-sort`, with a chevron), and the
+  head carries `aria-sort` while it is the order. Only one column at a time.
+- To act on several rows, the first column is a checkbox (`s-sel`) and the selection bar appears.
+- `s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go
+  by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.
+- `tabindex="0"` on a row makes it a row that opens. Enter opens the record and Space the drawer.
+- `s-col-low`, on the head and on every cell of a column, lets that column step aside when the list
+  is narrow.
+- `s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.
+- Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.
+- No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.
+- `s-tbl--dense` has 36 px rows, for people who compare all day (U10).
+- An empty cell is empty. No dash and no "N/A" (W11).
+
+### Parts of a table
+
+A total under its column, rows under a small heading, a first column that stays while the rest scrolls sideways, and an act at the end of a row.
+
+```html
+<section class="s-card"><div class="s-scroll"><table class="s-tbl">
+  <thead><tr><th class="s-col-pin">Branch</th><th class="s-num">Payments</th><th class="s-num">Amount</th><th class="s-end"><span class="s-sr">Acts</span></th></tr></thead>
+  <tbody>
+    <tr class="s-tbl-g"><th colspan="4" scope="rowgroup">Central Province</th></tr>
+    <tr><td class="s-col-pin"><a href="#">Kandy</a></td><td class="s-num" data-label="Payments">412</td><td class="s-num" data-label="Amount">LKR 18,204,500.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Settle</button></td></tr>
+    <tr><td class="s-col-pin"><a href="#">Matale</a></td><td class="s-num" data-label="Payments">96</td><td class="s-num" data-label="Amount">LKR 2,110,000.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Settle</button></td></tr>
+  </tbody>
+  <tfoot><tr><td class="s-col-pin">Total</td><td class="s-num" data-label="Payments">508</td><td class="s-num" data-label="Amount">LKR 20,314,500.00</td><td></td></tr></tfoot>
+</table></div></section>
+```
+
+### What changed
+
+A change waiting for a second person: each value now and after, only the ones that differ. What goes is struck through and what comes is marked, so it reads
+without colour. The whole screen is [Decision](guides/SCREENS.md#decision).
+
+```html
+<section class="s-card"><table class="s-tbl">
+  <thead><tr><th>Value</th><th>Now</th><th>After approval</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Most in one day</th><td data-label="Now"><del>LKR 5,000,000</del></td><td data-label="After approval"><ins>LKR 8,000,000</ins></td></tr>
+    <tr><th scope="row">Told by email</th><td data-label="Now"></td><td data-label="After approval"><ins>Kandy branch</ins></td></tr>
+  </tbody>
+</table></section>
+```
+
+### Rows
+
+A short list where each thing has a name and one line about it: linked records, files, people. Two columns or more of values are a table.
+
+```html
+<section class="s-card"><header><div class="s-card-head"><h2>Earlier payments</h2></div></header>
+  <ul class="s-rows">
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-198220</span><span class="s-rows-s">2 Dec 2026, to Lanka Steel (Pvt) Ltd</span></span><span class="s-rows-e">LKR 410,000.00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-191754</span><span class="s-rows-s">18 Nov 2026, to Colombo Freight</span></span><span class="s-rows-e">LKR 96,400.00</span></a></li>
+  </ul></section>
+```
+
+### Tag
+
+One word about state: an outcome, a severity, a status. The class says the meaning and the word says
+it too, so colour is never the only signal. A tag is a state; a value somebody chose is a token
+(Values in a field).
+
+```html
+<div class="s-cluster s-cluster--tight">
+  <span class="s-tag s-tag--good">Approved</span>
+  <span class="s-tag s-tag--wait">On hold</span>
+  <span class="s-tag s-tag--bad">Refused</span>
+  <span class="s-tag s-tag--info">Asked the customer</span>
+  <span class="s-tag">Draft</span>
+  <span class="s-tag s-tag--ai">AI draft</span>
+</div>
+```
+
+| Class | Meaning |
+|---|---|
+| `s-tag--good` | good, finished, passed |
+| `s-tag--wait` | waiting for somebody, medium |
+| `s-tag--bad` | refused, failed, late, high |
+| `s-tag--info` | for information, in progress |
+| `s-tag--ai` | a model wrote or proposed it |
+| none | neutral |
+
+- A stored value in capitals is shown as words (C4): the product turns `ACCOUNT_TAKEOVER` into
+  "Account takeover". `s-tag--caps` only lowers a single capitalised word, "DRAFT" to "Draft".
+- The names in capitals (`s-APPROVE`, `s-REVIEW`, `s-DECLINE`, `s-HIGH`, `s-MEDIUM`, `s-CHALLENGE`, `s-AI`) draw the same tags for an older product. A new one uses
+  the names above.
+
+### Facts
+
+The unchanging facts about one thing. `s-kv` inside a section, `s-props-l` in a record's side column.
+
+```html
+<dl class="s-kv">
+  <dt>Customer</dt><dd>Nuwan Silva</dd>
+  <dt>Account opened</dt><dd>14 Mar 2024</dd>
+  <dt>Last login</dt><dd>15 Dec 2026, 07:12</dd>
+</dl>
+```
+
+### Reasons
+
+Why something was decided. The sentence and its points come first. The code it came from is small
+print.
+
+```html
+<div>
+  <div class="s-rc"><span class="code">VEL_OUT_1H</span><span>Six transfers out in one hour</span><span class="w">+180</span></div>
+  <div class="s-rc"><span class="code">DEV_NEW_24H</span><span>First seen on this device today</span><span class="w">+95</span></div>
+</div>
+```
+
+### Record
+
+A page about one thing: title, state and actions on one line, then the answer, then the evidence. The
+facts stand in a column on the right.
+
+```html
+<div class="s-record">
+  <header class="s-record-head">
+    <div class="s-record-t"><h1 class="s-h1">CASE-2041</h1><span class="s-record-pills"><span class="s-tag s-tag--wait">In review</span></span></div>
+    <div class="s-record-acts"><button class="s-btn s-btn3" type="button">Reassign</button><button class="s-btn" type="button">Close case</button></div>
+  </header>
+  <div class="s-record-grid">
+    <div class="s-record-main"><section class="s-card"><header><div class="s-card-head"><h2>Why it was flagged</h2></div></header><div class="s-pad">Reasons, then evidence.</div></section></div>
+    <aside class="s-record-props" aria-label="Properties"><dl class="s-props-l">
+      <div class="s-props-r"><dt class="s-props-k">Owner</dt><dd class="s-props-v">Unassigned</dd></div>
+      <div class="s-props-r"><dt class="s-props-k">Due</dt><dd class="s-props-v">Today, 17:00</dd></div>
+    </dl></aside>
+  </div>
+</div>
+```
+
+- Only facts stand in the side column. A [conversation](#conversation), notes, a form or a chart is a section in the body, or a [drawer](#drawer) that opens from a button.
+
+### Gate
+
+A step a record waits at for a person: what it waits for, the note the step wrote, and the one or two
+buttons this person may use next. When this person may not act, the sentence naming who may stands
+in their place. It is drawn on a record and in the drawer beside a list.
+
+```html
+<div class="s-gate">
+  <span class="s-tag s-tag--wait">Waiting for approval</span>
+  <p class="s-gate-note">Nuwan Perera asked for this rule to go live.</p>
+  <div class="s-gate-acts"><button class="s-btn s-btn3" type="button">Send back</button><button class="s-btn s-btn3" type="button">Approve</button></div>
+</div>
+```
+
+- Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead:
+  "Anusha Fernando or another supervisor approves this."
+
+### Journey line
+
+The route one record took, station by station: what passed, where it is, what comes next. A
+station's ink is the outcome it gave. The line is horizontal from 560 px of room and turns into a
+column below it, decided by its container.
+
+```html
+<div class="s-line-wrap">
+  <ol class="s-line">
+    <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Rules</span></li>
+    <li class="s-line-seg" data-state="passed" aria-hidden="true"></li>
+    <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Model</span></li>
+    <li class="s-line-seg" data-state="passed" aria-hidden="true"></li>
+    <li class="s-line-st" data-state="current" data-ink="review"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Review</span></li>
+    <li class="s-line-seg" data-state="next" aria-hidden="true"></li>
+    <li class="s-line-st" data-state="next"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Outcome</span></li>
+  </ol>
+</div>
+```
+
+- It shows where a record went. Where a person is in their own work uses the marks (Index and marks).
+
+### Code
+
+Code a person reads and copies, such as the expression a rule saves or a payload. Never edited here.
+One frame: a strip with what it is and Copy, then the code, which wraps inside the frame
+(`s-code-b--scroll` makes a wide payload scroll sideways instead). Highlight only what helps
+reading: the fields, and the joining words.
+
+```html
+<div class="s-code">
+  <div class="s-code-h"><span class="s-code-l">What the rule saves</span><button class="s-btn s-btn3" type="button">Copy</button></div>
+  <pre class="s-code-b"><span class="c-f">feature.account_small_count_5m</span> >= 3
+<span class="c-k">and</span> <span class="c-f">event.channel</span> in ["card_ecom", "card_pos"]</pre>
+</div>
+```
+
+### Person
+
+Who did it or whose it is: initials, the name and, if it helps, what they are. Several people overlap, and the rest are counted.
+
+```html
+<div class="s-cluster">
+  <span class="s-person"><span class="s-av" aria-hidden="true">NP</span><span><b>Nuwan Perera</b><small>Payments officer</small></span></span>
+  <span class="s-avs" role="img" aria-label="Nuwan Perera, Ishara Mendis and 3 others"><span class="s-av s-av--sm">NP</span><span class="s-av s-av--sm">IM</span><span class="s-av s-av--sm">+3</span></span>
+</div>
+```
+
+- Initials, not photographs and not a drawn face. In a table the name alone is enough.
+
+### Tree
+
+Things inside things: branches of a region, accounts under a customer. A row with more inside opens, and a row without is the thing itself.
+
+```html narrow
+<ul class="s-tree">
+  <li><button class="s-tree-i" type="button" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>Central Province<span class="s-tree-e">2</span></button>
+    <ul><li><a class="s-tree-i" href="#" aria-current="true">Kandy<span class="s-tree-e">412</span></a></li><li><a class="s-tree-i" href="#">Matale<span class="s-tree-e">96</span></a></li></ul></li>
+  <li><button class="s-tree-i" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>Western Province<span class="s-tree-e">6</span></button><ul><li><a class="s-tree-i" href="#">Colombo</a></li></ul></li>
+</ul>
+```
+
+- Three levels at most. It is for choosing a place in a structure, never the product's menu (M1).
+
+### Notes on a record
+
+What people wrote about a record, oldest first, and one field to add to it. What the product did by itself is in the [history](#history), not here.
+
+```html
+<ul class="s-remarks">
+  <li><span class="s-av" aria-hidden="true">IM</span><div class="s-remarks-h"><b>Ishara Mendis</b><time datetime="2026-12-18T10:05">18 Dec, 10:05</time></div><p>Called the customer. They expect this payment and will send the invoice.</p></li>
+  <li><span class="s-av" aria-hidden="true">NP</span><div class="s-remarks-h"><b>Nuwan Perera</b><time datetime="2026-12-18T11:20">18 Dec, 11:20</time></div><p>Invoice received. It matches the amount.</p></li>
+</ul>
+```
+
+- A note cannot be changed after it is saved. A correction is a new note.
+
+### Files
+
+Files on a record or on their way to it: the name, the size, how far it is, and what went wrong in words.
+
+```html narrow
+<ul class="s-files">
+  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#file"/></svg><span><b>invoice-2231.pdf</b><small>214 KB, added by Ishara Mendis</small></span><button class="s-icbtn" type="button" aria-label="Remove invoice-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></li>
+  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#file"/></svg><span><b>statement-november.pdf</b><small>1.2 of 3.4 MB</small></span><button class="s-icbtn" type="button" aria-label="Stop statement-november.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button><div class="s-meter" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Sending statement-november.pdf"><i style="--f:35"></i></div></li>
+  <li data-state="bad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span><b>photo.heic</b><small>This kind of file cannot be opened. Send a PDF, PNG or JPG.</small></span><button class="s-icbtn" type="button" aria-label="Remove photo.heic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></li>
+</ul>
+```
+
+### Pictures
+
+Photographs that belong to a record, small, in the order they came. Pressing one opens it whole in a [dialog](#dialog) or as a [document](#document).
+
+```html
+<ul class="s-pics">
+  <li><button type="button" aria-label="Open front-bumper.jpg"><img src="invoice-2231-1.svg" alt=""></button><span>front-bumper.jpg</span></li>
+  <li><button type="button" aria-label="Open lamp.jpg"><img src="invoice-2231-1.svg" alt=""></button><span>lamp.jpg</span></li>
+</ul>
+```
+
+- The name is under it, or what it shows if somebody said so. A picture that did not load keeps its place and its name.
+
+### Document
+
+A file people must read to decide, shown where they decide. Its bar names it and gives the way to keep it. The page stays white in the dark theme, because it is paper.
+
+```html
+<div class="s-doc" style="--h:14rem">
+  <div class="s-doc-h"><b>invoice-2231.pdf</b><span class="s-muted">Page 1 of 2</span><button class="s-icbtn" type="button" aria-label="Download invoice-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#download"/></svg></button></div>
+  <div class="s-doc-b" tabindex="0" role="region" aria-label="invoice-2231.pdf, page 1"><img src="invoice-2231-1.svg" alt="Invoice 2231, page 1"></div>
+</div>
+```
+
+## 6. The form page
+
+### Form page
+
+A long form is one page with an index, not a wizard, because the people who use it use it often
+(L8). At desktop width the index stands beside the form, with the reading of what it will save under
+it. At phone width the index stays at the top as a row of marks with the current part's name, and
+the reading moves into the form. The save bar is docked to the bottom.
+
+```html frame
+<div class="s-formpage">
+  <div class="s-formpage-main">
+    <nav class="s-index-strip" aria-label="Parts of the form"><ol><li><a href="#" aria-current="step"><span class="s-mark" data-s="now">1</span></a></li><li><a href="#"><span class="s-mark">2</span></a></li></ol><span class="s-index-strip-t">Definition</span><span class="s-index-strip-n">1 of 2</span></nav>
+    <section class="s-card">
+      <header class="s-head2"><div class="s-head2-row"><h2>Definition</h2></div><p class="s-card-desc">What the rule is called and where it applies.</p></header>
+      <div class="s-card-body"><div class="s-field"><label for="fp-n">Rule name</label><input class="s-input s-w-l" id="fp-n" value="Card testing burst"></div></div>
+    </section>
+    <div class="s-savebar"><span class="s-savebar-n"><b>Not saved yet.</b> Both parts are filled in.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Save rule</button></div>
+  </div>
+  <div class="s-formpage-aside">
+    <nav aria-label="Parts of the form"><span class="s-aside-h">Parts</span>
+      <ol class="s-index"><li><a href="#" aria-current="step"><span class="s-mark" data-s="now">1</span>Definition</a></li><li><a href="#"><span class="s-mark">2</span>Conditions</a></li></ol>
+    </nav>
+  </div>
+</div>
+```
+
+- One column for the form, at most 46rem (L6). A section can be wider when what it holds is wider,
+  such as a list of conditions or a chart; the fields in it keep their own widths.
+- A part has one name: the same in the index, on its section and in the save bar (C5).
+
+### Index and marks
+
+One set of marks for where a person is, in the index, the strip, a path and steps (C6): a green tick
+is done, a blue disc with its number is here, a ring with its number is to come, a red mark is a
+problem. Each mark keeps its words for a screen reader.
+
+```html
+<ol class="s-index">
+  <li><a href="#"><span class="s-mark" data-s="done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#check"/></svg></span>Definition<span class="s-sr">, done</span></a></li>
+  <li><a href="#" aria-current="step"><span class="s-mark" data-s="now">2</span>Conditions<span class="s-sr">, you are here</span></a></li>
+  <li><a href="#"><span class="s-mark" data-s="bad">!</span>Scoring<span class="s-sr">, needs a change</span><span class="s-index-n">1 to fix</span></a></li>
+  <li><a href="#"><span class="s-mark">4</span>Test<span class="s-sr">, to do</span></a></li>
+</ol>
+```
+
+- Nothing looks like a spinner unless something is loading: no broken circles for "to do".
+
+### Path
+
+What happens to a record after it is saved, one line under each step.
+
+```html
+<ol class="s-path">
+  <li><span class="s-mark" data-s="now">1</span><span class="s-path-t">Draft</span><span class="s-path-d">Saved into draft version 9.</span></li>
+  <li><span class="s-mark">2</span><span class="s-path-t">Review</span><span class="s-path-d">A second person checks it.</span></li>
+  <li><span class="s-mark">3</span><span class="s-path-t">Published</span><span class="s-path-d">It runs on new payments.</span></li>
+  <li><span class="s-mark">4</span><span class="s-path-t">Watched</span><span class="s-path-d">Its alerts are measured daily.</span></li>
+</ol>
+```
+
+### Empty part
+
+A part of a form with nothing in it yet shows where its content will go, with the way to add it
+(L10). Never a centred sentence in an empty band.
+
+```html
+<div class="s-slot"><span>No conditions yet. Add the first, or describe the rule and let the assistant propose them.</span><button class="s-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#plus"/></svg><span>Add condition</span></button></div>
+```
+
+### Save bar
+
+Docked to the bottom edge of the page's column, never floating over it. It says whether there is anything to
+save, and what is missing if something is (L9). The page keeps the bar's height free under the field
+a person is in, so the bar never covers it (WCAG 2.4.11).
+
+```html
+<div class="s-savebar"><span class="s-savebar-n"><b>Not saved yet.</b> One condition is not finished.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Save rule</button></div>
+```
+
+- On a phone it runs the width of the screen, and its two buttons share it.
+
+### Reading of the form
+
+What the form will save, said in words, beside the form and under its index. Below 68rem it moves
+into the form as `s-readback--inline`. It follows the form as
+it changes. A word that stands for a field takes the person to that field. It cannot be edited.
+
+```html
+<div class="s-readback">
+  <h3>The rule reads</h3>
+  <p class="s-readback-t">When a transaction matches all of these: <span class="s-readback-v">at least 3 transactions on the account in the last five minutes</span>, and <span class="s-readback-v">the channel is card_ecom or card_pos</span> <span class="s-readback-todo">(one more is not finished)</span>. Then <span class="s-readback-v">send it to review</span>.</p>
+  <div class="s-readback-foot"><span>Last test: <b>4 of 4,326</b> payments in seven days</span><span>Saves into draft version 9</span></div>
+</div>
+```
+
+## 7. Over the page
+
+### Drawer
+
+One row of a list at a glance, without leaving the list. It shows what decides the next step, and a
+button to the full record. `data-drawer="open"` on `s-app` shows it: a column beside the list when
+the shell has `data-col="split"` and the window is 1100 px or wider, a sheet over the page otherwise,
+and the whole screen below 760 px, with Back.
+
+```html frame
+<aside class="s-drawer" data-open="true" aria-label="ACC-004108">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button">Back</button><h2 class="s-drawer-title" tabindex="-1">ACC-004108</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+  <div class="s-drawer-body"><dl class="s-kv"><dt>Severity</dt><dd><span class="s-tag s-tag--bad">High</span></dd><dt>Amount</dt><dd>LKR 250,000</dd></dl></div>
+  <div class="s-drawer-foot"><button class="s-btn" type="button">Open alert</button></div>
+</aside>
+```
+
+- Back shows only when the drawer covers the whole screen, and the close button hides then.
+- Move the focus to the title when it opens and back to the row when it closes. Escape closes it.
+- Its solid button may show beside the page's, because it acts on the row, not on the page (C2).
+- Never put a form with more than three fields in a drawer.
+
+### Dialog
+
+A question that has to be answered before anything else. Use the browser's own `<dialog>` and open it
+with `showModal()`, which holds the focus and closes on Escape. Its parts are 24 px apart.
+
+```html frame
+<dialog class="s-dialog" open>
+  <div class="s-dialog-head"><h2>Delete this rule?</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <p>New payments will no longer be checked against it. Alerts it already raised stay.</p>
+  <div class="s-dialog-foot">
+    <button class="s-btn s-btn3" type="button">Keep rule</button>
+    <button class="s-btn s-btn--danger" type="button">Delete rule</button>
+  </div>
+</dialog>
+```
+
+- The title asks the question, and the buttons repeat the verb. Never "Are you sure?" with "Yes".
+- Do not confirm an act that is easily undone. Do it and show a toast.
+
+### Toast
+
+One line that confirms what a person just did. It goes away by itself, back down the edge it came
+from (`s-out`), so it never carries an error somebody has to act on, or the only copy of anything.
+Give it `role="status"`. `s-toast-bad` says that the act just done did not
+happen and needs nothing more, such as "Not assigned: somebody else took it". A failure that needs a fix
+stays on the page as an error.
+
+```html frame
+<div class="s-toast" role="status">Alert assigned to you</div>
+```
+
+### Selection bar
+
+What is selected in a list, and what can be done to all of it. It stays in sight at the bottom of the
+list while the list scrolls. It must sit outside the grid of the list: a sticky item in a grid stays
+in its own cell.
+
+```html
+<div class="s-card s-selbar"><div class="s-card-foot"><span class="s-foot-n">3 alerts selected</span><div class="s-foot-acts"><button class="s-btn s-btn3" type="button">Assign</button><button class="s-btn s-btn3" type="button">Close as false positive</button></div></div></div>
+```
+
+## 8. Messages and states
+
+### Note
+
+Something true about this page that changes what the reader does: a consequence or a warning. One or
+two lines. The line under a section title and a field's hint are not notes (C3).
+
+```html
+<div class="s-stack s-stack--peer">
+  <div class="s-callout"><b class="s-callout-h">Figures run until midnight</b><div class="s-callout-b">Today's transfers appear tomorrow.</div></div>
+  <div class="s-callout s-callout--attention"><b class="s-callout-h">Two rules overlap</b><div class="s-callout-b">Both flag transfers above LKR 500,000.</div></div>
+  <div class="s-callout s-callout--danger"><b class="s-callout-h">The feed stopped at 06:40</b><div class="s-callout-b">Payments since then have not been checked.</div></div>
+</div>
+```
+
+- Do not use a note to explain how the page works.
+
+### Empty
+
+A whole list or page with nothing in it: says what would be here and offers the one action that
+fills it. An empty part of a form uses Empty part instead (L10).
+
+```html
+<div class="s-empty"><b>No open alerts</b><span>New ones appear here as payments are flagged.</span><button class="s-btn s-btn3" type="button">See closed alerts</button></div>
+```
+
+### Not allowed
+
+A page or a part this person's role may not open: what it is, who may, and the way back. It never
+shows the data it hides, not even a count. When the message is the whole page (not allowed, not found, down for work) it is `s-empty s-empty--page` with an `h1`.
+
+```html
+<div class="s-empty"><b>Only supervisors can see the audit log</b><span>Ask Anusha Fernando or another supervisor if you need an entry from it.</span><a class="s-btn s-btn3" href="#">Back to alerts</a></div>
+```
+
+### Loading
+
+Holds the shape of what is coming, so the page does not jump. Use it when the wait is longer than
+about a third of a second.
+
+```html
+<div class="s-grid" aria-hidden="true"><div class="s-skel"></div><div class="s-skel s-skel-panel"></div></div>
+```
+
+### Long work
+
+Work that takes over ten seconds (U1): what it is doing, how far it is, what is left, and a way to stop. Over a minute, people go on working and the tray tells
+them when it is done.
+
+```html narrow
+<div class="s-job">
+  <div class="s-job-h"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>
+  <div class="s-meter" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Reading settlement file"><i style="--f:34"></i></div>
+  <div class="s-job-f"><span>About 2 minutes left</span><button class="s-btn s-btn3" type="button">Stop</button></div>
+</div>
+```
+
+### Error
+
+What happened, what to do, and the reference to quote. Never a bare code and never a stack trace.
+
+```html
+<div class="s-err" role="alert">
+  <div class="s-err-h">The list did not load</div>
+  <p>The server took too long to answer. Try again, or narrow the dates.</p>
+  <div class="s-err-c">Reference 7f3a-21c9</div>
+  <button class="s-btn s-btn3" type="button">Try again</button>
+</div>
+```
+
+### Steps
+
+A process somebody goes through once, such as loading a file. The marks are the index's marks. A form
+people use often is one page with an index, not steps (L8).
+
+```html
+<ol class="s-steps">
+  <li><span class="s-mark" data-s="done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#check"/></svg></span>File</li>
+  <li aria-current="step"><span class="s-mark" data-s="now">2</span>Columns</li>
+  <li><span class="s-mark">3</span>Check</li>
+</ol>
+```
+
+### Disclosure
+
+Detail a few readers need. Closed at first, with a chevron that turns and never the browser's own
+triangle (C10).
+
+```html
+<details class="s-det"><summary>Technical detail</summary><p class="s-muted">Rule set 14, published 2 December 2026.</p></details>
+```
+
+### Key to press
+
+A key in a hint, such as the keys a list answers to. `s-key` is the same key on a button, shown only
+when a keyboard is in use.
+
+```html
+<p class="s-hint"><kbd>Up</kbd> <kbd>Down</kbd> move, <kbd>Enter</kbd> choose, <kbd>Esc</kbd> close</p>
+```
+
+### Banner
+
+One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious.
+
+```html
+<div class="s-stack s-stack--tight">
+  <div class="s-banner">Test system. Nothing here moves money.</div>
+  <div class="s-banner s-banner--attention" role="status">Payments stop for maintenance tonight, 23:00 to 01:00.</div>
+  <div class="s-banner s-banner--danger" role="alert">No connection. What you type is kept and sent when it returns.</div>
+</div>
+```
+
+- It is the first child of the body, before `s-app`. What concerns one page is a note on that page.
+
+### Session about to end
+
+The person is warned two minutes before, and one press keeps them in (S11). It is an ordinary dialog that says how long is left.
+
+```html frame still
+<dialog class="s-dialog" open>
+  <div class="s-dialog-head"><h2>Still there?</h2></div>
+  <p>You will be signed out in <b>1 minute 40 seconds</b>. What you typed is kept.</p>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button">Sign out</button><button class="s-btn" type="button">Stay signed in</button></div>
+</dialog>
+```
+
+### Spinner
+
+Only where the shape of what is coming has no room: in a small panel, at the end of a list being added to. A button has its own (`aria-busy`).
+
+```html
+<div class="s-cluster s-cluster--tight" role="status"><span class="s-spinner" aria-hidden="true"></span>Looking up the account</div>
+```
+
+### New
+
+Marks something new where it is, once, and goes when the person has used it (U18).
+
+```html
+<span class="s-new">New</span>
+```
+
+## 9. A model's work
+
+### Draft
+
+Violet means a model produced this, and nothing else is violet. The panel says so in words. Nothing
+it wrote is saved, filed or sent until a person accepts it.
+
+```html
+<div class="s-ai-draft">
+  <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Summary of this case</div>
+  <p class="s-ai-prose">Six transfers left the account within an hour of a login from a new device. Four went to accounts opened this month.</p>
+  <div class="s-cluster"><button class="s-btn s-btn3" type="button">Use this text</button><button class="s-btn s-btn3" type="button">Discard</button></div>
+</div>
+```
+
+### Proposed
+
+When a model proposes parts of a form, a plain line on the section says so once, and each thing it
+proposed carries the Proposed mark where it is, until a person changes it (C9, B6).
+
+```html
+<div class="s-stack s-stack--tight">
+  <p class="s-ai-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span><b>Assistant.</b> Proposed from your description. Check each condition; change or remove any that is wrong.</span></p>
+  <span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Proposed</span></span>
+</div>
+```
+
+### Ask a model
+
+The button that asks a model for something is outlined in violet.
+
+```html
+<button class="s-btn s-btn--ai" type="button">Draft a summary</button>
+```
+
+### Conversation
+
+Asking the assistant, and its answer. The question stands at the right on a tint, the answer is plain text on the page, and what it used is listed under it and can be opened (U15).
+
+```html narrow
+<div class="s-chat">
+  <div class="s-chat-q"><p>Why was PAY-204418 held?</p></div>
+  <div class="s-chat-a">
+    <span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Assistant</span></span>
+    <p>It is over the account's daily limit by LKR 1,250,000 <a class="s-ref" href="#src-1" aria-label="Source 1">1</a>. The payee was added today <a class="s-ref" href="#src-2" aria-label="Source 2">2</a>.</p>
+    <ul class="s-srcs"><li id="src-1"><span class="s-ref">1</span><a href="#">Daily limit, ACC-004108</a></li><li id="src-2"><span class="s-ref">2</span><a href="#">Payee record, Lanka Steel (Pvt) Ltd</a></li></ul>
+    <div class="s-chat-acts"><button class="s-icbtn" type="button" aria-label="Copy the answer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button><button class="s-btn s-btn3" type="button">This is wrong</button></div>
+  </div>
+  <form class="s-chat-in" onsubmit="return false"><textarea aria-label="Ask about this payment" rows="1" placeholder="Ask about this payment"></textarea><div><span class="s-hint">It can be wrong. Check what it cites.</span><button class="s-btn" type="submit">Ask</button></div></form>
+</div>
+```
+
+- While it answers, the text arrives with `s-caret` on its last line, and the button says Stop. The page does not scroll by itself if the person has scrolled up.
+- An answer without a source says so: "Nothing in this record says why." It never fills the gap.
+- How sure it is, is said in words with the reason, "Likely: two of three signs match", never as a percentage alone.
+- What it offers to do is a [draft](#draft) or a [proposal](#proposed) that a person accepts. It has no name, no face and no jokes.
+
+## 10. Condition builder
+
+### Condition builder
+
+A list of conditions that decides when something happens: a rule, a filter, an audience. One list,
+joined by all or any, said once above it (B1). Each condition after the first starts with its joining
+word, which follows that choice. Each condition is one control (B2): what it checks on the top line,
+the test and the value on the line under it, in one frame, with its actions in one menu at the end of
+the row (B5). The test fits the type of what is checked (B3).
+
+```html
+<div class="s-cb">
+  <div class="s-cb-bar">
+    <fieldset class="s-cb-join"><legend class="s-sr">Fire when</legend><span>Fire when</span>
+      <span class="s-viewsw" role="radiogroup" aria-label="Fire when"><label class="s-viewsw-s"><input type="radio" name="cbj" value="all" checked>All</label><label class="s-viewsw-s"><input type="radio" name="cbj" value="any">Any</label></span>
+      <span>of these are true</span></fieldset>
+    <div class="s-viewsw" role="radiogroup" aria-label="Show"><label class="s-viewsw-s"><input type="radio" name="cbv" value="b" checked>Builder</label><label class="s-viewsw-s"><input type="radio" name="cbv" value="e">Expression</label></div>
+  </div>
+  <div class="s-cb-view">
+    <ol class="s-cb-list" aria-label="Conditions">
+      <li class="s-cb-row">
+        <span class="s-cb-lead" aria-hidden="true">If</span>
+        <div class="s-cb-box">
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 1, what it checks: transactions on the account in the last five minutes, proposed by the assistant"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Transactions on the account in the last five minutes</span><span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Proposed</span></span></button>
+          <div class="s-cb-test">
+            <select class="s-select s-cb-op" aria-label="Condition 1, test"><option selected>Is at least</option><option>Is at most</option><option>Is more than</option><option>Is less than</option></select>
+            <div class="s-ctl s-cb-val"><input class="s-num" value="3" aria-label="Condition 1, value" aria-describedby="cb1-u"><span class="s-ctl-ad" id="cb1-u">transactions</span></div>
+          </div>
+        </div>
+        <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 1 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
+      </li>
+      <li class="s-cb-row">
+        <span class="s-cb-lead" aria-hidden="true">and</span>
+        <div class="s-cb-box">
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 2, what it checks: channel"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">Channel</span></button>
+          <div class="s-cb-test">
+            <select class="s-select s-cb-op" aria-label="Condition 2, test"><option selected>Is one of</option><option>Is not one of</option></select>
+            <div class="s-ctl s-tagin s-cb-val"><span class="s-tok s-mono">card_ecom<button type="button" aria-label="Remove card_ecom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><span class="s-tok s-mono">card_pos<button type="button" aria-label="Remove card_pos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><input placeholder="Add a value" aria-label="Condition 2, values" role="combobox" aria-expanded="false"></div>
+          </div>
+        </div>
+        <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 2 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
+      </li>
+      <li class="s-cb-row">
+        <span class="s-cb-lead" aria-hidden="true">and</span>
+        <div class="s-cb-box is-bool">
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 3, what it checks: SIM swap in 48 hours"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">SIM swap in 48 hours</span></button>
+          <div class="s-cb-test">
+            <span class="s-cb-is" aria-hidden="true">Is</span>
+            <div class="s-cb-yn"><span class="s-viewsw" role="radiogroup" aria-label="Condition 3, value"><label class="s-viewsw-s"><input type="radio" name="cb3" value="yes" checked>Yes</label><label class="s-viewsw-s"><input type="radio" name="cb3" value="no">No</label></span></div>
+          </div>
+        </div>
+        <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 3 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
+      </li>
+      <li class="s-cb-row is-todo">
+        <span class="s-cb-lead" aria-hidden="true">and</span>
+        <div class="s-cb-box">
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 4, what it checks: distinct devices on the account in the last 24 hours" aria-describedby="cb4-need"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Distinct devices on the account in the last 24 hours</span></button>
+          <div class="s-cb-test">
+            <select class="s-select s-cb-op" aria-label="Condition 4, test"><option selected>Is at least</option></select>
+            <div class="s-ctl s-cb-val"><input class="s-num" aria-label="Condition 4, value" aria-describedby="cb4-u cb4-need"><span class="s-ctl-ad" id="cb4-u">devices</span></div>
+          </div>
+        </div>
+        <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 4 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
+        <p class="s-cb-need" id="cb4-need"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Needs a value</span></p>
+      </li>
+    </ol>
+    <button class="s-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#plus"/></svg><span>Add condition</span></button>
+  </div>
+  <div class="s-cb-result"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flask"/></svg><span class="s-cb-result-t" role="status"><span class="s-cb-count">3 of 4 conditions finished.</span>Changed since the last test, which matched <b>4 of 4,326</b> payments in seven days.</span><a class="s-cb-result-a" href="#">Test again</a></div>
+</div>
+```
+
+The test by the type of what is checked (B3):
+
+| Type | Tests | Value |
+|---|---|---|
+| A number | Is at least, Is at most, Is more than, Is less than, Is, Is not | a number with its unit inside |
+| Yes or no | none: the line reads "Is" | Yes and No, as a segmented control |
+| A list with known values | Is one of, Is not one of | tokens, picked from the known values only |
+| Text | Is, Is not, Contains, Starts with | text |
+
+How it behaves:
+
+- **Picked, never typed (B4).** The top line opens the field picker. A person never types a code.
+  Picking the same field again changes nothing.
+- **One menu per row (B5).** Duplicate, Move up, Move down, then Remove, set apart and red. Moving keeps
+  the focus on the row's menu button.
+- **Proposed until owned (B6).** A condition a model proposed carries Proposed on its top line. Any
+  change to it takes the mark away.
+- **Words, builder and code are one rule (B7).** The reading beside the form and the Expression view
+  follow the builder as it changes. Neither can be edited on its own. The Expression view is a Code
+  block, with Copy.
+- **No number that was not measured (B8).** A match count appears only after a test. A change to what
+  the rule saves marks that result as old ("Changed since the last test") and the link reads "Test
+  again"; it is never estimated.
+- **Unfinished, said where it is.** A condition without a value carries an amber edge and "Needs a
+  value" once the person leaves it (`is-todo`). If the person tries to save, it becomes a mistake:
+  a red edge and the same words in red (`is-invalid`), like any field (F9). The reading and the expression leave it out and say
+  so; the count says how many are finished; the index and the save bar say so too.
+- **Groups inside groups are not offered.** Mixing and with or needs a second rule, or a change to how
+  the rule is stored. Do not draw nesting the stored rule cannot hold.
+- On a phone the condition is one column: what it checks, then the test, then the value, and the
+  Proposed mark is its icon alone.
+
+### Field picker
+
+What a condition checks, picked from a searchable list grouped by subject (B4). The fields used most
+by the organisation's live rules come first. Each item has its name, its code in small type under it,
+a sign for what it is, and its type on the right. The current one is marked Chosen.
+
+```html
+<div class="s-pick is-static" role="dialog" aria-label="Choose what to check">
+  <div class="s-pick-head"><div class="s-ctl s-filled"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><input role="combobox" aria-expanded="true" aria-controls="pk-o" aria-autocomplete="list" placeholder="Search 163 fields and features" aria-label="Search fields and features"></div><span class="s-pick-count" aria-live="polite"></span></div>
+  <div class="s-pick-body">
+    <div class="s-pick-nav" role="group" aria-label="Groups">
+      <button class="s-pick-cat is-on" type="button">Used most here<span class="s-pick-n">13</span></button>
+      <span class="s-pick-nh">Features</span>
+      <button class="s-pick-cat" type="button">Account<span class="s-pick-n">37</span></button>
+      <button class="s-pick-cat" type="button">Device<span class="s-pick-n">15</span></button>
+      <span class="s-pick-nh">On the payment</span>
+      <button class="s-pick-cat" type="button">Payment fields<span class="s-pick-n">19</span></button>
+    </div>
+    <ul class="s-pick-opts" id="pk-o" role="listbox">
+      <li class="s-pick-opt is-act" role="option" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Amount in LKR</span><span class="s-pick-r">event.amount_lkr</span></span><span class="s-pick-k">In 13 rules</span></li>
+      <li class="s-pick-opt is-cur" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Channel</span><span class="s-pick-r">event.channel</span></span><span class="s-pick-k">Chosen</span></li>
+      <li class="s-pick-opt" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-pick-t"><span class="s-pick-l">Transactions on the account in the last five minutes</span><span class="s-pick-r">feature.account_small_count_5m</span></span><span class="s-pick-k">Number</span></li>
+    </ul>
+  </div>
+  <div class="s-pick-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> choose</span><span><kbd>Esc</kbd> close</span><span class="s-pick-legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg>Feature</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg>Payment field</span></span></div>
+</div>
+```
+
+- The search box keeps the focus while the arrows move through the list; Enter picks; Escape closes
+  from anywhere in the picker and gives the focus back to the condition.
+- It opens under its condition and scrolls into view above the save bar. On a phone it is the width
+  of the page and its groups run across the top.
+- `is-static` is for this page only. In a product the picker floats over the list.
+
+## 11. Shared parts of a product
+
+### Product name
+
+The product's mark and name, on the menu, the sign-in cover and nowhere else. It is text, not a picture. On navy it takes the menu's colours by itself.
+
+```html
+<span class="s-logo"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></span>
+```
+
+- How to draw a mark and make the favicon from it is in [the icon guide](guides/ICONS.md#the-products-mark).
+
+### Count
+
+One look for a count in a tab, a menu row or the tray (C7): a number in a soft pill. It turns blue
+when the work it counts is waiting for this person (`data-mine`), and red when some of it is late
+(`data-late`). The main menu's count, on navy, is `s-badge-n`, and follows the same two signals.
+
+```html
+<div class="s-cluster">
+  <span class="s-tab-n">46</span>
+  <span class="s-tab-n" data-mine>3</span>
+  <span class="s-tab-n" data-late>2</span>
+</div>
+```
+
+- A count of zero is not printed. Hide it.
+- A count in a section's title line is plain text (`s-count`), not a pill.
+
+### Tooltip
+
+What an unlabelled thing is, in a few words. Navy in both themes, like the menu. A tooltip never
+holds anything a person needs to do their work: that goes in a hint or on the page. It shows on
+pointing and on focus, stays while the pointer is over it, and hides on Escape: the product adds
+`is-closed` to `s-info` on Escape (WCAG 1.4.13). `s-tip` is the same tooltip placed by a script, for a
+chart.
+
+```html
+<span class="s-info" tabindex="0" role="img" aria-label="How the score is made"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#info"/></svg><span class="s-info-tip" role="tooltip">Points from every rule that fired, plus the model's score.</span></span>
+```
+
+### Identifier
+
+An id a person may copy: shortened in a list, whole in its title and in the record, with Copy when
+pointed at.
+
+```html
+<span class="s-id" title="cas_01M9XA4YS8ET1FC76K7SVA0NQX"><span class="s-id-t">cas_01M9...0NQX</span><button class="s-icbtn s-id-copy" type="button" aria-label="Copy the case id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></span>
+```
+
+### Meter
+
+A share or a score as one bar, with the number in words beside it. `--f` on each fill is its share,
+0 to 100. One fill is a share; several are the parts of a whole, 2 px apart, in the chart colours.
+`data-tone` gives a fill a state only when the bar means one.
+
+```html narrow
+<div class="s-stack s-stack--tight">
+  <div class="s-cluster"><span>Reviewed</span><b>62%</b></div>
+  <div class="s-meter s-meter--fill" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Reviewed"><i style="--f:62"></i></div>
+  <div class="s-meter" role="img" aria-label="Card 48%, transfer 30%, wallet 22%"><i style="--f:48"></i><i style="--f:30"></i><i style="--f:22"></i></div>
+</div>
+```
+
+### Chart
+
+`charts.js` draws it from numbers, with the legend, the tooltip, the arrow keys and the table. Which chart, and when none, is in [Charts and figures](guides/CHARTS.md).
+
+```text
+<section class="s-card"><header><div class="s-card-head"><h2>Payments by day</h2></div></header><div class="s-pad"><div id="by-day"></div></div></section>
+<script src="/design/charts.js"></script>
+<script>
+  NovusChart(document.getElementById("by-day"), {
+    type: "line",                       // line, bar, stack, rows or spark
+    title: "Payments by day",           // read aloud. The section's title is the one people see
+    x: ["1 Dec", "2 Dec", "3 Dec"],
+    series: [{ name: "Released", values: [301, 322, 318] }, { name: "Held", values: [42, 51, null] }],
+    unit: "payments"
+  });
+</script>
+```
+
+In a framework, call it in the place that runs after the page is drawn, and again when the numbers change. A product with a chart library of its own uses these colours, and this frame:
+
+| Token | For |
+|---|---|
+| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, magenta |
+| `--chart-other` | everything past the fourth, folded into "Other" |
+| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |
+| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |
+
+```html narrow
+<figure class="s-chart">
+  <ul class="s-legend"><li><i></i>Rules</li><li><i></i>Model</li><li><i></i>Both</li></ul>
+  <div class="s-chart-plot">
+    <svg viewBox="0 0 300 120" role="img" aria-label="Alerts by day, by what raised them">
+      <line x1="0" y1="110" x2="300" y2="110" style="stroke:var(--chart-axis)"/>
+      <line x1="0" y1="60" x2="300" y2="60" style="stroke:var(--chart-grid)"/>
+      <rect x="20" y="50" width="16" height="60" rx="3" style="fill:var(--chart-1)"/><rect x="38" y="80" width="16" height="30" rx="3" style="fill:var(--chart-2)"/><rect x="56" y="95" width="16" height="15" rx="3" style="fill:var(--chart-3)"/>
+      <rect x="120" y="30" width="16" height="80" rx="3" style="fill:var(--chart-1)"/><rect x="138" y="70" width="16" height="40" rx="3" style="fill:var(--chart-2)"/><rect x="156" y="88" width="16" height="22" rx="3" style="fill:var(--chart-3)"/>
+      <rect x="220" y="44" width="16" height="66" rx="3" style="fill:var(--chart-1)"/><rect x="238" y="76" width="16" height="34" rx="3" style="fill:var(--chart-2)"/><rect x="256" y="92" width="16" height="18" rx="3" style="fill:var(--chart-3)"/>
+    </svg>
+  </div>
+  <details class="s-det"><summary>Show as a table</summary><p class="s-muted">Each day, each series, with its number.</p></details>
+</figure>
+```
+
+- Green, amber and red mean states and violet means a model, so none of them is a series. A chart of
+  outcomes uses the state colours with their words, not the series.
+- Choose the chart by its job: bars to compare, a line for change over time, a meter for a share,
+  one number when one number is the answer. One axis; never two scales on one chart.
+- Two or more series need a legend. Up to four may be named at the end of their marks instead. The
+  colour is never the only way to tell them apart: every chart has its table view.
+- Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where
+  a person needs it, never on every one.
+- Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen
+  reader (`s-chart-sr`).
+- The four series were checked for colour blindness in both themes: neighbours stay apart for the
+  three common kinds, and every mark meets 3:1 on its section. Past three series, a scatter or a map
+  cannot be told apart reliably: fold into Other or draw one small chart per series.
+
+### Bars in rows
+
+Amounts compared by name, drawn without a script. The longest is 100 and the others follow (`--f`).
+
+```html narrow
+<ul class="s-hbars" aria-label="Payments on hold by reason">
+  <li><span>Over the daily limit</span><span><i style="--f:100"></i></span><b>46</b></li>
+  <li><span>Name does not match</span><span><i style="--f:61"></i></span><b>28</b></li>
+  <li><span>Other</span><span><i data-tone="other" style="--f:20"></i></span><b>9</b></li>
+</ul>
+```
+
+### Heat map
+
+An amount in two directions, such as the hour and the day. One hue, from light to dark. The number is in the cell's `title` and for a screen reader.
+
+```html
+<div class="s-scroll"><table class="s-heat"><caption class="s-sr">Payments held, by day and hour</caption>
+  <tr><td data-none></td><th scope="col">09</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr>
+  <tr><th scope="row">Mon</th><td style="--f:10"><span class="s-sr">4</span></td><td style="--f:55"><span class="s-sr">21</span></td><td style="--f:90"><span class="s-sr">35</span></td><td style="--f:30"><span class="s-sr">12</span></td></tr>
+  <tr><th scope="row">Tue</th><td style="--f:5"><span class="s-sr">2</span></td><td style="--f:40"><span class="s-sr">15</span></td><td style="--f:100"><span class="s-sr">39</span></td><td data-none><span class="s-sr">No data</span></td></tr>
+</table></div>
+```
+
+### History
+
+What happened to one record, newest first: when, what, and who. The dot is neutral; it is blue for
+where the record is now, and takes a state only when the entry was one (`data-tone`: `now`, `good`,
+`bad`, `ai`).
+
+```html
+<ol class="s-timeline">
+  <li data-tone="now"><time>15 Dec 2026, 09:40</time><b>Sent to a second person</b><p>Nuwan Perera</p></li>
+  <li data-tone="ai"><time>15 Dec 2026, 09:31</time><b>Summary drafted by the assistant</b><p>Accepted by Nuwan Perera</p></li>
+  <li><time>15 Dec 2026, 07:12</time><b>Assigned</b><p>Assigned to Nuwan Perera by the queue</p></li>
+</ol>
+```
+
+### Activity
+
+A record's own changes as rows, with the audit entries for the same thing under them.
+
+```html
+<div class="s-activity">
+  <ol class="s-activity-l">
+    <li class="s-activity-i"><span class="s-activity-w">15 Dec, 09:40</span><span class="s-activity-who">Nuwan Perera</span><span>Asked for this rule to go live</span></li>
+    <li class="s-activity-i"><span class="s-activity-w">14 Dec, 16:05</span><span class="s-activity-who">Nuwan Perera</span><span>Changed the limit to 3 transactions</span><span class="s-activity-why">After the seven-day test.</span></li>
+  </ol>
+</div>
+```
+
+### File drop
+
+A target that is also a button, because most people still choose a file. It says which files it
+takes.
+
+```html
+<label class="s-drop">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#upload"/></svg>
+  <span class="s-drop-t">Drop a file here, or choose one</span>
+  <span class="s-muted">CSV, JSON or Excel, up to 50 MB</span>
+  <input type="file" class="s-sr">
+</label>
+```
+
+- Dashed means "not here yet": a drop target, an empty part, a field that cannot be used now, the
+  next stop on a journey line. A drop target is large, with an icon and words, so it is not mistaken
+  for a field.
+
+### Work tray
+
+What waits for this person, behind the bell in the header: grouped by what they must do, newest
+first, with a way to the full list.
+
+```html frame still
+<div>
+  <div class="s-tray">
+    <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>3</span></div>
+    <div class="s-tray-b">
+      <div class="s-tray-sec-h"><span>To approve</span></div>
+      <a class="s-tray-row" href="#"><span class="s-tray-row-t">Rule: card testing burst</span><span class="s-tray-row-m">Nuwan Perera, 2 hours ago</span></a>
+      <div class="s-tray-sec-h"><span>Your cases</span></div>
+      <a class="s-tray-row" href="#"><span class="s-tray-row-t">CASE-2041, mule ring</span><span class="s-tray-row-m">Due today, 17:00</span></a>
+    </div>
+    <div class="s-tray-f"><a href="#">Open your work</a></div>
+  </div>
+</div>
+```
+
+### Person menu
+
+Who is signed in, where, and the few settings that are theirs: theme, clearer edges, sign out.
+
+```html frame still
+<div class="s-menu-pop">
+  <div class="s-menu-id"><span class="s-av">NP</span><span class="s-menu-idt"><span class="who">Nuwan Perera</span><span class="s-menu-role">Analyst</span></span></div>
+  <dl class="s-menu-kv"><dt>Bank</dt><dd>Lanka Trust Bank</dd></dl>
+  <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="pm-t" checked>Light</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Dark</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Device</label></span></div>
+  <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch"></label>
+  <button class="s-btn s-btn3 s-menu-act" type="button">Sign out</button>
+</div>
+```
+
+### Command menu
+
+Every screen and every record one search away, opened from the header's search or with Ctrl K. The
+browser's own dialog holds the focus and Escape. Results are grouped by kind; the arrows move and
+Enter opens.
+
+```html frame still
+<dialog class="s-cmd" open aria-label="Search">
+  <div class="s-cmd-q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><input class="s-cmd-in" aria-label="Search screens and records" value="2041"><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-cmd-list" role="listbox" aria-label="Results">
+    <div class="s-cmd-g">Cases</div>
+    <button class="s-cmd-i on" type="button" role="option" aria-selected="true"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#case"/></svg></span><span class="s-cmd-l"><span>CASE-2041</span><span class="s-cmd-s">Mule ring, Nuwan Perera</span></span><span class="s-cmd-h"><kbd>Enter</kbd></span></button>
+  </div>
+  <div class="s-cmd-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+```
+
+### Sign-in
+
+The menu's navy with a moving cover on one side, one card on the other; on a phone the navy is a band at the top. The whole page is
+`templates/signin.html`, each card is in `templates/signin/`, and the rules are in [the sign-in guide](guides/SIGN-IN.md).
+
+```html frame
+<div class="s-signin">
+  <section class="s-hero"><span class="s-logo"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></span></section>
+  <div class="s-signin-panel">
+    <div class="s-signin-card">
+      <div class="s-signin-head"><h1>Sign in</h1><p class="s-lede">Use your work account.</p></div>
+      <div class="s-signin-sso"><a class="s-btn" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#key"/></svg>Sign in with SSO</a></div>
+      <div class="s-signin-or"><span>or use a password</span></div>
+      <form onsubmit="return false">
+        <div class="s-field"><label for="si-u">Username or email</label><input class="s-input" id="si-u" autocomplete="username"></div>
+        <div class="s-field"><label for="si-p">Password</label><div class="s-signin-pw"><input class="s-input" id="si-p" type="password" autocomplete="current-password"><button class="s-icbtn s-signin-eye" type="button" data-eye="si-p" aria-pressed="false" aria-label="Show the password"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#eye"/></svg></button></div></div>
+        <button class="s-btn" type="submit">Sign in</button>
+      </form>
+      <div class="s-signin-row"><a href="#">Forgot your password?</a></div>
+    </div>
+  </div>
+</div>
+```
+
+- The cover's parts are `s-hero-track`, `s-hero-pulse`, `s-hero-node`, `s-hero-ring` and `s-hero-tile`, in an `s-hero-flow` drawing of 800 by 900. `--t`
+  is how long one run takes, `--d` where it starts, below zero. `s-hero-pause` is the button that stops it, and is never left out (S5).
+- `s-otp` is the field for a code. `s-signin-list` holds rows to choose an account.
+
+## 12. Names from other kits
+
+What people and assistants call things elsewhere, and what it is here. If a name is in the last part, the kit has none on purpose.
+
+| They say | Here |
+|---|---|
+| Accordion, collapse, expander | [Disclosure](#disclosure) |
+| Alert, inline message | [Note](#note), or [Error](#error) when something failed |
+| App bar, navbar, top bar | the header in [Shell](#shell) |
+| Autocomplete, typeahead | [Combobox](#combobox) |
+| Avatar | [Person](#person) |
+| Badge | [Tag](#tag) for a state, [Count](#count) for a number |
+| Breadcrumb | [Way back](#way-back) |
+| Button group, toggle group | [Segmented control](#segmented-control), or two buttons in `s-cluster` |
+| Card, tile, panel | [Section](#section) |
+| Chat, copilot | [Conversation](#conversation) |
+| Comments | [Notes on a record](#notes-on-a-record) |
+| Chart.js, graph, histogram | [Chart](#chart), drawn by `charts.js` |
+| Data grid | [Table](#table) |
+| Date picker, calendar | [Date](#date) |
+| Description list, property list, key value, details list | [Facts](#facts) |
+| Divider | nothing: sections are separated by space (E2) |
+| Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
+| Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
+| Half day, all day | [Segmented control](#segmented-control): All day, Morning, Afternoon |
+| KPI, metric, stat | [Figures](#figures) |
+| Loader | [Loading](#loading), [Spinner](#spinner), [Long work](#long-work) |
+| Modal, popup, lightbox | [Dialog](#dialog) |
+| Multi-select, tag input | [Values in a field](#values-in-a-field) |
+| Navigation rail, sidebar | the menu in [Shell](#shell), and [Menu with children](#menu-with-children) |
+| Notification centre, inbox | [Work tray](#work-tray) |
+| Offcanvas, side sheet | [Drawer](#drawer) |
+| Pagination | [Pages of a list](#pages-of-a-list) |
+| Pill | [Tag](#tag), or [Chip](#chip) in a filter |
+| Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
+| Progress bar | [Meter](#meter), [Long work](#long-work) |
+| Rating, stars | none. Ask in words |
+| Snackbar | [Toast](#toast) |
+| Stepper, wizard | [Steps](#steps) for something done once, [Form page](#form-page) for daily work |
+| Textarea, multiline | [Long text](#long-text) |
+| Timeline, activity log | [History](#history) |
+| Toggle | [Switch](#switch) |
+
+**None of these, on purpose:** a carousel, a floating action button, a mega menu, a tour with balloons, a ticker, a counter that runs up, a background video, a card that flips,
+a menu that opens on pointing, an endless list, a captcha puzzle.

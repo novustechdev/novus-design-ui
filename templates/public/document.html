@@ -1,0 +1,94 @@
+title: Documentation page
+says: One thing to do on a page. The set on the left, the text in the middle, what is on this page on the right. A legal text is the same page with s-pub-doc--plain and no menu.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a first payment - novasample</title>
+<meta name="description" content="Send one payment in the test bank and follow it until it settles.">
+<link rel="canonical" href="https://novasample.example/docs/first-payment">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Send a first payment">
+<meta property="og:description" content="Send one payment in the test bank and follow it until it settles.">
+<meta property="og:url" content="https://novasample.example/docs/first-payment">
+<meta property="og:image" content="https://novasample.example/share.png">
+<link rel="icon" href="/design/favicon.ico" sizes="32x32">
+<link rel="icon" href="/design/icon.svg" type="image/svg+xml">
+<script>
+/* Before the first paint, so the page never flashes in the wrong theme. */
+(function(d,s){try{var t=s.getItem("novus.theme"),e=s.getItem("novus.edges");if(t)d.setAttribute("data-theme",t);if(e)d.setAttribute("data-edges",e)}catch(x){}}(document.documentElement,localStorage));
+</script>
+<link rel="preload" href="/design/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<link rel="stylesheet" href="/design/patterns.css">
+<link rel="stylesheet" href="/design/public.css">
+</head>
+<body class="s-pub">
+<a class="s-skip" href="#main">Skip to the page</a>
+<header class="s-pub-hdr">
+  <div class="s-pub-in">
+    <a class="s-pub-co" href="landing.html"><span class="s-logo"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></span></a>
+    <nav class="s-pub-nav" aria-label="Main"><a href="landing.html#what">What it does</a><a href="landing.html#run">How it is run</a><a href="document.html" aria-current="page">Documentation</a><a href="landing.html#talk">Contact</a><a class="s-btn s-btn3" href="#">Sign in</a></nav>
+    <div class="s-pub-menu">
+      <button class="s-icbtn" type="button" data-pop="pub-menu" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
+      <nav class="s-menu-pop" id="pub-menu" aria-label="Main" hidden><a class="s-more-i" href="landing.html#what">What it does</a><a class="s-more-i" href="landing.html#run">How it is run</a><a class="s-more-i" href="document.html" aria-current="page">Documentation</a><a class="s-more-i" href="landing.html#talk">Contact</a><a class="s-more-i" href="#">Sign in</a></nav>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="s-pub-in s-pub-doc">
+    <details class="s-pub-doc-nav">
+      <summary>All pages<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+      <nav class="s-pub-doc-g" aria-label="Documentation">
+        <section aria-label="Start"><h2>Start</h2><ul><li><a href="#">Before you start</a></li><li><a href="document.html" aria-current="page">Send a first payment</a></li><li><a href="#">Test accounts</a></li></ul></section>
+        <section aria-label="Payments"><h2>Payments</h2><ul><li><a href="#">States</a></li><li><a href="#">Limits</a></li><li><a href="#">Return a payment</a></li></ul></section>
+        <section aria-label="Reference"><h2>Reference</h2><ul><li><a href="#">Addresses</a></li><li><a href="#">Mistakes and codes</a></li><li><a href="#">Releases</a></li></ul></section>
+      </nav>
+    </details>
+    <article class="s-pub-prose">
+      <h1>Send a first payment</h1> <!-- text-ok: Q2 -->
+      <p class="s-pub-lede">Send one payment in the test bank and follow it until it settles. It takes about ten minutes.</p>
+      <h2 id="need">What you need</h2>
+      <ul><li>A key for the test bank, from <strong>Settings, Keys</strong>.</li><li>Two test accounts. <a href="#">The list is here</a>.</li></ul>
+      <h2 id="send">Send it</h2>
+      <p>Post the amount and the two accounts. The amount is in cents, so <code>250000</code> is 2,500.00.</p>
+      <div class="s-code"><div class="s-code-h">Request<button class="s-icbtn" type="button" data-copy="c-req" aria-label="Copy request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-req" tabindex="0" role="region" aria-label="Request">curl -X POST https://test.novasample.example/v1/payments \
+  -H "Authorization: Bearer $KEY" \
+  -d amount=250000 -d currency=LKR \
+  -d from=ACC-1001 -d to=ACC-2002</pre></div>
+      <p>The answer holds the number of the payment and its state.</p>
+      <div class="s-code"><div class="s-code-h">Answer<button class="s-icbtn" type="button" data-copy="c-ans" aria-label="Copy answer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-ans" tabindex="0" role="region" aria-label="Answer">{ "id": "PAY-204391", "state": "on_hold", "reason": "over_daily_limit" }</pre></div>
+      <div class="s-callout"><span>A payment sent twice with the same <code>reference</code> is sent once. The second answer is a copy of the first.</span></div>
+      <h2 id="follow">Follow it</h2>
+      <p>A payment moves through these states. The last two are final.</p>
+      <div class="s-scroll" tabindex="0" role="region" aria-label="States of a payment"><table class="s-tbl"><thead><tr><th scope="col">State</th><th scope="col">What it means</th></tr></thead><tbody>
+        <tr><td>on_hold</td><td data-label="What it means">It waits for a person</td></tr><tr><td>sent</td><td data-label="What it means">It left for the other bank</td></tr><tr><td>settled</td><td data-label="What it means">The money has arrived</td></tr><tr><td>returned</td><td data-label="What it means">The money came back</td></tr></tbody></table></div>
+      <h2 id="wrong">When it does not work</h2>
+      <p>Each mistake has a code and a sentence that says what to change. <a href="#">All the codes are here</a>.</p>
+      <nav class="s-pub-next" aria-label="Pages beside this one"><a href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-left"/></svg>Before you start</a><a href="#">Test accounts<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-right"/></svg></a></nav>
+      <p class="s-hint">Last changed 20 December 2026, for version 2.4</p>
+    </article>
+    <nav class="s-pub-toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#need">What you need</a></li><li><a href="#send">Send it</a></li><li><a href="#follow">Follow it</a></li><li><a href="#wrong">When it does not work</a></li></ol></nav>
+  </div>
+</main>
+
+<footer class="s-pub-foot">
+  <div class="s-pub-in">
+    <div class="s-pub-foot-c">
+      <div><span class="s-logo"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></span></div>
+      <div><h2>Product</h2><ul><li><a href="landing.html#what">What it does</a></li><li><a href="landing.html#run">How it is run</a></li><li><a href="#">Status</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="document.html">Documentation</a></li><li><a href="#">Releases</a></li><li><a href="landing.html#talk">Contact</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="s-pub-foot-b">
+      <span>Copyright 2026 Novus Technologies Pte Ltd</span>
+      <span class="s-pub-set"><span id="th-l">Theme</span><span class="s-viewsw" role="radiogroup" aria-labelledby="th-l"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></span>
+    </div>
+  </div>
+</footer>
+<script src="/design/kit.js"></script>
+</body>
+</html>

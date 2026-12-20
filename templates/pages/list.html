@@ -1,0 +1,52 @@
+title: Payments
+nav: list.html
+says: A list. People work down it, so the rows start in the first screenful.
+---
+<div class="s-pg-head">
+  <div class="s-pg-head-main">
+    <div class="s-h1-row"><h1 class="s-h1">Payments</h1></div>
+  </div>
+  <div class="s-pg-actions">
+    <button class="s-btn s-btn3" type="button">Export</button>
+    <button class="s-btn" type="button">Create payment</button>
+  </div>
+</div>
+<nav class="s-tabs" aria-label="Parts of Payments">
+  <ul class="s-tabs-list">
+    <li class="s-tab-i"><a class="s-tab s-tab-on" href="#" aria-current="page"><span>On hold</span><span class="s-tab-n">12</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>All payments</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Scheduled</span></a></li>
+  </ul>
+</nav>
+<div class="s-filterbar">
+  <div class="s-filterbar-search">
+    <label class="s-sr" for="q">Search payments</label>
+    <input class="s-input" id="q" type="search" placeholder="Payment, account or customer">
+    {{i:search}}
+  </div>
+  <details class="s-filterbar-g s-fsel" data-set="true">
+    <summary><span class="s-filterbar-l">Period</span><span class="s-fsel-v">Last 30 days</span>{{i:chevron-down}}</summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="false">Last 7 days</button><button class="s-chip" type="button" aria-pressed="false">Today</button><button class="s-chip" type="button" aria-pressed="true">Last 30 days</button></div>
+  </details>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Reason</span><span class="s-fsel-v">Any</span>{{i:chevron-down}}</summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Any</button><button class="s-chip" type="button" aria-pressed="false">Over the limit</button><button class="s-chip" type="button" aria-pressed="false">Name check</button><button class="s-chip" type="button" aria-pressed="false">Account closed</button></div>
+  </details>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Owner</span><span class="s-fsel-v">Anyone</span>{{i:chevron-down}}</summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Anyone</button><button class="s-chip" type="button" aria-pressed="false">Me</button><button class="s-chip" type="button" aria-pressed="false">Nobody yet</button></div>
+  </details>
+</div>
+<section class="s-card" aria-label="Payments on hold">
+  <div class="s-scroll s-scroll--page">
+    <table class="s-tbl">
+      <thead><tr><th>Payment</th><th>Reason</th><th class="s-num">Amount</th><th>State</th><th class="s-col-low">Owner</th><th aria-sort="ascending"><button class="s-sort" type="button">Due{{i:chevron-down}}</button></th></tr></thead>
+      <tbody>
+{{rows}}
+      </tbody>
+    </table>
+  </div>
+  <div class="s-listfoot"><span class="s-listfoot-n">1 to 10 of 12</span>
+    <nav class="s-pager" aria-label="Pages"><button class="s-icbtn" type="button" aria-label="Previous page" disabled>{{i:chevron-left}}</button><a class="s-pager-i" href="#" aria-current="page">1</a><a class="s-pager-i" href="#">2</a><button class="s-icbtn" type="button" aria-label="Next page">{{i:chevron-right}}</button></nav>
+  </div>
+</section>

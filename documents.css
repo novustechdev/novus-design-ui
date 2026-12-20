@@ -1,0 +1,228 @@
+/* Novus product design system 1.4, documents. For HTML that becomes a PDF: reports, letters, one-page papers and
+   slides. Load it after tokens.css, and leave components.css out. Set <html data-theme="light">: paper has no dark theme.
+
+   A document is <section class="d-cover"> and then <main class="d-doc">. A paper that must fit one page is a
+   <main class="d-sheet">. A deck is <main class="d-deck"> with one <section class="d-slide"> for each slide. The
+   rules are in guides/DOCUMENTS.md, and documents/make_pdf.mjs prints it.
+
+   Every size is a token. On paper 14 px is 10.5 pt. A deck is read from across a room, so its root is half as large
+   again: the same tokens give 24 px for text and 42 px for a title. The only literal values are the page's own
+   measures, which are paper and not design. */
+
+/* ---- The typeface. The same Geist, one file for each weight: a browser turns the web font, which holds every weight
+   in one file, into drawn shapes inside a PDF, and these stay letters. ---- */
+@font-face{font-family:"Geist Print";src:url(fonts/ttf/Geist-Regular.ttf);font-weight:400}
+@font-face{font-family:"Geist Print";src:url(fonts/ttf/Geist-Medium.ttf);font-weight:500}
+@font-face{font-family:"Geist Print";src:url(fonts/ttf/Geist-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Geist Print";src:url(fonts/ttf/Geist-Bold.ttf);font-weight:700}
+@font-face{font-family:"Geist Mono Print";src:url(fonts/ttf/GeistMono-Regular.ttf);font-weight:400}
+@font-face{font-family:"Geist Mono Print";src:url(fonts/ttf/GeistMono-SemiBold.ttf);font-weight:600}
+:root{--font-sans:"Geist Print","Geist",Arial,sans-serif;--font-mono:"Geist Mono Print","Geist Mono",monospace}
+
+/* ---- The page ---- */
+@page{size:A4;margin:22mm 22mm 24mm;
+  @bottom-left{content:var(--d-name,"");font:var(--weight-regular) var(--text-xs)/1 var(--font-sans);color:var(--text-muted)}
+  @bottom-right{content:counter(page) " of " counter(pages);font:var(--weight-regular) var(--text-xs)/1 var(--font-sans);color:var(--text-muted)}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page sheet{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page slide{size:1280px 720px;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html:has(.d-deck){font-size:150%}
+body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font-sans);font-size:var(--text-sm);line-height:1.55;
+  font-variant-numeric:tabular-nums}
+:is(.d-doc,.d-sheet,.d-cover,.d-slide) :is(h1,h2,h3,p,ul,ol,dl,dd,figure,table){margin:0;padding:0}
+:is(h1,h2,h3){font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);text-wrap:balance;break-after:avoid}
+h1{font-size:var(--text-3xl);line-height:var(--lh-3xl)}
+h2{font-size:var(--text-xl);line-height:var(--lh-xl)}
+h3{font-size:var(--text-md);line-height:var(--lh-md)}
+p,li{orphans:3;widows:3;text-wrap:pretty}
+b,strong{font-weight:var(--weight-bold)}
+a{color:var(--accent-text);text-decoration:underline;text-decoration-thickness:var(--line);text-underline-offset:.2em}
+code{font-family:var(--font-mono);font-size:.94em}
+img,svg{max-width:100%}
+
+/* ---- The space between things. One parent sets it, as on a screen (L1, L2). ---- */
+:is(.d-doc,.d-doc section,.d-sheet-b,.d-flow)>*+*{margin-top:var(--gap-peer)}
+:is(.d-doc,.d-doc section)>*+:is(h2,section){margin-top:var(--gap-group)}
+.d-sheet-b>*+h2{margin-top:var(--pad-dialog)}
+:is(.d-doc,.d-doc section,.d-sheet-b)>*+h3{margin-top:var(--gap-field)}
+:is(.d-doc,.d-doc section,.d-sheet-b)>*+:is(figure,table,.d-note,.d-figures,.d-facts),
+:is(.d-doc,.d-doc section,.d-sheet-b)>:is(figure,table,.d-note,.d-figures,.d-facts)+*:not(h2,section){margin-top:var(--gap-field)}
+:is(.d-doc section,.d-sheet-b)>:is(h2,h3)+:is(figure,table,.d-note,.d-figures,.d-facts){margin-top:var(--gap-peer)}
+:is(.d-doc section,.d-sheet-b)>table+.d-from{margin-top:0}
+.d-break{break-before:page}
+.d-doc>.d-break{margin-top:0}
+.d-keep,figure,.d-note,.d-figures,.d-facts,tr{break-inside:avoid}
+
+/* ---- Words ---- */
+.d-lead{font-size:var(--text-lg);line-height:var(--lh-lg)}
+.d-quiet{color:var(--text-secondary)}
+.d-small{font-size:var(--text-xs);line-height:1.45;color:var(--text-secondary)}
+:is(.d-doc,.d-sheet,.d-slide) :is(ul,ol):not(.d-plain,.d-legend,.d-toc,.d-steps,.d-agenda){display:grid;gap:var(--gap-tight);padding-left:1.25em}
+li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
+.d-plain{list-style:none}
+
+/* ---- The cover: the menu's navy, the mark, what it is, and who it is for ---- */
+.d-cover{page:cover;display:grid;grid-template-rows:minmax(0,1fr) auto;height:297mm;break-after:page;overflow:hidden}
+.d-cover-top{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+  padding:22mm;background:var(--rail);color:var(--rail-ink)}
+.d-cover-mark{display:block;width:34mm;height:auto}
+.d-cover-words{display:grid;gap:var(--gap-peer);max-width:125mm}
+.d-cover-words h1{font-size:calc(var(--text-3xl) * 1.25);line-height:1.1}
+.d-cover-words p{font-size:var(--text-lg);line-height:var(--lh-lg);color:var(--rail-text)}
+.d-cover .d-facts{padding:14mm 22mm 18mm}
+.d-art{position:absolute;inset:0;z-index:-1;width:100%;height:calc(100% - var(--line-focus));max-width:none;
+  mask-image:linear-gradient(to top,transparent 34%,var(--rail) 58%)}
+/* One mask and not two: a browser prints only one of them. */
+.d-slide .d-art{mask-image:linear-gradient(62deg,transparent 46%,var(--rail) 72%)}
+.d-art-l{fill:none;stroke:var(--rail-on);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.d-art-p{fill:none;stroke:var(--rail-mark);stroke-width:1.75;stroke-linecap:round}
+.d-art-n{fill:var(--rail);stroke:var(--rail-text);stroke-width:1.25}
+.d-name{display:inline-flex;align-items:center;gap:.4em;font-size:var(--text-lg);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight)}
+.d-name svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+.d-name b{color:var(--accent);font-weight:inherit}
+:is(.d-cover-top,.d-slide--navy) :is(.d-name svg,.d-name b){color:var(--rail-mark)}
+
+/* ---- Facts, contents ---- */
+.d-facts{display:grid;grid-template-columns:repeat(var(--d-cols,2),minmax(0,1fr));gap:var(--gap-field)}
+.d-facts>div{display:grid;gap:var(--gap-join);align-content:start}
+.d-facts dt{font-size:var(--text-xs);color:var(--text-muted)}
+.d-facts dd{font-weight:var(--weight-medium)}
+.d-toc{list-style:none;border-top:var(--line) solid var(--border)}
+.d-toc li{border-bottom:var(--line) solid var(--border)}
+.d-toc a{display:flex;justify-content:space-between;gap:var(--gap-field);padding:var(--pad-list) 0;color:inherit;text-decoration:none}
+.d-toc .is-sub a{padding-left:var(--pad-section);color:var(--text-secondary)}
+.d-toc span:last-child{color:var(--text-muted)}
+
+/* ---- Figures: at most four, each a number, what it is, and what it is against ---- */
+.d-figures{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap-field);padding:var(--pad-section) 0;
+  border-block:var(--line) solid var(--border)}
+.d-figures>div{display:grid;gap:var(--gap-join);align-content:start}
+.d-figures b{font-size:var(--text-2xl);line-height:var(--lh-2xl);letter-spacing:var(--tracking-tight)}
+.d-figures span{font-weight:var(--weight-medium)}
+.d-figures small{font-size:var(--text-xs);line-height:1.4;color:var(--text-secondary)}
+
+/* ---- Tables ---- */
+.d-tbl{width:100%;border-collapse:collapse;font-size:var(--text-xs);line-height:1.4}
+.d-tbl thead{display:table-header-group}
+.d-tbl caption,.d-cap{caption-side:top;padding-bottom:var(--pad-cell);font-size:var(--text-sm);font-weight:var(--weight-bold);text-align:left;break-after:avoid}
+.d-tbl th{font-weight:var(--weight-medium);text-align:left;vertical-align:bottom;color:var(--text-secondary)}
+.d-tbl :is(th,td){padding:var(--pad-list) var(--pad-cell) var(--pad-list) 0;border-bottom:var(--line) solid var(--border)}
+.d-tbl :is(th,td):last-child{padding-right:0}
+.d-tbl thead th{border-bottom-color:var(--border-strong)}
+.d-tbl td{vertical-align:top}
+.d-tbl tbody th{color:var(--text)}
+.d-tbl tfoot :is(th,td){border-bottom:0;border-top:var(--line) solid var(--border-strong);font-weight:var(--weight-bold);color:var(--text)}
+.d-tbl tbody tr:last-child :is(th,td){border-bottom:0}
+.d-tbl .d-num{text-align:right}
+.d-nowrap,.d-tbl .d-num{white-space:nowrap}
+.d-from{padding-top:var(--pad-list);font-size:var(--text-xs);line-height:1.4;color:var(--text-muted)}
+
+/* ---- Figures that are drawn ---- */
+.d-fig{display:grid;gap:var(--gap-tight)}
+.d-fig .d-cap{padding:0}
+.d-fig>svg{display:block;width:100%;height:auto}
+.d-fig text{font-family:var(--font-sans);font-size:var(--text-xs);fill:var(--text-secondary)}
+/* A number on the chart keeps a little ground around it, so a grid line never runs through it. */
+.d-fig .is-strong{font-weight:var(--weight-bold);fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:4;stroke-linejoin:round}
+.d-axis{stroke:var(--chart-axis);stroke-width:1}
+.d-grid{stroke:var(--chart-grid);stroke-width:1}
+.d-c1{fill:var(--chart-1)}.d-c2{fill:var(--chart-2)}.d-c3{fill:var(--chart-3)}.d-c4{fill:var(--chart-4)}.d-co{fill:var(--chart-other)}
+.d-legend{list-style:none;display:flex;flex-wrap:wrap;gap:var(--gap-join) var(--gap-field);font-size:var(--text-xs);color:var(--text-secondary)}
+.d-legend li{display:flex;align-items:center;gap:var(--gap-tight)}
+.d-legend i{width:.625rem;height:.625rem;border-radius:2px;background:var(--chart-1)}
+.d-legend li:nth-child(2) i{background:var(--chart-2)}
+.d-legend li:nth-child(3) i{background:var(--chart-3)}
+.d-legend li:nth-child(4) i{background:var(--chart-4)}
+/* A diagram: boxes that do something, pills that begin or end it, one colour of line */
+.d-box{fill:var(--surface);stroke:var(--border-strong);stroke-width:1.5}
+.d-box--main{fill:var(--accent-subtle);stroke:var(--accent)}
+.d-box--ai{fill:var(--ai-wash);stroke:var(--ai-edge)}
+.d-line{fill:none;stroke:var(--control-edge);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.d-tip{fill:var(--control-edge)}
+
+/* ---- A note, a state, a model's work ---- */
+.d-note{display:grid;gap:var(--gap-join);padding:var(--pad-panel);border-radius:var(--radius-md);background:var(--info-subtle)}
+.d-note b{display:block}
+.d-note--wait{background:var(--warning-subtle)}
+.d-note--bad{background:var(--danger-subtle)}
+.d-note--ai{background:var(--ai-wash)}
+.d-note--ai>b{color:var(--ai-badge-ink)}
+.d-tag{display:inline-block;padding:0 var(--pad-list);border-radius:var(--radius-sm);background:var(--bg-muted);font-size:var(--text-xs);font-weight:var(--weight-medium);white-space:nowrap}
+.d-tag--good{background:var(--success-subtle);color:var(--success-text)}
+.d-tag--wait{background:var(--warning-subtle);color:var(--warning-text)}
+.d-tag--bad{background:var(--danger-subtle);color:var(--danger-text)}
+.d-tag--ai{background:var(--ai-badge-wash);color:var(--ai-badge-ink)}
+
+/* ---- A paper of one page, and a letter ---- */
+.d-sheet{page:sheet;position:relative;display:flex;flex-direction:column;gap:var(--gap-field);width:210mm;height:297mm;padding:20mm 22mm 14mm;overflow:hidden;background:var(--surface)}
+.d-sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--gap-field)}
+.d-sheet-h img{display:block;width:34mm;height:auto}
+.d-sheet-b{flex:1;min-height:0}
+.d-sheet-b h2{font-size:var(--text-lg);line-height:var(--lh-lg)}
+.d-sheet-f{display:flex;justify-content:space-between;gap:var(--gap-field);padding-top:var(--pad-cell);border-top:var(--line) solid var(--border);font-size:var(--text-xs);line-height:1.4;color:var(--text-muted)}
+.d-sheet--letter{gap:var(--gap-group)}
+.d-sheet--letter h1{font-size:var(--text-xl);line-height:var(--lh-xl)}
+.d-address{font-style:normal;line-height:1.5}
+.d-sign{display:grid;gap:var(--gap-join);padding-top:var(--gap-group)}
+.d-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-field)}
+.d-two>*{min-width:0}
+
+/* ---- Slides ---- */
+.d-slide{page:slide;position:relative;isolation:isolate;counter-increment:d-slide;display:flex;flex-direction:column;gap:var(--gap-field);width:1280px;height:720px;
+  padding:56px 72px 36px;overflow:hidden;break-after:page;background:var(--surface);font-size:var(--text-base);line-height:1.45}
+.d-slide:last-child{break-after:auto}
+.d-slide :is(h1,h2){font-size:var(--text-2xl);line-height:var(--lh-2xl);max-width:26em}
+.d-slide h3{font-size:var(--text-md);line-height:var(--lh-md)}
+.d-slide-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--gap-field)}
+/* What is left over goes one third above and two thirds below, so a short slide does not hang from its title. */
+.d-slide-b::before{content:"";flex:1}
+.d-slide-b::after{content:"";flex:2}
+:is(.d-slide--say,.d-slide--navy) .d-slide-b::before,:is(.d-slide--say,.d-slide--navy) .d-slide-b::after{content:none}
+.d-slide-f{display:flex;justify-content:space-between;font-size:var(--text-xs);line-height:1;color:var(--text-muted)}
+.d-slide-f::after{content:counter(d-slide)}
+.d-slide .d-tbl{font-size:var(--text-sm)}
+.d-slide .d-tbl :is(th,td){padding-block:var(--pad-cell)}
+.d-slide .d-note{font-size:var(--text-sm)}
+.d-slide .d-figures{border:0;padding:0;gap:var(--gap-field)}
+.d-slide .d-figures b{font-size:calc(var(--text-3xl) * 1.25);line-height:1.15}
+.d-slide .d-figures small{font-size:var(--text-sm)}
+.d-slide .d-two{gap:var(--gap-group);font-size:var(--text-md)}
+.d-slide .d-two h3{font-size:var(--text-lg)}
+.d-slide .d-two>div{display:grid;gap:var(--gap-peer);align-content:start}
+/* The four slides that stand on navy or say one thing */
+.d-slide--navy{background:var(--rail);color:var(--rail-ink)}
+.d-slide--navy :is(p,.d-slide-f){color:var(--rail-text)}
+.d-slide--say .d-slide-b{justify-content:center}
+.d-slide--navy .d-slide-b{justify-content:flex-end;gap:var(--gap-peer)}
+.d-slide--navy h1{font-size:calc(var(--text-3xl) * 1.25);line-height:1.1;max-width:15em}
+.d-slide--navy h2{font-size:var(--text-3xl);line-height:var(--lh-3xl)}
+.d-slide-mark{display:block;width:190px;height:auto}
+.d-slide--say .d-slide-b>p:first-child{font-size:var(--text-3xl);line-height:1.2;font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);max-width:20em;text-wrap:balance}
+/* Cards in a row: steps, or two states side by side. The one that is new stands on blue. */
+.d-steps,.d-versus{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap-field)}
+:is(.d-steps,.d-versus)>*{display:grid;gap:var(--gap-join);align-content:start;padding:var(--pad-section);border-radius:var(--radius-lg);background:var(--bg)}
+:is(.d-steps,.d-versus)>.is-new{background:var(--accent-subtle)}
+.d-steps{list-style:none;counter-reset:d-step}
+.d-steps li{counter-increment:d-step}
+.d-steps li::before{content:counter(d-step);font-weight:var(--weight-bold);color:var(--accent-text)}
+.d-steps span,.d-versus p{font-size:var(--text-sm);line-height:1.4;color:var(--text-secondary)}
+.d-versus>*{gap:var(--gap-peer)}
+.d-versus p b{display:block;font-size:var(--text-2xl);line-height:1.2;letter-spacing:var(--tracking-tight);color:var(--text)}
+.d-agenda{display:grid;font-size:var(--text-lg)}
+.d-slide .d-agenda{list-style:none;gap:0;padding:0}
+.d-agenda li{display:grid;align-items:baseline;grid-template-columns:2em minmax(0,1fr) auto;gap:var(--gap-peer);padding:var(--pad-cell) 0;border-bottom:var(--line) solid var(--border);counter-increment:d-step}
+.d-agenda li::before{content:counter(d-step);color:var(--accent-text);font-weight:var(--weight-bold)}
+.d-agenda li:last-child{border-bottom:0}
+.d-agenda span{color:var(--text-secondary);font-size:var(--text-sm)}
+
+/* ---- On a screen it looks like the sheets it will become ---- */
+@media screen{
+  body{display:flex;flex-direction:column;align-items:center;gap:var(--gap-field);padding:var(--pad-section);background:var(--bg)}
+  .d-cover,.d-doc,.d-sheet,.d-slide{flex:none;box-shadow:var(--shadow-1)}
+  .d-cover,.d-doc{width:210mm}
+  .d-doc{padding:22mm;background:var(--surface)}
+  .d-deck{display:grid;gap:var(--gap-field)}
+}

@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build what is made
+        run: npm run build
+      - name: What is made is in the commit
+        run: git diff --exit-code --stat || (echo "Run npm run build and commit what changed" && exit 1)
+      - name: The kit, held to its own rules
+        run: npm run check
+      - name: Tests
+        run: npm test
+      - name: Open every page, in both themes, at three widths
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1 axe-core@4.10.3
+          node tests/browser/audit.mjs
+          node tests/browser/behaviour.mjs
+          node tests/browser/commands.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          include-hidden-files: true
+          retention-days: 14

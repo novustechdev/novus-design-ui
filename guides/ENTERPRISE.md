@@ -1,0 +1,111 @@
+# Everyday use
+
+These products are open eight hours a day, by people who are paid to decide, are watched while they do it, and cannot afford a wrong press. A screen that
+impresses in a meeting and tires people by noon has failed. These are the rules for how a screen behaves over a day.
+
+## Waiting
+
+**U1. Say what is happening, according to how long it takes.**
+
+| It takes | Show |
+|---|---|
+| Under 0.3 s | nothing. A sign that flashes is worse than none |
+| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. The button that was pressed says it is working. Once shown, it stays for 0.3 s |
+| Over 10 s | a bar, what it is doing, how far it is, and a way to stop |
+| Over a minute | it runs by itself, people go on working, and the tray says when it is done |
+
+A list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind "4 new payments".
+
+```html narrow
+<div class="s-job">
+  <div class="s-job-h"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>
+  <div class="s-meter" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Reading settlement file"><i style="--f:34"></i></div>
+  <div class="s-job-f"><span>About 2 minutes left. You can leave this page.</span><button class="s-btn s-btn3" type="button">Stop</button></div>
+</div>
+```
+
+**U2. Nothing typed is lost.** A form keeps what was typed when the session ends, the network drops or the save fails. Leaving with changes asks once, in a dialog
+that names them: "Leave without saving this limit?". If nothing changed, it does not ask. A long form saves a draft by itself and says when.
+
+## Deciding
+
+**U3. Let people undo, and ask only when they cannot.** A question before every act is pressed without being read.
+
+| The act | Do |
+|---|---|
+| Can be undone | do it at once, and offer Undo in the toast for 10 seconds |
+| Can be undone, and touches many | do it, say how many, offer Undo |
+| Cannot be undone | a dialog that names the thing, says what follows and has the act on its button |
+| Cannot be undone, and touches money already sent or many customers | the same dialog, and they type the name of the thing |
+| Needs a second person | send it to them (U4). The first person is not asked twice |
+
+The dialog opens with the focus on the safe answer. A dialog never says "Are you sure?".
+
+**U4. A second person sees what the first one did.** The one who asks and the one who answers are two people, and the product holds to it, not the screen. The
+second sees who, when, why, and now and after. They answer Approve or Send back, and Send back has a reason. While it waits, the record says so, and to whom. It
+can be taken back by the one who asked until it is answered. A change that arrives in the meantime stops the answer.
+
+**U5. Everything leaves a trace, and people can read it.** Who, what, when, from which value to which. It stands in the record's history in plain words, not only in
+a log for auditors. Looking at something sensitive is also written down, and the page says that it is.
+
+## Working down a pile
+
+**U6. From one to the next without going back.** After a decision the next one opens, and a line says what became of the last, with Undo. A record opened from a list
+has Previous and Next, in the order of that list. On a window over 1,100 px the list can stay beside it.
+
+**U7. The page remembers.** The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the
+rows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.
+
+**U8. Keys for what is done a hundred times a day.** Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One more for each of the two or three acts of
+a queue, shown on the button. Never a key that decides something by itself without a way back, and never one that a browser or a screen reader already uses.
+
+**U9. Many at once, carefully.** The bar says how many are ticked and adds up their amount. It offers only what can be done to all of them, and says which it skipped and
+why: "9 released. 3 were not: they need a second person." One that failed never undoes the others without saying so.
+
+**U10. Two densities, and the choice is the person's.** Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept
+for the person, and the roomy one is where everybody starts.
+
+## Trust
+
+**U11. Old numbers say so.** Every figure and list says when it is from, if it is not from this minute. When a source stops, the last value stays with its time and a note,
+not a zero. A number that could not be read is "Not available", never 0.
+
+**U12. When a part fails, the rest works.** The part that failed says what did not happen, offers to try again and gives a reference to quote. The page, the menu and the other
+sections stay. No code, no stack trace, no page with only an error unless the whole product is down.
+
+**U13. A closed door says who has the key.** An act a person may not use is left out. If they would look for it, it is named with who may do it. A page they may not see says what it is, who may open it,
+and nothing it holds, not even a count.
+
+**U14. Sensitive values are covered.** A card number shows the last four digits, an identity number the last three. Showing more takes a press, is written down (U5), and covers
+itself again when they leave. Nothing sensitive is in an address, a tab's title or a notice on a locked phone.
+
+## A model's help
+
+**U15. A model proposes, a person decides.** Its work is violet and says so in words (C9). It stands beside the evidence it used, which can be opened. It can be corrected in place. It never
+presses the button: an act it suggests goes the same way as one a person thought of, with the same second person. When it does not know, it says that. When it is off, the screen still does
+its job. People can say it was wrong in one press, and that is kept.
+
+## For everyone
+
+**U16. Built for the desk it is used at.** A second-hand 1366 by 768 screen, Chrome or Edge two versions back, a network that drops. The first screen is there in 2.5 seconds, a press answers in 0.2,
+and nothing jumps while it loads, for three people out of four.
+
+**U17. WCAG 2.2 level AA, tested with people who need it.** What section 10 of the design language lists, and: help is in the same place on every page, what was already typed is not asked for again, a time limit
+can be made longer, signing in needs no puzzle, dragging has another way.
+
+**U18. First days.** No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.
+
+## What the good products of today have in common
+
+Not a colour or a style that will be old next year. These are the parts that last:
+
+- one calm surface, with colour left for what needs attention;
+- type that is 14 px and quiet, with size and weight doing the ordering;
+- everything reachable in one search, and from the keyboard;
+- answers at once, with the server catching up behind;
+- each list remembers how somebody works;
+- dark and light drawn with the same care;
+- empty, waiting and broken states as finished as the full one;
+- plain words.
+
+What to leave to others: glass and blur, gradients on buttons, huge rounded cards, purple for everything a model touches, figures that count up, illustrations of people with laptops, a greeting by name.
