@@ -184,7 +184,7 @@ hold 2026-11-23 to 2026-11-30.xlsx`. The name never holds a customer's name or n
 ### PDF and slides from HTML
 
 ```bash
-npm install novus-design-kit@1
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
 npx novus-design-kit add report docs/report.html
 npx novus-design-kit pdf docs/report.html
 ```

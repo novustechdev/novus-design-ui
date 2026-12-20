@@ -86,3 +86,15 @@ test("nothing that belongs inside is in the package", () => {
   assert.ok(files.length > 60); assert.equal(files.filter(f => /^(pilot|novatrace|site|LOCAL)/.test(f)).length, 0);
   for (const f of files) if (/\.(md|css|js|mjs|html|json|txt)$/.test(f)) assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /\/home\/\w|\/Users\/\w/, f);
 });
+test("every way to install it works today, and none can bring the old design", () => {
+  const md = ["README.md", "CONTRIBUTING.md", "CLAUDE.md", "agents/contract.md", "agents/skill.md", ...readdirSync(join(ROOT, "guides")).filter(f => f.endsWith(".md")).map(f => "guides/" + f)], address = `/releases/download/v${design.version}/novus-design-kit-${design.version}.tgz`;
+  for (const f of md) {
+    const text = readFileSync(join(ROOT, f), "utf8");
+    for (const [, where] of text.matchAll(/novus-design-ui(\/releases\/download\/\S+?\.tgz)/g)) assert.equal(where, address, `${f}: the address names another version`);
+    for (const block of text.match(/^```[\s\S]*?^```/gm) || []) assert.doesNotMatch(block, /npm (i|install) (-\S+ )*novus-design-kit(?!@0)|npx -y novus-design-kit/, `${f}: npm may still give 0.x under this name`);
+  }
+  const start = dir => { assert.equal(run(["init", "--to", "public/design", "--mcp", "--hook"], dir).status, 0); return [JSON.parse(readFileSync(join(dir, ".mcp.json"), "utf8")).mcpServers["novus-design"].args, readFileSync(join(dir, ".claude/settings.json"), "utf8"), readFileSync(join(dir, "CLAUDE.md"), "utf8")]; };
+  const bare = start(mkdtempSync(join(tmpdir(), "novus-"))); assert.ok(bare[0][1].endsWith(address)); assert.ok(bare[1].includes(address)); assert.ok(bare[2].includes(address)); assert.doesNotMatch(bare[2], /\{\{/);
+  const has = mkdtempSync(join(tmpdir(), "novus-")); mkdirSync(join(has, "node_modules/novus-design-kit"), { recursive: true }); writeFileSync(join(has, "node_modules/novus-design-kit/package.json"), "{}");
+  const own = start(has); assert.deepEqual(own[0], ["--no", "novus-design-kit", "mcp"]); assert.match(own[1], /npx --no novus-design-kit hook/);
+});

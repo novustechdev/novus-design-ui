@@ -8,9 +8,11 @@ look things up, copy them and be checked by a program.
 In the product's folder:
 
 ```text
-npm install novus-design-kit@1
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
 npx novus-design-kit init --to public/design --mcp --hook
 ```
+
+On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
 
 | What it writes | For | Why |
 |---|---|---|
@@ -19,7 +21,7 @@ npx novus-design-kit init --to public/design --mcp --hook
 | a part of `AGENTS.md` | Codex, and most others | the same contract |
 | `.github/copilot-instructions.md` | GitHub Copilot | the same |
 | `.cursor/rules/novus-design.mdc` | Cursor | the same |
-| `.mcp.json`, with `--mcp` | any assistant that takes tool servers | `find`, `show`, `list`, `check` and `theme` as tools |
+| `.mcp.json`, with `--mcp` | any assistant that takes tool servers | `find`, `show`, `list`, `check`, `look` and `theme` as tools |
 | `.claude/settings.json`, with `--hook` | Claude Code | each file it writes is checked at once, and it is told what to fix |
 
 Your own words in those files stay. Only the part between the two `novus-design-kit` marks is written again. `--agents claude,cursor` takes only some, and `--agents none` takes none.

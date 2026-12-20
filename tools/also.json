@@ -34,5 +34,9 @@
  "Tabs": "tab navigation",
  "Segmented control": "toggle group",
  "Product name": "logo brand",
- "Other systems": "carbon material fluent polaris atlassian comparison"
+ "Other systems": "carbon material fluent polaris atlassian comparison",
+ "In your framework": "install npm npx package yarn pnpm react vue svelte next angular tailwind blazor",
+ "Without Node in the product": "npm java php python dotnet laravel django",
+ "Set it up once": "install npm mcp claude cursor copilot codex agents",
+ "Take a new version": "upgrade update npm changelog"
 }

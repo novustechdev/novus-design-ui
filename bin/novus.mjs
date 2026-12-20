@@ -11,6 +11,9 @@ const [command = "help", ...rest] = process.argv.slice(2), flags = {}, words = [
 const TAKES = new Set(["to", "accent", "name", "agents", "base", "out", "max", "width", "theme"]);
 for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=(.*))?$/); if (!m) words.push(rest[i]); else flags[m[1]] = m[2] ?? (TAKES.has(m[1]) ? rest[++i] : true); }
 const say = t => process.stdout.write(t + "\n"), stop = (t, code = 2) => { process.stderr.write(t + "\n"); process.exit(code); };
+const ADDRESS = `https://github.com/novustechdev/novus-design-ui/releases/download/v${design.version}/novus-design-kit-${design.version}.tgz`;
+// Settings that start the kit by themselves use the copy in the product. Without one they name the release, never npm, where the name alone is the old design.
+const START_KIT = () => existsSync("node_modules/novus-design-kit/package.json") ? ["--no", "novus-design-kit"] : ["-y", ADDRESS];
 const here = p => relative(process.cwd(), p) || ".";
 
 const HELP = `novus-design-kit ${design.version}
@@ -36,7 +39,7 @@ const HELP = `novus-design-kit ${design.version}
 /* ---- init */
 const COPY = ["tokens.css", "components.css", "patterns.css", "kit.js", "charts.js"], MORE = { public: "public.css", documents: "documents.css" };
 const START = "<!-- novus-design-kit: start. Written by npx novus-design-kit init. Change the kit, not these lines. -->", END = "<!-- novus-design-kit: end -->";
-const contract = to => readFileSync(join(ROOT, "agents/contract.md"), "utf8").replaceAll("{{to}}", to).replaceAll("{{version}}", design.version).trim();
+const contract = to => readFileSync(join(ROOT, "agents/contract.md"), "utf8").replaceAll("{{to}}", to).replaceAll("{{version}}", design.version).replaceAll("{{address}}", ADDRESS).trim();
 function between(path, text, head = "") {
   const block = `${START}\n${text}\n${END}`, old = existsSync(path) ? readFileSync(path, "utf8") : null;
   mkdirSync(dirname(path), { recursive: true });
@@ -69,14 +72,14 @@ function init() {
     if (want("copilot")) between(".github/copilot-instructions.md", text);
     if (want("cursor")) between(".cursor/rules/novus-design.mdc", text, "---\ndescription: Novus design system. Use for every screen, style, icon and text a person sees\nglobs: [\"**/*.{html,css,js,jsx,ts,tsx,vue,svelte,razor}\"]\nalwaysApply: false\n---\n");
   }
-  if (flags.mcp) intoJson(".mcp.json", d => ((d.mcpServers ??= {})["novus-design"] = { command: "npx", args: ["-y", `novus-design-kit@${design.version}`, "mcp"] }));
-  if (flags.hook) intoJson(".claude/settings.json", d => { const all = ((d.hooks ??= {}).PostToolUse ??= []), cmd = `npx -y novus-design-kit@${design.version} hook`; for (const x of all) x.hooks = (x.hooks || []).filter(h => !/novus-design-kit/.test(h.command || "")); d.hooks.PostToolUse = [...all.filter(x => x.hooks.length), { matcher: "Edit|Write", hooks: [{ type: "command", command: cmd }] }]; });
+  if (flags.mcp) intoJson(".mcp.json", d => ((d.mcpServers ??= {})["novus-design"] = { command: "npx", args: [...START_KIT(), "mcp"] }));
+  if (flags.hook) intoJson(".claude/settings.json", d => { const all = ((d.hooks ??= {}).PostToolUse ??= []), cmd = `npx ${START_KIT().join(" ")} hook`; for (const x of all) x.hooks = (x.hooks || []).filter(h => !/novus-design-kit/.test(h.command || "")); d.hooks.PostToolUse = [...all.filter(x => x.hooks.length), { matcher: "Edit|Write", hooks: [{ type: "command", command: cmd }] }]; });
   say(`\nNext
   1. ${bundled ? 'import "novus-design-kit/kit.css" once, at the root, before the product\'s own stylesheet.' : "Load tokens.css, components.css and patterns.css in that order, then the product's own stylesheet."}
   2. npx novus-design-kit add list ${bundled ? "src/List.tsx" : (to.includes("/") ? to.split("/")[0] + "/" : "") + "list.html"}
   3. npx novus-design-kit check ${bundled ? "src" : to.split("/")[0]}
   4. npx novus-design-kit look ${bundled ? "http://localhost:5173" : (to.includes("/") ? to.split("/")[0] + "/" : "") + "list.html"}
-  5. Put the product's own favicon at /favicon.svg. guides/ICONS.md makes one from its mark.`);
+  5. Put the product's own favicon at /favicon.svg. guides/ICONS.md makes one from its mark.${existsSync("node_modules/novus-design-kit/package.json") ? "" : `\n  The commands need the package here: npm install ${ADDRESS}`}`);
 }
 
 /* ---- add */
@@ -119,7 +122,7 @@ function doctor() {
   say(`novus-design-kit ${design.version}`);
   const dep = existsSync("package.json") ? JSON.parse(readFileSync("package.json", "utf8")) : {}, asks = { ...dep.dependencies, ...dep.devDependencies }["novus-design-kit"];
   if (asks) say(`  package.json asks for ${asks}`);
-  if (!copies.length && !asks) { say("  no copy of the kit here. Run init, or npm install novus-design-kit@1 and import novus-design-kit/kit.css"); bad++; }
+  if (!copies.length && !asks) { say("  no copy of the kit here. Run init, or npm install " + ADDRESS + " and import novus-design-kit/kit.css"); bad++; }
   for (const dir of copies) {
     const v = (readFileSync(join(dir, "tokens.css"), "utf8").match(/--novus-kit:\s*"([^"]+)"/) || [, "1.3 or older"])[1];
     say(`  ${here(resolve(dir))}: version ${v}${v === design.version ? "" : `. The newest here is ${design.version}: run init --to ${here(resolve(dir))}`}`); if (v !== design.version) bad++;
