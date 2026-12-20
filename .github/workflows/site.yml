@@ -1,0 +1,53 @@
+# ui-kit.novustech.dev: this version at the top, and each older design whole under its own address (/v0/).
+name: Web site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Put the older designs under their own addresses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site-v0 --pattern site-v0.tar.gz --dir /tmp
+          mkdir -p site/v0
+          tar -xzf /tmp/site-v0.tar.gz -C site/v0
+          test -f site/v0/index.html
+          node tools/old-addresses.mjs site v0
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

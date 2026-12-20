@@ -1,0 +1,58 @@
+# Novus design system 1.4.0
+
+> The look, the parts and the rules of every Novus product screen and document. Plain CSS with the class prefix `s-`, optional `kit.js`, Geist. Package: `novus-design-kit` 1.x. Version 0.x (Carlito, classes such as `btn` and `card`) is the previous design, at https://ui-kit.novustech.dev/v0/. Never mix the two.
+
+Rules for an assistant, in short. The whole contract is at https://ui-kit.novustech.dev/assistants.md
+
+1. Read https://ui-kit.novustech.dev/design.json or run `npx novus-design-kit find <words>` before writing a class, a token or an icon. What is not in it does not exist.
+2. Choose the kind of page first, and start from its template. Do not start from an empty file.
+3. Copy a component's markup as it is. Change the words and the values only.
+4. Colours, sizes and spaces are `var(--...)` tokens. No literals, no inline styles.
+5. Run `npx novus-design-kit check <paths>` and fix everything it prints. Then look at the page.
+
+## Files for programs
+- [design.json](https://ui-kit.novustech.dev/design.json): every rule, component, class, token, icon and template
+- [tokens.json](https://ui-kit.novustech.dev/tokens.json): the tokens, in the Design Tokens format
+- [llms-full.txt](https://ui-kit.novustech.dev/llms-full.txt): all the guides in one file
+
+## Pages
+- [Put it in a product](https://ui-kit.novustech.dev/start.md): Install it, copy it, check it
+- [In your framework](https://ui-kit.novustech.dev/frameworks.md): Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma
+- [Build with an assistant](https://ui-kit.novustech.dev/assistants.md): The contract, the commands and the tool server
+- [Move from the old kit](https://ui-kit.novustech.dev/move.md): From 0.x, and from each 1.x
+- [Versions and changes](https://ui-kit.novustech.dev/versions.md): What a number means, and what changed
+- [Principles](https://ui-kit.novustech.dev/principles.md): Seven, and the order they are weighed in
+- [Colour](https://ui-kit.novustech.dev/colour.md): Roles, states, both themes
+- [Type](https://ui-kit.novustech.dev/type.md): Geist, eight sizes
+- [Space and lines](https://ui-kit.novustech.dev/space.md): Five gaps, five paddings, three lines
+- [Consistency](https://ui-kit.novustech.dev/consistency.md): One name, one look, one place
+- [Movement](https://ui-kit.novustech.dev/motion.md): Four lengths, every moment, how to make a new one
+- [For everyone](https://ui-kit.novustech.dev/access.md): Keys, names, contrast, touch, how to test
+- [Make it a product's own](https://ui-kit.novustech.dev/customise.md): Accent, mark, a customer's brand, own parts
+- [Checks](https://ui-kit.novustech.dev/checks.md): The command, and the list before a screen is done
+- [Order and placement](https://ui-kit.novustech.dev/placement.md): What stands where, and in which order
+- [Example screens](https://ui-kit.novustech.dev/screens.md): Each kind of page, drawn and explained
+- [The menu](https://ui-kit.novustech.dev/menu.md): Groups, rows with children, folding, the phone
+- [Sign-in and its cover](https://ui-kit.novustech.dev/sign-in.md): The card, the moving art, every state
+- [Everyday use](https://ui-kit.novustech.dev/use.md): Waiting, undo, approval, queues, failures
+- [Public pages](https://ui-kit.novustech.dev/public.md): Landing, documentation, status, not found
+- [Words](https://ui-kit.novustech.dev/words.md): Lengths, characters, numbers, dates
+- [Icons and favicon](https://ui-kit.novustech.dev/icons.md): The set, drawing a new one, from a mark to a favicon
+- [Charts and figures](https://ui-kit.novustech.dev/charts.md): Which chart, how it is drawn, with which library
+- [Documents](https://ui-kit.novustech.dev/documents.md): PDF, slides, Word, Excel, letters, email
+- [Other systems](https://ui-kit.novustech.dev/compare.md): What other design systems do, and what was taken
+- [Page and sections](https://ui-kit.novustech.dev/page.md): Section, stack, cluster, shell
+- [Moving around](https://ui-kit.novustech.dev/moving.md): Tabs, way back, pages of a list, list beside the record
+- [Data](https://ui-kit.novustech.dev/data.md): Table, facts, figures, history, files, tree
+- [Shared parts](https://ui-kit.novustech.dev/shared.md): Product name, switcher, person menu, sign-in
+- [Actions](https://ui-kit.novustech.dev/actions.md): Buttons, links, menus of actions
+- [Fields](https://ui-kit.novustech.dev/fields.md): Every field, with its states
+- [The form page](https://ui-kit.novustech.dev/form.md): Index, parts, save bar
+- [Condition builder](https://ui-kit.novustech.dev/conditions.md): When, and, or, then
+- [Over the page](https://ui-kit.novustech.dev/over.md): Dialog, drawer, toast, tip
+- [Messages and states](https://ui-kit.novustech.dev/messages.md): Tag, note, error, empty, loading, banner
+- [A model's work](https://ui-kit.novustech.dev/model.md): Draft, proposal, sources, conversation
+- [Names from other kits](https://ui-kit.novustech.dev/names.md): Modal, badge, snackbar: what each is here
+
+## Optional
+- [Previous version, 0.x](https://ui-kit.novustech.dev/v0/): only for products that have not moved

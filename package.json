@@ -1,55 +1,59 @@
 {
   "name": "novus-design-kit",
-  "version": "0.9.0",
-  "description": "Novus Technologies design kit: tokens, component styles, the console pattern layer, Carlito fonts, and official brand assets. Framework-agnostic CSS; import tokens.css plus console.css and build.",
+  "version": "1.4.0",
+  "description": "The Novus design system: tokens, components, patterns, icons, page and document templates, and a checker that keeps people and assistants to them.",
+  "type": "module",
   "license": "UNLICENSED",
   "author": "Novus Technologies Pte Ltd",
-  "homepage": "https://www.novustech.com.sg",
-  "style": "tokens.css",
-  "files": [
-    "tokens.css",
-    "console.css",
-    "fonts/",
-    "logos/",
-    "!logos/clients/",
-    "!logos/schemes/",
-    "icons/",
-    "photos/",
-    "js/",
-    "agents/AGENTS.md",
-    "agents/claude/",
-    "agents/copilot/",
-    "agents/cursor/",
-    "scripts/layout-audit.mjs",
-    "README.md",
-    "CHANGELOG.md"
-  ],
-  "exports": {
-    ".": "./tokens.css",
-    "./tokens.css": "./tokens.css",
-    "./js/novus-theme.js": "./js/novus-theme.js",
-    "./fonts/*": "./fonts/*",
-    "./logos/*": "./logos/*",
-    "./photos/*": "./photos/*",
-    "./console.css": "./console.css",
-    "./js/novus-console.js": "./js/novus-console.js",
-    "./js/novus-app-switcher.js": "./js/novus-app-switcher.js",
-    "./js/novus-app-marks.js": "./js/novus-app-marks.js",
-    "./icons/*": "./icons/*",
-    "./agents/*": "./agents/*",
-    "./audit": "./scripts/layout-audit.mjs"
-  },
-  "scripts": {
-    "build:site": "node site/build.mjs",
-    "gates": "scripts/gates.sh",
-    "test": "node --test tests/unit/*.test.mjs"
-  },
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org/",
-    "access": "public"
-  },
+  "homepage": "https://ui-kit.novustech.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/novustechdev/novus-design-ui.git"
+  },
+  "bugs": "https://github.com/novustechdev/novus-design-ui/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "novus-design-kit": "bin/novus.mjs"
+  },
+  "style": "kit.css",
+  "exports": {
+    ".": "./kit.css",
+    "./*": "./*"
+  },
+  "files": [
+    "bin/",
+    "tools/",
+    "agents/",
+    "*.css",
+    "kit.js",
+    "charts.js",
+    "design.json",
+    "tokens.json",
+    "llms.txt",
+    "fonts/",
+    "icons/icons.svg",
+    "icons/names.tsv",
+    "icons/make_favicon.py",
+    "brand/",
+    "covers/",
+    "pages/",
+    "templates/public/",
+    "documents/",
+    "platform/",
+    "guides/",
+    "DESIGN-LANGUAGE.md",
+    "COMPONENTS.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "python3 build_site.py --pages && node tools/catalog.mjs && python3 build_site.py",
+    "check": "node bin/novus.mjs check --kit",
+    "test": "node --test tests/kit.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

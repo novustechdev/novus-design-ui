@@ -1,9 +1,11 @@
+# Made by npm run build, and put on the web by the workflow
+site/
+# Working notes about one product, and facts about one machine. This repository is public
+pilot/
+novatrace/
+LOCAL.md
 node_modules/
-site/dist/
+__pycache__/
 *.tgz
 *.log
 .DS_Store
-bin/
-obj/
-admin-kits/tailwind/dist/
-admin-kits/*/wwwroot/lib/

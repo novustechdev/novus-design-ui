@@ -1,0 +1,115 @@
+name	group	means	search words
+home	Places	The first page	start dashboard house
+dashboard	Places	A dashboard	overview tiles home
+menu	Places	Show or hide the menu	hamburger navigation
+apps	Places	Other products	grid launcher switcher
+inbox	Places	What waits for this person	tray work queue
+bell	Places	Notifications, the work tray	alert alarm
+settings	Places	Settings	gear cog preferences
+sliders	Places	Set-up, options	controls adjust
+help	Places	Help	question support
+search	Acts	Search	find magnifier
+plus	Acts	Add one more	new create
+minus	Acts	Take one away	remove less
+close	Acts	Close, remove a chosen value	x cancel dismiss
+check	Acts	Done, chosen	tick yes ok
+edit	Acts	Change something	pencil write
+trash	Acts	Delete	bin remove
+copy	Acts	Copy	duplicate clipboard
+save	Acts	Save a file or a view	disk store
+download	Acts	Download, export	save file
+upload	Acts	Upload, import	file send
+refresh	Acts	Load again	reload sync
+undo	Acts	Undo	back revert
+redo	Acts	Do again	forward repeat
+send	Acts	Send	submit share
+attach	Acts	Attach a file	paperclip
+filter	Acts	Filter a list	funnel narrow
+sort	Acts	Order a list	up down arrange
+columns	Acts	Choose columns	table layout
+expand	Acts	Make larger	fullscreen maximise
+collapse	Acts	Make smaller	minimise
+print	Acts	Print	paper
+link	Acts	A link, linked records	chain url connect
+external	Acts	Opens another site	new window link out
+eye	Acts	Show	view visible password
+eye-off	Acts	Hide	hidden password
+pin	Acts	Keep in sight	fix stick
+star	Acts	A favourite	save bookmark
+more	Acts	More acts	dots menu ellipsis
+drag	Acts	Move by dragging	handle reorder grip
+play	Acts	Start, run	begin resume
+pause	Acts	Pause	hold stop
+stop	Acts	Stop	end halt
+arrow-up	Directions	Up, more	increase
+arrow-down	Directions	Down, less	decrease
+arrow-left	Directions	Back	previous return
+arrow-right	Directions	On	next continue
+chevron-down	Directions	Opens under itself	more dropdown
+chevron-up	Directions	Closes	less
+chevron-left	Directions	Previous	back
+chevron-right	Directions	Next, opens beside	forward
+sign-in	Directions	Sign in	log in enter
+sign-out	Directions	Sign out	log out leave exit
+info	States	For information	about detail
+alert	States	A mistake, a problem	error exclamation
+warning	States	Take care	triangle caution
+success	States	Went well	done tick circle
+blocked	States	Not allowed, blocked	ban stop denied
+clock	States	Time, waiting	late deadline schedule
+hourglass	States	Running, a deadline	wait time
+lock	States	Locked, needs a right	secure closed
+unlock	States	Open again	unlocked
+flag	States	Marked for attention	report
+user	People	One person	account profile
+people	People	A team, customers	users group
+id	People	Identity, a customer file	card kyc passport
+key	People	A key, access, sign-on	password sso secret
+shield	People	Protection, security	safe guard
+phone	People	A mobile phone	device mobile
+mail	People	Email	message letter
+comment	People	A note, a comment	chat message talk
+building	People	An organisation, a branch	company office
+bank	Money	A bank	institution finance
+card	Money	A payment card	credit debit
+wallet	Money	A wallet, a balance	account money
+cash	Money	Cash	money note
+transfer	Money	A payment, a transfer	transaction send exchange
+receipt	Money	A receipt, a bill	invoice fee
+terminal	Money	A card terminal	pos device
+atm	Money	A cash machine	withdraw
+store	Money	A merchant, a shop	retail business
+qr	Money	A QR code	scan pay
+contactless	Money	Tap to pay	nfc wireless
+percent	Money	A rate, a fee	interest discount
+list	Data	A list	rows items
+table	Data	A table	rows columns data
+chart-bar	Data	A chart	graph report analytics
+chart-line	Data	Change over time	trend graph
+gauge	Data	A score, a level	meter risk
+activity	Data	Live activity	pulse feed stream
+network	Data	Linked accounts, a graph	nodes relations
+database	Data	Stored data	server storage
+field	Data	One value of a record	column attribute property
+tag	Data	A label	category
+calendar	Data	A date	day month schedule
+globe	Data	Countries, languages, the web	world language
+map-pin	Data	A place	location address
+file	Records	A document	page
+report	Records	A report	document text
+audit	Records	Checked, the audit log	log approved document
+folder	Records	A folder	files group
+case	Records	A case	briefcase investigation
+archive	Records	Put away	store box
+book	Records	A manual, documents	guide read library
+package	Records	A product, a release	box deploy
+rules	System	Rules, a decision	branch logic policy
+flask	System	A test, a trial	experiment lab
+code	System	Code, an expression	developer api
+plug	System	A connection	integration api
+server	System	A server, a service	infrastructure host
+cloud	System	Cloud	hosted online
+keyboard	System	Keys	shortcuts
+sun	System	Light theme	day bright
+moon	System	Dark theme	night
+spark	A model	A model's work, and nothing else	ai assistant draft

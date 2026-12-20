@@ -1,0 +1,26 @@
+title: Approve a limit
+nav: approve.html
+says: A decision for a second person. What changes is shown before and after, with who asked and why. The two answers stay in sight in the bar at the foot.
+---
+<div class="s-pg-head"><div class="s-pg-head-main"><nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Approvals</a></li></ol></nav><div class="s-h1-row"><h1 class="s-h1">Large transfer, retail</h1><span class="s-tag s-tag--wait">Waits for you</span></div><div class="s-subtitle">Asked for by Ishara Mendis on 18 Dec 2026, 10:05</div></div></div>
+<section class="s-card">
+  <header><div class="s-card-head"><h2>Why</h2></div></header>
+  <div class="s-pad"><p>Two priority customers reached the limit every working day this month.</p></div>
+</section>
+<section class="s-card">
+  <header><div class="s-card-head"><h2>What changes</h2><div class="s-card-meta"><span class="s-count">2 of 7 values</span></div></div><div class="s-card-acts"><label class="s-switch"><input type="checkbox" role="switch">Show every value</label></div></header>
+  <div class="s-scroll"><table class="s-tbl"><thead><tr><th>Value</th><th>Now</th><th>After approval</th></tr></thead><tbody>
+    <tr><th scope="row">Most in one day</th><td data-label="Now"><del>LKR 5,000,000</del></td><td data-label="After approval"><ins>LKR 8,000,000</ins></td></tr>
+    <tr><th scope="row">Customer type</th><td data-label="Now"><del>Retail</del></td><td data-label="After approval"><ins>Retail and priority</ins></td></tr>
+  </tbody></table></div>
+</section>
+<section class="s-card">
+  <header><div class="s-card-head"><h2>What it would have done</h2></div></header>
+  <div class="s-pad"><p>In the last 30 days 214 payments were held. With this change, 61 of them would have been.</p></div>
+</section>
+<div class="s-savebar"><span class="s-savebar-n"><b>Waits for you.</b> It runs as soon as you approve it.</span><button class="s-btn s-btn3" type="button" data-open="back">Send back</button><button class="s-btn" type="button" data-toast="Approved. The new limit is running">Approve change</button></div>
+<dialog class="s-dialog" id="back" aria-labelledby="back-h">
+  <div class="s-dialog-head"><h2 id="back-h">Send back to Ishara Mendis</h2><button class="s-icbtn" type="button" data-close aria-label="Close">{{i:close}}</button></div>
+  <div class="s-field"><div class="s-field-q"><label for="note">What has to change</label><p class="s-hint" id="note-h">Ishara sees this on the change.</p></div><textarea class="s-input" id="note" aria-describedby="note-h" autofocus></textarea></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-close data-toast="Sent back to Ishara Mendis">Send back</button></div>
+</dialog>

@@ -1,0 +1,115 @@
+# Move from the old kit
+
+For a product on `novus-design-kit` (Carlito, `btn`, `vlogo`) or on version 1.2 of this one. A product moves when its owner decides to, and it moves whole: two looks on
+one screen are worse than either.
+
+## What changes for people
+
+| The old kit | This one |
+|---|---|
+| Carlito | Geist, and Geist Mono for codes |
+| An accent colour for each product | one blue for action in every product. A product is known by its mark and its cover |
+| A menu along the top in some products, at the side in others | one menu at the side, two levels |
+| White page, sections in frames | tinted page, white sections, no frames |
+| A primary button per section | one solid button on a page |
+| Labels, badges and heads in capitals in places | sentence case everywhere |
+| Green, amber, red and violet as decoration | only as states, and violet for a model |
+| A tour of the product in the empty pages | one sentence and one button |
+
+## In what order
+
+1. Copy `tokens.css`, `components.css`, `patterns.css`, `fonts/`, `icons/icons.svg` and `kit.js` into one folder of the product. Do not load the old and the new stylesheets on one page: both
+   define `--space-5`, `--accent` and `--text-sm`, with different values.
+2. Make the shell: the menu (the steps in [the menu guide](MENU.md)), the header, the person's menu.
+3. Change the shared components, with the tables below. Most screens are then nearly right.
+4. Go screen by screen: which of the seven kinds is it, and are its zones in order? Start with the screen used most.
+5. The sign-in page and the favicon.
+6. Take the old kit out of `package.json` and delete what is left of it. `npx novus-design-kit check` finds the rest.
+
+A product of twenty screens is moved on a branch and released in one day.
+
+## Names
+
+| Old | New |
+|---|---|
+| `btn btn--primary` | `s-btn` |
+| `btn btn--secondary`, `btn--ghost` | `s-btn s-btn3` |
+| `btn--sm` | nothing: a button in a table or a `s-toolbar` is small by itself |
+| `btn--danger` | `s-btn s-btn--danger`, only in the dialog that asks |
+| `linkbtn` | `s-add` when it adds a row, otherwise a link |
+| `field`, `field__help`, `field__error` | `s-field`, `s-hint` (above the field), `s-field__error` |
+| `input`, `textarea` | `s-input` |
+| `selectwrap` with `select` | `s-select`, with nothing around it |
+| `chk` | `s-check` with `s-box` |
+| `pwgroup`, `pwtoggle` | `s-signin-pw`, `s-signin-eye` |
+| `card`, `cardhead` | `s-card` with a `header` |
+| `card--flush` with a table | `s-card` with the table straight inside |
+| `pagehead` | `s-pg-head` |
+| `crumbs` | `s-crumbs`, only on a page under another |
+| `tabs`, `tablist`, `tab` | `s-tabs`, `s-tabs-list`, `s-tab` |
+| `tablewrap`, `table`, `num` | `s-scroll`, `s-tbl`, `s-num` |
+| `table--stack` | nothing: every `s-tbl` becomes cards on a phone, from `data-label` |
+| `cell-stack` | `s-rows-t` and `s-rows-s` in a list of rows, or two columns |
+| `paginator`, `listfooter` | `s-pager` in `s-listfoot` |
+| `filterbar`, `filterchip`, `filtermenu` | `s-filterbar`, `s-chip`, `s-fsel` |
+| `badge`, `badge--success`, `--warning`, `--danger`, `--accent` | `s-tag`, `s-tag--good`, `--wait`, `--bad`, `--info` |
+| `chip`, `chk` as a choice | a token in a field (`s-tok`), or `s-chip` in a filter |
+| `alert`, `alert--info`, `--warning`, `--danger` | `s-callout`, `s-callout--attention`, `s-callout--danger` |
+| `emptystate` | `s-empty` |
+| `modal`, `vdialog`, `modal-close` | `s-dialog` on a `dialog`, `s-icbtn` |
+| `stat`, `statgrid` | `s-figure`, `s-figures` |
+| `disclosure` | `s-det` |
+| `timeline` | `s-timeline` |
+| `appbar`, `appnav`, `adminnav`, `topnav` | `s-hdr`, `s-nav` |
+| `navgroup`, `navlink` | `s-navgroup`, `s-navlink` |
+| `authsplit`, `authbrand`, `authcard` | `s-signin`, `s-hero`, `s-signin-card` |
+| `signedout` | the signed-out card in `templates/signin/` |
+| `userdd` | `s-menu-pop` |
+| `themetoggle` | `data-theme-set`, with `kit.js` |
+| `vlogo`, `vmark`, `wm`, `nm`, `sf` | `s-logo`, `s-logo-m`, `s-logo-n` |
+| `novus-console.js` | `kit.js` |
+| `theme-novabank` and the others | nothing |
+| `sr-only`, `muted` | `s-sr`, `s-muted` |
+
+| Old token | New |
+|---|---|
+| `--space-1` to `--space-9` between two things | one of the five gaps (L1) |
+| `--space-*` inside an edge | one of the five paddings (L11) |
+| `--text-4xl`, `--text-display` | `--text-3xl`: a screen has no larger type |
+| `--blue-500` and other steps | a role: `--accent`, `--chart-1` |
+| `--radius-xl` | `--radius-lg` |
+| `--logo-*`, `--doc-*` | stay with decks and documents |
+
+## From 1.2
+
+`tokens.css`, `components.css` and `patterns.css` are copied over the old ones. The names 1.1 left behind are gone in 1.3, so run the check first:
+
+```bash
+npx novus-design-kit check path/to/product/css path/to/product/src
+```
+
+| What 1.3 took away or changed | Do |
+|---|---|
+| `vlogo`, `vmark`, `wm`, `nm`, `sf` for the product's name | `s-logo`, `s-logo-m`, `s-logo-n` |
+| `num` in a table | `s-num` |
+| `s-note`, `s-kpi`, `s-btn2`, `s-pill`, `vdialog` and the rest of 1.1 | the [names above](#names), and what `check` prints |
+| Menu rows 40 px | 36 px, so fourteen rows and a family fit |
+| `s-scroll` capped a table at 28rem | no cap. Set `--h` where one is wanted |
+| The cover ran for ever | it can be paused and comes to rest (S5): add the button |
+| A field's text 14 px everywhere | 16 px on touch |
+
+## From 1.3
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`, then run `check`: it sees more than the two scripts it replaces, such as classes and icons that do not exist.
+
+| New in 1.4 | Look for |
+|---|---|
+| `s-enter`, `s-leave`, `s-flash`, `s-fold`, `s-live`, `s-caret`, `s-draw`, `s-rise` | a class of your own that does the same, or has the same name |
+| `s-banner`, `s-tree`, `s-chat`, `s-files`, `s-remarks`, `s-beside`, `s-doc`, `s-range` | the same |
+| A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
+| `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
+
+## Documents and the group's logos
+
+Documents, slides and letters made before stay as they are. A new one starts from the files in [Documents](DOCUMENTS.md). The group's own logo does not change.
+The shared `novus` Keycloak theme moves when the products that use it have moved. Until then the old package is not deleted: it lives on as 0.x.

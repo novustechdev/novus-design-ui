@@ -1,0 +1,163 @@
+/* Novus design system 1.4, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+   kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
+
+     NovusChart(element, {
+       type: "line",                       // line, bar, stack, rows, spark
+       title: "Payments by day",           // what it shows, for people who cannot see it
+       x: ["1 Dec", "2 Dec", "3 Dec"],
+       series: [{ name: "Released", values: [12, 18, 9] }, { name: "Held", values: [3, 4, 2], tone: "warning" }],
+       unit: "payments",                   // said in the tooltip and the table
+       target: { value: 15, name: "Limit" }, // a dashed line, if there is one
+       height: 220
+     });
+
+   A value that is missing is null: the line breaks there, and the table says "No data". It loads nothing. */
+(function (global) {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", TONES = { good: "--success", warning: "--warning", danger: "--danger", other: "--chart-other" };
+
+  function make(tag, attrs, parent, text) {
+    var svg = /^(svg|g|line|path|rect|circle|text|title)$/.test(tag), el = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function ink(s, i) { return "var(" + (TONES[s.tone] || "--chart-" + (i + 1)) + ")"; }
+  function say(v, unit) { return v === null || v === undefined ? "No data" : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + (unit ? " " + unit : ""); }
+  function short(v) { return v >= 1e9 ? v / 1e9 + " bn" : v >= 1e6 ? v / 1e6 + " m" : v.toLocaleString("en-GB"); }
+
+  /* Round steps a person would choose: 1, 2 or 5 times a power of ten, three to five of them. */
+  function steps(max) {
+    if (!(max > 0)) return [0, 1];
+    var raw = max / 4, power = Math.pow(10, Math.floor(Math.log10(raw))), unit = [1, 2, 5, 10].find(function (n) { return n * power >= raw; }) * power, out = [], v = 0;
+    while (v < max) { out.push(+v.toFixed(10)); v += unit; }
+    out.push(+v.toFixed(10));
+    return out;
+  }
+
+  function table(o) {
+    var more = make("details", { "class": "s-det" }), wrap, t, row;
+    make("summary", {}, more, "Show as a table");
+    wrap = make("div", { "class": "s-scroll" }, more); t = make("table", { "class": "s-tbl s-tbl--dense" }, wrap);
+    row = make("tr", {}, make("thead", {}, t));
+    make("th", {}, row, o.across || "When");
+    o.series.forEach(function (s) { make("th", { "class": "s-num" }, row, s.name); });
+    var body = make("tbody", {}, t);
+    o.x.forEach(function (x, i) {
+      var r = make("tr", {}, body);
+      make("td", {}, r, x);
+      o.series.forEach(function (s) { make("td", { "class": "s-num", "data-label": s.name }, r, say(s.values[i], "")); });
+    });
+    return more;
+  }
+
+  /* What it shows in one sentence: where each series ends, and its highest point. */
+  function sentence(o) {
+    return o.title + ". " + o.series.map(function (s) {
+      var known = s.values.filter(function (v) { return v !== null && v !== undefined; }), top = Math.max.apply(null, known), at = s.values.indexOf(top);
+      return s.name + ": highest " + say(top, o.unit) + " at " + o.x[at] + ", last " + say(known[known.length - 1], o.unit) + ".";
+    }).join(" ");
+  }
+
+  function spark(el, o) {
+    var v = o.series[0].values, max = Math.max.apply(null, v), min = Math.min.apply(null, v), wide = 96, high = 24;
+    var svg = make("svg", { "class": "s-spark", viewBox: "0 0 " + wide + " " + high, role: "img", "aria-label": sentence(o) });
+    make("path", { d: v.map(function (n, i) { return (i ? "L" : "M") + (i * wide / (v.length - 1)).toFixed(1) + " " + (high - 2 - (n - min) / (max - min || 1) * (high - 4)).toFixed(1); }).join("") }, svg);
+    el.replaceChildren(svg);
+  }
+
+  function rows(el, o) {
+    var s = o.series[0], max = Math.max.apply(null, s.values), list = make("ul", { "class": "s-hbars", "aria-label": o.title });
+    o.x.forEach(function (x, i) {
+      var li = make("li", {}, list);
+      make("span", {}, li, x);
+      make("i", { style: "--f:" + (s.values[i] / max * 100).toFixed(1), "data-tone": x === "Other" ? "other" : "" }, make("span", {}, li));
+      make("b", {}, li, say(s.values[i], o.unit));
+    });
+    el.replaceChildren(list);
+  }
+
+  function draw(el, o) {
+    if (!o || !o.series || !o.x || !o.title) throw new Error("NovusChart needs title, x and series");
+    if (o.series.length > 4 && !o.series.every(function (s) { return s.tone; })) throw new Error("NovusChart draws four series at most. Put the rest in one called Other (G4)");
+    if (o.type === "spark") return spark(el, o);
+    if (o.type === "rows") return rows(el, o);
+
+    var stacked = o.type === "stack", bars = stacked || o.type === "bar", high = o.height || 220, wide = Math.max(280, el.clientWidth || 600);
+    var totals = o.x.map(function (_, i) { return o.series.reduce(function (a, s) { return a + (s.values[i] || 0); }, 0); });
+    var all = stacked ? totals : [].concat.apply([], o.series.map(function (s) { return s.values; }));
+    var marks = steps(Math.max.apply(null, all.concat(o.target ? o.target.value : 0))), top = marks[marks.length - 1];
+    var left = Math.max.apply(null, marks.map(function (m) { return short(m).length; })) * 8 + 12, right = 8, foot = 24, head = 8, plot = wide - left - right, tall = high - head - foot;
+    var slot = plot / (bars ? o.x.length : Math.max(1, o.x.length - 1));
+    function X(i) { return left + (bars ? slot * (i + .5) : slot * i); }
+    function Y(v) { return head + tall * (1 - v / top); }
+
+    var fig = make("figure", { "class": "s-chart" });
+    if (o.series.length > 1) {
+      var legend = make("ul", { "class": "s-legend" }, fig);
+      o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(s, i) }, li); li.appendChild(document.createTextNode(s.name)); });
+    }
+    var box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "group", "aria-label": o.title + ". Left and Right move through the values.", style: "position:relative;min-height:0" }, fig);
+    var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", role: "img", "aria-label": sentence(o) }, box);
+    marks.forEach(function (m) {
+      make("line", { x1: left, x2: wide - right, y1: Y(m), y2: Y(m), style: "stroke:var(" + (m ? "--chart-grid" : "--chart-axis") + ")" }, svg);
+      make("text", { x: left - 8, y: Y(m) + 4, "text-anchor": "end", style: "fill:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums" }, svg, short(m));
+    });
+    var every = Math.ceil(o.x.length / Math.max(2, Math.floor(plot / 72)));
+    o.x.forEach(function (x, i) { if (i % every === 0) make("text", { x: X(i), y: high - 6, "text-anchor": bars ? "middle" : i === 0 ? "start" : i === o.x.length - 1 ? "end" : "middle", style: "fill:var(--text-secondary);font-size:13px" }, svg, x); });
+    var here = make("line", { y1: head, y2: head + tall, style: "stroke:var(--chart-axis);visibility:hidden" }, svg);
+
+    if (bars) {
+      var group = Math.min(slot * .7, stacked ? 28 : 28 * o.series.length), one = stacked ? group : group / o.series.length - 2;
+      o.x.forEach(function (_, i) {
+        var base = 0;
+        o.series.forEach(function (s, n) {
+          var v = s.values[i]; if (!v) return;
+          var x = X(i) - group / 2 + (stacked ? 0 : n * (one + 2)), y = Y(base + v), h = Math.max(1, Y(base) - y - (stacked && base ? 2 : 0));
+          make("rect", { "class": "s-rise", x: x.toFixed(1), y: y.toFixed(1), width: Math.max(2, one).toFixed(1), height: h.toFixed(1), rx: Math.min(3, one / 2), style: "fill:" + ink(s, n) }, svg);
+          if (stacked) base += v;
+        });
+      });
+    } else {
+      o.series.forEach(function (s, n) {
+        var d = "", pen = false;
+        s.values.forEach(function (v, i) { if (v === null || v === undefined) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
+        make("path", { d: d, pathLength: 1, "class": s.values.indexOf(null) < 0 ? "s-draw" : "", style: "fill:none;stroke:" + ink(s, n) + ";stroke-width:2;stroke-linecap:round;stroke-linejoin:round" }, svg);
+      });
+    }
+    if (o.target) {
+      make("line", { x1: left, x2: wide - right, y1: Y(o.target.value), y2: Y(o.target.value), "stroke-dasharray": "4 4", style: "stroke:var(--text-secondary)" }, svg);
+      make("text", { x: wide - right, y: Y(o.target.value) - 6, "text-anchor": "end", style: "fill:var(--text-secondary);font-size:13px" }, svg, o.target.name + " " + say(o.target.value));
+    }
+
+    var tip = make("div", { "class": "s-tip", role: "status", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
+    function point(i) {
+      now = Math.max(0, Math.min(o.x.length - 1, i));
+      tip.replaceChildren(make("b", {}, null, o.x[now]));
+      o.series.forEach(function (s) { make("div", {}, tip, s.name + " " + say(s.values[now], o.unit)); });
+      tip.hidden = false;
+      here.setAttribute("x1", X(now)); here.setAttribute("x2", X(now)); here.style.visibility = bars ? "hidden" : "visible";
+      var scale = box.clientWidth / wide, x = X(now) * scale;
+      tip.style.left = Math.max(0, Math.min(box.clientWidth - tip.offsetWidth, x + (x > box.clientWidth / 2 ? -tip.offsetWidth - 10 : 10))) + "px";
+      tip.style.top = "8px";
+    }
+    function off() { tip.hidden = true; here.style.visibility = "hidden"; now = -1; }
+    box.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * wide; point(bars ? Math.floor((x - left) / slot) : Math.round((x - left) / slot)); });
+    box.addEventListener("pointerleave", off);
+    box.addEventListener("blur", off);
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); point(now < 0 ? (e.key === "ArrowRight" ? 0 : o.x.length - 1) : now + (e.key === "ArrowRight" ? 1 : -1)); }
+      if (e.key === "Escape") off();
+    });
+    fig.appendChild(table(o));
+    el.replaceChildren(fig);
+    if (!el.novusWidth) {
+      el.novusWidth = el.clientWidth;
+      new ResizeObserver(function () { if (Math.abs(el.clientWidth - el.novusWidth) > 8) { el.novusWidth = el.clientWidth; draw(el, el.novusChart); } }).observe(el);
+    }
+    el.novusChart = o;
+  }
+
+  global.NovusChart = draw;
+}(window));

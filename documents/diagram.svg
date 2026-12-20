@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" role="img" aria-labelledby="d-title d-desc">
+  <title id="d-title">What happens to a payment in novasample</title>
+  <desc id="d-desc">A payment arrives and goes through four checks. If nothing is found it is sent. If something is found it is held for an officer. The officer returns it, or asks for its release, which a supervisor approves before it is sent.</desc>
+  <!-- Each colour is a token with its value behind it, so the file looks right inside a product, where the tokens are,
+       and on its own, in a README or a document, where they are not. Every line of text is 13 px or more at full size.
+       Rectangle: somebody or something acts. Pill: it begins or ends. Blue: the part the picture is about. -->
+  <style>
+    svg{--x-page:var(--surface,#FFFFFF);--x-box:var(--surface,#FFFFFF);--x-edge:var(--border-strong,#C6D0DC);--x-main:var(--accent-subtle,#E6F0FB);--x-main-edge:var(--accent,#0B5FB8);--x-end:var(--bg-muted,#EAEFF5);--x-line:var(--control-edge,#7C8A9D);--x-text:var(--text,#0C1A2B);--x-note:var(--text-secondary,#44546A)}
+    @media (prefers-color-scheme:dark){svg{--x-page:var(--surface,#121F2E);--x-box:var(--surface,#121F2E);--x-edge:var(--border-strong,#35495F);--x-main:var(--accent-subtle,#1A3350);--x-main-edge:var(--accent,#2472CC);--x-end:var(--bg-muted,#1C2D40);--x-line:var(--control-edge,#667C94);--x-text:var(--text,#E8EEF5);--x-note:var(--text-secondary,#AEBCCC)}}
+    text{font-family:Geist,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;fill:var(--x-text)}
+    .page{fill:var(--x-page)}
+    .box{fill:var(--x-box);stroke:var(--x-edge);stroke-width:1.5}
+    .main{fill:var(--x-main);stroke:var(--x-main-edge);stroke-width:1.5}
+    .end{fill:var(--x-end)}
+    .line{fill:none;stroke:var(--x-line);stroke-width:1.5;stroke-linejoin:round}
+    .tip{fill:var(--x-line)}
+    .name{font-weight:600}
+    .note{font-size:13px;fill:var(--x-note)}
+    .mid{text-anchor:middle}
+  </style>
+  <defs><marker id="d-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8z"/></marker></defs>
+  <rect class="page" width="960" height="384" rx="14"/>
+
+  <g>
+    <path class="line" d="M176 64H246" marker-end="url(#d-tip)"/>
+    <path class="line" d="M448 64H774" marker-end="url(#d-tip)"/>
+    <path class="line" d="M348 96V174" marker-end="url(#d-tip)"/>
+    <path class="line" d="M448 208H534" marker-end="url(#d-tip)"/>
+    <path class="line" d="M736 208H856V90" marker-end="url(#d-tip)"/>
+    <path class="line" d="M348 240V328H774" marker-end="url(#d-tip)"/>
+  </g>
+
+  <rect class="end" x="24" y="40" width="152" height="48" rx="24"/><text class="name mid" x="100" y="69">Payment arrives</text>
+  <rect class="main" x="248" y="32" width="200" height="64" rx="10"/><text class="name mid" x="348" y="60">Four checks</text><text class="note mid" x="348" y="80">Limit, name, account, payee</text>
+  <rect class="box" x="248" y="176" width="200" height="64" rx="10"/><text class="name mid" x="348" y="204">Officer decides</text><text class="note mid" x="348" y="224">The payment is on hold</text>
+  <rect class="box" x="536" y="176" width="200" height="64" rx="10"/><text class="name mid" x="636" y="204">Supervisor approves</text><text class="note mid" x="636" y="224">Never the same person</text>
+  <rect class="end" x="776" y="40" width="160" height="48" rx="24"/><text class="name mid" x="856" y="69">Payment sent</text>
+  <rect class="end" x="776" y="304" width="160" height="48" rx="24"/><text class="name mid" x="856" y="333">Payment returned</text>
+
+  <text class="note" x="464" y="54">Nothing found</text>
+  <text class="note" x="360" y="140">Something found</text>
+  <text class="note" x="464" y="198">Release</text>
+  <text class="note" x="752" y="198">Approve</text>
+  <text class="note" x="464" y="318">Return</text>
+</svg>

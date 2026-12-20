@@ -1,0 +1,49 @@
+# A tag such as v1.4.0 on main makes the release, with the package as a file. If the repository variable NPM_PUBLISH is
+# "yes", it goes to npm too: npm trusts this workflow once its owner has named it there (guides/GOVERNANCE.md).
+name: Release
+
+on:
+  push:
+    tags: ["v1.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag and the package say the same number
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Make the package and the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm pack
+          node tools/notes.mjs "${GITHUB_REF_NAME#v}" > /tmp/notes.md
+          gh release create "$GITHUB_REF_NAME" novus-design-kit-*.tgz --title "Novus design system ${GITHUB_REF_NAME#v}" --notes-file /tmp/notes.md --latest
+
+  npm:
+    needs: release
+    if: vars.NPM_PUBLISH == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm publish --provenance --access public
