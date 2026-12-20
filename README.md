@@ -1,11 +1,16 @@
 # novus-design-kit
 
+> **This branch is 0.x, the previous design.** It gets repairs only. The design now is 1.x, on the branch
+> [`main`](https://github.com/novustechdev/novus-design-ui), at [ui-kit.novustech.dev](https://ui-kit.novustech.dev/).
+> This one is read at [ui-kit.novustech.dev/v0](https://ui-kit.novustech.dev/v0/) and installed with `npm install novus-design-kit@0`.
+> A product is on one of them, never on both.
+
 The Novus Technologies design kit: design tokens, component styles, the Carlito
 typeface, dark mode, and the official brand assets, as one installable package.
 It is framework-agnostic CSS: you import one stylesheet and use documented HTML
 class patterns, so it works the same in Blazor, React, Vite, Vue, or plain HTML.
 
-**Documentation site**: https://ui-kit.novustech.dev/
+**Documentation site**: https://ui-kit.novustech.dev/v0/
 (foundations, all 42 components with live examples and copyable snippets,
 verified framework and theme guides, and the full asset index)
 
@@ -97,7 +102,7 @@ first: `--bg`, `--surface`, `--text`, `--text-secondary`, `--border`,
 Every guide below was executed in a real sample project before publication;
 each page shows the rendered result and the verified library version.
 
-**Blazor** ([verified guide](https://ui-kit.novustech.dev/frameworks/blazor.html)):
+**Blazor** ([verified guide](https://ui-kit.novustech.dev/v0/frameworks/blazor.html)):
 copy the package into `wwwroot/lib` with an MSBuild target, link the stylesheet
 in `App.razor`, use the classes in Razor markup, and toggle the theme through
 `IJSRuntime`. Remove the template's Bootstrap and app.css: Bootstrap's `.btn`
@@ -107,7 +112,7 @@ collides with the kit's.
 <button class="btn btn--primary" @onclick="Submit">Talk to us</button>
 ```
 
-**React** ([verified guide](https://ui-kit.novustech.dev/frameworks/react.html)):
+**React** ([verified guide](https://ui-kit.novustech.dev/v0/frameworks/react.html)):
 no wrapper library, the classes are the API. Import once in `main.tsx`, then:
 
 ```jsx
@@ -115,7 +120,7 @@ no wrapper library, the classes are the API. Import once in `main.tsx`, then:
 <button className="btn btn--ghost btn--sm" onClick={() => window.novusTheme.toggle()}>Theme</button>
 ```
 
-**Vite** ([verified guide](https://ui-kit.novustech.dev/frameworks/vite.html)):
+**Vite** ([verified guide](https://ui-kit.novustech.dev/v0/frameworks/vite.html)):
 zero configuration. Import in the entry module and Vite bundles the fonts and
 assets with hashed URLs:
 
@@ -124,7 +129,7 @@ import "novus-design-kit/tokens.css";
 import lockup from "novus-design-kit/logos/lockups/novapay.png";
 ```
 
-**Vue.js** ([verified guide](https://ui-kit.novustech.dev/frameworks/vue.html)):
+**Vue.js** ([verified guide](https://ui-kit.novustech.dev/v0/frameworks/vue.html)):
 import in `main.js`, use the classes in templates; scoped styles keep
 referencing `var(--…)` tokens:
 
@@ -139,7 +144,7 @@ library's theme is derived from it, by `var(--…)` reference where the library
 accepts CSS values, or by runtime `getComputedStyle` reads where it must
 compute derived colours. Never paste token values into a config.
 
-**Tailwind CSS** ([verified guide](https://ui-kit.novustech.dev/themes/tailwind.html)):
+**Tailwind CSS** ([verified guide](https://ui-kit.novustech.dev/v0/themes/tailwind.html)):
 map tokens in CSS and utilities resolve to them, dark mode included:
 
 ```css
@@ -147,7 +152,7 @@ map tokens in CSS and utilities resolve to them, dark mode included:
 @theme inline { --color-accent: var(--accent); --font-sans: var(--font-sans); }
 ```
 
-**Fluent 2** ([verified guide](https://ui-kit.novustech.dev/themes/fluent2.html)):
+**Fluent 2** ([verified guide](https://ui-kit.novustech.dev/v0/themes/fluent2.html)):
 Fluent UI React v9 theme values land in CSS custom properties, so point them at
 the Novus variables directly:
 
@@ -155,7 +160,7 @@ the Novus variables directly:
 const novusFluent = { ...webLightTheme, colorBrandBackground: "var(--accent)", fontFamilyBase: "var(--font-sans)" };
 ```
 
-**Material** ([verified guide](https://ui-kit.novustech.dev/themes/material.html)):
+**Material** ([verified guide](https://ui-kit.novustech.dev/v0/themes/material.html)):
 MUI decomposes palette colours, so read the computed values at runtime (a
 `var()` string in the palette throws MUI error #9):
 
@@ -164,7 +169,7 @@ const t = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).
 const theme = () => createTheme({ palette: { primary: { main: t("--accent") } } });
 ```
 
-**Material Web** ([verified guide](https://ui-kit.novustech.dev/themes/material-web.html)):
+**Material Web** ([verified guide](https://ui-kit.novustech.dev/v0/themes/material-web.html)):
 the m3.material.io web components consume CSS custom properties directly, so the
 mapping is one CSS file and dark mode is free:
 
@@ -172,7 +177,7 @@ mapping is one CSS file and dark mode is free:
 :root { --md-sys-color-primary: var(--accent); --md-ref-typeface-plain: var(--font-sans); }
 ```
 
-**Ant Design** ([verified guide](https://ui-kit.novustech.dev/themes/antd.html)):
+**Ant Design** ([verified guide](https://ui-kit.novustech.dev/v0/themes/antd.html)):
 same runtime-read pattern feeding `ConfigProvider`, with antd's dark algorithm
 keyed off the kit's toggle.
 

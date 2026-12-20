@@ -24,7 +24,8 @@ fails a gate cannot merge, so read this first.
 
 ## Workflow
 
-1. Fork and branch from `main`. Nobody commits to `main` directly, maintainers
+1. Fork and branch from `0.x`, which holds this design and takes repairs only. New work goes to `main`, where 1.x
+   lives and other rules hold. Nobody commits to `0.x` or `main` directly, maintainers
    included (constitution v1.9.0): every change lands through a pull request
    with green checks. `main` also forbids force pushes and deletions.
 2. Make the change. Docs live in `site/src/`, the generator is `site/build.mjs`,
@@ -44,7 +45,7 @@ fails a gate cannot merge, so read this first.
 4. Update the speckit record: the active feature's `tasks.md` under `specs/`
    gets a task line for your change, and `CHANGELOG.md` gets an entry when the
    change is user-visible.
-5. Open a PR against `main`; the PR gates workflow runs the same build and
+5. Open a PR against `0.x`; the PR gates workflow runs the same build and
    gate suite automatically. Reviews verify the gates and the constitution;
    conversation resolution is required before merge.
 

@@ -1,0 +1,43 @@
+# Builds the 0.x site and keeps it as a file on the release "site-v0". The workflow "Web site" on main puts that file under
+# https://ui-kit.novustech.dev/v0/, so this old site is built when this branch changes and at no other time.
+name: Old site, for /v0/
+
+on:
+  push:
+    branches: ["0.x"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: old-site
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build admin kit demos
+        run: |
+          (cd admin-kits/tailwind && npm ci --no-audit --no-fund && npx vite build)
+          (cd admin-kits/material && npm ci --no-audit --no-fund && npx vite build)
+          (cd admin-kits/blazor-demo && npm ci --no-audit --no-fund && dotnet publish -c Release -v q)
+      - name: Build reference site
+        run: node site/build.mjs
+      - name: Say on every page which version it is
+        run: node scripts/old-site-notice.mjs site/dist
+      - name: Keep it on the release "site-v0"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -czf site-v0.tar.gz -C site/dist .
+          gh release view site-v0 >/dev/null 2>&1 || gh release create site-v0 --target 0.x --prerelease --latest=false \
+            --title "The 0.x site, built" --notes "The previous design's web site as a file. It is served at https://ui-kit.novustech.dev/v0/. For the package, take novus-design-kit@0."
+          gh release upload site-v0 site-v0.tar.gz --clobber

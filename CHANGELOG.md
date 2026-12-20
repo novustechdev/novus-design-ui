@@ -7,6 +7,9 @@ repository around it; when the packaged kit files are unchanged, the entry says 
 
 ## [Unreleased]
 
+This design is now the previous one. It moves to the branch `0.x` and to
+https://ui-kit.novustech.dev/v0/, and gets repairs only. 1.x on `main` replaces it.
+
 Click away to close, a design principle and an agent rule. Packaged kit files
 change (`js/novus-console.js`).
 
