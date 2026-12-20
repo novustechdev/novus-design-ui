@@ -1080,11 +1080,11 @@ the reading moves into the form. The save bar is docked to the bottom.
     </section>
     <div class="s-savebar"><span class="s-savebar-n"><b>Not saved yet.</b> Both parts are filled in.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Save rule</button></div>
   </div>
-  <aside class="s-formpage-aside">
+  <div class="s-formpage-aside">
     <nav aria-label="Parts of the form"><span class="s-aside-h">Parts</span>
       <ol class="s-index"><li><a href="#" aria-current="step"><span class="s-mark" data-s="now">1</span>Definition</a></li><li><a href="#"><span class="s-mark">2</span>Conditions</a></li></ol>
     </nav>
-  </aside>
+  </div>
 </div>
 ```
 
