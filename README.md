@@ -8,7 +8,7 @@ The look, the parts and the rules of every Novus product, for people and for the
 ## Put it in a product
 
 ```bash
-npm install novus-design-kit@1
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
 npx novus-design-kit init --to public/design     # files, fonts, icons, and the rules for your assistants
 npx novus-design-kit add list public/list.html   # a finished page to start from
 npx novus-design-kit check public src            # what is not in the kit, and what to write instead
@@ -28,8 +28,7 @@ Load order without the import: `tokens.css`, `components.css`, `patterns.css`, t
 | Claude Code, Codex, Copilot, Cursor | [Build with an assistant](guides/ASSISTANTS.md) |
 | The 0.x package today | [Move from the old kit](guides/MOVE.md) |
 
-**No npm?** Every release has the same package as a file:
-`npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz`
+On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
 
 **Light and dark.** With nothing set, the page follows the device. Set `data-theme="light"` or `"dark"` on `<html>` before the first paint to let a person choose. `data-edges="clear"` makes every edge firm.
 `kit.js` does both for a control with `data-theme-set` or `data-edges-set`.
@@ -47,7 +46,7 @@ Load order without the import: `tokens.css`, `components.css`, `patterns.css`, t
 | `fonts/`, `icons/`, `covers/` | Geist, 114 icons with a maker of favicons, four moving covers |
 | `pages/`, `documents/` | finished pages, and files for PDF, PowerPoint, Word, Excel and email |
 | `design.json`, `tokens.json`, `platform/`, `llms.txt` | the same for programs: assistants, design tools, Android, iOS, Flutter. Made, never edited |
-| `bin/`, `tools/` | the command: `init`, `add`, `find`, `show`, `check`, `theme`, `doctor`, `mcp` |
+| `bin/`, `tools/` | the command: `init`, `add`, `find`, `show`, `check`, `look`, `pdf`, `theme`, `doctor`, `mcp` |
 | `templates/`, `site-src/`, `build_site.py` | what the pages and the web site are made from |
 
 ## Change it

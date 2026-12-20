@@ -13,6 +13,8 @@ npx novus-design-kit check <paths>     what is wrong, and what to write instead
 npx novus-design-kit look <page>       pictures in both themes at both widths, and what only a browser sees
 ```
 
+`npx` does not find it? `npm install {{address}}`. Never take it from npm without a version: that is the old design.
+
 Work in this order:
 
 1. Say which kind of page it is: `dashboard`, `list`, `record`, `form`, `settings`, `approve` or `sign-in`. `add` it, as `.html`, `.tsx`, `.vue` or `.svelte`. Do not start from an empty file. Take out

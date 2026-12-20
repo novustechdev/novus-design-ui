@@ -26,7 +26,7 @@ A name that goes away works for one more middle version, and `check` says what r
 ## Take a new version
 
 ```text
-npm install novus-design-kit@1
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
 npx novus-design-kit init --to public/design
 npx novus-design-kit doctor
 npx novus-design-kit check src
@@ -35,8 +35,9 @@ npx novus-design-kit check src
 `doctor` says which version a product has, whether its copy was changed by hand, and whether two versions are mixed. Put it in the product's own checks, beside `check`:
 
 ```text
-- run: npx -y novus-design-kit@1.4.0 doctor
-- run: npx -y novus-design-kit@1.4.0 check src --github
+- run: npm ci
+- run: npx novus-design-kit doctor
+- run: npx novus-design-kit check src --github
 ```
 
 ## Change the kit
@@ -47,7 +48,7 @@ npx novus-design-kit check src
 4. **A rule has a code.** Take the next free number. Never use a number again.
 5. **Run it.** `npm run build`, `npm run check`, `npm test`. The site does not build when a class, a rule, an icon or a link does not exist.
 6. **Open a pull request.** Say which rule it follows or changes, with a picture in both themes. Somebody else reads it.
-7. **Release it.** Raise the number in `package.json`, add a line to `CHANGELOG.md`, and put a tag `v1.4.1` on `main`. The site, the release and its package are made from the tag.
+7. **Release it.** Raise the number in `package.json` and in the addresses (`npm test` names each one), add a line to `CHANGELOG.md`, and put a tag `v1.4.1` on `main`. The site, the release and its package are made from the tag.
 
 ## Who decides
 

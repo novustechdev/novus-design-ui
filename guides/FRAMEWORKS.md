@@ -3,8 +3,10 @@
 The kit is stylesheets, icons and markup. Any framework can show it. The package is `novus-design-kit`, and this design is version 1. Nothing is loaded from another host.
 
 ```text
-npm install novus-design-kit@1
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
 ```
+
+On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
 
 ## Plain HTML, or any server that writes pages
 
@@ -114,11 +116,10 @@ The same roles, as files for the phone's own tools. The look of a control is the
 
 `tokens.json` follows the Design Tokens format. Import it with a tokens plugin: each colour has its light value, and its dark one under `dev.novustech.dark`. The page on this site is the truth. A picture in a design file is not.
 
-## Without npm
+## Without Node in the product
 
-Each version on GitHub has the same package as a file. These give the same files:
+A product in Java, PHP, .NET or Python needs the files, not the package. This copies them, and is run again for a new version:
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz
-npm install github:novustechdev/novus-design-ui#v1.4.0
+npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.4.0/novus-design-kit-1.4.0.tgz init --to public/design
 ```
