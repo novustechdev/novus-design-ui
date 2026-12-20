@@ -98,3 +98,15 @@ test("every way to install it works today, and none can bring the old design", (
   const has = mkdtempSync(join(tmpdir(), "novus-")); mkdirSync(join(has, "node_modules/novus-design-kit"), { recursive: true }); writeFileSync(join(has, "node_modules/novus-design-kit/package.json"), "{}");
   const own = start(has); assert.deepEqual(own[0], ["--no", "novus-design-kit", "mcp"]); assert.match(own[1], /npx --no novus-design-kit hook/);
 });
+test("output that is cut short does not crash, and the work is still done", () => {
+  const dir = mkdtempSync(join(tmpdir(), "novus-")), cut = a => spawnSync("bash", ["-c", `node "$0" ${a} | head -1`, BIN], { cwd: dir, encoding: "utf8" });
+  for (const a of ["list classes", "show --whole list", "find button"]) assert.equal(cut(a).stderr, "", a);
+  assert.equal(cut("init --to public/design --mcp --hook").stderr, ""); for (const f of ["CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/settings.json"]) assert.ok(existsSync(join(dir, f)), f);
+});
+test("show answers for everything a text of the kit names", () => {
+  const shown = (...a) => { const r = run(["show", ...a], ROOT); assert.equal(r.status, 0, a.join(" ") + r.stderr); return r.stdout; };
+  for (const [q, want] of [["--gap-peer", /--gap-peer {2}\(/], ["Field", /^Field {2}\(/], ["s-sel", /class of Table/], [".s-sel", /class of Table/], ["charts.js", /NovusChart\(/], ["kit.js", /behaviour/], ["guides/CHARTS.md", /^# Charts/], ["charts", /^# Charts/], ["C2", /^C2\./], ["modal", /^Dialog/], ["list", /s-tbl/]]) assert.match(shown(q), want, q);
+  for (const k of design.classes) assert.ok(show(k), `show ${k}`);
+  for (const c of design.components) { assert.ok(show(c.name).startsWith(c.name + "  ("), c.name); for (const m of c.markup) assert.deepEqual([...m.matchAll(/ style="([^"]*)"/g)].map(x => x[1]).filter(s => !/^(--[\w-]+: *[^;]+;? *)+$/.test(s)), [], `${c.name} has a style in its example`); }
+  for (const g of ["ACCESS", "ASSISTANTS", "WORDS"]) for (const [, f] of readFileSync(join(ROOT, `guides/${g}.md`), "utf8").matchAll(/`(?:npx novus-design-kit )?show ([^`]+)`/g)) shown(...f.split(" "));
+});

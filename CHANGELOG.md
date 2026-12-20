@@ -3,6 +3,18 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.4.1, 20 December 2026
+
+What a small model could not find while it built two pages with 1.4.0.
+
+- `show` answers for a class (`s-sel`), a guide (`charts`), a script (`charts.js`) and a token written as it is (`--gap-peer`). A component comes before a token of the same name.
+- The name of a target line in a chart stands where the data is not.
+- `look` takes a page with a query, such as `medicine.html?id=12`, and no longer measures what is folded away.
+- `look` keeps its pictures out of commits.
+- Output cut short, as with `| head`, no longer ends in an error.
+- The chart's example has no `style` on its parts.
+- The table says how a column of checkboxes is written.
+
 ## 1.4.0, 20 December 2026
 
 The first 1.x release that is published. Versions 1.0 to 1.3 were used inside one product.

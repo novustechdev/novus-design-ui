@@ -15,6 +15,6 @@ What is a change to the kit and what stays in a product, and what a version numb
 ## Release
 
 1. Merge the pull request that raises the version.
-2. `git tag v1.4.1 && git push origin v1.4.1` on `main`. The workflow makes the release and its package.
+2. `git tag v1.4.2 && git push origin v1.4.2` on `main`. The workflow makes the release and its package.
 3. npm: the owner of the package adds this repository and `release.yml` as a trusted publisher on npmjs.com, once, and sets the repository variable `NPM_PUBLISH` to `yes`. From then on a tag publishes there too.
    Before the first 1.x release, keep the old one easy to ask for: `npm dist-tag add novus-design-kit@0.10.0 old`.

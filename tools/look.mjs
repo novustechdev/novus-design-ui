@@ -24,7 +24,7 @@ const MEASURE = `(() => {
   const out = [], d = document.documentElement, name = e => (typeof e.className === "string" && e.className || e.tagName.toLowerCase()).slice(0, 40), words = e => (e.getAttribute("aria-label") || e.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 30);
   const main = document.querySelector(".s-main"), over = Math.max(d.scrollWidth - innerWidth, main ? main.scrollWidth - main.clientWidth : 0);
   if (over > 1) out.push("Y7 the page scrolls sideways by " + over + " px");
-  const seen = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.opacity !== "0" && !e.closest(".s-sr,.s-skip,[hidden]"); };
+  const seen = e => { if (e.checkVisibility && !e.checkVisibility()) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.opacity !== "0" && !e.closest(".s-sr,.s-skip,[hidden]"); };
   const all = [...document.body.querySelectorAll("*")].filter(seen);
   for (const e of all.filter(e => !e.closest("svg") && [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))) if (parseFloat(getComputedStyle(e).fontSize) < 13) out.push("C1 text of " + getComputedStyle(e).fontSize + ": " + words(e));
   if (innerWidth < 600) for (const e of all.filter(e => e.matches("button,select,.s-btn,.s-icbtn,input:not([type=checkbox]):not([type=radio]):not([type=hidden])") && !e.closest("label"))) { const r = e.getBoundingClientRect(); if (r.height < 43.5 && !e.closest(".s-tbl,.s-ctl,.s-filterbar")) out.push("Y10 " + Math.round(r.height) + " px tall on a touch screen: " + words(e)); }
@@ -44,7 +44,7 @@ const MEASURE = `(() => {
 export async function look(what, { widths = [1440, 390], themes = ["light", "dark"], out = null, full = true } = {}) {
   const path = browserPath(); if (!path) throw new Error("No Chrome, Chromium or Edge was found. Name one in CHROME_PATH, or open the page yourself.");
   let url = what, server = null;
-  if (!/^https?:/.test(what)) { const file = resolve(what.split("#")[0]); if (!existsSync(file)) throw new Error(`There is no ${what}`); const top = topOf(file); server = await serve(top); url = `http://127.0.0.1:${server.address().port}/${file.slice(top.length + 1).replaceAll("\\", "/")}${what.includes("#") ? "#" + what.split("#")[1] : ""}`; }
+  if (!/^https?:/.test(what)) { const [, path1, more] = what.match(/^([^?#]*)(.*)$/), file = resolve(path1); if (!existsSync(file)) throw new Error(`There is no ${path1}`); const top = topOf(file); server = await serve(top); url = `http://127.0.0.1:${server.address().port}/${file.slice(top.length + 1).replaceAll("\\", "/")}${more}`; }
   const b = spawn(path, ["--headless=new", "--remote-debugging-pipe", "--no-first-run", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", `--user-data-dir=${mkdtempSync(join(tmpdir(), "novus-look-"))}`, "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
   const waits = new Map(), events = []; let id = 0, rest = Buffer.alloc(0), gone = false;
   b.on("exit", () => { gone = true; for (const [, w] of waits) w.no(new Error("The browser stopped")); }); b.stdio[3].on("error", () => {});
@@ -67,7 +67,7 @@ export async function look(what, { widths = [1440, 390], themes = ["light", "dar
       for (const w of (await send("Runtime.evaluate", { expression: MEASURE, returnByValue: true }, s)).result.value || []) add(w, at);
       let clip; if (full) { const h = (await send("Runtime.evaluate", { expression: `(()=>{const m=document.querySelector(".s-main");return Math.min(4000,Math.max(document.documentElement.scrollHeight,m?innerHeight+m.scrollHeight-m.clientHeight:0))})()`, returnByValue: true }, s)).result.value; if (h > (phone ? 844 : 900)) { await send("Emulation.setDeviceMetricsOverride", { width, height: h, deviceScaleFactor: 1, mobile: phone }, s); await sleep(200); } }
       const { data } = await send("Page.captureScreenshot", { format: "png", clip }, s); let file = null;
-      if (out) { mkdirSync(out, { recursive: true }); file = join(out, `${(basename(new URL(url).pathname, ".html") || "page") + new URL(url).hash.replace(/[^\w]+/g, "-")}-${width}-${theme}.png`); writeFileSync(file, Buffer.from(data, "base64")); }
+      if (out) { mkdirSync(out, { recursive: true }); if (basename(out) === ".novus-look" && !existsSync(join(out, ".gitignore"))) writeFileSync(join(out, ".gitignore"), "*\n"); /* never in a commit */ file = join(out, `${(basename(new URL(url).pathname, ".html") || "page") + (new URL(url).search + new URL(url).hash).replace(/[^\w]+/g, "-").replace(/-$/, "")}-${width}-${theme}.png`); writeFileSync(file, Buffer.from(data, "base64")); }
       pictures.push({ width, theme, file, data }); await send("Target.closeTarget", { targetId });
     }
   } finally { try { await Promise.race([send("Browser.close"), sleep(1500)]); } catch { /* it is closing */ } b.kill(); server?.close(); }
