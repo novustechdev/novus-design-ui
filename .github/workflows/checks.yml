@@ -29,8 +29,7 @@ jobs:
         run: npm test
       - name: Open every page, in both themes, at three widths
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0 axe-core@4.10.3
-          npx playwright install --with-deps chromium-headless-shell
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1 axe-core@4.10.3
           node tests/browser/audit.mjs
           node tests/browser/behaviour.mjs
           node tests/browser/commands.mjs
