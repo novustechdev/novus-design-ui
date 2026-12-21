@@ -962,7 +962,7 @@ def main():
     install = re.search(r"(?ms)^```bash\n(.*?)^```", part(RE, "Put it in a product")).group(1).rstrip()
     for key, value in {"components": str(len(PARTS)), "families": str(len(FAMILY_LIST)), "icons": str(len(ICONS)), "version": VERSION, "date": DATE,
                        "rules": str(len(CODES)), "screens": str(len(SCREENS)), "tokens": str(len(made_json["tokens"])),
-                       "install": code_block(install, "In a terminal"), "menus": show_menus(None), "pause": ico("pause", "ico is-pause"), "play": ico("play", "ico is-play")}.items():
+                       "install": code_block(install, "In a terminal"), "pause": ico("pause", "ico is-pause"), "play": ico("play", "ico is-play")}.items():
         home = home.replace("{{" + key + "}}", value)
     built["index.html"] = wrap("index", "Novus design system", fill_icons(home)).replace("<title>Novus design system - Novus design system<", "<title>Novus design system<")
     if left := re.findall(r"\{\{[^}]*\}\}", built["index.html"]):
