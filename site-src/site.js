@@ -9,28 +9,70 @@
   var old = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (old && old.hasAttribute("data-go")) location.replace(old.getAttribute("data-go"));
 
-  /* Search. Words are matched anywhere in the name; a rule is found by its code. */
-  var dialog = $("#cmd"), input = $("#cmd-q"), list = $("#cmd-l"), at = 0;
+  /* Search. Words are matched anywhere in the name; a rule is found by its code. The results come in groups by kind, the group
+     with the best match first, at most six in a group. The letters that matched are marked. Before a word is typed, the
+     places most people start from. */
+  var dialog = $("#cmd"), input = $("#cmd-q"), list = $("#cmd-l"), at = 0, NS = "http://www.w3.org/2000/svg";
+  var sheet = $('link[href$="tokens.css"]'), sprite = sheet ? sheet.href.replace(/tokens\.css$/, "icons.svg") : "design/icons.svg";
+  var KINDS = { component: ["Components", "package"], page: ["Pages", "file"], heading: ["On a page", "link"], screen: ["Screens", "dashboard"], rule: ["Rules", "rules"] };
+  var FIRST = ["Put it in a product", "Build with an assistant", "Components", "Button", "Table", "Colour", "Every rule"];
   function find(text) {
     var words = text.toLowerCase().split(/\s+/).filter(Boolean);
     return window.NOVUS_SEARCH.map(function (row) {
       var name = row[0].toLowerCase(), all = name + " " + row[1].toLowerCase() + " " + row[4];
       if (!words.every(function (w) { return all.indexOf(w) > -1; })) return null;
-      return { row: row, score: (name === text.toLowerCase() ? -4 : 0) + (name.indexOf(words[0] || "") === 0 ? -2 : 0) + (row[3] === "rule" && !/^[a-z]\d/i.test(text) ? 1 : 0) + (row[4].split(" ").indexOf(words[0]) > -1 ? -3 : 0) + name.length / 100 };
-    }).filter(Boolean).sort(function (a, b) { return a.score - b.score; }).slice(0, 12).map(function (x) { return x.row; });
+      return { row: row, score: (name === text.toLowerCase() ? -4 : 0) + (name.indexOf(words[0] || "") === 0 ? -2 : 0) + (row[3] === "rule" && !/^[a-z]\d/i.test(text) ? 1 : 0) + (row[4].split(" ").indexOf(words[0]) > -1 ? -3 : 0) + (row[3] === "heading" ? 0.5 : 0) + name.length / 100 };
+    }).filter(Boolean).sort(function (a, b) { return a.score - b.score; }).map(function (x) { return x.row; });
+  }
+  function icon(name) {
+    var svg = document.createElementNS(NS, "svg"), use = document.createElementNS(NS, "use");
+    svg.setAttribute("class", "ico"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", sprite + "#" + name); svg.appendChild(use); return svg;
+  }
+  function marked(into, name, words) {
+    var low = name.toLowerCase(), on = [];
+    words.forEach(function (w) { var i = low.indexOf(w); if (i > -1) for (var k = i; k < i + w.length; k++) on[k] = true; });
+    for (var i = 0; i < name.length;) {
+      var j = i; while (j < name.length && !!on[j] === !!on[i]) j++;
+      var part = name.slice(i, j);
+      if (on[i]) { var m = document.createElement("mark"); m.textContent = part; into.appendChild(m); } else into.appendChild(document.createTextNode(part));
+      i = j;
+    }
+  }
+  function item(row, n, words) {
+    var a = document.createElement("a"), ic = document.createElement("span"), l = document.createElement("span"), t = document.createElement("span"), s = document.createElement("span");
+    a.className = "s-cmd-i"; a.href = row[2]; a.id = "cmd-" + n; a.setAttribute("role", "option"); a.setAttribute("aria-selected", "false");
+    ic.className = "s-cmd-ic"; ic.appendChild(icon((KINDS[row[3]] || KINDS.page)[1]));
+    var other = words.filter(function (w) { return row[0].toLowerCase().indexOf(w) < 0 && row[4].split(" ").indexOf(w) > -1; })[0];
+    l.className = "s-cmd-l"; marked(t, row[0], words); s.className = "s-cmd-s"; s.textContent = row[1] + (other ? ". Other kits call it " + other : "");
+    l.append(t, s); a.append(ic, l); return a;
+  }
+  function select(i) {
+    var items = $$(".s-cmd-i", list); if (!items.length) return;
+    at = (i + items.length) % items.length;
+    items.forEach(function (x, k) { x.classList.toggle("on", k === at); x.setAttribute("aria-selected", String(k === at)); });
+    input.setAttribute("aria-activedescendant", items[at].id);
+    return items[at];
   }
   function draw() {
-    var found = find(input.value.trim());
-    list.textContent = "";
-    at = 0;
-    if (!found.length) { var none = document.createElement("div"); none.className = "s-cmd-g"; none.textContent = "Nothing by that name"; list.appendChild(none); return; }
-    found.forEach(function (row, i) {
-      var b = document.createElement("a"), words = document.createElement("span"), name = document.createElement("span"), where = document.createElement("span");
-      b.className = "s-cmd-i" + (i ? "" : " on"); b.href = row[2]; b.id = "cmd-" + i; b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(!i));
-      words.className = "s-cmd-l"; name.textContent = row[0]; where.className = "s-cmd-s"; where.textContent = row[1];
-      words.append(name, where); b.appendChild(words); list.appendChild(b);
+    var text = input.value.trim(), words = text.toLowerCase().split(/\s+/).filter(Boolean), groups = [], byKind = {}, n = 0;
+    list.textContent = ""; at = 0; input.removeAttribute("aria-activedescendant");
+    if (!words.length) groups.push(["Start here", FIRST.map(function (name) { return window.NOVUS_SEARCH.filter(function (r) { return r[0] === name && r[3] !== "heading"; })[0]; }).filter(Boolean)]);
+    else find(text).forEach(function (row) {
+      var kind = KINDS[row[3]] ? row[3] : "page";
+      if (!byKind[kind]) { byKind[kind] = [KINDS[kind][0], []]; groups.push(byKind[kind]); }
+      if (byKind[kind][1].length < 6) byKind[kind][1].push(row);
     });
-    input.setAttribute("aria-activedescendant", "cmd-0");
+    var none = $("#cmd-none");
+    list.hidden = !groups.length; none.hidden = !!groups.length;
+    none.textContent = groups.length ? "" : 'Nothing is called "' + text + '". Try another word: the names other kits use work too, such as modal or badge.';
+    if (!groups.length) return;
+    groups.forEach(function (g, gi) {
+      var box = document.createElement("div"), head = document.createElement("div");
+      box.setAttribute("role", "group"); head.className = "s-cmd-g"; head.id = "cmd-g" + gi; head.textContent = g[0]; box.setAttribute("aria-labelledby", head.id);
+      box.appendChild(head); g[1].forEach(function (row) { box.appendChild(item(row, n++, words)); }); list.appendChild(box);
+    });
+    select(0);
   }
   function openSearch() { dialog.showModal(); input.value = ""; draw(); input.focus(); }
   $("#find").addEventListener("click", openSearch);
@@ -43,11 +85,10 @@
     if (event.key === "Enter" && items[at]) { event.preventDefault(); items[at].click(); }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     event.preventDefault();
-    at = (at + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-    items.forEach(function (x, i) { x.classList.toggle("on", i === at); x.setAttribute("aria-selected", String(i === at)); });
-    items[at].scrollIntoView({ block: "nearest" });
-    input.setAttribute("aria-activedescendant", items[at].id);
+    var on = select(at + (event.key === "ArrowDown" ? 1 : -1));
+    if (on) on.scrollIntoView({ block: "nearest" });
   });
+  list.addEventListener("mousemove", function (event) { var i = event.target.closest(".s-cmd-i"); if (i) select($$(".s-cmd-i", list).indexOf(i)); });
   dialog.addEventListener("click", function (event) { if (event.target === dialog || event.target.closest(".s-cmd-i")) dialog.close(); });
 
   /* The pages of a section stand open beside a wide page, with the open one in sight. */

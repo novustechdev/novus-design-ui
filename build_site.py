@@ -944,9 +944,9 @@ def main():
         for mark in {m for m in marks if marks.count(m) > 1}:
             problems.append(f"{s}: two headings make the address #{mark}")
         where = group or SECTION_NAME[key]
-        search.append([t, where if kind != "part" else f"Components, {group}", f"{s}.html", ""])
+        search.append([t, where if kind != "part" else f"Components, {group}", f"{s}.html", "component" if kind == "part" else "page"])
         if kind != "part":
-            search += [[re.sub("`", "", w), t, f"{s}.html#{mark}", ""] for lvl, mark, w in heads if lvl < 4]
+            search += [[re.sub("`", "", w), t, f"{s}.html#{mark}", "heading"] for lvl, mark, w in heads if lvl < 4]
         for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
             search.append([f"{code} {w}", t, f"{s}.html#{code}", "rule"])
     for name, screen in SCREENS.items():

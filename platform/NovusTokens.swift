@@ -1,4 +1,4 @@
-// Novus design system 1.6.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.6.1. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import SwiftUI
 import UIKit
 

@@ -73,8 +73,9 @@
   </div>
 </footer>
 <dialog class="s-cmd" id="cmd" aria-label="Search">
-  <div class="s-cmd-q">{{search}}<input class="s-cmd-in" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-label="Search rules, components and screens" autocomplete="off"><button class="s-icbtn" type="button" data-close aria-label="Close">{{close}}</button></div>
+  <div class="s-cmd-q">{{search}}<input class="s-cmd-in" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-label="Search rules, components and screens" placeholder="Such as button, modal or C2" autocomplete="off"><button class="s-icbtn" type="button" data-close aria-label="Close">{{close}}</button></div>
   <div class="s-cmd-list" id="cmd-l" role="listbox" aria-label="Results"></div>
+  <p class="s-cmd-none" id="cmd-none" role="status" hidden></p>
   <div class="s-cmd-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </dialog>
 <script src="search.js"></script>
