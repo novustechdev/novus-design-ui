@@ -109,6 +109,18 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.5
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`. Three things look different by themselves, and two are new choices.
+
+| New in 1.6 | Look for |
+|---|---|
+| The main colour is a lighter blue, `#0E70B3`, made from the Novus light blue by the theme command (T3) | pictures kept by a test: take them again. A product with its own accent: nothing |
+| The fourth chart colour is navy, light blue in the dark theme (G4) | a legend coloured by hand: use `var(--chart-4)` |
+| A product's name keeps its colours whatever the accent (T2) | a rule of your own that coloured "nova": remove it |
+| The menu may be deep blue, white or pale blue (T10) | nothing, unless the product chooses one |
+| The cover's light is its own colour, and may be orange, gold, green or white (T11) | a rule of your own that set `--rail-mark` to colour a cover: use `data-light` |
+
 ## From 1.4
 
 Nothing has to change. Copy the files again with `npx novus-design-kit init`, then run `check`: it now finds links that do not say where they go,

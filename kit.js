@@ -4,7 +4,7 @@
    It loads nothing, sends nothing, and stores five small choices in this browser. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.5.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.6.0";
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {

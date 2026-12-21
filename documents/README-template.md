@@ -9,7 +9,7 @@ Holds a payment when a check finds something, and lets an officer release it or 
 | Who uses it | Payment officers and supervisors in a bank |
 | State | In use since 12 Mar 2026, version 2.3.0 |
 | Looked after by | Payment operations, Nuwan Perera |
-| Design | Novus design system 1.5 |
+| Design | Novus design system 1.6 |
 
 ## Start it
 

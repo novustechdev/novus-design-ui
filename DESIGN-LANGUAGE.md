@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.5, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.6, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -65,7 +65,9 @@ literal colour. Every role exists in light and in dark.
 | `--success`, `--warning`, `--danger`, `--info` | a state: `-subtle` is the ground and `-text` the ink on it; `--danger-hover` is the red button pointed at, `--on-success` the tick on a done mark |
 | `--error-ring`, `--error-ring-focus` | the faint red glow around a field with a mistake |
 | `--ai-*` | a model wrote or proposed this, and nothing else; `--ai-edge` is the edge of the button that asks a model |
-| `--rail-*` | the menu and tooltips, navy in both themes |
+| `--rail-*` | the menu and tooltips: navy in both themes, or deep blue, white or pale blue (T10) |
+| `--logo`, `--rail-logo` | the first word of a product's name and its mark, on a light ground and on the menu; the same in every product (T2) |
+| `--cover-light` | the moving light of a cover and a slide: light blue, or a logo colour the product chooses (T11) |
 | `--chart-*` | the four series, Other, an amount's ramp, and a chart's quiet lines |
 
 Text is at least 4.5:1 on every ground it is set on. Colour never carries a meaning alone, so a state is
@@ -78,7 +80,7 @@ setting raises every field, filled field and secondary button edge to at least 3
 in their menu. Checkboxes, radio buttons and switches keep a firm 3:1 edge always. A product sold to an
 organisation that audits against WCAG 2.2 AA tells it about the setting.
 
-**Charts.** Four series, always in the order blue, teal, orange, magenta, then Other in grey. They were
+**Charts.** Four series, always in the order blue, teal, orange, navy, then Other in grey. They were
 checked for the three common kinds of colour blindness in both themes. Green, amber, red and violet are
 never a series, because they already mean a state or a model.
 
@@ -87,6 +89,12 @@ literal colours, and they exist once.
 
 A product that needs its own accent makes it with one command, which writes the whole family for both themes and
 checks the contrast (T3). Nothing else is rebranded.
+
+### Every colour token
+
+Each role, with its value in light and in dark. Use the role, never the value: press a name to copy it.
+
+<!-- show: tokens colour -->
 
 ## 3. Type
 
@@ -114,6 +122,10 @@ aligned.
 On one page: one `h1`, which is the title; a section is an `h2`, a group inside it an `h3`. No level is skipped and none is
 chosen for its size. A line of reading is at most 72 characters wide. How long each text may be is in
 [the guide to words](guides/WORDS.md).
+
+### Every type token
+
+<!-- show: tokens type -->
 
 ## 4. Space
 
@@ -198,6 +210,10 @@ one of them is wrong.
 | A chip, a count | round |
 | An icon | 18 px at 1.75 stroke; 16 px inside a field or a menu row |
 
+### Every space token
+
+<!-- show: tokens gap padding space -->
+
 ## 5. Lines, corners and layers
 
 **E1. Three lines.** 1 px for a rule and an edge (`--line`). 1.5 px for a mark that must be found when it is empty: a checkbox, a
@@ -220,6 +236,10 @@ as a total or code. Nothing is drawn inside that.
 
 **E6. Layers come from a list.** `--z-head`, `--z-bar`, `--z-header`, `--z-pop`, `--z-tip`, `--z-scrim`, `--z-sheet`, `--z-menu`,
 `--z-toast`, lowest first. No screen sets a `z-index` number of its own.
+
+### Every line, corner, height and layer token
+
+<!-- show: tokens line corner height layer -->
 
 ## 6. Fields
 

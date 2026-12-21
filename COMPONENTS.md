@@ -1,6 +1,6 @@
 # Components
 
-Version 1.5, 21 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.6, 21 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -664,7 +664,7 @@ read as a choice (F10).
 
 ### Shell
 
-The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its
+The menu on the left, a header for search and the person, and the page. The menu is navy in both themes, or deep blue, white or pale blue when the product chooses one (T10). The whole page, with its head and its
 scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).
 
 ```html
@@ -1592,7 +1592,7 @@ when the work it counts is waiting for this person (`data-mine`), and red when s
 
 ### Tooltip
 
-What an unlabelled thing is, in a few words. Navy in both themes, like the menu. A tooltip never
+What an unlabelled thing is, in a few words. Navy in both themes, like the menu, and deep blue with a deep blue menu. A tooltip never
 holds anything a person needs to do their work: that goes in a hint or on the page. It shows on
 pointing and on focus, stays while the pointer is over it, and hides on Escape: the product adds
 `is-closed` to `s-info` on Escape (WCAG 1.4.13). `s-tip` is the same tooltip placed by a script, for a
@@ -1647,7 +1647,7 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 
 | Token | For |
 |---|---|
-| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, magenta |
+| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, navy |
 | `--chart-other` | everything past the fourth, folded into "Other" |
 | `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |
 | `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |

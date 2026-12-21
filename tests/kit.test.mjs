@@ -58,7 +58,7 @@ test("each component says what other kits call it", () => {
   assert.deepEqual(design.components.find(c => c.name === "Person menu").called, [], "an example is not a name");
   assert.ok(design.components.filter(c => c.called.length).length >= 30);
   assert.match(show("way back"), /Other kits call it breadcrumb\./);
-  assert.match(readFileSync(join(ROOT, "site/page.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
+  assert.match(readFileSync(join(ROOT, "site/way-back.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
 });
 test("names from other kits lead somewhere", () => {
   assert.match(find("modal"), /Dialog/); assert.match(show("snackbar"), /s-toast/); assert.match(show("c2"), /solid/); assert.match(show("--gap-peer"), /gap/); assert.match(show("list"), /<main/);
@@ -125,4 +125,18 @@ test("show answers for everything a text of the kit names", () => {
   for (const k of design.classes) assert.ok(show(k), `show ${k}`);
   for (const c of design.components) { assert.ok(show(c.name).startsWith(c.name + "  ("), c.name); for (const m of c.markup) assert.deepEqual([...m.matchAll(/ style="([^"]*)"/g)].map(x => x[1]).filter(s => !/^(--[\w-]+: *[^;]+;? *)+$/.test(s)), [], `${c.name} has a style in its example`); }
   for (const g of ["ACCESS", "ASSISTANTS", "WORDS"]) for (const [, f] of readFileSync(join(ROOT, `guides/${g}.md`), "utf8").matchAll(/`(?:npx novus-design-kit )?show ([^`]+)`/g)) shown(...f.split(" "));
+});
+test("each menu colour and each cover light can be read, and nothing else can be chosen", () => {
+  const css = readFileSync(join(ROOT, "tokens.css"), "utf8"), luminance = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const sets = [...css.matchAll(/:root\[data-menu="(\w+)"\][^{]*\{([^}]+)\}/g)].map(m => [m[1], Object.fromEntries([...m[2].matchAll(/--([\w-]+):(#[0-9A-F]{6})/gi)].map(x => [x[1], x[2]]))]);
+  assert.equal(sets.length, 9, "three menus, each in light, dark and the device's dark");
+  for (const [name, c] of sets) for (const [ink, ground, floor] of [["rail-text", "rail", 4.5], ["rail-head", "rail", 4.5], ["rail-ink", "rail-on", 4.5], ["rail-ink", "rail-hover", 4.5], ["rail-mark", "rail", 4.5], ["rail-logo", "rail", 4.5]])
+    assert.ok(ratio(c[ink], c[ground]) >= floor, `${name}: --${ink} on --${ground} is ${ratio(c[ink], c[ground]).toFixed(2)}`);
+  const lights = [...css.matchAll(/:root\[data-light="(\w+)"\]\{--cover-light:(#[0-9A-F]{6})\}/gi)].map(m => m[2]);
+  assert.equal(lights.length, 4);
+  for (const light of [...lights, "#6DABE6", "#86BDF7"]) for (const cover of ["#0A1E33", "#0D1A28", "#00457A", "#0B2C4B"]) assert.ok(ratio(light, cover) >= 3, `${light} on ${cover}`);
+  assert.ok(codes('<html lang="en" data-menu="green"></html>').includes("T10"));
+  assert.ok(codes('<html lang="en" data-light="red"></html>').includes("T11"));
+  assert.deepEqual(codes('<html lang="en" data-menu="pale" data-light="orange"></html>').filter(c => /^T1[01]$/.test(c)), []);
 });

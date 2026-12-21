@@ -1,4 +1,4 @@
-/* This site only: numbers the zones of an example screen (P1), and follows the theme of the page around it. */
+/* This site only: numbers the zones of an example screen (P1), follows the theme of the page around it, and tries a product's menu colour and cover light. */
 (function () {
   "use strict";
   var ZONES = [[1, "Way back", ".s-crumbs"], [2, "Title and state", ".s-h1-row,.s-record-t"], [3, "Acts on the page", ".s-pg-actions,.s-record-acts"], [4, "Tabs", ".s-tabs"],
@@ -27,6 +27,8 @@
     var d = event.data || {}, root = document.documentElement;
     if ("novusZones" in d) (d.novusZones ? draw : clear)();
     if (d.novusLook) ["theme", "edges"].forEach(function (k) { if (d[k]) root.setAttribute("data-" + k, d[k]); else root.removeAttribute("data-" + k); });
+    /* The menu's colour and the cover's light, as a product chooses them once (T10, T11). Navy and light blue need nothing. */
+    if (d.novusSet) ["menu", "light"].forEach(function (k) { var v = d.novusSet[k]; if (v && v !== "navy" && v !== "blue") root.setAttribute("data-" + k, v); else if (k in d.novusSet) root.removeAttribute("data-" + k); });
   });
   document.addEventListener("click", function (event) { var a = event.target.closest('a[href="#"]'); if (a) event.preventDefault(); });
   if (location.hash === "#zones") draw();

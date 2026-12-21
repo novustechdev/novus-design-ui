@@ -1,8 +1,8 @@
-// Novus design system 1.5.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.6.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import 'package:flutter/widgets.dart';
 
 class NovusColors {
-  const NovusColors({required this.bg, required this.surface, required this.surfaceRaised, required this.bgSubtle, required this.bgMuted, required this.text, required this.textSecondary, required this.textMuted, required this.textOnAccent, required this.border, required this.borderStrong, required this.controlEdge, required this.field, required this.fieldEdge, required this.fieldEdgeHover, required this.fieldSplit, required this.fieldOff, required this.fieldLine, required this.fieldFilled, required this.fieldFilledHover, required this.chip, required this.chipEdge, required this.chipInk, required this.chipX, required this.chipXHover, required this.dangerHover, required this.onSuccess, required this.aiEdge, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chartOther, required this.chartGrid, required this.chartAxis, required this.chartTrack, required this.chartSeqLo, required this.chartSeqHi, required this.accent, required this.accentHover, required this.accentActive, required this.accentSubtle, required this.accentText, required this.success, required this.successSubtle, required this.successText, required this.warning, required this.warningSubtle, required this.warningText, required this.danger, required this.dangerSubtle, required this.dangerText, required this.info, required this.infoSubtle, required this.infoText, required this.aiInk, required this.aiWash, required this.aiRing, required this.aiBadgeWash, required this.aiBadgeInk, required this.aiBadgeRing, required this.rail, required this.railHover, required this.railOn, required this.railText, required this.railHead, required this.railInk, required this.railMark});
+  const NovusColors({required this.bg, required this.surface, required this.surfaceRaised, required this.bgSubtle, required this.bgMuted, required this.text, required this.textSecondary, required this.textMuted, required this.textOnAccent, required this.border, required this.borderStrong, required this.controlEdge, required this.field, required this.fieldEdge, required this.fieldEdgeHover, required this.fieldSplit, required this.fieldOff, required this.fieldLine, required this.fieldFilled, required this.fieldFilledHover, required this.chip, required this.chipEdge, required this.chipInk, required this.chipX, required this.chipXHover, required this.dangerHover, required this.onSuccess, required this.aiEdge, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chartOther, required this.chartGrid, required this.chartAxis, required this.chartTrack, required this.chartSeqLo, required this.chartSeqHi, required this.accent, required this.accentHover, required this.accentActive, required this.accentSubtle, required this.accentText, required this.success, required this.successSubtle, required this.successText, required this.warning, required this.warningSubtle, required this.warningText, required this.danger, required this.dangerSubtle, required this.dangerText, required this.info, required this.infoSubtle, required this.infoText, required this.aiInk, required this.aiWash, required this.aiRing, required this.aiBadgeWash, required this.aiBadgeInk, required this.aiBadgeRing, required this.rail, required this.railHover, required this.railOn, required this.railText, required this.railHead, required this.railInk, required this.railMark, required this.logo, required this.railLogo, required this.coverLight});
   final Color bg;
   final Color surface;
   final Color surfaceRaised;
@@ -71,6 +71,9 @@ class NovusColors {
   final Color railHead;
   final Color railInk;
   final Color railMark;
+  final Color logo;
+  final Color railLogo;
+  final Color coverLight;
 
   static const light = NovusColors(
     bg: Color(0xFFF3F5F9),
@@ -93,29 +96,29 @@ class NovusColors {
     fieldLine: Color(0xFFD5DDE7),
     fieldFilled: Color(0xFFEAEFF5),
     fieldFilledHover: Color(0xFFDFE5ED),
-    chip: Color(0xFFE6F0FB),
-    chipEdge: Color(0xFF6DABE6),
-    chipInk: Color(0xFF0A4A8F),
-    chipX: Color(0xFF0A549F),
-    chipXHover: Color(0xFFCFE2F7),
+    chip: Color(0xFFE5F2FE),
+    chipEdge: Color(0xFF73AADB),
+    chipInk: Color(0xFF015991),
+    chipX: Color(0xFF0368A7),
+    chipXHover: Color(0xFFC4E2FE),
     dangerHover: Color(0xFFA1211A),
     onSuccess: Color(0xFFFFFFFF),
     aiEdge: Color(0xFF7C70DD),
     chart1: Color(0xFF0B6BCB),
     chart2: Color(0xFF00A693),
     chart3: Color(0xFFE2731E),
-    chart4: Color(0xFFC2418A),
+    chart4: Color(0xFF0E2336),
     chartOther: Color(0xFF7C8A9D),
     chartGrid: Color(0xFFE3E9F0),
     chartAxis: Color(0xFFC6D0DC),
     chartTrack: Color(0xFFEAEFF5),
     chartSeqLo: Color(0xFFCFE2F7),
     chartSeqHi: Color(0xFF0A3563),
-    accent: Color(0xFF0B5FB8),
-    accentHover: Color(0xFF0A4F9A),
-    accentActive: Color(0xFF0A427F),
-    accentSubtle: Color(0xFFE6F0FB),
-    accentText: Color(0xFF0A549F),
+    accent: Color(0xFF0E70B3),
+    accentHover: Color(0xFF00629E),
+    accentActive: Color(0xFF005389),
+    accentSubtle: Color(0xFFE5F2FE),
+    accentText: Color(0xFF0368A7),
     success: Color(0xFF17935A),
     successSubtle: Color(0xFFE3F4EA),
     successText: Color(0xFF0B6638),
@@ -140,7 +143,10 @@ class NovusColors {
     railText: Color(0xFFB7C6D8),
     railHead: Color(0xFF8298B0),
     railInk: Color(0xFFFFFFFF),
-    railMark: Color(0xFF6DABE6),
+    railMark: Color(0xFF92CAFD),
+    logo: Color(0xFF0A549F),
+    railLogo: Color(0xFF6DABE6),
+    coverLight: Color(0xFF6DABE6),
   );
   static const dark = NovusColors(
     bg: Color(0xFF0A1420),
@@ -163,29 +169,29 @@ class NovusColors {
     fieldLine: Color(0xFF2B3D52),
     fieldFilled: Color(0xFF1C2D40),
     fieldFilledHover: Color(0xFF35495F),
-    chip: Color(0xFF1A3350),
-    chipEdge: Color(0xFF3A8BDA),
-    chipInk: Color(0xFFCFE2F7),
-    chipX: Color(0xFF86BDF7),
-    chipXHover: Color(0xFF23456B),
+    chip: Color(0xFF16334A),
+    chipEdge: Color(0xFF4686BB),
+    chipInk: Color(0xFFC4E2FE),
+    chipX: Color(0xFF86BEEF),
+    chipXHover: Color(0xFF264560),
     dangerHover: Color(0xFFA8352D),
     onSuccess: Color(0xFF0A1420),
     aiEdge: Color(0xFF7A72C9),
     chart1: Color(0xFF3A8BDA),
     chart2: Color(0xFF16A893),
     chart3: Color(0xFFE0702A),
-    chart4: Color(0xFFD9579A),
+    chart4: Color(0xFFA6CCEC),
     chartOther: Color(0xFF5C6C81),
     chartGrid: Color(0xFF223447),
     chartAxis: Color(0xFF35495F),
     chartTrack: Color(0xFF1C2D40),
     chartSeqLo: Color(0xFF1A3350),
     chartSeqHi: Color(0xFFA3C9EF),
-    accent: Color(0xFF2472CC),
-    accentHover: Color(0xFF1D63B4),
-    accentActive: Color(0xFF18569E),
-    accentSubtle: Color(0xFF1A3350),
-    accentText: Color(0xFF86BDF7),
+    accent: Color(0xFF1E7ABC),
+    accentHover: Color(0xFF076DAF),
+    accentActive: Color(0xFF00629E),
+    accentSubtle: Color(0xFF16334A),
+    accentText: Color(0xFF86BEEF),
     success: Color(0xFF2FAE72),
     successSubtle: Color(0xFF14352A),
     successText: Color(0xFF6FD39A),
@@ -210,7 +216,10 @@ class NovusColors {
     railText: Color(0xFFAEBCCC),
     railHead: Color(0xFF8298B0),
     railInk: Color(0xFFFFFFFF),
-    railMark: Color(0xFF86BDF7),
+    railMark: Color(0xFF92CAFD),
+    logo: Color(0xFF86BDF7),
+    railLogo: Color(0xFF86BDF7),
+    coverLight: Color(0xFF86BDF7),
   );
 }
 

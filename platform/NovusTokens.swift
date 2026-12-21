@@ -1,4 +1,4 @@
-// Novus design system 1.5.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.6.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import SwiftUI
 import UIKit
 
@@ -28,29 +28,29 @@ enum NovusColor {
     static let fieldLine = pair(0xD5DDE7, 0x2B3D52)
     static let fieldFilled = pair(0xEAEFF5, 0x1C2D40)
     static let fieldFilledHover = pair(0xDFE5ED, 0x35495F)
-    static let chip = pair(0xE6F0FB, 0x1A3350)
-    static let chipEdge = pair(0x6DABE6, 0x3A8BDA)
-    static let chipInk = pair(0x0A4A8F, 0xCFE2F7)
-    static let chipX = pair(0x0A549F, 0x86BDF7)
-    static let chipXHover = pair(0xCFE2F7, 0x23456B)
+    static let chip = pair(0xE5F2FE, 0x16334A)
+    static let chipEdge = pair(0x73AADB, 0x4686BB)
+    static let chipInk = pair(0x015991, 0xC4E2FE)
+    static let chipX = pair(0x0368A7, 0x86BEEF)
+    static let chipXHover = pair(0xC4E2FE, 0x264560)
     static let dangerHover = pair(0xA1211A, 0xA8352D)
     static let onSuccess = pair(0xFFFFFF, 0x0A1420)
     static let aiEdge = pair(0x7C70DD, 0x7A72C9)
     static let chart1 = pair(0x0B6BCB, 0x3A8BDA)
     static let chart2 = pair(0x00A693, 0x16A893)
     static let chart3 = pair(0xE2731E, 0xE0702A)
-    static let chart4 = pair(0xC2418A, 0xD9579A)
+    static let chart4 = pair(0x0E2336, 0xA6CCEC)
     static let chartOther = pair(0x7C8A9D, 0x5C6C81)
     static let chartGrid = pair(0xE3E9F0, 0x223447)
     static let chartAxis = pair(0xC6D0DC, 0x35495F)
     static let chartTrack = pair(0xEAEFF5, 0x1C2D40)
     static let chartSeqLo = pair(0xCFE2F7, 0x1A3350)
     static let chartSeqHi = pair(0x0A3563, 0xA3C9EF)
-    static let accent = pair(0x0B5FB8, 0x2472CC)
-    static let accentHover = pair(0x0A4F9A, 0x1D63B4)
-    static let accentActive = pair(0x0A427F, 0x18569E)
-    static let accentSubtle = pair(0xE6F0FB, 0x1A3350)
-    static let accentText = pair(0x0A549F, 0x86BDF7)
+    static let accent = pair(0x0E70B3, 0x1E7ABC)
+    static let accentHover = pair(0x00629E, 0x076DAF)
+    static let accentActive = pair(0x005389, 0x00629E)
+    static let accentSubtle = pair(0xE5F2FE, 0x16334A)
+    static let accentText = pair(0x0368A7, 0x86BEEF)
     static let success = pair(0x17935A, 0x2FAE72)
     static let successSubtle = pair(0xE3F4EA, 0x14352A)
     static let successText = pair(0x0B6638, 0x6FD39A)
@@ -75,7 +75,10 @@ enum NovusColor {
     static let railText = pair(0xB7C6D8, 0xAEBCCC)
     static let railHead = pair(0x8298B0, 0x8298B0)
     static let railInk = pair(0xFFFFFF, 0xFFFFFF)
-    static let railMark = pair(0x6DABE6, 0x86BDF7)
+    static let railMark = pair(0x92CAFD, 0x92CAFD)
+    static let logo = pair(0x0A549F, 0x86BDF7)
+    static let railLogo = pair(0x6DABE6, 0x86BDF7)
+    static let coverLight = pair(0x6DABE6, 0x86BDF7)
 }
 
 enum NovusSize {

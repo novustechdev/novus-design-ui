@@ -2,7 +2,7 @@
  {
   "slug": "start",
   "title": "Put it in a product",
-  "about": "Install it, copy it, check it"
+  "about": "Install it, copy a finished page, check it"
  },
  {
   "slug": "frameworks",
@@ -20,9 +20,14 @@
   "about": "From 0.x, and from each 1.x"
  },
  {
-  "slug": "versions",
-  "title": "Versions and changes",
-  "about": "What a number means, and what changed"
+  "slug": "changes",
+  "title": "What changed",
+  "about": "Every version, the newest first"
+ },
+ {
+  "slug": "foundations",
+  "title": "Foundations",
+  "about": "The values every part is made of, and the rules that hold them together."
  },
  {
   "slug": "principles",
@@ -30,9 +35,19 @@
   "about": "Seven, and the order they are weighed in"
  },
  {
+  "slug": "consistency",
+  "title": "Consistency",
+  "about": "One name, one look, one place"
+ },
+ {
+  "slug": "access",
+  "title": "For everyone",
+  "about": "Keys, names, contrast, touch, how to test"
+ },
+ {
   "slug": "colour",
   "title": "Colour",
-  "about": "Roles, states, both themes"
+  "about": "Roles, states, the menu, both themes"
  },
  {
   "slug": "type",
@@ -45,9 +60,9 @@
   "about": "Five gaps, five paddings, three lines"
  },
  {
-  "slug": "consistency",
-  "title": "Consistency",
-  "about": "One name, one look, one place"
+  "slug": "icons",
+  "title": "Icons and favicon",
+  "about": "The set, drawing a new one, from a mark to a favicon"
  },
  {
   "slug": "motion",
@@ -55,19 +70,89 @@
   "about": "Four lengths, every moment, how to make a new one"
  },
  {
-  "slug": "access",
-  "title": "For everyone",
-  "about": "Keys, names, contrast, touch, how to test"
+  "slug": "words",
+  "title": "Words",
+  "about": "Lengths, characters, numbers, dates"
  },
  {
   "slug": "customise",
   "title": "Make it a product's own",
-  "about": "Accent, mark, a customer's brand, own parts"
+  "about": "Accent, menu colour, cover light, a customer's brand"
  },
  {
   "slug": "checks",
   "title": "Checks",
   "about": "The command, and the list before a screen is done"
+ },
+ {
+  "slug": "components",
+  "title": "Components",
+  "about": "Each part has one job, one markup and one look, in light and dark, at 1440 and 390 px."
+ },
+ {
+  "slug": "names",
+  "title": "Names from other kits",
+  "about": "Modal, badge, snackbar: what each is here"
+ },
+ {
+  "slug": "page",
+  "title": "Page and layout",
+  "about": "Page head, way back, section, layout, columns, settings rows, figures"
+ },
+ {
+  "slug": "actions",
+  "title": "Actions",
+  "about": "Buttons, the split button, menus of actions"
+ },
+ {
+  "slug": "fields",
+  "title": "Fields",
+  "about": "Every field and its states, the filter bar, chips"
+ },
+ {
+  "slug": "moving",
+  "title": "Moving around",
+  "about": "Tabs, the shell and its menu, pages of a list"
+ },
+ {
+  "slug": "data",
+  "title": "Data",
+  "about": "Table, tags, facts, record, tree, files"
+ },
+ {
+  "slug": "form",
+  "title": "The form page",
+  "about": "Index, path, empty part, save bar"
+ },
+ {
+  "slug": "over",
+  "title": "Over the page",
+  "about": "Drawer, dialog, toast, selection bar"
+ },
+ {
+  "slug": "messages",
+  "title": "Messages and states",
+  "about": "Note, empty, loading, error, banner, steps"
+ },
+ {
+  "slug": "model",
+  "title": "A model's work",
+  "about": "Draft, proposal, asking a model, conversation"
+ },
+ {
+  "slug": "conditions",
+  "title": "Condition builder",
+  "about": "When, and, or, then, and the field picker"
+ },
+ {
+  "slug": "shared",
+  "title": "Shared parts",
+  "about": "Product name, tooltip, chart, person menu, sign-in"
+ },
+ {
+  "slug": "patterns",
+  "title": "Patterns",
+  "about": "Whole screens, what stands where on them, and the moments every product has."
  },
  {
   "slug": "placement",
@@ -95,24 +180,14 @@
   "about": "Waiting, undo, approval, queues, failures"
  },
  {
-  "slug": "public",
-  "title": "Public pages",
-  "about": "Landing, documentation, status, not found"
- },
- {
-  "slug": "words",
-  "title": "Words",
-  "about": "Lengths, characters, numbers, dates"
- },
- {
-  "slug": "icons",
-  "title": "Icons and favicon",
-  "about": "The set, drawing a new one, from a mark to a favicon"
- },
- {
   "slug": "charts",
   "title": "Charts and figures",
   "about": "Which chart, how it is drawn, with which library"
+ },
+ {
+  "slug": "public",
+  "title": "Public pages",
+  "about": "Landing, documentation, status, not found"
  },
  {
   "slug": "documents",
@@ -120,68 +195,28 @@
   "about": "PDF, slides, Word, Excel, letters, email"
  },
  {
+  "slug": "resources",
+  "title": "Resources",
+  "about": "Every rule by its code, how the kit changes, what other systems do, and the files."
+ },
+ {
+  "slug": "rules",
+  "title": "Every rule",
+  "about": "All the rules, by their codes"
+ },
+ {
   "slug": "compare",
   "title": "Other systems",
   "about": "What other design systems do, and what was taken"
  },
  {
-  "slug": "page",
-  "title": "Page and sections",
-  "about": "Section, stack, cluster, shell"
+  "slug": "versions",
+  "title": "Versions and changes",
+  "about": "What a number means, and how the kit changes"
  },
  {
-  "slug": "moving",
-  "title": "Moving around",
-  "about": "Tabs, way back, pages of a list, list beside the record"
- },
- {
-  "slug": "data",
-  "title": "Data",
-  "about": "Table, facts, figures, history, files, tree"
- },
- {
-  "slug": "shared",
-  "title": "Shared parts",
-  "about": "Product name, switcher, person menu, sign-in"
- },
- {
-  "slug": "actions",
-  "title": "Actions",
-  "about": "Buttons, links, menus of actions"
- },
- {
-  "slug": "fields",
-  "title": "Fields",
-  "about": "Every field, with its states"
- },
- {
-  "slug": "form",
-  "title": "The form page",
-  "about": "Index, parts, save bar"
- },
- {
-  "slug": "conditions",
-  "title": "Condition builder",
-  "about": "When, and, or, then"
- },
- {
-  "slug": "over",
-  "title": "Over the page",
-  "about": "Dialog, drawer, toast, tip"
- },
- {
-  "slug": "messages",
-  "title": "Messages and states",
-  "about": "Tag, note, error, empty, loading, banner"
- },
- {
-  "slug": "model",
-  "title": "A model's work",
-  "about": "Draft, proposal, sources, conversation"
- },
- {
-  "slug": "names",
-  "title": "Names from other kits",
-  "about": "Modal, badge, snackbar: what each is here"
+  "slug": "downloads",
+  "title": "Downloads",
+  "about": "The package, the files for programs, the source"
  }
 ]
