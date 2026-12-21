@@ -1,4 +1,4 @@
-# Novus design system 1.4.1
+# Novus design system 1.5.0
 
 > The look, the parts and the rules of every Novus product screen and document. Plain CSS with the class prefix `s-`, optional `kit.js`, Geist. Package: `novus-design-kit` 1.x. Version 0.x (Carlito, classes such as `btn` and `card`) is the previous design, at https://ui-kit.novustech.dev/v0/. Never mix the two.
 
@@ -32,7 +32,7 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [Checks](https://ui-kit.novustech.dev/checks.md): The command, and the list before a screen is done
 - [Order and placement](https://ui-kit.novustech.dev/placement.md): What stands where, and in which order
 - [Example screens](https://ui-kit.novustech.dev/screens.md): Each kind of page, drawn and explained
-- [The menu](https://ui-kit.novustech.dev/menu.md): Groups, rows with children, folding, the phone
+- [Navigation](https://ui-kit.novustech.dev/menu.md): The menu, the way back, tabs, links
 - [Sign-in and its cover](https://ui-kit.novustech.dev/sign-in.md): The card, the moving art, every state
 - [Everyday use](https://ui-kit.novustech.dev/use.md): Waiting, undo, approval, queues, failures
 - [Public pages](https://ui-kit.novustech.dev/public.md): Landing, documentation, status, not found

@@ -60,7 +60,8 @@ for (const [, text] of css) for (const m of text.matchAll(/(--[\w-]+)/g)) own.ad
 
 /* ---- The components: each ### of COMPONENTS.md with its markup and its rules. */
 const also = JSON.parse(read("tools/also.json")), slug = t => t.toLowerCase().replace(/[`',.()]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const components = [], aliases = {}, bare = {};
+const components = [], aliases = {}, bare = {}, called = {};
+const plain = n => /^[A-Z][a-z]/.test(n) && !/\.js$/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
 const VOID = new Set("area base br col embed hr img input link meta source track wbr path line rect circle use".split(" "));
 function learnBare(markup) {
   // Which plain tags the kit uses without a class of their own, and inside what.
@@ -79,7 +80,11 @@ for (const piece of read("COMPONENTS.md").split(/^(?=#{2,3} )/m)) {
   if (!head) continue;
   if (head[1] === "##") section = head[2];
   if (section === "Names from other kits") {
-    for (const row of piece.matchAll(/^\| ([^|]+) \| (.+) \|$/gm)) if (!/^-+$|They say/.test(row[1])) for (const name of row[1].split(",")) aliases[name.trim().toLowerCase()] = row[2].replace(/\[([^\]]+)\]\(#[^)]*\)/g, "$1").replace(/`/g, "");
+    for (const row of piece.matchAll(/^\| ([^|]+) \| (.+) \|$/gm)) if (!/^-+$|They say/.test(row[1])) {
+      for (const name of row[1].split(",")) aliases[name.trim().toLowerCase()] = row[2].replace(/\[([^\]]+)\]\(#[^)]*\)/g, "$1").replace(/`/g, "");
+      // A part only used as an example ("as in Person menu") is not what they mean, and a library is not a kit.
+      for (const link of row[2].matchAll(/(as in )?\[[^\]]+\]\(#([^)]+)\)/g)) if (!link[1]) (called[link[2]] ??= []).push(...row[1].split(",").map(n => n.trim()).filter(n => !/\.js$/.test(n)).map(plain));
+    }
     continue;
   }
   if (head[1] !== "###") continue;
@@ -95,6 +100,8 @@ for (const piece of read("COMPONENTS.md").split(/^(?=#{2,3} )/m)) {
     also: (also[head[2]] || "").split(" ").filter(Boolean), id: slug(head[2])
   });
 }
+for (const c of components) c.called = called[c.id] || [];
+for (const id of Object.keys(called)) if (!components.some(c => c.id === id)) throw new Error(`Names from other kits: #${id} is not a component`);
 for (const dir of ["templates", "templates/pages", "templates/signin", "templates/states", "templates/public"]) if (existsSync(join(ROOT, dir))) for (const f of readdirSync(join(ROOT, dir))) if (f.endsWith(".html")) learnBare(read(dir + "/" + f));
 for (const file of readdirSync(join(ROOT, "covers"))) if (file.endsWith(".html")) learnBare(read("covers/" + file));
 

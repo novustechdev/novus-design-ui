@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.4, 20 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.5, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -11,7 +11,7 @@ review, a test or a commit can point to it.
 | C | consistency | this file |
 | B | condition builders | this file |
 | P | what stands where, and in which order | [guides/PLACEMENT.md](guides/PLACEMENT.md) |
-| M | the menu, its children, its folded and phone forms | [guides/MENU.md](guides/MENU.md) |
+| M | the menu and its children, the way back, tabs, links | [guides/MENU.md](guides/MENU.md) |
 | S | the sign-in pages and their cover | [guides/SIGN-IN.md](guides/SIGN-IN.md) |
 | I | icons, the product's mark, the favicon | [guides/ICONS.md](guides/ICONS.md) |
 | W | words: length, characters, numbers, dates | [guides/WORDS.md](guides/WORDS.md) |

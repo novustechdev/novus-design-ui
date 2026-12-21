@@ -31,4 +31,15 @@ await go("screens/sign-in.html");
 await it("the password shows, and the cover can be stopped", async () => { await p.locator("[data-eye]").first().click(); assert.equal(await eye(() => document.querySelector("[data-eye]").getAttribute("aria-pressed")), "true"); await p.click("[data-cover-pause]"); await p.waitForTimeout(400); assert.equal(await eye(() => document.getAnimations().filter(a => a.playState === "running").length), 0); });
 await go("screens/list.html");
 await it("every stop of the Tab key is in sight and shows it", async () => { for (let i = 0; i < 50; i++) { await p.keyboard.press("Tab"); const r = await eye(() => { const e = document.activeElement, s = getComputedStyle(e), b = e.getBoundingClientRect(); return { name: (e.getAttribute("aria-label") || e.textContent || e.id).trim().slice(0, 24), ring: s.outlineStyle !== "none" || s.boxShadow !== "none" || !!e.closest("label,.s-ctl,.s-filterbar-search"), seen: b.top < innerHeight && b.bottom > 0 }; }); assert.ok(r.ring && r.seen, JSON.stringify(r)); } });
+await go("moving.html");
+await it("tabs that do not fit fade on the hidden side, and the open one is in sight (M20)", async () => {
+  await p.setViewportSize({ width: 390, height: 800 });
+  await eye(() => { const n = document.createElement("nav"); n.className = "s-tabs"; n.id = "t-test"; n.setAttribute("aria-label", "Test"); n.innerHTML = '<ul class="s-tabs-list">' + ["Payments", "Settlement", "Faults", "History", "Limits", "Documents", "Notes"].map((w, i) => `<li class="s-tab-i"><a class="s-tab${i === 5 ? " s-tab-on" : ""}" href="#"${i === 5 ? ' aria-current="page"' : ""}><span>${w}</span></a></li>`).join("") + "</ul>"; document.querySelector(".doc-main").prepend(n); });
+  await p.waitForTimeout(200);
+  const r = await eye(() => { const l = document.querySelector("#t-test .s-tabs-list"), on = l.querySelector(".s-tab-on").getBoundingClientRect(), box = l.getBoundingClientRect(); return { more: l.dataset.more, inside: on.left >= box.left - 1 && on.right <= box.right + 1 }; });
+  assert.ok(r.inside, "the open tab is out of sight"); assert.ok(["start", "both"].includes(r.more), `data-more is ${r.more}`);
+  await eye(() => { document.querySelector("#t-test .s-tabs-list").scrollLeft = 0; }); await p.waitForTimeout(150);
+  assert.equal(await eye(() => document.querySelector("#t-test .s-tabs-list").dataset.more), "end");
+  await p.setViewportSize({ width: 1440, height: 900 });
+});
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

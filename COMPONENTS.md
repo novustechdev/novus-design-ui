@@ -1,6 +1,6 @@
 # Components
 
-Version 1.4, 20 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.5, 21 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -42,17 +42,19 @@ except on a form page, where it stands in the save bar.
 
 ### Way back
 
-The pages above this one, over the title, on a page that stands under another. It does not repeat the page's own name, because the title says it. On a
-phone only the nearest page is left, with an arrow back.
+The pages above this one, over the title, on a page that stands under another. Each step is a page that exists, in the words of its title. It does not
+repeat the page's own name, because the title says it. On a phone only the nearest page is left, with an arrow back.
 
 ```html
 <div class="s-pg-head"><div class="s-pg-head-main">
-  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Merchants</a></li><li><a href="#">Shops</a></li></ol></nav>
-  <div class="s-h1-row"><h1 class="s-h1">Lanka Steel, Kandy</h1><span class="s-tag s-tag--good">Open</span></div>
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Shops</a></li><li><a href="#">Lanka Steel, Kandy</a></li></ol></nav>
+  <div class="s-h1-row"><h1 class="s-h1">Terminal KDY-04</h1><span class="s-tag s-tag--good">Working</span></div>
 </div></div>
 ```
 
-- A page in the menu has none. The way back keeps the list's filters.
+- A page in the menu has none. A family of the menu is never a step, because it has no page (M17).
+- Two steps, three at most, on one line. A step wider than 320 px, or one that does not fit, is cut with three dots (M18).
+- The link back carries the list's filters, order and page, so it does what Back would do (M19).
 
 ### Section
 
@@ -207,7 +209,7 @@ itself.
   The save button is never disabled to say a form is incomplete: pressing it shows what is missing (F9).
 - While its act is running, the button says what it is doing ("Saving") and carries
   `aria-busy="true"`, which shows a small spinner and stops a second press.
-- A link goes somewhere and a button does something. Use `<a>` and `<button>` that way.
+- A link goes somewhere and a button does something. Use `<a>` and `<button>` that way (M21).
 
 ### Split button
 
@@ -634,6 +636,7 @@ The parts of one page. One row on a page and never two. Each tab is a link with 
 
 - Two to seven tabs, one or two words each. No icons in them.
 - A count stands in a tab only when it tells somebody where the work is.
+- On a narrow window the row scrolls sideways, the side that hides more fades, and the open tab is in sight. `kit.js` does it (M20).
 
 ### Segmented control
 
@@ -662,7 +665,7 @@ read as a choice (F10).
 ### Shell
 
 The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its
-scripts, is `templates/shell.html`. The rules of the menu are in [the menu guide](guides/MENU.md).
+scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).
 
 ```html
 <div class="s-app">
@@ -792,7 +795,7 @@ phone layout shows beside the value.
       </tbody>
     </table>
   </div>
-  <div class="s-listfoot"><span class="s-listfoot-n">2 of 128 shown</span><button class="s-btn s-btn3" type="button">Show more</button></div>
+  <div class="s-listfoot"><span class="s-listfoot-n">26 to 50 of 128</span><nav class="s-pager" aria-label="Pages"><button class="s-icbtn" type="button" aria-label="Previous page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-left"/></svg></button><a class="s-pager-i" href="#">1</a><a class="s-pager-i" href="#" aria-current="page">2</a><a class="s-pager-i" href="#">3</a><span class="s-pager-gap" aria-hidden="true">...</span><a class="s-pager-i" href="#">6</a><button class="s-icbtn" type="button" aria-label="Next page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button></nav></div>
 </section>
 ```
 
@@ -1851,7 +1854,6 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Divider | nothing: sections are separated by space (E2) |
 | Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
 | Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
-| Half day, all day | [Segmented control](#segmented-control): All day, Morning, Afternoon |
 | KPI, metric, stat | [Figures](#figures) |
 | Loader | [Loading](#loading), [Spinner](#spinner), [Long work](#long-work) |
 | Modal, popup, lightbox | [Dialog](#dialog) |

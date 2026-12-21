@@ -20,7 +20,7 @@ one screen are worse than either.
 
 1. Copy `tokens.css`, `components.css`, `patterns.css`, `fonts/`, `icons/icons.svg` and `kit.js` into one folder of the product. Do not load the old and the new stylesheets on one page: both
    define `--space-5`, `--accent` and `--text-sm`, with different values.
-2. Make the shell: the menu (the steps in [the menu guide](MENU.md)), the header, the person's menu.
+2. Make the shell: the menu (the steps in [Navigation](MENU.md)), the header, the person's menu.
 3. Change the shared components, with the tables below. Most screens are then nearly right.
 4. Go screen by screen: which of the seven kinds is it, and are its zones in order? Start with the screen used most.
 5. The sign-in page and the favicon.
@@ -108,6 +108,18 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | `s-banner`, `s-tree`, `s-chat`, `s-files`, `s-remarks`, `s-beside`, `s-doc`, `s-range` | the same |
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
+
+## From 1.4
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`, then run `check`: it now finds links that do not say where they go,
+new tabs that are not needed, and places that open on a press but are not links (M21 to M23).
+
+| New in 1.5 | Look for |
+|---|---|
+| The way back holds only pages (M17) | a family of the menu as a step: take it out |
+| The way back stays on one line and cuts a long step (M18) | nothing |
+| Tabs that do not fit fade on the side that hides more (M20) | a script of your own that scrolls tabs: remove it |
+| `check` finds M21, M22 and M23 | a `div` with a click, `target="_blank"` inside the product, "click here" |
 
 ## Documents and the group's logos
 
