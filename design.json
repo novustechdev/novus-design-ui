@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.5.0",
+ "version": "1.6.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -396,13 +396,13 @@
    "file": "guides/CHARTS.md"
   },
   "T1": {
-   "title": "Five things belong to the product",
-   "text": "| What | Where | By |\n|---|---|---|\n| Its name and mark | `s-logo`, the favicon | [from a mark to a favicon](ICONS.md) |\n| Its accent | one stylesheet, made by a command | T3 |\n| Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |\n| Its words | its language file | [Words](WORDS.md) |\n| Its menu | the shell | [Navigation](MENU.md) |",
+   "title": "Seven things belong to the product",
+   "text": "| What | Where | By |\n|---|---|---|\n| Its name and mark | `s-logo`, the favicon | [from a mark to a favicon](ICONS.md) |\n| Its accent | one stylesheet, made by a command | T3 |\n| Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |\n| Its words | its language file | [Words](WORDS.md) |\n| Its menu | the shell | [Navigation](MENU.md) |\n| Its menu's colour | `data-menu` on `<html>`: navy, deep blue, white or pale blue | T10 |\n| Its cover's light | `data-light` on `<html>`: light blue, orange, gold, green or white | T11 |",
    "file": "guides/CUSTOMISE.md"
   },
   "T2": {
    "title": "The rest does not change",
-   "text": "The state colours, violet, the typefaces, the sizes, the spaces, the corners, the shadows, the length of a movement and the order of a page are the same in every product. A\nproduct that needs one of these to be different has found a fault in the kit, or does not need it.",
+   "text": "The state colours, violet, the colours of a product's name, the typefaces, the sizes, the spaces, the corners, the shadows, the length of a movement and the order of a page are the same in every product. A\nproduct that needs one of these to be different has found a fault in the kit, or does not need it.",
    "file": "guides/CUSTOMISE.md"
   },
   "T3": {
@@ -412,7 +412,17 @@
   },
   "T4": {
    "title": "An accent must not mean something already",
-   "text": "Green means done, amber means waiting, red means danger and violet means a model. The command refuses a colour near one of them. Blue, teal, cyan, navy, magenta and brown\nare free. If the brand is red, the mark is red and the buttons stay blue.\n\nThe charts keep their four colours. They were checked against each other, and a series that changes colour between two products cannot be compared.",
+   "text": "Green means done, amber means waiting, red means danger and violet means a model. The command refuses a colour near one of them. Blue, teal, cyan, navy, magenta and brown\nare free. If the brand is red, the mark is red and the buttons stay blue.\n\nThe charts keep their four colours. They were checked against each other, and a series that changes colour between two products cannot be compared.\n\nThe name keeps its colours too: \"nova\" and the mark are `--logo` on a light ground and `--rail-logo` on the menu, whatever the accent. A product is known by its word and its mark, not by a tint.",
+   "file": "guides/CUSTOMISE.md"
+  },
+  "T10": {
+   "title": "The menu is navy, or one of three",
+   "text": "The menu, which other kits call the sidebar, is navy unless the product chooses deep blue, white or pale blue, once, with `data-menu` on `<html>`. Each has a dark version, and each passes the same contrast checks as the navy. Navy is the default and says Novus most clearly. A person does not choose it (T9).",
+   "file": "guides/CUSTOMISE.md"
+  },
+  "T11": {
+   "title": "The cover's light is light blue, or one of the logo's colours",
+   "text": "The moving light of the sign-in cover, the public home page and a slide is light blue. A product may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.",
    "file": "guides/CUSTOMISE.md"
   },
   "T5": {
@@ -1022,7 +1032,7 @@
   },
   "Q9": {
    "title": "The moving art is the sign-in page's cover",
-   "text": "Pick the product's cover from `covers/` and keep the rules S3 to S5. One colour, at most seven lights,\neach with its own time. It has a pause button, and it rests after a fixed number of runs. It stands in the first screenful only. A page that explains how things are built may draw that instead,\nfrom the same five parts, with `s-pub-art`. The art never carries a fact that the words leave out.",
+   "text": "Pick the product's cover from `covers/` and keep the rules S3 to S5. One colour, the cover's light (T11), at most seven lights,\neach with its own time. It has a pause button, and it rests after a fixed number of runs. It stands in the first screenful only. A page that explains how things are built may draw that instead,\nfrom the same five parts, with `s-pub-art`. The art never carries a fact that the words leave out.",
    "file": "guides/PUBLIC.md"
   },
   "Q10": {
@@ -2136,7 +2146,7 @@
   {
    "name": "Shell",
    "section": "Moving around",
-   "about": "The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).",
+   "about": "The menu on the left, a header for search and the person, and the page. The menu is navy in both themes, or deep blue, white or pale blue when the product chooses one (T10). The whole page, with its head and its scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).",
    "markup": [
     "<div class=\"s-app\">\n  <nav class=\"s-nav\" aria-label=\"Main\">\n    <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n    <div class=\"s-nav-list\">\n      <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Dashboard</span></a></div>\n      <div class=\"s-navgroup\"><span class=\"s-navhead\">Investigate</span>\n        <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Alerts</span><span class=\"s-badge-n\">12</span></a>\n        <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Cases</span></a>\n      </div>\n    </div>\n  </nav>\n  <header class=\"s-hdr\">\n    <button class=\"s-cmdbtn\" type=\"button\" aria-label=\"Search\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><span class=\"s-cmdbtn-l\">Search</span></button>\n    <div class=\"s-hdr-sp\"><button class=\"s-who\" type=\"button\"><span class=\"s-av\">NP</span><span class=\"s-who-n\">Analyst</span></button></div>\n  </header>\n  <main class=\"s-main\"><div class=\"s-view\"><div class=\"s-pg-head\"><div class=\"s-pg-head-main\"><h1 class=\"s-h1\">Alerts</h1></div></div></div></main>\n</div>"
    ],
@@ -2177,6 +2187,7 @@
     "s-h1"
    ],
    "codes": [
+    "T10",
     "M14"
    ],
    "also": [],
@@ -3588,7 +3599,7 @@
   {
    "name": "Tooltip",
    "section": "Shared parts of a product",
-   "about": "What an unlabelled thing is, in a few words. Navy in both themes, like the menu. A tooltip never holds anything a person needs to do their work: that goes in a hint or on the page. It shows on pointing and on focus, stays while the pointer is over it, and hides on Escape: the product adds `is-closed` to `s-info` on Escape (WCAG 1.4.13). `s-tip` is the same tooltip placed by a script, for a chart.",
+   "about": "What an unlabelled thing is, in a few words. Navy in both themes, like the menu, and deep blue with a deep blue menu. A tooltip never holds anything a person needs to do their work: that goes in a hint or on the page. It shows on pointing and on focus, stays while the pointer is over it, and hides on Escape: the product adds `is-closed` to `s-info` on Escape (WCAG 1.4.13). `s-tip` is the same tooltip placed by a script, for a chart.",
    "markup": [
     "<span class=\"s-info\" tabindex=\"0\" role=\"img\" aria-label=\"How the score is made\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#info\"/></svg><span class=\"s-info-tip\" role=\"tooltip\">Points from every rule that fired, plus the model's score.</span></span>"
    ],
@@ -3661,7 +3672,7 @@
     "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader (`s-chart-sr`).",
     "The four series were checked for colour blindness in both themes: neighbours stay apart for the three common kinds, and every mark meets 3:1 on its section. Past three series, a scatter or a map cannot be told apart reliably: fold into Other or draw one small chart per series."
    ],
-   "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, magenta |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
+   "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, navy |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
    "classes": [
     "s-chart",
     "s-legend",
@@ -3982,7 +3993,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.5.0\""
+   "value": "\"1.6.0\""
   },
   {
    "name": "--neutral-0",
@@ -4909,36 +4920,36 @@
   {
    "name": "--chip",
    "group": "colour",
-   "light": "#E6F0FB",
-   "dark": "#1A3350",
+   "light": "#E5F2FE",
+   "dark": "#16334A",
    "use": "a chosen value inside a field, and a filter that is on"
   },
   {
    "name": "--chip-edge",
    "group": "colour",
-   "light": "#6DABE6",
-   "dark": "#3A8BDA",
+   "light": "#73AADB",
+   "dark": "#4686BB",
    "use": "a chosen value inside a field, and a filter that is on"
   },
   {
    "name": "--chip-ink",
    "group": "colour",
-   "light": "#0A4A8F",
-   "dark": "#CFE2F7",
+   "light": "#015991",
+   "dark": "#C4E2FE",
    "use": "a chosen value inside a field, and a filter that is on"
   },
   {
    "name": "--chip-x",
    "group": "colour",
-   "light": "#0A549F",
-   "dark": "#86BDF7",
+   "light": "#0368A7",
+   "dark": "#86BEEF",
    "use": "a chosen value inside a field, and a filter that is on"
   },
   {
    "name": "--chip-x-hover",
    "group": "colour",
-   "light": "#CFE2F7",
-   "dark": "#23456B"
+   "light": "#C4E2FE",
+   "dark": "#264560"
   },
   {
    "name": "--danger-hover",
@@ -4985,8 +4996,8 @@
   {
    "name": "--chart-4",
    "group": "colour",
-   "light": "#C2418A",
-   "dark": "#D9579A"
+   "light": "#0E2336",
+   "dark": "#A6CCEC"
   },
   {
    "name": "--chart-other",
@@ -5027,35 +5038,35 @@
   {
    "name": "--accent",
    "group": "colour",
-   "light": "#0B5FB8",
-   "dark": "#2472CC",
+   "light": "#0E70B3",
+   "dark": "#1E7ABC",
    "use": "the action, the open tab, the chosen answer, a link"
   },
   {
    "name": "--accent-hover",
    "group": "colour",
-   "light": "#0A4F9A",
-   "dark": "#1D63B4",
+   "light": "#00629E",
+   "dark": "#076DAF",
    "use": "the action, the open tab, the chosen answer, a link"
   },
   {
    "name": "--accent-active",
    "group": "colour",
-   "light": "#0A427F",
-   "dark": "#18569E"
+   "light": "#005389",
+   "dark": "#00629E"
   },
   {
    "name": "--accent-subtle",
    "group": "colour",
-   "light": "#E6F0FB",
-   "dark": "#1A3350",
+   "light": "#E5F2FE",
+   "dark": "#16334A",
    "use": "the action, the open tab, the chosen answer, a link"
   },
   {
    "name": "--accent-text",
    "group": "colour",
-   "light": "#0A549F",
-   "dark": "#86BDF7",
+   "light": "#0368A7",
+   "dark": "#86BEEF",
    "use": "the action, the open tab, the chosen answer, a link"
   },
   {
@@ -5209,8 +5220,29 @@
   {
    "name": "--rail-mark",
    "group": "colour",
+   "light": "#92CAFD",
+   "dark": "#92CAFD"
+  },
+  {
+   "name": "--logo",
+   "group": "colour",
+   "light": "#0A549F",
+   "dark": "#86BDF7",
+   "use": "the first word of a product's name and its mark, on a light ground and on the menu; the same in every product (T2)"
+  },
+  {
+   "name": "--rail-logo",
+   "group": "colour",
    "light": "#6DABE6",
-   "dark": "#86BDF7"
+   "dark": "#86BDF7",
+   "use": "the first word of a product's name and its mark, on a light ground and on the menu; the same in every product (T2)"
+  },
+  {
+   "name": "--cover-light",
+   "group": "colour",
+   "light": "#6DABE6",
+   "dark": "#86BDF7",
+   "use": "the moving light of a cover and a slide: light blue, or a logo colour the product chooses (T11)"
   },
   {
    "name": "--scrim",
@@ -7220,7 +7252,9 @@
   "data-keep",
   "data-label",
   "data-late",
+  "data-light",
   "data-max",
+  "data-menu",
   "data-min",
   "data-mine",
   "data-month",
@@ -7300,6 +7334,7 @@
   "--chip-x-hover",
   "--col",
   "--control-edge",
+  "--cover-light",
   "--d",
   "--d-cols",
   "--d-name",
@@ -7370,6 +7405,7 @@
   "--line",
   "--line-firm",
   "--line-focus",
+  "--logo",
   "--loops",
   "--main",
   "--n",
@@ -7458,6 +7494,7 @@
   "--rail-head",
   "--rail-hover",
   "--rail-ink",
+  "--rail-logo",
   "--rail-mark",
   "--rail-on",
   "--rail-text",

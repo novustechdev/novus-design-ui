@@ -65,7 +65,7 @@ keep 16 px on a phone and 48 px on a desktop.
 Take it in light and dark, and again at 390 px for a phone. `s-pub-shot` shows the right one. No laptop or phone is drawn around it, and it is not tilted.
 No invented dashboard, and no screen of a version that is not out yet.
 
-**Q9. The moving art is the sign-in page's cover.** Pick the product's cover from `covers/` and keep the rules S3 to S5. One colour, at most seven lights,
+**Q9. The moving art is the sign-in page's cover.** Pick the product's cover from `covers/` and keep the rules S3 to S5. One colour, the cover's light (T11), at most seven lights,
 each with its own time. It has a pause button, and it rests after a fixed number of runs. It stands in the first screenful only. A page that explains how things are built may draw that instead,
 from the same five parts, with `s-pub-art`. The art never carries a fact that the words leave out.
 

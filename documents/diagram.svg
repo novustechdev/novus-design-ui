@@ -5,8 +5,8 @@
        and on its own, in a README or a document, where they are not. Every line of text is 13 px or more at full size.
        Rectangle: somebody or something acts. Pill: it begins or ends. Blue: the part the picture is about. -->
   <style>
-    svg{--x-page:var(--surface,#FFFFFF);--x-box:var(--surface,#FFFFFF);--x-edge:var(--border-strong,#C6D0DC);--x-main:var(--accent-subtle,#E6F0FB);--x-main-edge:var(--accent,#0B5FB8);--x-end:var(--bg-muted,#EAEFF5);--x-line:var(--control-edge,#7C8A9D);--x-text:var(--text,#0C1A2B);--x-note:var(--text-secondary,#44546A)}
-    @media (prefers-color-scheme:dark){svg{--x-page:var(--surface,#121F2E);--x-box:var(--surface,#121F2E);--x-edge:var(--border-strong,#35495F);--x-main:var(--accent-subtle,#1A3350);--x-main-edge:var(--accent,#2472CC);--x-end:var(--bg-muted,#1C2D40);--x-line:var(--control-edge,#667C94);--x-text:var(--text,#E8EEF5);--x-note:var(--text-secondary,#AEBCCC)}}
+    svg{--x-page:var(--surface,#FFFFFF);--x-box:var(--surface,#FFFFFF);--x-edge:var(--border-strong,#C6D0DC);--x-main:var(--accent-subtle,#E5F2FE);--x-main-edge:var(--accent,#0E70B3);--x-end:var(--bg-muted,#EAEFF5);--x-line:var(--control-edge,#7C8A9D);--x-text:var(--text,#0C1A2B);--x-note:var(--text-secondary,#44546A)}
+    @media (prefers-color-scheme:dark){svg{--x-page:var(--surface,#121F2E);--x-box:var(--surface,#121F2E);--x-edge:var(--border-strong,#35495F);--x-main:var(--accent-subtle,#16334A);--x-main-edge:var(--accent,#1E7ABC);--x-end:var(--bg-muted,#1C2D40);--x-line:var(--control-edge,#667C94);--x-text:var(--text,#E8EEF5);--x-note:var(--text-secondary,#AEBCCC)}}
     text{font-family:Geist,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;fill:var(--x-text)}
     .page{fill:var(--x-page)}
     .box{fill:var(--x-box);stroke:var(--x-edge);stroke-width:1.5}

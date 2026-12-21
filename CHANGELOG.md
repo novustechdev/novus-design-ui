@@ -3,6 +3,21 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.6.0, 21 December 2026
+
+The Novus colours, kept inside the rules.
+
+- The main colour is a lighter blue, `#0E70B3`, made by the theme command from the Novus light blue `#338ACE`. It is the lightest blue that still
+  carries white words at 4.5 to 1, and it is 2.1 apart from the logo blue. Its whole family, light and dark, passes the 110 pairs (T3).
+- The menu may be navy, deep blue, white or pale blue, chosen by the product with `data-menu` on `<html>` (T10). Navy stays the default. A dark menu
+  takes the sign-in cover and the tooltips with it; a light one is the menu alone and gets a line.
+- The cover's light is a token of its own, `--cover-light`: light blue, or orange, gold, green or white with `data-light` (T11). It no longer
+  changes with the accent.
+- A product's name keeps its colours whatever the accent: `--logo` and `--rail-logo` (T2).
+- The fourth chart colour is navy, light blue in the dark theme. The magenta it replaces came within 0.7 of teal for red-green colour blindness in
+  the dark theme; navy is 13.8 apart.
+- `check` finds a menu colour or a cover light the kit does not have (T10, T11).
+
 ## 1.5.0, 21 December 2026
 
 The ways around a product besides the menu: the way back, tabs and links.

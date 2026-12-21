@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.5, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.6, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -65,7 +65,9 @@ literal colour. Every role exists in light and in dark.
 | `--success`, `--warning`, `--danger`, `--info` | a state: `-subtle` is the ground and `-text` the ink on it; `--danger-hover` is the red button pointed at, `--on-success` the tick on a done mark |
 | `--error-ring`, `--error-ring-focus` | the faint red glow around a field with a mistake |
 | `--ai-*` | a model wrote or proposed this, and nothing else; `--ai-edge` is the edge of the button that asks a model |
-| `--rail-*` | the menu and tooltips, navy in both themes |
+| `--rail-*` | the menu and tooltips: navy in both themes, or deep blue, white or pale blue (T10) |
+| `--logo`, `--rail-logo` | the first word of a product's name and its mark, on a light ground and on the menu; the same in every product (T2) |
+| `--cover-light` | the moving light of a cover and a slide: light blue, or a logo colour the product chooses (T11) |
 | `--chart-*` | the four series, Other, an amount's ramp, and a chart's quiet lines |
 
 Text is at least 4.5:1 on every ground it is set on. Colour never carries a meaning alone, so a state is
@@ -78,7 +80,7 @@ setting raises every field, filled field and secondary button edge to at least 3
 in their menu. Checkboxes, radio buttons and switches keep a firm 3:1 edge always. A product sold to an
 organisation that audits against WCAG 2.2 AA tells it about the setting.
 
-**Charts.** Four series, always in the order blue, teal, orange, magenta, then Other in grey. They were
+**Charts.** Four series, always in the order blue, teal, orange, navy, then Other in grey. They were
 checked for the three common kinds of colour blindness in both themes. Green, amber, red and violet are
 never a series, because they already mean a state or a model.
 

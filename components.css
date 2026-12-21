@@ -1,4 +1,4 @@
-/* Novus product design system 1.5, components. Every shared component, written once. A value comes
+/* Novus product design system 1.6, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -92,6 +92,9 @@ code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
   padding:0 var(--space-3) var(--space-4);overflow-y:auto;overflow-x:hidden;
   background:var(--rail);color:var(--rail-text);scrollbar-width:thin;
   scrollbar-color:var(--rail-on) transparent}
+/* A light menu (T10) is nearly the page's colour: a line parts them, and a late count keeps its white words. */
+:root:is([data-menu="white"],[data-menu="pale"]) .s-nav{border-right:var(--line) solid var(--border-strong)}
+:root:is([data-menu="white"],[data-menu="pale"]) .s-nav .s-badge-n[data-late]{color:var(--text-on-accent)}
 .s-nav :focus-visible{outline-color:var(--rail-mark);outline-offset:-2px}
 .s-nav-head{position:sticky;top:0;z-index:var(--z-head);display:flex;align-items:center;justify-content:space-between;
   flex:0 0 var(--nt-hdr);min-height:var(--nt-hdr);padding:0 var(--space-3);background:var(--rail)}
@@ -197,13 +200,13 @@ code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 .s-logo{display:inline-flex;align-items:center;gap:.4em;flex:0 0 auto;min-width:0;font-size:var(--text-xl);line-height:1;
   color:var(--text);text-decoration:none}
 .s-logo:hover{text-decoration:none}
-.s-logo-m{display:block;flex:0 0 auto;width:1.25em;height:1.25em;fill:none;stroke:var(--accent-text);stroke-width:2;
+.s-logo-m{display:block;flex:0 0 auto;width:1.25em;height:1.25em;fill:none;stroke:var(--logo);stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
 .s-logo-n{font-weight:var(--weight-bold);letter-spacing:-.02em;white-space:nowrap}
-.s-logo-n>b{font-weight:inherit;color:var(--accent-text)}
+.s-logo-n>b{font-weight:inherit;color:var(--logo)}
 :is(.s-nav,.s-hero) .s-logo{color:var(--rail-ink)}
-:is(.s-nav,.s-hero) .s-logo-n>b{color:var(--rail-mark)}
-:is(.s-nav,.s-hero) .s-logo-m{stroke:var(--rail-mark)}
+:is(.s-nav,.s-hero) .s-logo-n>b{color:var(--rail-logo)}
+:is(.s-nav,.s-hero) .s-logo-m{stroke:var(--rail-logo)}
 .s-brand{display:flex;align-items:center;min-width:0}
 
 /* 3. Page and layout -------------------------------------------------------------------------- */

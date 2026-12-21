@@ -2,7 +2,7 @@
 
 Two Novus products should look like one family, and each should still be known at a glance. A little changes, and it changes in one place. The rest is what makes the family.
 
-**T1. Five things belong to the product.**
+**T1. Seven things belong to the product.**
 
 | What | Where | By |
 |---|---|---|
@@ -11,8 +11,10 @@ Two Novus products should look like one family, and each should still be known a
 | Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |
 | Its words | its language file | [Words](WORDS.md) |
 | Its menu | the shell | [Navigation](MENU.md) |
+| Its menu's colour | `data-menu` on `<html>`: navy, deep blue, white or pale blue | T10 |
+| Its cover's light | `data-light` on `<html>`: light blue, orange, gold, green or white | T11 |
 
-**T2. The rest does not change.** The state colours, violet, the typefaces, the sizes, the spaces, the corners, the shadows, the length of a movement and the order of a page are the same in every product. A
+**T2. The rest does not change.** The state colours, violet, the colours of a product's name, the typefaces, the sizes, the spaces, the corners, the shadows, the length of a movement and the order of a page are the same in every product. A
 product that needs one of these to be different has found a fault in the kit, or does not need it.
 
 ## The accent
@@ -29,6 +31,28 @@ Load the file after `patterns.css`. It sets light and dark, and has checked 110 
 are free. If the brand is red, the mark is red and the buttons stay blue.
 
 The charts keep their four colours. They were checked against each other, and a series that changes colour between two products cannot be compared.
+
+The name keeps its colours too: "nova" and the mark are `--logo` on a light ground and `--rail-logo` on the menu, whatever the accent. A product is known by its word and its mark, not by a tint.
+
+## The menu and the cover
+
+**T10. The menu is navy, or one of three.** The menu, which other kits call the sidebar, is navy unless the product chooses deep blue, white or pale blue, once, with `data-menu` on `<html>`. Each has a dark version, and each passes the same contrast checks as the navy. Navy is the default and says Novus most clearly. A person does not choose it (T9).
+
+```html
+<html lang="en" data-menu="deep">     deep blue: the sign-in cover and the tooltips are deep blue too
+<html lang="en" data-menu="white">    white: the menu alone; the cover and the tooltips stay navy
+<html lang="en" data-menu="pale">     pale blue: the menu alone; the cover and the tooltips stay navy
+```
+
+- A dark menu, navy or deep blue, takes the sign-in cover and the tooltips with it, so the sign-in page matches the menu.
+- A light menu, white or pale blue, is the menu alone. A line parts it from the page, which is nearly the same colour.
+- No other colour. Bright blue competes with the main button (5.0 apart from it), and grey or black drops the Novus navy.
+
+**T11. The cover's light is light blue, or one of the logo's colours.** The moving light of the sign-in cover, the public home page and a slide is light blue. A product may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.
+
+```html
+<html lang="en" data-light="orange">
+```
 
 ## A customer's brand
 
