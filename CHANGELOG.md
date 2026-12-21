@@ -18,6 +18,18 @@ The Novus colours, kept inside the rules.
   the dark theme; navy is 13.8 apart.
 - `check` finds a menu colour or a cover light the kit does not have (T10, T11).
 
+The web site, rebuilt after the documentation of ten other design systems, from the kit's own public pages (Q13 to Q15).
+
+- Five sections in the header: Get started, Foundations, Components, Patterns and Resources, with search (Ctrl K or /), the version and the theme.
+  The pages of a section are on the left, and the heads of a page on the right.
+- Each of the 101 components has a page of its own: what it is, the names other kits give it, a live example with its theme and a phone's width to
+  try and its markup to copy, how to use it, the rules it follows, its classes and the tokens they read, and the others of its family. A family's old
+  address, such as `actions.html#split-button`, goes on to the component.
+- The components are listed as cards with a small drawing of each, and filter by any name, also another kit's.
+- Every colour, type, space, line, corner, height and layer token is in a table, with its value in light and in dark, to copy.
+- Every rule is listed by its code on one page. Each page can be copied as text, and says where its words come from.
+- The menu colours and the cover lights can be tried on a screen. The pictures of the public landing page are retaken in the new colours.
+
 ## 1.5.0, 21 December 2026
 
 The ways around a product besides the menu: the way back, tabs and links.

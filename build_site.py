@@ -6,6 +6,8 @@
     python3 build_site.py --pages  only pages/ and tools/pages.json, which tools/catalog.mjs reads next
 
 The words come from DESIGN-LANGUAGE.md, COMPONENTS.md, README.md and guides/. The screens come from templates/.
+The site is made of the kit's own public pages (Q13 to Q15): five sections in the header, the pages of a section
+on the left, the heads of a page on the right, and a page of its own for each component.
 It stops when a rule code points nowhere, a class is not in the kit, an icon is not drawn or a link is dead, so
 the site cannot say something the kit does not do. The site is plain files: open site/index.html, or serve it
 from any folder of any host. Nothing in it is loaded from another host.
@@ -16,83 +18,139 @@ import pathlib
 import re
 import shutil
 import sys
+import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "site"
 VERSION = json.loads((HERE / "package.json").read_text())["version"]
+REPO = "https://github.com/novustechdev/novus-design-ui"
 ICONS = {p.stem: re.sub(r"\s*\n\s*", "", re.search(r"<svg[^>]*>(.*)</svg>", p.read_text(), re.S).group(1))
          for p in (HERE / "icons/svg").glob("*.svg")}
 problems = []
 
-# ---- What the site holds. A page: address, name in the menu, title, its sources. A source is a file and, for a
-# file that fills several pages, the heading it takes.
 DL, CO, RE = "DESIGN-LANGUAGE.md", "COMPONENTS.md", "README.md"
-MENU = [
-    (None, [("Start", "package", [
-        ("start", "Put it in a product", [(RE, "Put it in a product")], "Install it, copy it, check it"),
-        ("frameworks", "In your framework", [("guides/FRAMEWORKS.md", None)], "Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma"),
-        ("assistants", "Build with an assistant", [("guides/ASSISTANTS.md", None)], "The contract, the commands and the tool server"),
-        ("move", "Move from the old kit", [("guides/MOVE.md", None)], "From 0.x, and from each 1.x"),
-        ("versions", "Versions and changes", [("guides/GOVERNANCE.md", None), ("CHANGELOG.md", None)], "What a number means, and what changed")])]),
-    ("Guidelines", [
-        ("Foundations", "sliders", [
+DATE = re.search(r"Version [\d.]+, (\d{1,2} \w+ \d{4})", (HERE / CO).read_text()).group(1)
+
+# ---- What the site holds: five sections, as in the header. A section: its key, its name, its first page, what it is
+# for, and its groups. A page: address, title, its sources, what it is for. A source is a file and, for a file that
+# fills several pages, the heading it takes. The components are read from COMPONENTS.md, a page for each.
+SECTIONS = [
+    ("start", "Get started", "start", "Put the kit in a product, by hand or with an assistant, and keep it up to date.", [
+        ("Start", [
+            ("start", "Put it in a product", [(RE, "Put it in a product")], "Install it, copy a finished page, check it"),
+            ("frameworks", "In your framework", [("guides/FRAMEWORKS.md", None)], "Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma"),
+            ("assistants", "Build with an assistant", [("guides/ASSISTANTS.md", None)], "The contract, the commands and the tool server")]),
+        ("Upgrade", [
+            ("move", "Move from the old kit", [("guides/MOVE.md", None)], "From 0.x, and from each 1.x"),
+            ("changes", "What changed", [("CHANGELOG.md", None)], "Every version, the newest first")])]),
+    ("foundations", "Foundations", "foundations", "The values every part is made of, and the rules that hold them together.", [
+        ("Basics", [
             ("principles", "Principles", [(DL, "Principles")], "Seven, and the order they are weighed in"),
-            ("colour", "Colour", [(DL, "Colour")], "Roles, states, both themes"),
+            ("consistency", "Consistency", [(DL, "Consistency")], "One name, one look, one place"),
+            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test")]),
+        ("Style", [
+            ("colour", "Colour", [(DL, "Colour")], "Roles, states, the menu, both themes"),
             ("type", "Type", [(DL, "Type")], "Geist, eight sizes"),
             ("space", "Space and lines", [(DL, "Space"), (DL, "Lines, corners and layers")], "Five gaps, five paddings, three lines"),
-            ("consistency", "Consistency", [(DL, "Consistency")], "One name, one look, one place"),
-            ("motion", "Movement", [("guides/MOTION.md", None)], "Four lengths, every moment, how to make a new one"),
-            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test"),
-            ("customise", "Make it a product's own", [("guides/CUSTOMISE.md", None)], "Accent, mark, a customer's brand, own parts"),
-            ("checks", "Checks", [(DL, "Checks"), (DL, "Before a screen is done")], "The command, and the list before a screen is done")]),
-        ("Screens", "table", [
+            ("icons", "Icons and favicon", [("guides/ICONS.md", None)], "The set, drawing a new one, from a mark to a favicon"),
+            ("motion", "Movement", [("guides/MOTION.md", None)], "Four lengths, every moment, how to make a new one")]),
+        ("Writing", [
+            ("words", "Words", [("guides/WORDS.md", None)], "Lengths, characters, numbers, dates")]),
+        ("A product's own", [
+            ("customise", "Make it a product's own", [("guides/CUSTOMISE.md", None)], "Accent, menu colour, cover light, a customer's brand"),
+            ("checks", "Checks", [(DL, "Checks"), (DL, "Before a screen is done")], "The command, and the list before a screen is done")])]),
+    ("components", "Components", "components", "Each part has one job, one markup and one look, in light and dark, at 1440 and 390 px.", None),
+    ("patterns", "Patterns", "patterns", "Whole screens, what stands where on them, and the moments every product has.", [
+        ("Screens", [
             ("placement", "Order and placement", [("guides/PLACEMENT.md", None)], "What stands where, and in which order"),
             ("screens", "Example screens", [("guides/SCREENS.md", None)], "Each kind of page, drawn and explained"),
             ("menu", "Navigation", [("guides/MENU.md", None)], "The menu, the way back, tabs, links"),
             ("sign-in", "Sign-in and its cover", [("guides/SIGN-IN.md", None)], "The card, the moving art, every state"),
-            ("use", "Everyday use", [("guides/ENTERPRISE.md", None)], "Waiting, undo, approval, queues, failures"),
-            ("public", "Public pages", [("guides/PUBLIC.md", None)], "Landing, documentation, status, not found")]),
-        ("Content", "report", [
-            ("words", "Words", [("guides/WORDS.md", None)], "Lengths, characters, numbers, dates"),
-            ("icons", "Icons and favicon", [("guides/ICONS.md", None)], "The set, drawing a new one, from a mark to a favicon"),
+            ("use", "Everyday use", [("guides/ENTERPRISE.md", None)], "Waiting, undo, approval, queues, failures")]),
+        ("Beyond screens", [
             ("charts", "Charts and figures", [("guides/CHARTS.md", None)], "Which chart, how it is drawn, with which library"),
-            ("documents", "Documents", [("guides/DOCUMENTS.md", None)], "PDF, slides, Word, Excel, letters, email")]),
-        ("Other systems", "globe", "compare", [("guides/COMPARE.md", None)], "What other design systems do, and what was taken")]),
-    ("Components", [
-        ("The page", "columns", [
-            ("page", "Page and sections", [(CO, "Page")], "Section, stack, cluster, shell"),
-            ("moving", "Moving around", [(CO, "Moving around")], "Tabs, way back, pages of a list, list beside the record"),
-            ("data", "Data", [(CO, "Data")], "Table, facts, figures, history, files, tree"),
-            ("shared", "Shared parts", [(CO, "Shared parts of a product")], "Product name, switcher, person menu, sign-in")]),
-        ("Asking", "edit", [
-            ("actions", "Actions", [(CO, "Actions")], "Buttons, links, menus of actions"),
-            ("fields", "Fields", [(DL, "Fields"), (CO, "Fields")], "Every field, with its states"),
-            ("form", "The form page", [(CO, "The form page")], "Index, parts, save bar"),
-            ("conditions", "Condition builder", [(DL, "Condition builders"), (CO, "Condition builder")], "When, and, or, then")]),
-        ("Telling", "comment", [
-            ("over", "Over the page", [(CO, "Over the page")], "Dialog, drawer, toast, tip"),
-            ("messages", "Messages and states", [(CO, "Messages and states")], "Tag, note, error, empty, loading, banner"),
-            ("model", "A model's work", [(CO, "A model's work")], "Draft, proposal, sources, conversation")]),
-        ("Names from other kits", "search", "names", [(CO, "Names from other kits")], "Modal, badge, snackbar: what each is here")]),
+            ("public", "Public pages", [("guides/PUBLIC.md", None)], "Landing, documentation, status, not found"),
+            ("documents", "Documents", [("guides/DOCUMENTS.md", None)], "PDF, slides, Word, Excel, letters, email")])]),
+    ("resources", "Resources", "resources", "Every rule by its code, how the kit changes, what other systems do, and the files.", [
+        ("Reference", [
+            ("rules", "Every rule", [], "All the rules, by their codes"),
+            ("compare", "Other systems", [("guides/COMPARE.md", None)], "What other design systems do, and what was taken")]),
+        ("The kit itself", [
+            ("versions", "Versions and changes", [("guides/GOVERNANCE.md", None)], "What a number means, and how the kit changes"),
+            ("downloads", "Downloads", [("site-src/downloads.md", None)], "The package, the files for programs, the source")])]),
 ]
 
-
-def pages():
-    for group, rows in MENU:
-        for row in rows:
-            if len(row) == 5:
-                yield group, None, (row[2], row[0], row[3])
-            else:
-                for child in row[2]:
-                    yield group, row[0], child[:3]
-
-
-def abouts():
-    return {child[0]: child[3] for _, rows in MENU for row in rows for child in (row[2] if len(row) == 3 else [(row[2], row[0], row[3], row[4])])}
+# The families of COMPONENTS.md: the address of the family's page, its name here, what it holds.
+FAMILIES = {
+    "Page": ("page", "Page and layout", "Page head, way back, section, layout, columns, settings rows, figures"),
+    "Actions": ("actions", "Actions", "Buttons, the split button, menus of actions"),
+    "Fields": ("fields", "Fields", "Every field and its states, the filter bar, chips"),
+    "Moving around": ("moving", "Moving around", "Tabs, the shell and its menu, pages of a list"),
+    "Data": ("data", "Data", "Table, tags, facts, record, tree, files"),
+    "The form page": ("form", "The form page", "Index, path, empty part, save bar"),
+    "Over the page": ("over", "Over the page", "Drawer, dialog, toast, selection bar"),
+    "Messages and states": ("messages", "Messages and states", "Note, empty, loading, error, banner, steps"),
+    "A model's work": ("model", "A model's work", "Draft, proposal, asking a model, conversation"),
+    "Condition builder": ("conditions", "Condition builder", "When, and, or, then, and the field picker"),
+    "Shared parts of a product": ("shared", "Shared parts", "Product name, tooltip, chart, person menu, sign-in"),
+}
+RULES_OF = {"Fields": (DL, "Fields"), "Condition builder": (DL, "Condition builders")}  # stand on the family's page
+OWN_SLUG = {"Sign-in": "sign-in-card"}  # a component whose address another page already has
+NAMES = "Names from other kits"
 
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>|[`']", "", text).lower()).strip("-")
+
+
+def read_components():
+    """The families and their components, in the order of COMPONENTS.md."""
+    families, names = [], ""
+    for piece in re.split(r"(?m)^(?=## )", (HERE / CO).read_text())[1:]:
+        first, _, rest = piece.partition("\n")
+        name = re.sub(r"^## (?:\d+\. )?", "", first).strip()
+        if name == NAMES:
+            names = rest
+            continue
+        if name not in FAMILIES:
+            problems.append(f"{CO}: the family {name} has no page on the site")
+            continue
+        address, title, about = FAMILIES[name]
+        bits = re.split(r"(?m)^(?=### )", rest)
+        parts = []
+        for bit in bits[1:]:
+            head, _, body = bit.partition("\n")
+            words = head[4:].strip()
+            parts.append({"name": words, "slug": OWN_SLUG.get(words, slug(words)), "body": body.strip("\n"), "family": address})
+        families.append({"name": name, "slug": address, "title": title, "about": about, "intro": bits[0].strip(), "parts": parts})
+    return families, names
+
+
+FAMILY_LIST, NAMES_TEXT = read_components()
+PARTS = {p["slug"]: p for f in FAMILY_LIST for p in f["parts"]}
+
+
+def components_groups():
+    return ([("", [("components", "All components"), ("names", NAMES)])] +
+            [((f["slug"], f["title"]), [(p["slug"], p["name"]) for p in f["parts"]]) for f in FAMILY_LIST])
+
+
+def all_pages():
+    """Every page but the first: (section, group, slug, title, sources, about, kind), in the order of the menu."""
+    for key, name, first, about, groups in SECTIONS:
+        if key == "components":
+            yield key, "", "components", "Components", [], about, "overview"
+            yield key, "", "names", NAMES, [(CO, NAMES)], "Modal, badge, snackbar: what each is here", "names"
+            for f in FAMILY_LIST:
+                yield key, f["title"], f["slug"], f["title"], [RULES_OF[f["name"]]] if f["name"] in RULES_OF else [], f["about"], "family"
+                for p in f["parts"]:
+                    yield key, f["title"], p["slug"], p["name"], [], "", "part"
+            continue
+        if first != groups[0][1][0][0]:
+            yield key, "", first, name, [], about, "overview"
+        for group, rows in groups:
+            for s, t, sources, a in rows:
+                yield key, group, s, t, sources, a, "rules" if s == "rules" else "guide"
 
 
 def ico(name, cls="ico"):
@@ -138,7 +196,7 @@ def address(link, here):
     """A link between the files becomes a link between the pages."""
     if link.startswith("#"):
         return HEADS.get((here.split("/")[-1], link[1:]), link)
-    if link.startswith(("http:", "https:", "mailto:")):
+    if link.startswith(("http:", "https:", "mailto:", "design/", "design.json", "tokens.json", "llms", "examples/")) or link.endswith(".md") and "/" not in link:
         return link
     name, _, part = link.partition("#")
     name = name.split("/")[-1]
@@ -161,19 +219,32 @@ def table(lines, here):
     return f'<section class="s-card"><div class="s-scroll"><table class="s-tbl doc-tbl">{out}</tbody></table></div></section>'
 
 
+def demo(code):
+    """An example is one part of this page, not a page: it has no landmark and no address of its own."""
+    drawn = re.sub(r"(</?)main\b", r"\1div", fill_icons(code)).replace(' id="main"', "").replace('<nav class="s-nav" aria-label="Main"', '<nav class="s-nav" aria-label="Example menu"').replace('aria-label="Back to"', 'aria-label="Example, back to"')
+    return re.sub(r'(<nav class="s-pub-nav" aria-label=")Main"', r'\1Example menu"', drawn)
+
+
+def switch(label, key, options, on=None):
+    return (f'<div class="s-viewsw" role="group" aria-label="{label}">' + "".join(
+        f'<button class="s-viewsw-s{" s-viewsw-on" if v == on else ""}" type="button" aria-pressed="{str(v == on).lower()}" data-{key}="{v}">{w}</button>'
+        for v, w in options) + "</div>")
+
+
 def example(code, kinds):
+    """A live example, with its theme, its width and its markup to copy (the GOV.UK and Carbon way)."""
     kind = " ref-demo--frame" if "frame" in kinds else ""
     kind += "".join(f" ref-demo--{k}" for k in ("tall", "narrow", "still") if k in kinds)
-    # An example is one part of this page, not a page: it has no landmark and no address of its own.
-    drawn = re.sub(r"(</?)main\b", r"\1div", fill_icons(code)).replace(' id="main"', "").replace('<nav class="s-nav" aria-label="Main"', '<nav class="s-nav" aria-label="Example menu"').replace('aria-label="Back to"', 'aria-label="Example, back to"')
-    drawn = re.sub(r'(<nav class="s-pub-nav" aria-label=")Main"', r'\1Example menu"', drawn)
-    return (f'<div class="ref-demo{kind}">{drawn}</div><details class="s-det"><summary>Markup</summary>'
-            f'{code_block(code)}</details>')
+    bar = ('<div class="doc-ex-bar">' + switch("Theme of the example", "ex-theme", (("light", "Light"), ("dark", "Dark"))) +
+           switch("Width of the example", "ex-width", (("wide", "Wide"), ("phone", "Phone")), "wide") +
+           '<button class="s-btn s-btn3" type="button" data-copy-code>Copy markup</button></div>')
+    return (f'<figure class="doc-ex">{bar}<div class="ref-demo doc-ex-stage{kind}">{demo(code)}</div>'
+            f'<details class="s-det"><summary>Markup</summary>{code_block(code, copy=False)}</details></figure>')
 
 
-def code_block(code, what="Markup"):
-    return (f'<div class="s-code"><div class="s-code-h"><span class="s-code-l">{what}</span>'
-            f'<button class="s-btn s-btn3" type="button" data-copy-code>Copy</button></div>'
+def code_block(code, what="Markup", copy=True):
+    button = '<button class="s-btn s-btn3" type="button" data-copy-code>Copy</button>' if copy else ""
+    return (f'<div class="s-code"><div class="s-code-h"><span class="s-code-l">{what}</span>{button}</div>'
             f'<pre class="s-code-b s-code-b--scroll" tabindex="0">{html.escape(code)}</pre></div>')
 
 
@@ -197,8 +268,6 @@ def markdown(text, here):
             level, mark = len(m.group(1)), slug(words)
             heads.append((level, mark, words))
             out.append(f'<h{level} id="{mark}">{inline(words, here)}</h{level}>')
-            if here == CO and level in (2, 3) and CALLED.get(words):
-                out.append(f'<p class="doc-also">Other kits call it {html.escape(said(CALLED[words]))}.</p>')
         elif line.startswith("```"):
             kind, code = line[3:].strip(), []
             i += 1
@@ -386,7 +455,54 @@ def show_marks(_):
     return f'<div class="doc-marks">{tiles}</div>'
 
 
-SHOW = {"marks": show_marks, "motion": show_motion, "charts": show_charts, "colours": show_colours, "type": show_type, "space": show_space, "pad": show_pad, "icons": show_icons, "screen": show_screen,
+MENUS = (("navy", "Navy"), ("deep", "Deep blue"), ("white", "White"), ("pale", "Pale blue"))
+LIGHTS = (("blue", "Light blue"), ("orange", "Orange"), ("gold", "Gold"), ("green", "Green"), ("white", "White"))
+
+
+def show_choice(screen, key, options, says):
+    """One screen, with the choice a product makes once (T10, T11), to try on it."""
+    label = {"menu": "Colour of the menu", "light": "Light of the cover"}[key]
+    return (f'<figure class="doc-shot" data-width="wide"><div class="s-toolbar">{switch(label, "shot-" + key, options, options[0][0])}'
+            + switch("Width", "shot-width", (("wide", "Desktop"), ("phone", "Phone")), "wide") +
+            f'<a class="doc-shot-a" href="screens/{screen}.html">Open on its own</a></div>'
+            f'<div class="doc-shot-f"><iframe src="screens/{screen}.html" title="{html.escape(SCREENS[screen]["title"])}, to try a {label.lower()} on" loading="lazy"></iframe></div>'
+            f'<figcaption>{says}</figcaption></figure>')
+
+
+def show_menus(_):
+    return show_choice("list", "menu", MENUS, "Navy is the default. Deep blue takes the sign-in cover and the tooltips with it; white and pale blue are the menu alone (T10).")
+
+
+def show_lights(_):
+    return show_choice("sign-in", "light", LIGHTS, "Light blue is the default. The others are the logo's colours, seen on navy and deep blue only (T11).")
+
+
+TOKEN_TABLES = [0]
+
+
+def show_tokens(groups):
+    """Every token of some groups: its name to copy, its value in light and in dark, and what it is for."""
+    groups = (groups or "colour").split()
+    tokens = [t for t in json.loads((HERE / "design.json").read_text())["tokens"] if t["group"] in groups]
+    TOKEN_TABLES[0] += 1
+    n, colour, said = TOKEN_TABLES[0], "light" in tokens[0], any(t.get("use") for t in tokens)
+    head = ("<th>Token</th><th>Light</th><th>Dark</th>" if colour else "<th>Token</th><th>Value</th>") + ("<th>For</th>" if said else "")
+    body = ""
+    for t in tokens:
+        name, use = t["name"], html.escape(t.get("use", ""))
+        cell = f'<td><button class="doc-tok" type="button" data-copy-text="var({name})" aria-label="Copy var({name})"><code>{name}</code></button></td>'
+        if colour:
+            cell += "".join(f'<td data-label="{w}"><span class="doc-tok-v" data-theme="{k}"><i style="background:var({name})"></i><code>{html.escape(t.get(k, ""))}</code></span></td>'
+                            for k, w in (("light", "Light"), ("dark", "Dark")))
+        else:
+            cell += f'<td data-label="Value"><code>{html.escape(t.get("value", ""))}</code></td>'
+        body += f'<tr data-find="{html.escape((name + " " + t.get("use", "")).lower())}">{cell}' + (f'<td data-label="For">{use}</td>' if said else "") + "</tr>"
+    return (f'<div class="doc-toks"><div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="tok-q{n}">Find a token</label>'
+            f'<input class="s-input" id="tok-q{n}" type="search" data-find-in="tok-{n}" placeholder="Find one of {len(tokens)} tokens by name or use">{ico("search")}</div></div>'
+            f'<section class="s-card"><div class="s-scroll"><table class="s-tbl doc-tbl" id="tok-{n}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></section></div>')
+
+
+SHOW = {"example-head": lambda _: '<h2 class="s-sr" id="example">Example</h2>', "menus": show_menus, "lights": show_lights, "tokens": show_tokens, "marks": show_marks, "motion": show_motion, "charts": show_charts, "colours": show_colours, "type": show_type, "space": show_space, "pad": show_pad, "icons": show_icons, "screen": show_screen,
         "covers": show_covers, "favicon": show_favicon}
 
 
@@ -471,105 +587,368 @@ def check_classes(where, markup, known):
                 problems.append(f"{where}: the class {name} is not in the kit")
 
 
-# ---- The pages.
-def nav_html(current):
-    out, n = "", 0
-    for group, items in MENU:
-        body = ""
-        for item in items:
-            if len(item) == 5:
-                on = ' aria-current="page"' if item[2] == current else ""
-                body += (f'<li><a class="s-navlink" href="{item[2]}.html"{on}><span class="s-navlink-ic">{ico(item[1])}</span>'
-                         f'<span class="s-navlink-t">{item[0]}</span></a></li>')
-                continue
-            n += 1
-            kids = "".join(f'<li><a class="s-navlink" href="{s}.html"{" aria-current=" + chr(34) + "page" + chr(34) if s == current else ""}>'
-                           f'<span class="s-navlink-t">{t}</span></a></li>' for s, t, *_ in item[2])
-            here = current in [c[0] for c in item[2]]
-            body += (f'<li class="s-navp"><button class="s-navlink" type="button" aria-expanded="{str(here).lower()}" aria-controls="m{n}">'
-                     f'<span class="s-navlink-ic">{ico(item[1])}</span><span class="s-navlink-t">{item[0]}</span>{ico("chevron-down", "ico s-navlink-ch")}</button>'
-                     f'<ul class="s-navsub" id="m{n}">{kids}</ul></li>')
-        if group:
-            out += f'<div class="s-navgroup"><span class="s-navhead" id="g-{slug(group)}">{group}</span><ul class="s-navl" aria-labelledby="g-{slug(group)}">{body}</ul></div>'
-        else:
-            on = ' aria-current="page"' if current == "index" else ""
-            out += (f'<ul class="s-navl"><li><a class="s-navlink" href="index.html"{on}><span class="s-navlink-ic">{ico("home")}</span>'
-                    f'<span class="s-navlink-t">Home</span></a></li>{body}</ul>')
+def token_use():
+    """The tokens each class of the kit reads, from its stylesheets, so a component's page can list them."""
+    uses = {}
+    for name in ("components.css", "patterns.css"):
+        css = re.sub(r"/\*.*?\*/", "", (HERE / name).read_text(), flags=re.S)
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            tokens = set(re.findall(r"var\((--[\w-]+)", body))
+            for cls in set(re.findall(r"\.(s-[\w-]+)", selector)):
+                uses.setdefault(cls, set()).update(tokens)
+    return uses
+
+
+# ---- What every page shares: the header, the pages of its section, the heads of the page, its foot.
+SECTION_OF, ORDER, TITLES, ABOUT = {}, {}, {}, {}
+SECTION_NAME = {key: name for key, name, *_ in SECTIONS}
+
+
+def header_links(section, current, cls=""):
+    out = ""
+    for key, name, first, *_ in SECTIONS:
+        on = ' aria-current="page"' if current == first else (' aria-current="true"' if key == section else "")
+        out += f'<a{cls} href="{first}.html"{on}>{name}</a>'
     return out
 
 
-def wrap(page_slug, title, body, heads):
-    aside = ""
+def groups_of(key):
+    if key == "components":
+        return components_groups()
+    for k, name, first, about, groups in SECTIONS:
+        if k == key:
+            rows = [(group, [(s, t) for s, t, *_ in items]) for group, items in groups]
+            return ([("", [(first, "Overview")])] if first != groups[0][1][0][0] else []) + rows
+    return []
+
+
+def current(s, here):
+    return ' aria-current="page"' if s == here else ""
+
+
+def side_nav(key, here):
+    name, out = SECTION_NAME[key], ""
+    for group, rows in groups_of(key):
+        items = "".join(f'<li><a href="{s}.html"{current(s, here)}>{html.escape(t)}</a></li>' for s, t in rows)
+        if not group:
+            out += f"<ul>{items}</ul>"
+            continue
+        if isinstance(group, tuple):
+            # A family of components: its name goes to its page, which shows them all.
+            head = f'<h2><a href="{group[0]}.html"{current(group[0], here)}>{html.escape(group[1])}</a></h2>'
+        else:
+            head = f"<h2>{html.escape(group)}</h2>"
+        out += f"<section>{head}<ul>{items}</ul></section>"
+    return (f'<details class="s-pub-doc-nav"><summary>{name}, every page{ico("chevron-down")}</summary>'
+            f'<nav class="s-pub-doc-g" aria-label="{name}">{out}</nav></details>')
+
+
+def words_of(words):
+    return html.escape(words.replace("`", "")) if "`" in words else inline(words)
+
+
+def toc(heads):
     tops = [h for h in heads if h[0] in (2, 3)]
-    if len(tops) > 2:
-        base = min(h[0] for h in tops)
-        items = "".join(f'<li{" class=" + chr(34) + "is-sub" + chr(34) if lvl > base else ""}><a href="#{mark}">{inline(words) if "`" not in words else html.escape(words.replace("`", ""))}</a></li>'
-                        for lvl, mark, words in tops if not (lvl > base and len(tops) > 26))
-        aside = f'<aside class="doc-toc" aria-label="On this page"><span class="s-aside-h">On this page</span><ol>{items}</ol></aside>'
-    page = (HERE / "site-src/page.html").read_text()
-    # Every page of this site is in its menu, so none has a way back (M17).
-    for key, value in {"title": html.escape(title), "nav": nav_html(page_slug), "body": body, "toc": aside, "version": VERSION,
-                       "text": f'<a class="s-btn s-btn3" href="{page_slug}.md">As text</a>' if page_slug not in ("index", "") else "", "search": ico("search"), "down": ico("chevron-down"), "menu": ico("menu"), "close": ico("close")}.items():
+    if len(tops) < 3:
+        return ""
+    base = min(h[0] for h in tops)
+    items = "".join(f'<li{" class=" + chr(34) + "is-sub" + chr(34) if lvl > base else ""}><a href="#{mark}">{words_of(words)}</a></li>'
+                    for lvl, mark, words in tops if not (lvl > base and len(tops) > 26))
+    return f'<nav class="s-pub-toc" aria-label="On this page"><b>On this page</b><ol>{items}</ol></nav>'
+
+
+def page_head(page_slug, title, more="", text=True):
+    acts = (f'<div class="doc-head-acts"><a class="s-btn s-btn3" href="{page_slug}.md">As text</a>'
+            f'<button class="s-btn s-btn3" type="button" data-copy-page="{page_slug}.md">Copy as text</button></div>') if text else ""
+    return f'<header class="doc-head"><h1>{html.escape(title)}</h1>{more}{acts}</header>'
+
+
+def page_foot(page_slug, source=None):
+    order = ORDER[SECTION_OF[page_slug]]
+    at = order.index(page_slug)
+    before = f'<a href="{order[at - 1]}.html">{ico("arrow-left")}{html.escape(TITLES[order[at - 1]])}</a>' if at else "<span></span>"
+    after = f'<a href="{order[at + 1]}.html">{html.escape(TITLES[order[at + 1]])}{ico("arrow-right")}</a>' if at + 1 < len(order) else ""
+    issue = f"{REPO}/issues/new?title=" + urllib.parse.quote(f"Site, {TITLES[page_slug]}: ")
+    where = f' Its words are in <a href="{REPO}/blob/main/{source}">{source}</a>.' if source else ""
+    return (f'<nav class="s-pub-next" aria-label="Pages beside this one">{before}{after}</nav>'
+            f'<p class="s-hint doc-stamp">Version {VERSION}, {DATE}.{where} <a href="{issue}">Tell us what is wrong on this page</a>.</p>')
+
+
+def doc_page(page_slug, article, heads=(), wide=False):
+    aside = "" if wide else toc(heads)
+    return (f'<div class="s-pub-in s-pub-doc doc-page{"" if aside else " doc-page--wide"}">{side_nav(SECTION_OF[page_slug], page_slug)}'
+            f'<article class="doc-main">{article}</article>{aside}</div>')
+
+
+TEMPLATE = (HERE / "site-src/page.html").read_text()
+
+
+def wrap(page_slug, title, body, about=""):
+    section = SECTION_OF.get(page_slug)
+    page = TEMPLATE
+    for key, value in {"title": html.escape(title), "about": html.escape(about or "The look, the parts and the rules of every Novus product, for people and their assistants."),
+                       "links": header_links(section, page_slug), "menulinks": header_links(section, page_slug, ' class="s-more-i"'), "body": body,
+                       "version": VERSION, "date": DATE, "repo": REPO, "search": ico("search"), "down": ico("chevron-down"), "menu": ico("menu"), "close": ico("close")}.items():
         page = page.replace("{{" + key + "}}", value)
     return page
+
+
+# ---- The components: a card for each in the lists, and a page for each.
+DESIGN = {}
+
+
+def lede_of(body):
+    first, _, rest = body.partition("\n\n")
+    if first.startswith(("```", "|", "- ", "<!--")):
+        return "", body
+    return " ".join(first.split("\n")), rest
+
+
+def plain(text):
+    """A sentence for a card: its code kept, its links and codes left as words, since the whole card is the link."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False).replace("**", ""))
+
+
+def first_example(body):
+    found = re.search(r"(?ms)^```html[^\n]*\n(.*?)^```", body)
+    return found.group(1) if found else ""
+
+
+def thumb(code):
+    if not code:
+        return f'<div class="doc-card-pic doc-card-pic--none" aria-hidden="true">{ico("sliders")}</div>'
+    # A picture of the part: nothing in it can be reached, named or pointed to from outside.
+    drawn = re.sub(r'\s(?:id|for|name|href|aria-controls|aria-labelledby|aria-describedby|aria-activedescendant|list|form|data-pop|data-open|data-autofocus)="[^"]*"', "", demo(code))
+    drawn = re.sub(r"\s(?:autofocus|open)(?=[\s>])", "", drawn)
+    return f'<div class="doc-card-pic" aria-hidden="true" inert><div class="doc-card-in">{drawn}</div></div>'
+
+
+def card(p):
+    d = DESIGN.get(p["name"], {})
+    first = re.split(r"(?<=[.!?])\s", lede_of(p["body"])[0], maxsplit=1)[0]
+    find = " ".join([p["name"]] + d.get("called", []) + d.get("also", [])).lower()
+    return (f'<li class="doc-card" id="{slug(p["name"])}" data-go="{p["slug"]}.html" data-find="{html.escape(find)}">{thumb(first_example(p["body"]))}'
+            f'<a class="doc-card-a" href="{p["slug"]}.html">{html.escape(p["name"])}</a><span class="doc-card-s">{plain(first)}</span></li>')
+
+
+def cards(parts):
+    return f'<ul class="doc-cards">{"".join(card(p) for p in parts)}</ul>'
+
+
+def with_use(rest):
+    """The list after the example says how to use the part, so it gets that head. The example gets one too, unseen, so the
+    heads inside it stand under a second level."""
+    out, fence, done, shown = [], False, False, False
+    for line in rest.split("\n"):
+        if line.startswith("```html") and not fence and not shown and not done:
+            out += ["<!-- show: example-head -->", ""]
+            shown = True
+        if line.startswith("```"):
+            fence = not fence
+        elif not fence and not done and line.startswith("- "):
+            out += ["## How to use it", ""]
+            done = True
+        out.append(line)
+    return "\n".join(out)
+
+
+GROUP_NAMES = [("colour", "Colour"), ("gap", "Gaps"), ("padding", "Paddings"), ("space", "Space"), ("size", "Sizes"), ("height", "Heights"),
+               ("type", "Type"), ("corner", "Corners"), ("line", "Lines"), ("layer", "Layers"), ("movement", "Movement")]
+
+
+def part_page(p, family, uses, tokens):
+    d = DESIGN.get(p["name"], {})
+    lede, rest = lede_of(p["body"])
+    made, heads = markdown(with_use(rest), CO)
+    more = f'<p class="s-pub-lede">{inline(lede, CO)}</p>' if lede else ""
+    if d.get("called"):
+        more += f'<p class="doc-also">Other kits call it {html.escape(said(d["called"]))}.</p>'
+    more += (f'<dl class="doc-facts"><div><dt>Family</dt><dd><a href="{family["slug"]}.html">{family["title"]}</a></dd></div>'
+             f'<div><dt>In a terminal</dt><dd><code>npx novus-design-kit show {slug(p["name"])}</code></dd></div></dl>')
+    extra = ""
+    codes = [c for c in d.get("codes", []) if c in CODES]
+    if codes:
+        extra += ('<h2 id="rules">Rules it follows</h2><ul class="doc-rules">' + "".join(
+            f'<li><a href="{CODES[c]}"><span class="doc-no">{c}</span>{plain(RULES[c]["title"]) if c in RULES else ""}</a></li>' for c in codes) + "</ul>")
+    classes = d.get("classes", [])
+    if classes:
+        used = set().union(*(uses.get(c, set()) for c in classes))
+        rows = f'<div><dt>Classes</dt><dd>{" ".join(f"<code>{c}</code>" for c in classes)}</dd></div>'
+        for group, words in GROUP_NAMES:
+            names = [t for t in tokens if t in used and tokens[t] == group]
+            if names:
+                rows += f'<div><dt>{words}</dt><dd>{" ".join(f"<code>{t}</code>" for t in names)}</dd></div>'
+        extra += f'<h2 id="markup">Classes and tokens</h2><dl class="doc-facts doc-facts--list">{rows}</dl>'
+    others = [q for q in family["parts"] if q is not p]
+    if others:
+        extra += (f'<h2 id="family">Also in {family["title"].lower() if family["title"] != "Shared parts" else "shared parts"}</h2><ul class="doc-links doc-links--small">' + "".join(
+            f'<li><a href="{q["slug"]}.html"><b>{html.escape(q["name"])}</b></a></li>' for q in others) + "</ul>")
+    article = page_head(p["slug"], p["name"], more) + made + extra + page_foot(p["slug"], CO)
+    return doc_page(p["slug"], article, wide=True), heads
+
+
+def family_page(f, texts):
+    more = f'<p class="s-pub-lede">{len(f["parts"])} components. {f["about"]}.</p>'
+    body, heads = "", []
+    if f["intro"]:
+        made, found = markdown(raise_heads(f["intro"]), CO)
+        body, heads = body + made, heads + found
+    body += cards(f["parts"])
+    for src, text in texts:
+        made, found = markdown(text, src)
+        body += f'<h2 id="the-rules">The rules for {f["title"].lower()}</h2>' + made
+        heads += [(2, "the-rules", f"The rules for {f['title'].lower()}")] + found
+    return doc_page(f["slug"], page_head(f["slug"], f["title"], more) + body + page_foot(f["slug"], CO), heads, wide=not texts), heads
+
+
+def components_page():
+    count = sum(len(f["parts"]) for f in FAMILY_LIST)
+    more = (f'<p class="s-pub-lede">{count} components in {len(FAMILY_LIST)} families. Each has one job, one markup and one look, in light and dark, '
+            'at 1440 and 390 px. Copy the markup as it stands, then change the words.</p>')
+    find = ('<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="comp-q">Find a component</label>'
+            f'<input class="s-input" id="comp-q" type="search" placeholder="Find a component, also by the name another kit gives it">{ico("search")}</div></div>')
+    body = "".join(f'<section class="doc-fam" aria-labelledby="f-{f["slug"]}"><div class="doc-fam-h"><h2 id="f-{f["slug"]}"><a href="{f["slug"]}.html">{f["title"]}</a></h2>'
+                   f'<span class="s-hint">{f["about"]}</span></div>{cards(f["parts"])}</section>' for f in FAMILY_LIST)
+    none = '<p id="comp-none" hidden>No component by that name. Try what it does, or the <a href="names.html">names other kits use</a>.</p>'
+    heads = [(2, f"f-{f['slug']}", f["title"]) for f in FAMILY_LIST]
+    return doc_page("components", page_head("components", "Components", more) + find + body + none + page_foot("components"), wide=True), heads
+
+
+def overview_page(key):
+    for k, name, first, about, groups in SECTIONS:
+        if k == key:
+            body = "".join(f'<h2 id="{slug(group)}">{group}</h2><ul class="doc-links">' + "".join(
+                f'<li><a href="{s}.html"><b>{html.escape(t)}</b><span>{html.escape(a)}</span></a></li>' for s, t, _, a in rows) + "</ul>" for group, rows in groups)
+            heads = [(2, slug(group), group) for group, _ in groups]
+            return doc_page(first, page_head(first, name, f'<p class="s-pub-lede">{about}</p>') + body + page_foot(first), heads), heads
+
+
+def rules_page():
+    letters = []
+    for line in re.search(r"(?ms)^\| Code \|.*?\n\n", (HERE / DL).read_text()).group(0).strip().split("\n")[2:]:
+        code, words, _ = [c.strip() for c in line.strip("|").split("|")]
+        letters.append(([c.strip() for c in code.split(",")], words))
+    body, heads = "", []
+    for codes, words in letters:
+        mark = "rules-" + "-".join(c.lower() for c in codes)
+        found = sorted((c for c in RULES if c[0] in codes), key=lambda c: (codes.index(c[0]), int(c[1:])))
+        body += (f'<h2 id="{mark}">{html.escape(words[0].upper() + words[1:])}</h2><ul class="doc-rules">' + "".join(
+            f'<li><a href="{CODES[c]}"><span class="doc-no">{c}</span>{plain(RULES[c]["title"])}</a></li>' for c in found if c in CODES) + "</ul>")
+        heads.append((2, mark, words[0].upper() + words[1:]))
+    more = f'<p class="s-pub-lede">{len(CODES)} rules. Each has a code, so a review, a test or a commit can point to it, and stands in one place.</p>'
+    return doc_page("rules", page_head("rules", "Every rule", more) + body + page_foot("rules", DL), heads), heads
 
 
 # Other names people look for a thing by, so the search finds it under the word they know.
 ALSO = json.loads((HERE / "tools/also.json").read_text())
 CALLED = called()
+RULES = {}
 
 
-def write_ready():
+def write_ready(pages):
     """pages/: every example as one finished page, for the package. No gaps to fill in, icons from the sprite."""
     (HERE / "pages").mkdir(exist_ok=True)
     for name, screen in SCREENS.items():
         note = f'<!-- {screen["says"]} From novus-design-kit: change the words and the rows, keep the order. -->\n'
         (HERE / "pages" / f"{name}.html").write_text(screen["ready"].replace("<html", note + "<html", 1))
-    about = abouts()
-    (HERE / "tools/pages.json").write_text(json.dumps([{"slug": s, "title": t, "about": about[s]} for _, _, (s, t, _) in pages()], indent=1) + "\n")
+    listed = [{"slug": s, "title": t, "about": a} for _, _, s, t, _, a, kind in pages if kind != "part"]
+    (HERE / "tools/pages.json").write_text(json.dumps(listed, indent=1) + "\n")
+
+
+def as_text(page_slug, title, words):
+    return f"# {title}\n\nNovus design system {VERSION}\n\n{words.strip()}\n"
 
 
 def main():
     read_screens()
+    pages = list(all_pages())
+    for key, group, s, t, sources, about, kind in pages:
+        if s in SECTION_OF:
+            problems.append(f"two pages have the address {s}.html")
+        SECTION_OF[s], TITLES[s], ABOUT[s] = key, t, about
+        ORDER.setdefault(key, []).append(s)
     if "--pages" in sys.argv:
         for words in problems:
             print(words)
-        write_ready()
+        write_ready(pages)
         return bool(problems)
+
+    made_json = json.loads((HERE / "design.json").read_text())
+    DESIGN.update({c["name"]: c for c in made_json["components"]})
+    RULES.update(made_json["rules"])
+    tokens = {t["name"]: t["group"] for t in made_json["tokens"]}
+
     texts = {}
-    for group, parent, (page_slug, title, sources) in pages():
-        texts[page_slug] = [(src, part(src, head)) for src, head in sources]
+    for key, group, s, t, sources, about, kind in pages:
+        texts[s] = [(src, part(src, head)) for src, head in sources]
         for src, head in sources:
             if head:
-                HEADS[src.split("/")[-1], slug(head)] = f"{page_slug}.html"
-        for src, text in texts[page_slug]:
+                HEADS[src.split("/")[-1], slug(head)] = f"{s}.html"
+        for src, text in texts[s]:
             file = src.split("/")[-1]
-            FILES.setdefault(file, f"{page_slug}.html")
+            if file != CO:
+                FILES.setdefault(file, f"{s}.html")
             for words in re.findall(r"(?m)^#{2,4} (.+)$", re.sub(r"(?ms)^```.*?^```", "", text)):
                 mark = slug(re.sub(r"^\d+\. ", "", words))
-                HEADS.setdefault((file, mark), f"{page_slug}.html#{mark}")
+                HEADS.setdefault((file, mark), f"{s}.html#{mark}")
             for code in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ", text):
                 if code in CODES:
                     problems.append(f"{src}: the rule {code} is written twice")
-                CODES[code] = f"{page_slug}.html#{code}"
-    FILES.update({DL: "principles.html", CO: "page.html", RE: "start.html"})
+                CODES[code] = f"{s}.html#{code}"
+    for f in FAMILY_LIST:
+        HEADS[CO, slug(f["name"])] = f"{f['slug']}.html"
+        for p in f["parts"]:
+            HEADS[CO, slug(p["name"])] = f"{p['slug']}.html"
+    FILES.update({DL: "principles.html", CO: "components.html", RE: "start.html"})
 
-    known, built, search = kit_classes(), {}, []
-    for group, parent, (page_slug, title, sources) in pages():
-        body, heads = "", []
-        for src, text in texts[page_slug]:
-            made, found = markdown(text, src)
-            body, heads = body + made, heads + found
-            for code in re.findall(r"(?ms)^```html[^\n]*\n(.*?)^```", text):
-                check_classes(src, code, known)
+    known, built, search, words_of_page = kit_classes(), {}, [], {}
+    for src in [CO] + sorted({src for _, _, _, _, sources, _, _ in pages for src, _ in sources}):
+        for code in re.findall(r"(?ms)^```html[^\n]*\n(.*?)^```", (HERE / src).read_text()):
+            check_classes(src, code, known)
+    uses = token_use()
+    for key, group, s, t, sources, about, kind in pages:
+        heads = []
+        if kind in ("guide", "names"):
+            body = ""
+            for src, text in texts[s]:
+                made, found = markdown(text, src)
+                body, heads = body + made, heads + found
+            built[f"{s}.html"] = wrap(s, t, doc_page(s, page_head(s, t) + body + page_foot(s, sources[0][0]), heads, wide=s in ("screens", "icons")), about)
+            words_of_page[s] = "\n\n".join(re.sub(r"(?m)^<!-- show: .*?-->\n?", "", re.sub(r"(?m)^# .+\n", "", text)).strip() for _, text in texts[s])
+        elif kind == "part":
+            p = PARTS[s]
+            fam = next(f for f in FAMILY_LIST if f["slug"] == p["family"])
+            page, heads = part_page(p, fam, uses, tokens)
+            built[f"{s}.html"] = wrap(s, t, page, lede_of(p["body"])[0])
+            words_of_page[s] = p["body"]
+        elif kind == "family":
+            fam = next(f for f in FAMILY_LIST if f["slug"] == s)
+            page, heads = family_page(fam, texts[s])
+            built[f"{s}.html"] = wrap(s, t, page, about)
+            words_of_page[s] = re.sub(r"(?m)^<!-- show: .*?-->\n?", "", part(CO, fam["name"]) + "\n\n" + "\n\n".join(x for _, x in texts[s]))
+        elif kind == "overview" and s == "components":
+            page, heads = components_page()
+            built["components.html"] = wrap(s, t, page, about)
+            words_of_page[s] = "\n".join(f"## {f['title']}\n\n" + "\n".join(f"- [{p['name']}]({p['slug']}.html)" for p in f["parts"]) + "\n" for f in FAMILY_LIST)
+        elif kind == "overview":
+            page, heads = overview_page(key)
+            built[f"{s}.html"] = wrap(s, t, page, about)
+            words_of_page[s] = "\n".join(f"## {g}\n\n" + "\n".join(f"- [{rt}]({rs}.html): {ra}" for rs, rt, _, ra in rows) + "\n"
+                                         for k, _, _, _, groups in SECTIONS if k == key for g, rows in groups)
+        elif kind == "rules":
+            page, heads = rules_page()
+            built["rules.html"] = wrap(s, t, page, about)
+            words_of_page[s] = "\n".join(f"- [{c}. {RULES[c]['title']}]({CODES[c]})" for c in sorted(CODES, key=lambda c: (c[0], int(c[1:]))) if c in RULES)
         marks = [h[1] for h in heads]
         for mark in {m for m in marks if marks.count(m) > 1}:
-            problems.append(f"{page_slug}: two headings make the address #{mark}")
-        built[f"{page_slug}.html"] = wrap(page_slug, title, body, heads)
-        search.append([title, parent or group or "", f"{page_slug}.html", ""])
-        search += [[re.sub("`", "", words), title, f"{page_slug}.html#{mark}", ""] for lvl, mark, words in heads if lvl < 4]
-        for code, words in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(t for _, t in texts[page_slug])):
-            search.append([f"{code} {words}", title, f"{page_slug}.html#{code}", "rule"])
+            problems.append(f"{s}: two headings make the address #{mark}")
+        where = group or SECTION_NAME[key]
+        search.append([t, where if kind != "part" else f"Components, {group}", f"{s}.html", ""])
+        if kind != "part":
+            search += [[re.sub("`", "", w), t, f"{s}.html#{mark}", ""] for lvl, mark, w in heads if lvl < 4]
+        for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
+            search.append([f"{code} {w}", t, f"{s}.html#{code}", "rule"])
     for name, screen in SCREENS.items():
         check_classes(f"screen {name}", screen["page"], known)
         search.append([f"{screen['tab']} screen", "Example screens", f"screens/{name}.html", "screen"])
@@ -580,12 +959,20 @@ def main():
         problems.append(f"search: nothing is called {name}")
 
     home = (HERE / "site-src/home.html").read_text()
-    home = home.replace("{{components}}", str(len(re.findall(r"(?m)^### ", (HERE / CO).read_text())))).replace("{{icons}}", str(len(ICONS))).replace("{{version}}", VERSION)
-    home = home.replace("{{rules}}", str(len(CODES))).replace("{{screens}}", str(len(SCREENS)))
-    built["index.html"] = wrap("index", "Novus design system", fill_icons(home), []).replace("<title>Novus design system - Novus design system<", "<title>Novus design system<")
+    install = re.search(r"(?ms)^```bash\n(.*?)^```", part(RE, "Put it in a product")).group(1).rstrip()
+    for key, value in {"components": str(len(PARTS)), "families": str(len(FAMILY_LIST)), "icons": str(len(ICONS)), "version": VERSION, "date": DATE,
+                       "rules": str(len(CODES)), "screens": str(len(SCREENS)), "tokens": str(len(made_json["tokens"])),
+                       "install": code_block(install, "In a terminal"), "menus": show_menus(None), "pause": ico("pause", "ico is-pause"), "play": ico("play", "ico is-play")}.items():
+        home = home.replace("{{" + key + "}}", value)
+    built["index.html"] = wrap("index", "Novus design system", fill_icons(home)).replace("<title>Novus design system - Novus design system<", "<title>Novus design system<")
+    if left := re.findall(r"\{\{[^}]*\}\}", built["index.html"]):
+        problems.append(f"index.html: not filled in: {left}")
 
-    # Every link inside the site must land.
-    ids = {name: set(re.findall(r'\bid="([^"]+)"', page)) for name, page in built.items()}
+    # Every link inside the site must land, and no address stands twice on a page.
+    ids = {name: re.findall(r'\bid="([^"]+)"', page) for name, page in built.items()}
+    for name, found in ids.items():
+        for mark in {m for m in found if found.count(m) > 1}:
+            problems.append(f"{name}: the address #{mark} stands twice")
     for name, page in built.items():
         for link in re.findall(r'href="([^"]+)"', re.sub(r"<pre.*?</pre>|<div class=\"ref-demo.*?<details", "", page, flags=re.S)):
             target, _, mark = link.partition("#")
@@ -623,11 +1010,11 @@ def main():
     shutil.copytree(HERE / "brand", OUT / "brand")
     # Each page as plain text, for assistants and for whoever prefers it. Links go to the text of the other pages.
     whole = []
-    for group, parent, (page_slug, title, sources) in pages():
-        words = "\n\n".join(re.sub(r"(?m)^<!-- show: .*?-->\n?", "", re.sub(r"(?m)^# .+\n", "", text)).strip() for _, text in texts[page_slug])
-        words = re.sub(r"\]\((?!https?:|mailto:)([^)\s]+)\)", lambda m: "](" + re.sub(r"\.html(?=#|$)", ".md", address(m.group(1), sources[0][0])) + ")", words)
-        (OUT / f"{page_slug}.md").write_text(f"# {title}\n\nNovus design system {VERSION}\n\n{words}\n")
-        whole.append(f"# {title}\n\n{words}\n")
+    for key, group, s, t, sources, about, kind in pages:
+        words = re.sub(r"\]\((?!https?:|mailto:)([^)\s]+)\)", lambda m: "](" + re.sub(r"\.html(?=#|$)", ".md", address(m.group(1), (sources[0][0] if sources else CO))) + ")", words_of_page[s])
+        (OUT / f"{s}.md").write_text(as_text(s, t, words))
+        if kind in ("guide", "names", "family"):
+            whole.append(f"# {t}\n\n{words.strip()}\n")
     (OUT / "llms-full.txt").write_text(f"Novus design system {VERSION}. Every guide and every component, in one file.\n\n" + "\n\n".join(whole))
     (OUT / "versions.json").write_text((HERE / "site-src/versions.json").read_text().replace("{{version}}", VERSION))
     shutil.copytree(HERE / "fonts", OUT / "design/fonts")
@@ -640,9 +1027,9 @@ def main():
     (OUT / ".nojekyll").write_text("")
     for name, page in built.items():
         (OUT / name).write_text(page)
-    lost = (wrap("", "Not found", '<div class="s-empty s-empty--page"><h1>This page does not exist</h1>'
-                                      '<span>It may be in the old version, 0.x.</span>'
-                                      '<div class="s-cluster"><a class="s-btn" href="index.html">Go to the first page</a><a class="s-btn s-btn3" href="v0/">See the old version</a></div></div>', []))
+    lost = wrap("", "Not found", '<div class="s-pub-in doc-lost"><div class="s-empty s-empty--page"><h1>This page does not exist</h1>'
+                                 '<span>The address may be wrong, or the page has moved. It may be in the old version, 0.x.</span>'
+                                 '<div class="s-cluster"><a class="s-btn" href="index.html">Go to the start</a><a class="s-btn s-btn3" href="v0/">See the old version</a></div></div></div>')
     # Any address can be the lost one, so this page finds its files from the top of the site.
     (OUT / "404.html").write_text(lost.replace("<head>", '<head>\n<base href="/">', 1))
     (OUT / "search.js").write_text("window.NOVUS_SEARCH=" + json.dumps(search, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -650,7 +1037,7 @@ def main():
         page = screen["page"].replace('href="/favicon.svg"', 'href="/design/icon.svg"').replace("/design/", "../design/").replace("</body>", '<script src="../zones.js"></script>\n</body>')
         (OUT / "screens" / f"{name}.html").write_text(page)
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
-    print(f"site/: {len(built)} pages, {len(SCREENS)} screens, {len(search)} search entries, {size // 1024} KB")
+    print(f"site/: {len(built)} pages, {len(PARTS)} of them components, {len(SCREENS)} screens, {len(search)} search entries, {size // 1024} KB")
     return False
 
 

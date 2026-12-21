@@ -58,7 +58,7 @@ test("each component says what other kits call it", () => {
   assert.deepEqual(design.components.find(c => c.name === "Person menu").called, [], "an example is not a name");
   assert.ok(design.components.filter(c => c.called.length).length >= 30);
   assert.match(show("way back"), /Other kits call it breadcrumb\./);
-  assert.match(readFileSync(join(ROOT, "site/page.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
+  assert.match(readFileSync(join(ROOT, "site/way-back.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
 });
 test("names from other kits lead somewhere", () => {
   assert.match(find("modal"), /Dialog/); assert.match(show("snackbar"), /s-toast/); assert.match(show("c2"), /solid/); assert.match(show("--gap-peer"), /gap/); assert.match(show("list"), /<main/);

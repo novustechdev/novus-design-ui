@@ -16,43 +16,50 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [llms-full.txt](https://ui-kit.novustech.dev/llms-full.txt): all the guides in one file
 
 ## Pages
-- [Put it in a product](https://ui-kit.novustech.dev/start.md): Install it, copy it, check it
+- [Put it in a product](https://ui-kit.novustech.dev/start.md): Install it, copy a finished page, check it
 - [In your framework](https://ui-kit.novustech.dev/frameworks.md): Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma
 - [Build with an assistant](https://ui-kit.novustech.dev/assistants.md): The contract, the commands and the tool server
 - [Move from the old kit](https://ui-kit.novustech.dev/move.md): From 0.x, and from each 1.x
-- [Versions and changes](https://ui-kit.novustech.dev/versions.md): What a number means, and what changed
+- [What changed](https://ui-kit.novustech.dev/changes.md): Every version, the newest first
+- [Foundations](https://ui-kit.novustech.dev/foundations.md): The values every part is made of, and the rules that hold them together.
 - [Principles](https://ui-kit.novustech.dev/principles.md): Seven, and the order they are weighed in
-- [Colour](https://ui-kit.novustech.dev/colour.md): Roles, states, both themes
+- [Consistency](https://ui-kit.novustech.dev/consistency.md): One name, one look, one place
+- [For everyone](https://ui-kit.novustech.dev/access.md): Keys, names, contrast, touch, how to test
+- [Colour](https://ui-kit.novustech.dev/colour.md): Roles, states, the menu, both themes
 - [Type](https://ui-kit.novustech.dev/type.md): Geist, eight sizes
 - [Space and lines](https://ui-kit.novustech.dev/space.md): Five gaps, five paddings, three lines
-- [Consistency](https://ui-kit.novustech.dev/consistency.md): One name, one look, one place
+- [Icons and favicon](https://ui-kit.novustech.dev/icons.md): The set, drawing a new one, from a mark to a favicon
 - [Movement](https://ui-kit.novustech.dev/motion.md): Four lengths, every moment, how to make a new one
-- [For everyone](https://ui-kit.novustech.dev/access.md): Keys, names, contrast, touch, how to test
-- [Make it a product's own](https://ui-kit.novustech.dev/customise.md): Accent, mark, a customer's brand, own parts
+- [Words](https://ui-kit.novustech.dev/words.md): Lengths, characters, numbers, dates
+- [Make it a product's own](https://ui-kit.novustech.dev/customise.md): Accent, menu colour, cover light, a customer's brand
 - [Checks](https://ui-kit.novustech.dev/checks.md): The command, and the list before a screen is done
+- [Components](https://ui-kit.novustech.dev/components.md): Each part has one job, one markup and one look, in light and dark, at 1440 and 390 px.
+- [Names from other kits](https://ui-kit.novustech.dev/names.md): Modal, badge, snackbar: what each is here
+- [Page and layout](https://ui-kit.novustech.dev/page.md): Page head, way back, section, layout, columns, settings rows, figures
+- [Actions](https://ui-kit.novustech.dev/actions.md): Buttons, the split button, menus of actions
+- [Fields](https://ui-kit.novustech.dev/fields.md): Every field and its states, the filter bar, chips
+- [Moving around](https://ui-kit.novustech.dev/moving.md): Tabs, the shell and its menu, pages of a list
+- [Data](https://ui-kit.novustech.dev/data.md): Table, tags, facts, record, tree, files
+- [The form page](https://ui-kit.novustech.dev/form.md): Index, path, empty part, save bar
+- [Over the page](https://ui-kit.novustech.dev/over.md): Drawer, dialog, toast, selection bar
+- [Messages and states](https://ui-kit.novustech.dev/messages.md): Note, empty, loading, error, banner, steps
+- [A model's work](https://ui-kit.novustech.dev/model.md): Draft, proposal, asking a model, conversation
+- [Condition builder](https://ui-kit.novustech.dev/conditions.md): When, and, or, then, and the field picker
+- [Shared parts](https://ui-kit.novustech.dev/shared.md): Product name, tooltip, chart, person menu, sign-in
+- [Patterns](https://ui-kit.novustech.dev/patterns.md): Whole screens, what stands where on them, and the moments every product has.
 - [Order and placement](https://ui-kit.novustech.dev/placement.md): What stands where, and in which order
 - [Example screens](https://ui-kit.novustech.dev/screens.md): Each kind of page, drawn and explained
 - [Navigation](https://ui-kit.novustech.dev/menu.md): The menu, the way back, tabs, links
 - [Sign-in and its cover](https://ui-kit.novustech.dev/sign-in.md): The card, the moving art, every state
 - [Everyday use](https://ui-kit.novustech.dev/use.md): Waiting, undo, approval, queues, failures
-- [Public pages](https://ui-kit.novustech.dev/public.md): Landing, documentation, status, not found
-- [Words](https://ui-kit.novustech.dev/words.md): Lengths, characters, numbers, dates
-- [Icons and favicon](https://ui-kit.novustech.dev/icons.md): The set, drawing a new one, from a mark to a favicon
 - [Charts and figures](https://ui-kit.novustech.dev/charts.md): Which chart, how it is drawn, with which library
+- [Public pages](https://ui-kit.novustech.dev/public.md): Landing, documentation, status, not found
 - [Documents](https://ui-kit.novustech.dev/documents.md): PDF, slides, Word, Excel, letters, email
+- [Resources](https://ui-kit.novustech.dev/resources.md): Every rule by its code, how the kit changes, what other systems do, and the files.
+- [Every rule](https://ui-kit.novustech.dev/rules.md): All the rules, by their codes
 - [Other systems](https://ui-kit.novustech.dev/compare.md): What other design systems do, and what was taken
-- [Page and sections](https://ui-kit.novustech.dev/page.md): Section, stack, cluster, shell
-- [Moving around](https://ui-kit.novustech.dev/moving.md): Tabs, way back, pages of a list, list beside the record
-- [Data](https://ui-kit.novustech.dev/data.md): Table, facts, figures, history, files, tree
-- [Shared parts](https://ui-kit.novustech.dev/shared.md): Product name, switcher, person menu, sign-in
-- [Actions](https://ui-kit.novustech.dev/actions.md): Buttons, links, menus of actions
-- [Fields](https://ui-kit.novustech.dev/fields.md): Every field, with its states
-- [The form page](https://ui-kit.novustech.dev/form.md): Index, parts, save bar
-- [Condition builder](https://ui-kit.novustech.dev/conditions.md): When, and, or, then
-- [Over the page](https://ui-kit.novustech.dev/over.md): Dialog, drawer, toast, tip
-- [Messages and states](https://ui-kit.novustech.dev/messages.md): Tag, note, error, empty, loading, banner
-- [A model's work](https://ui-kit.novustech.dev/model.md): Draft, proposal, sources, conversation
-- [Names from other kits](https://ui-kit.novustech.dev/names.md): Modal, badge, snackbar: what each is here
+- [Versions and changes](https://ui-kit.novustech.dev/versions.md): What a number means, and how the kit changes
+- [Downloads](https://ui-kit.novustech.dev/downloads.md): The package, the files for programs, the source
 
 ## Optional
 - [Previous version, 0.x](https://ui-kit.novustech.dev/v0/): only for products that have not moved

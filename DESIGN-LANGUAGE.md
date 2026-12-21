@@ -90,6 +90,12 @@ literal colours, and they exist once.
 A product that needs its own accent makes it with one command, which writes the whole family for both themes and
 checks the contrast (T3). Nothing else is rebranded.
 
+### Every colour token
+
+Each role, with its value in light and in dark. Use the role, never the value: press a name to copy it.
+
+<!-- show: tokens colour -->
+
 ## 3. Type
 
 Geist, with Geist Mono for an identifier read character by character and for code. Serve both from the
@@ -116,6 +122,10 @@ aligned.
 On one page: one `h1`, which is the title; a section is an `h2`, a group inside it an `h3`. No level is skipped and none is
 chosen for its size. A line of reading is at most 72 characters wide. How long each text may be is in
 [the guide to words](guides/WORDS.md).
+
+### Every type token
+
+<!-- show: tokens type -->
 
 ## 4. Space
 
@@ -200,6 +210,10 @@ one of them is wrong.
 | A chip, a count | round |
 | An icon | 18 px at 1.75 stroke; 16 px inside a field or a menu row |
 
+### Every space token
+
+<!-- show: tokens gap padding space -->
+
 ## 5. Lines, corners and layers
 
 **E1. Three lines.** 1 px for a rule and an edge (`--line`). 1.5 px for a mark that must be found when it is empty: a checkbox, a
@@ -222,6 +236,10 @@ as a total or code. Nothing is drawn inside that.
 
 **E6. Layers come from a list.** `--z-head`, `--z-bar`, `--z-header`, `--z-pop`, `--z-tip`, `--z-scrim`, `--z-sheet`, `--z-menu`,
 `--z-toast`, lowest first. No screen sets a `z-index` number of its own.
+
+### Every line, corner, height and layer token
+
+<!-- show: tokens line corner height layer -->
 
 ## 6. Fields
 

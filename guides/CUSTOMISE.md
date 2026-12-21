@@ -38,11 +38,13 @@ The name keeps its colours too: "nova" and the mark are `--logo` on a light grou
 
 **T10. The menu is navy, or one of three.** The menu, which other kits call the sidebar, is navy unless the product chooses deep blue, white or pale blue, once, with `data-menu` on `<html>`. Each has a dark version, and each passes the same contrast checks as the navy. Navy is the default and says Novus most clearly. A person does not choose it (T9).
 
-```html
+```text
 <html lang="en" data-menu="deep">     deep blue: the sign-in cover and the tooltips are deep blue too
 <html lang="en" data-menu="white">    white: the menu alone; the cover and the tooltips stay navy
 <html lang="en" data-menu="pale">     pale blue: the menu alone; the cover and the tooltips stay navy
 ```
+
+<!-- show: menus -->
 
 - A dark menu, navy or deep blue, takes the sign-in cover and the tooltips with it, so the sign-in page matches the menu.
 - A light menu, white or pale blue, is the menu alone. A line parts it from the page, which is nearly the same colour.
@@ -50,9 +52,11 @@ The name keeps its colours too: "nova" and the mark are `--logo` on a light grou
 
 **T11. The cover's light is light blue, or one of the logo's colours.** The moving light of the sign-in cover, the public home page and a slide is light blue. A product may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.
 
-```html
+```text
 <html lang="en" data-light="orange">
 ```
+
+<!-- show: lights -->
 
 ## A customer's brand
 
