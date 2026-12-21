@@ -1,7 +1,8 @@
-# The menu
+# Navigation
 
 The menu answers one question: where do I go for this? It is a map of the work, not of the code behind it. It is the same on every
-screen and for everyone, apart from rows a role may not open.
+screen and for everyone, apart from rows a role may not open. The way back, tabs and links take a person the rest of the way, and their
+rules are at the end of this page.
 
 ```html frame tall
 <div class="s-app" data-rail="open">
@@ -120,6 +121,69 @@ header. Other Novus products are behind the product switcher. Links to other sit
 **M16. A role changes what is shown, not where it stands.** A row a person may not open is left out, and a family with no child left goes too.
 The rows that stay keep their order. Somebody who follows an old link to a closed page gets "Not allowed" with who may open it, not a
 blank page. An address never changes when a screen moves in the menu.
+
+## The other ways around
+
+```html
+<div class="s-pg-head"><div class="s-pg-head-main">
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Shops</a></li><li><a href="#">Lanka Steel, Kandy</a></li></ol></nav>
+  <div class="s-h1-row"><h1 class="s-h1">Terminal KDY-04</h1><span class="s-tag s-tag--good">Working</span></div>
+</div>
+<nav class="s-tabs" aria-label="Sections of Terminal KDY-04">
+  <ul class="s-tabs-list">
+    <li class="s-tab-i"><a class="s-tab s-tab-on" href="#" aria-current="page"><span>Payments</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Settlement</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Faults</span><span class="s-tab-n">2</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>History</span></a></li>
+  </ul>
+</nav></div>
+```
+
+The terminal is a part of a shop, and the shop is a row of the list Shops. Shops is a child of the family Merchants, which is not a page,
+so it is not a step back.
+
+**M17. The way back holds only pages that exist.** Each step is a link to a page, in the words of that page's title. A family is not a step,
+because it only opens (M3). A tab, a filter and the page itself are not steps either: the title names the page. It shows where the page
+stands, not the way the person came. A page in the menu has no way back.
+
+**M18. Two steps, three at most, on one line.** A list in the menu, then a record, then a part of that record. A fourth step means the part
+is a tab or a drawer of its record. It never wraps: a step wider than 320 px, or one that does not fit, is cut with three dots, and its
+whole name stays in the markup for a screen reader. On a phone only the nearest step is left, with an arrow before it.
+
+**M19. The way back returns to the list as it was left.** Its link carries the list's filters, order and page (U7), so it does what the
+browser's Back would do. A drawer and a dialog have no way back: they close, with their button or with Escape.
+
+**M20. Tabs that do not fit still show they are there.** Two to seven tabs, one or two words each, in one row. On a narrow window the row
+scrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the page opens. `kit.js` does this.
+Never a second row and never a menu of more tabs.
+
+**M21. A place to go is a link.** Every page, record and file a person can open is an `<a href>` with its own address. Then Ctrl and the
+middle button open it in a new tab, its address can be copied, and Back returns. A row or a tile that opens something holds a link, and the
+link is its name. A press on a `div`, a `span` or a cell is not a link. A button does something on this page and goes nowhere.
+
+**M22. A new tab only to leave the product.** Inside the product a link opens where it is, never in a new tab by itself: people do that
+with Ctrl when they want to. A link to another site, or to help from the middle of a task, opens a new tab. It ends with the `external`
+icon and tells a screen reader so, and it has `rel="noopener"`. A link that downloads a file says what it gives: "Statement, PDF, 240 KB".
+
+```html
+<a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener">Central Bank rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>
+```
+
+**M23. A link's words say where it goes.** The name of the page or the thing: "Lanka Steel, Kandy", "Payment rules". Never "here", "click
+here", "more", "read more" or a bare address. The same words lead to the same place everywhere, and two places on one page never share
+words.
+
+**M24. A link in a sentence is underlined.** Colour alone does not say it is a link (Y4). In a table, the menu, tabs and the way back, the
+place says it, so the line shows only when it is pointed at.
+
+| Not this | This |
+|---|---|
+| Merchants > Shops > Lanka Steel, Kandy, on the shop's own page | Shops |
+| A way back on a page of the menu | none: the menu shows where you are |
+| A way back to the list that forgets its filters | the list's address, with its filters |
+| A `div` with a click that opens PAY-204418 | an `<a>` with the payment's own address, and PAY-204418 as its words |
+| A link to another page of the product with `target="_blank"` | a plain link |
+| "For the rules, click here." | "See the payment rules." |
 
 ## Set one up, step by step
 

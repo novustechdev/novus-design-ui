@@ -3,6 +3,24 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.5.0, 21 December 2026
+
+The ways around a product besides the menu: the way back, tabs and links.
+
+- Rules M17 to M24 in [Navigation](guides/MENU.md), the guide that was called The menu: the way back holds only pages, two steps and three at most, on one line, and it returns
+  to the list as it was left. Tabs that do not fit show it. A place to go is a link, a new tab only to leave the product, a link's words say where it goes,
+  and a link in a sentence is underlined.
+- `check` finds a link that says "click here" or a bare address (M23), a new tab inside the product or one that does not say so (M22), and a press on a
+  `div`, `span` or cell (M21).
+- Each component says what other kits call it, on the site, in `show` and in `design.json` (`called`). "Way back" is the breadcrumb.
+- The way back never wraps onto a second line. A step wider than 320 px, or one that does not fit, is cut with three dots.
+- Tabs that do not fit fade on the side that hides more, and the open tab is scrolled into sight. `kit.js` does it, also for tabs a framework draws later.
+- A link that leaves the product ends with the `external` icon at the size of its words.
+- The example of the way back had a family of the menu as a step, which has no page.
+- The table's example ended in "Show more". A list has pages.
+- The site's own pages showed their group as a step back. They are all in its menu, so they have none.
+- [Other systems](guides/COMPARE.md) said no typeface came from another. Geist is Vercel's.
+
 ## 1.4.1, 20 December 2026
 
 What a small model could not find while it built two pages with 1.4.0.

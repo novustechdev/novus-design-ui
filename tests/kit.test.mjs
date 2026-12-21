@@ -44,6 +44,22 @@ test("what a component cites exists", () => {
   for (const [name, to] of Object.entries(design.aliases)) assert.ok(to.length, name);
   for (const c of design.components) { assert.ok(c.about, `${c.name} has no first line`); assert.ok(c.markup.length || c.table || c.rules.length || c.about.length > 40, `${c.name} shows nothing`); }
 });
+test("links say where they go, and a new tab is only for leaving (M21 to M23)", () => {
+  const bad = [['<a href="/rules">click here</a>', "M23"], ['<a href="/rules">Read more</a>', "M23"], ['<a href="https://a.org/x">https://a.org/x</a>', "M23"],
+    ['<a href="/payments/PAY-1" target="_blank">PAY-1</a>', "M22"], ['<a href="https://www.cbsl.gov.lk" target="_blank">Central Bank</a>', "M22"], ['<div onclick="go(1)">PAY-2</div>', "M21"]];
+  for (const [code, want] of bad) assert.ok(codes(code).includes(want), `${want} was not found in ${code}: ${codes(code)}`);
+  assert.ok(codes("export const R = ({ p }) => <li onClick={() => open(p.id)}>{p.id}</li>;", "a.tsx").includes("M21"));
+  const good = ['<a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener">Central Bank rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>',
+    '<button class="s-btn s-btn3" type="button" onclick="save()">Save</button>', '<a href="/shops/12">Lanka Steel, Kandy</a>', '<tr tabindex="0" onclick="go(3)"><td><a href="/p/3">PAY-3</a></td></tr>'];
+  for (const code of good) assert.deepEqual(codes(code).filter(c => /^M2/.test(c)), [], code);
+});
+test("each component says what other kits call it", () => {
+  assert.deepEqual(design.components.find(c => c.name === "Way back").called, ["breadcrumb"]);
+  assert.deepEqual(design.components.find(c => c.name === "Person menu").called, [], "an example is not a name");
+  assert.ok(design.components.filter(c => c.called.length).length >= 30);
+  assert.match(show("way back"), /Other kits call it breadcrumb\./);
+  assert.match(readFileSync(join(ROOT, "site/page.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
+});
 test("names from other kits lead somewhere", () => {
   assert.match(find("modal"), /Dialog/); assert.match(show("snackbar"), /s-toast/); assert.match(show("c2"), /solid/); assert.match(show("--gap-peer"), /gap/); assert.match(show("list"), /<main/);
   assert.match(find("zzzqqq"), /Do not invent/); assert.equal(show("zzzqqq"), null);

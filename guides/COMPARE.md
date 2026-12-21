@@ -1,7 +1,7 @@
 # Other systems
 
-The Novus system is its own. It contains no code, colour, font or component from any other. What it takes from others is what they learned about how people
-work, because the best of them have tested it with thousands of people and written it down.
+The Novus system is its own. It contains no code, colour or component from any other. Its typeface, Geist, is Vercel's, free for anyone to use. What it
+takes from others is what they learned about how people work, because the best of them have tested it with thousands of people and written it down.
 
 Fifteen were read in December 2026. This page says what each is best at, what was taken, and what was decided where they disagree, so nobody has to argue it again.
 
@@ -33,6 +33,9 @@ Two more shaped it without being systems: the W3C's patterns for menus and dialo
 |---|---|---|
 | Levels in the menu | two: Apple, Carbon, Fluent. Three: Fiori. Four: Primer | two, then tabs (M1) |
 | Does a family open a page? | no: Fluent, Primer | no, it only opens (M3) |
+| The way back | only pages, not groups that have none: Nielsen Norman Group. Never on two lines: Carbon, Nielsen Norman Group. The page itself left out: GOV.UK, Carbon | the same, two steps and three at most (M17, M18) |
+| The way back on a phone | first and last: GOV.UK. The last levels: Nielsen Norman Group | the nearest page, with an arrow (M18) |
+| A link to another site | avoid a new tab, and say so when it is one: GOV.UK | a new tab only to leave the product, and it says so (M22) |
 | Width of the menu | 256: Carbon. 260: Fluent. 80 folded: Material | 248 open, 76 folded |
 | Rows of the menu | 32: Carbon. 60 and more: Material | 36, and 44 on touch |
 | Where the main button stands | right in dialogs: Carbon, Apple, Primer. Left under a form: Primer, GOV.UK | the outer end of its row (P3) |
@@ -65,6 +68,10 @@ all day. Ours do.
 leave the field, and never while they are still typing the first time.
 
 **Pages or an endless list.** Lightning scrolls. In a bank people say "page 3" to each other, print, and need to reach the foot. Pages.
+
+**A sign on a link that leaves.** GOV.UK writes "opens in new tab" in the link's words and uses no icon. Its readers are on one site that
+seldom sends them away. Ours work in tables and narrow columns, where those words would double a link, and they need to see at a glance that
+a link takes them out of the product. So the `external` icon shows it, and the same words are there for a screen reader (M22).
 
 **An empty cell.** Ant Design writes a dash, Primer nothing. Nothing is calmer, and a dash beside amounts reads as a minus. In a list of facts, where a gap looks like a fault, "Not given".
 
@@ -100,6 +107,7 @@ Read in December 2026. Some of these sites are drawn by scripts, so their publis
 - Apple: [sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars), [alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), [writing](https://developer.apple.com/design/human-interface-guidelines/writing)
 - Vercel: [interface guidelines](https://github.com/vercel-labs/web-interface-guidelines), [Geist type](https://vercel.com/geist/typography)
 - Material 3: the [navigation rail](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md) and [motion](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) notes of its Android library
+- The way back and links: [Carbon's breadcrumb](https://carbondesignsystem.com/components/breadcrumb/usage/), [GOV.UK's breadcrumbs](https://design-system.service.gov.uk/components/breadcrumbs/) and [links](https://design-system.service.gov.uk/styles/links/), [Nielsen Norman Group on breadcrumbs](https://www.nngroup.com/articles/breadcrumbs/). Cloudscape's page could not be read
 - W3C: [menus that open](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), [pause, stop, hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 
 Adobe's Spectrum was tried too, but only its page on error messages could be read, so nothing here rests on it.

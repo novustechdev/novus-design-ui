@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.4.1",
+ "version": "1.5.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -397,7 +397,7 @@
   },
   "T1": {
    "title": "Five things belong to the product",
-   "text": "| What | Where | By |\n|---|---|---|\n| Its name and mark | `s-logo`, the favicon | [from a mark to a favicon](ICONS.md) |\n| Its accent | one stylesheet, made by a command | T3 |\n| Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |\n| Its words | its language file | [Words](WORDS.md) |\n| Its menu | the shell | [The menu](MENU.md) |",
+   "text": "| What | Where | By |\n|---|---|---|\n| Its name and mark | `s-logo`, the favicon | [from a mark to a favicon](ICONS.md) |\n| Its accent | one stylesheet, made by a command | T3 |\n| Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |\n| Its words | its language file | [Words](WORDS.md) |\n| Its menu | the shell | [Navigation](MENU.md) |",
    "file": "guides/CUSTOMISE.md"
   },
   "T2": {
@@ -810,6 +810,46 @@
    "text": "A row a person may not open is left out, and a family with no child left goes too.\nThe rows that stay keep their order. Somebody who follows an old link to a closed page gets \"Not allowed\" with who may open it, not a\nblank page. An address never changes when a screen moves in the menu.",
    "file": "guides/MENU.md"
   },
+  "M17": {
+   "title": "The way back holds only pages that exist",
+   "text": "Each step is a link to a page, in the words of that page's title. A family is not a step,\nbecause it only opens (M3). A tab, a filter and the page itself are not steps either: the title names the page. It shows where the page\nstands, not the way the person came. A page in the menu has no way back.",
+   "file": "guides/MENU.md"
+  },
+  "M18": {
+   "title": "Two steps, three at most, on one line",
+   "text": "A list in the menu, then a record, then a part of that record. A fourth step means the part\nis a tab or a drawer of its record. It never wraps: a step wider than 320 px, or one that does not fit, is cut with three dots, and its\nwhole name stays in the markup for a screen reader. On a phone only the nearest step is left, with an arrow before it.",
+   "file": "guides/MENU.md"
+  },
+  "M19": {
+   "title": "The way back returns to the list as it was left",
+   "text": "Its link carries the list's filters, order and page (U7), so it does what the\nbrowser's Back would do. A drawer and a dialog have no way back: they close, with their button or with Escape.",
+   "file": "guides/MENU.md"
+  },
+  "M20": {
+   "title": "Tabs that do not fit still show they are there",
+   "text": "Two to seven tabs, one or two words each, in one row. On a narrow window the row\nscrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the page opens. `kit.js` does this.\nNever a second row and never a menu of more tabs.",
+   "file": "guides/MENU.md"
+  },
+  "M21": {
+   "title": "A place to go is a link",
+   "text": "Every page, record and file a person can open is an `<a href>` with its own address. Then Ctrl and the\nmiddle button open it in a new tab, its address can be copied, and Back returns. A row or a tile that opens something holds a link, and the\nlink is its name. A press on a `div`, a `span` or a cell is not a link. A button does something on this page and goes nowhere.",
+   "file": "guides/MENU.md"
+  },
+  "M22": {
+   "title": "A new tab only to leave the product",
+   "text": "Inside the product a link opens where it is, never in a new tab by itself: people do that\nwith Ctrl when they want to. A link to another site, or to help from the middle of a task, opens a new tab. It ends with the `external`\nicon and tells a screen reader so, and it has `rel=\"noopener\"`. A link that downloads a file says what it gives: \"Statement, PDF, 240 KB\".",
+   "file": "guides/MENU.md"
+  },
+  "M23": {
+   "title": "A link's words say where it goes",
+   "text": "The name of the page or the thing: \"Lanka Steel, Kandy\", \"Payment rules\". Never \"here\", \"click\nhere\", \"more\", \"read more\" or a bare address. The same words lead to the same place everywhere, and two places on one page never share\nwords.",
+   "file": "guides/MENU.md"
+  },
+  "M24": {
+   "title": "A link in a sentence is underlined",
+   "text": "Colour alone does not say it is a link (Y4). In a table, the menu, tabs and the way back, the\nplace says it, so the line shows only when it is pointed at.\n\n| Not this | This |\n|---|---|\n| Merchants > Shops > Lanka Steel, Kandy, on the shop's own page | Shops |\n| A way back on a page of the menu | none: the menu shows where you are |\n| A way back to the list that forgets its filters | the list's address, with its filters |\n| A `div` with a click that opens PAY-204418 | an `<a>` with the payment's own address, and PAY-204418 as its words |\n| A link to another page of the product with `target=\"_blank\"` | a plain link |\n| \"For the rules, click here.\" | \"See the payment rules.\" |",
+   "file": "guides/MENU.md"
+  },
   "V1": {
    "title": "One movement says one thing",
    "text": "It starts from what was pressed, or ends where the thing now is. Nothing moves because it can, and nothing moves by itself after\nthe page is there.",
@@ -1217,17 +1257,20 @@
     "C2"
    ],
    "also": [],
-   "id": "page-head"
+   "id": "page-head",
+   "called": []
   },
   {
    "name": "Way back",
    "section": "Page",
-   "about": "The pages above this one, over the title, on a page that stands under another. It does not repeat the page's own name, because the title says it. On a phone only the nearest page is left, with an arrow back.",
+   "about": "The pages above this one, over the title, on a page that stands under another. Each step is a page that exists, in the words of its title. It does not repeat the page's own name, because the title says it. On a phone only the nearest page is left, with an arrow back.",
    "markup": [
-    "<div class=\"s-pg-head\"><div class=\"s-pg-head-main\">\n  <nav class=\"s-crumbs\" aria-label=\"Back to\"><ol><li><a href=\"#\">Merchants</a></li><li><a href=\"#\">Shops</a></li></ol></nav>\n  <div class=\"s-h1-row\"><h1 class=\"s-h1\">Lanka Steel, Kandy</h1><span class=\"s-tag s-tag--good\">Open</span></div>\n</div></div>"
+    "<div class=\"s-pg-head\"><div class=\"s-pg-head-main\">\n  <nav class=\"s-crumbs\" aria-label=\"Back to\"><ol><li><a href=\"#\">Shops</a></li><li><a href=\"#\">Lanka Steel, Kandy</a></li></ol></nav>\n  <div class=\"s-h1-row\"><h1 class=\"s-h1\">Terminal KDY-04</h1><span class=\"s-tag s-tag--good\">Working</span></div>\n</div></div>"
    ],
    "rules": [
-    "A page in the menu has none. The way back keeps the list's filters."
+    "A page in the menu has none. A family of the menu is never a step, because it has no page (M17).",
+    "Two steps, three at most, on one line. A step wider than 320 px, or one that does not fit, is cut with three dots (M18).",
+    "The link back carries the list's filters, order and page, so it does what Back would do (M19)."
    ],
    "classes": [
     "s-pg-head",
@@ -1238,12 +1281,19 @@
     "s-tag",
     "s-tag--good"
    ],
-   "codes": [],
+   "codes": [
+    "M17",
+    "M18",
+    "M19"
+   ],
    "also": [
     "breadcrumb",
     "breadcrumbs"
    ],
-   "id": "way-back"
+   "id": "way-back",
+   "called": [
+    "breadcrumb"
+   ]
   },
   {
    "name": "Section",
@@ -1274,7 +1324,12 @@
     "panel",
     "box"
    ],
-   "id": "section"
+   "id": "section",
+   "called": [
+    "card",
+    "tile",
+    "panel"
+   ]
   },
   {
    "name": "Section that says what it is for",
@@ -1308,7 +1363,8 @@
     "C3"
    ],
    "also": [],
-   "id": "section-that-says-what-it-is-for"
+   "id": "section-that-says-what-it-is-for",
+   "called": []
   },
   {
    "name": "Layout",
@@ -1346,7 +1402,8 @@
     "L3"
    ],
    "also": [],
-   "id": "layout"
+   "id": "layout",
+   "called": []
   },
   {
    "name": "Columns",
@@ -1365,7 +1422,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "columns"
+   "id": "columns",
+   "called": []
   },
   {
    "name": "Settings rows",
@@ -1394,7 +1452,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "settings-rows"
+   "id": "settings-rows",
+   "called": []
   },
   {
    "name": "Figures",
@@ -1421,7 +1480,12 @@
     "metric",
     "number"
    ],
-   "id": "figures"
+   "id": "figures",
+   "called": [
+    "KPI",
+    "metric",
+    "stat"
+   ]
   },
   {
    "name": "Button",
@@ -1435,7 +1499,7 @@
     "The red button appears only in the dialog that confirms the act. On the page the same act is an outlined button.",
     "A disabled button needs a reason somebody can read near it. If there is none, hide the button. The save button is never disabled to say a form is incomplete: pressing it shows what is missing (F9).",
     "While its act is running, the button says what it is doing (\"Saving\") and carries `aria-busy=\"true\"`, which shows a small spinner and stops a second press.",
-    "A link goes somewhere and a button does something. Use `<a>` and `<button>` that way."
+    "A link goes somewhere and a button does something. Use `<a>` and `<button>` that way (M21)."
    ],
    "classes": [
     "s-cluster",
@@ -1444,10 +1508,12 @@
     "s-btn--danger"
    ],
    "codes": [
-    "F9"
+    "F9",
+    "M21"
    ],
    "also": [],
-   "id": "button"
+   "id": "button",
+   "called": []
   },
   {
    "name": "Split button",
@@ -1465,7 +1531,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "split-button"
+   "id": "split-button",
+   "called": []
   },
   {
    "name": "Add one more",
@@ -1484,7 +1551,8 @@
     "L10"
    ],
    "also": [],
-   "id": "add-one-more"
+   "id": "add-one-more",
+   "called": []
   },
   {
    "name": "Icon button",
@@ -1499,7 +1567,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "icon-button"
+   "id": "icon-button",
+   "called": []
   },
   {
    "name": "Menu of actions",
@@ -1524,7 +1593,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "menu-of-actions"
+   "id": "menu-of-actions",
+   "called": []
   },
   {
    "name": "Choosing a control",
@@ -1538,7 +1608,8 @@
     "F10"
    ],
    "also": [],
-   "id": "choosing-a-control"
+   "id": "choosing-a-control",
+   "called": []
   },
   {
    "name": "Field",
@@ -1583,7 +1654,8 @@
     "F9"
    ],
    "also": [],
-   "id": "field"
+   "id": "field",
+   "called": []
   },
   {
    "name": "Number with its unit",
@@ -1608,7 +1680,8 @@
     "C10"
    ],
    "also": [],
-   "id": "number-with-its-unit"
+   "id": "number-with-its-unit",
+   "called": []
   },
   {
    "name": "Date",
@@ -1642,7 +1715,11 @@
     "datepicker",
     "picker"
    ],
-   "id": "date"
+   "id": "date",
+   "called": [
+    "date picker",
+    "calendar"
+   ]
   },
   {
    "name": "Amount",
@@ -1668,7 +1745,8 @@
     "W11"
    ],
    "also": [],
-   "id": "amount"
+   "id": "amount",
+   "called": []
   },
   {
    "name": "Time, phone and other short formats",
@@ -1694,7 +1772,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "time-phone-and-other-short-formats"
+   "id": "time-phone-and-other-short-formats",
+   "called": []
   },
   {
    "name": "Slider",
@@ -1712,7 +1791,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "slider"
+   "id": "slider",
+   "called": []
   },
   {
    "name": "Value edited in place",
@@ -1737,7 +1817,8 @@
     "U4"
    ],
    "also": [],
-   "id": "value-edited-in-place"
+   "id": "value-edited-in-place",
+   "called": []
   },
   {
    "name": "Dropdown",
@@ -1757,7 +1838,8 @@
     "select",
     "combobox"
    ],
-   "id": "dropdown"
+   "id": "dropdown",
+   "called": []
   },
   {
    "name": "Combobox",
@@ -1783,7 +1865,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "combobox"
+   "id": "combobox",
+   "called": [
+    "autocomplete",
+    "typeahead"
+   ]
   },
   {
    "name": "Values in a field",
@@ -1806,7 +1892,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "values-in-a-field"
+   "id": "values-in-a-field",
+   "called": [
+    "multi-select",
+    "tag input"
+   ]
   },
   {
    "name": "Long text",
@@ -1824,7 +1914,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "long-text"
+   "id": "long-text",
+   "called": [
+    "textarea",
+    "multiline"
+   ]
   },
   {
    "name": "Checkbox",
@@ -1844,7 +1938,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "checkbox"
+   "id": "checkbox",
+   "called": []
   },
   {
    "name": "Radio buttons",
@@ -1863,7 +1958,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "radio-buttons"
+   "id": "radio-buttons",
+   "called": []
   },
   {
    "name": "Choice cards",
@@ -1882,7 +1978,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "choice-cards"
+   "id": "choice-cards",
+   "called": []
   },
   {
    "name": "Switch",
@@ -1899,7 +1996,10 @@
    "also": [
     "toggle"
    ],
-   "id": "switch"
+   "id": "switch",
+   "called": [
+    "toggle"
+   ]
   },
   {
    "name": "Clearer edges",
@@ -1913,7 +2013,8 @@
    "classes": [],
    "codes": [],
    "also": [],
-   "id": "clearer-edges"
+   "id": "clearer-edges",
+   "called": []
   },
   {
    "name": "Filter bar",
@@ -1944,7 +2045,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "filter-bar"
+   "id": "filter-bar",
+   "called": []
   },
   {
    "name": "Chip",
@@ -1960,7 +2062,10 @@
    ],
    "codes": [],
    "also": [],
-   "id": "chip"
+   "id": "chip",
+   "called": [
+    "pill"
+   ]
   },
   {
    "name": "Tabs",
@@ -1971,7 +2076,8 @@
    ],
    "rules": [
     "Two to seven tabs, one or two words each. No icons in them.",
-    "A count stands in a tab only when it tells somebody where the work is."
+    "A count stands in a tab only when it tells somebody where the work is.",
+    "On a narrow window the row scrolls sideways, the side that hides more fades, and the open tab is in sight. `kit.js` does it (M20)."
    ],
    "classes": [
     "s-tabs",
@@ -1981,12 +2087,15 @@
     "s-tab-on",
     "s-tab-n"
    ],
-   "codes": [],
+   "codes": [
+    "M20"
+   ],
    "also": [
     "tab",
     "navigation"
    ],
-   "id": "tabs"
+   "id": "tabs",
+   "called": []
   },
   {
    "name": "Segmented control",
@@ -2010,14 +2119,24 @@
    ],
    "also": [
     "toggle",
-    "group"
+    "group",
+    "half",
+    "day",
+    "all",
+    "day",
+    "morning",
+    "afternoon"
    ],
-   "id": "segmented-control"
+   "id": "segmented-control",
+   "called": [
+    "button group",
+    "toggle group"
+   ]
   },
   {
    "name": "Shell",
    "section": "Moving around",
-   "about": "The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its scripts, is `templates/shell.html`. The rules of the menu are in [the menu guide](guides/MENU.md).",
+   "about": "The menu on the left, a header for search and the person, and the page. The menu is navy in both themes. The whole page, with its head and its scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).",
    "markup": [
     "<div class=\"s-app\">\n  <nav class=\"s-nav\" aria-label=\"Main\">\n    <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n    <div class=\"s-nav-list\">\n      <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Dashboard</span></a></div>\n      <div class=\"s-navgroup\"><span class=\"s-navhead\">Investigate</span>\n        <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Alerts</span><span class=\"s-badge-n\">12</span></a>\n        <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Cases</span></a>\n      </div>\n    </div>\n  </nav>\n  <header class=\"s-hdr\">\n    <button class=\"s-cmdbtn\" type=\"button\" aria-label=\"Search\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><span class=\"s-cmdbtn-l\">Search</span></button>\n    <div class=\"s-hdr-sp\"><button class=\"s-who\" type=\"button\"><span class=\"s-av\">NP</span><span class=\"s-who-n\">Analyst</span></button></div>\n  </header>\n  <main class=\"s-main\"><div class=\"s-view\"><div class=\"s-pg-head\"><div class=\"s-pg-head-main\"><h1 class=\"s-h1\">Alerts</h1></div></div></div></main>\n</div>"
    ],
@@ -2061,7 +2180,14 @@
     "M14"
    ],
    "also": [],
-   "id": "shell"
+   "id": "shell",
+   "called": [
+    "app bar",
+    "navbar",
+    "top bar",
+    "navigation rail",
+    "sidebar"
+   ]
   },
   {
    "name": "Menu with children",
@@ -2098,7 +2224,11 @@
     "sidebar",
     "accordion"
    ],
-   "id": "menu-with-children"
+   "id": "menu-with-children",
+   "called": [
+    "navigation rail",
+    "sidebar"
+   ]
   },
   {
    "name": "Product switcher",
@@ -2122,7 +2252,8 @@
     "apps",
     "launcher"
    ],
-   "id": "product-switcher"
+   "id": "product-switcher",
+   "called": []
   },
   {
    "name": "Pages of a list",
@@ -2148,7 +2279,10 @@
     "pagination",
     "pager"
    ],
-   "id": "pages-of-a-list"
+   "id": "pages-of-a-list",
+   "called": [
+    "pagination"
+   ]
   },
   {
    "name": "Previous and next",
@@ -2168,7 +2302,8 @@
     "U6"
    ],
    "also": [],
-   "id": "previous-and-next"
+   "id": "previous-and-next",
+   "called": []
   },
   {
    "name": "List beside the record",
@@ -2196,14 +2331,15 @@
    ],
    "codes": [],
    "also": [],
-   "id": "list-beside-the-record"
+   "id": "list-beside-the-record",
+   "called": []
   },
   {
    "name": "Table",
    "section": "Data",
    "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value.",
    "markup": [
-    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Alerts</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Account</th><th>Reason</th><th class=\"s-num\">Amount</th><th>Severity</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-004108</a></td><td data-label=\"Reason\">New device, then a large transfer</td><td class=\"s-num\" data-label=\"Amount\">LKR 250,000</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Takeover</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-000359</a></td><td data-label=\"Reason\">Six transfers in an hour</td><td class=\"s-num\" data-label=\"Amount\">LKR 84,500</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Mule accounts</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">2 of 128 shown</span><button class=\"s-btn s-btn3\" type=\"button\">Show more</button></div>\n</section>"
+    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Alerts</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Account</th><th>Reason</th><th class=\"s-num\">Amount</th><th>Severity</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-004108</a></td><td data-label=\"Reason\">New device, then a large transfer</td><td class=\"s-num\" data-label=\"Amount\">LKR 250,000</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Takeover</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-000359</a></td><td data-label=\"Reason\">Six transfers in an hour</td><td class=\"s-num\" data-label=\"Amount\">LKR 84,500</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Mule accounts</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">26 to 50 of 128</span><nav class=\"s-pager\" aria-label=\"Pages\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button><a class=\"s-pager-i\" href=\"#\">1</a><a class=\"s-pager-i\" href=\"#\" aria-current=\"page\">2</a><a class=\"s-pager-i\" href=\"#\">3</a><span class=\"s-pager-gap\" aria-hidden=\"true\">...</span><a class=\"s-pager-i\" href=\"#\">6</a><button class=\"s-icbtn\" type=\"button\" aria-label=\"Next page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button></nav></div>\n</section>"
    ],
    "rules": [
     "A column the list can be sorted by has a button in its head (`s-sort`, with a chevron), and the head carries `aria-sort` while it is the order. Only one column at a time.",
@@ -2230,8 +2366,10 @@
     "s-tag--wait",
     "s-listfoot",
     "s-listfoot-n",
-    "s-btn",
-    "s-btn3"
+    "s-pager",
+    "s-icbtn",
+    "s-pager-i",
+    "s-pager-gap"
    ],
    "codes": [
     "U10",
@@ -2243,7 +2381,10 @@
     "list",
     "rows"
    ],
-   "id": "table"
+   "id": "table",
+   "called": [
+    "data grid"
+   ]
   },
   {
    "name": "Parts of a table",
@@ -2267,7 +2408,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "parts-of-a-table"
+   "id": "parts-of-a-table",
+   "called": []
   },
   {
    "name": "What changed",
@@ -2283,7 +2425,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "what-changed"
+   "id": "what-changed",
+   "called": []
   },
   {
    "name": "Rows",
@@ -2305,7 +2448,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "rows"
+   "id": "rows",
+   "called": []
   },
   {
    "name": "Tag",
@@ -2338,7 +2482,11 @@
     "status",
     "label"
    ],
-   "id": "tag"
+   "id": "tag",
+   "called": [
+    "badge",
+    "pill"
+   ]
   },
   {
    "name": "Facts",
@@ -2353,7 +2501,13 @@
    ],
    "codes": [],
    "also": [],
-   "id": "facts"
+   "id": "facts",
+   "called": [
+    "description list",
+    "property list",
+    "key value",
+    "details list"
+   ]
   },
   {
    "name": "Reasons",
@@ -2368,7 +2522,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "reasons"
+   "id": "reasons",
+   "called": []
   },
   {
    "name": "Record",
@@ -2404,7 +2559,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "record"
+   "id": "record",
+   "called": []
   },
   {
    "name": "Gate",
@@ -2427,7 +2583,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "gate"
+   "id": "gate",
+   "called": []
   },
   {
    "name": "Journey line",
@@ -2450,7 +2607,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "journey-line"
+   "id": "journey-line",
+   "called": []
   },
   {
    "name": "Code",
@@ -2470,7 +2628,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "code"
+   "id": "code",
+   "called": []
   },
   {
    "name": "Person",
@@ -2491,7 +2650,10 @@
    ],
    "codes": [],
    "also": [],
-   "id": "person"
+   "id": "person",
+   "called": [
+    "avatar"
+   ]
   },
   {
    "name": "Tree",
@@ -2512,7 +2674,8 @@
     "M1"
    ],
    "also": [],
-   "id": "tree"
+   "id": "tree",
+   "called": []
   },
   {
    "name": "Notes on a record",
@@ -2531,7 +2694,10 @@
    ],
    "codes": [],
    "also": [],
-   "id": "notes-on-a-record"
+   "id": "notes-on-a-record",
+   "called": [
+    "comments"
+   ]
   },
   {
    "name": "Files",
@@ -2548,7 +2714,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "files"
+   "id": "files",
+   "called": [
+    "dropzone",
+    "uploader"
+   ]
   },
   {
    "name": "Pictures",
@@ -2565,7 +2735,13 @@
    ],
    "codes": [],
    "also": [],
-   "id": "pictures"
+   "id": "pictures",
+   "called": [
+    "gallery",
+    "photos",
+    "thumbnails",
+    "image list"
+   ]
   },
   {
    "name": "Document",
@@ -2584,7 +2760,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "document"
+   "id": "document",
+   "called": []
   },
   {
    "name": "Form page",
@@ -2626,7 +2803,11 @@
     "C5"
    ],
    "also": [],
-   "id": "form-page"
+   "id": "form-page",
+   "called": [
+    "stepper",
+    "wizard"
+   ]
   },
   {
    "name": "Index and marks",
@@ -2648,7 +2829,8 @@
     "C6"
    ],
    "also": [],
-   "id": "index-and-marks"
+   "id": "index-and-marks",
+   "called": []
   },
   {
    "name": "Path",
@@ -2666,7 +2848,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "path"
+   "id": "path",
+   "called": []
   },
   {
    "name": "Empty part",
@@ -2684,7 +2867,8 @@
     "L10"
    ],
    "also": [],
-   "id": "empty-part"
+   "id": "empty-part",
+   "called": []
   },
   {
    "name": "Save bar",
@@ -2706,7 +2890,8 @@
     "L9"
    ],
    "also": [],
-   "id": "save-bar"
+   "id": "save-bar",
+   "called": []
   },
   {
    "name": "Reading of the form",
@@ -2725,7 +2910,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "reading-of-the-form"
+   "id": "reading-of-the-form",
+   "called": []
   },
   {
    "name": "Drawer",
@@ -2762,7 +2948,11 @@
     "panel",
     "sheet"
    ],
-   "id": "drawer"
+   "id": "drawer",
+   "called": [
+    "offcanvas",
+    "side sheet"
+   ]
   },
   {
    "name": "Dialog",
@@ -2790,7 +2980,12 @@
     "popup",
     "confirm"
    ],
-   "id": "dialog"
+   "id": "dialog",
+   "called": [
+    "modal",
+    "popup",
+    "lightbox"
+   ]
   },
   {
    "name": "Toast",
@@ -2809,7 +3004,10 @@
     "notification",
     "message"
    ],
-   "id": "toast"
+   "id": "toast",
+   "called": [
+    "snackbar"
+   ]
   },
   {
    "name": "Selection bar",
@@ -2830,7 +3028,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "selection-bar"
+   "id": "selection-bar",
+   "called": []
   },
   {
    "name": "Note",
@@ -2859,7 +3058,11 @@
     "banner",
     "callout"
    ],
-   "id": "note"
+   "id": "note",
+   "called": [
+    "alert",
+    "inline message"
+   ]
   },
   {
    "name": "Empty",
@@ -2882,7 +3085,8 @@
     "data",
     "blank"
    ],
-   "id": "empty"
+   "id": "empty",
+   "called": []
   },
   {
    "name": "Not allowed",
@@ -2899,7 +3103,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "not-allowed"
+   "id": "not-allowed",
+   "called": []
   },
   {
    "name": "Loading",
@@ -2919,7 +3124,10 @@
     "skeleton",
     "spinner"
    ],
-   "id": "loading"
+   "id": "loading",
+   "called": [
+    "loader"
+   ]
   },
   {
    "name": "Long work",
@@ -2946,7 +3154,11 @@
     "loading",
     "spinner"
    ],
-   "id": "long-work"
+   "id": "long-work",
+   "called": [
+    "loader",
+    "progress bar"
+   ]
   },
   {
    "name": "Error",
@@ -2965,7 +3177,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "error"
+   "id": "error",
+   "called": [
+    "alert",
+    "inline message"
+   ]
   },
   {
    "name": "Steps",
@@ -2983,7 +3199,11 @@
     "L8"
    ],
    "also": [],
-   "id": "steps"
+   "id": "steps",
+   "called": [
+    "stepper",
+    "wizard"
+   ]
   },
   {
    "name": "Disclosure",
@@ -3001,7 +3221,12 @@
     "C10"
    ],
    "also": [],
-   "id": "disclosure"
+   "id": "disclosure",
+   "called": [
+    "accordion",
+    "collapse",
+    "expander"
+   ]
   },
   {
    "name": "Key to press",
@@ -3016,7 +3241,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "key-to-press"
+   "id": "key-to-press",
+   "called": []
   },
   {
    "name": "Banner",
@@ -3037,7 +3263,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "banner"
+   "id": "banner",
+   "called": []
   },
   {
    "name": "Session about to end",
@@ -3058,7 +3285,8 @@
     "S11"
    ],
    "also": [],
-   "id": "session-about-to-end"
+   "id": "session-about-to-end",
+   "called": []
   },
   {
    "name": "Spinner",
@@ -3075,7 +3303,10 @@
    ],
    "codes": [],
    "also": [],
-   "id": "spinner"
+   "id": "spinner",
+   "called": [
+    "loader"
+   ]
   },
   {
    "name": "New",
@@ -3092,7 +3323,8 @@
     "U18"
    ],
    "also": [],
-   "id": "new"
+   "id": "new",
+   "called": []
   },
   {
    "name": "Draft",
@@ -3114,7 +3346,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "draft"
+   "id": "draft",
+   "called": []
   },
   {
    "name": "Proposed",
@@ -3135,7 +3368,8 @@
     "B6"
    ],
    "also": [],
-   "id": "proposed"
+   "id": "proposed",
+   "called": []
   },
   {
    "name": "Ask a model",
@@ -3151,7 +3385,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "ask-a-model"
+   "id": "ask-a-model",
+   "called": []
   },
   {
    "name": "Conversation",
@@ -3184,7 +3419,11 @@
     "U15"
    ],
    "also": [],
-   "id": "conversation"
+   "id": "conversation",
+   "called": [
+    "chat",
+    "copilot"
+   ]
   },
   {
    "name": "Condition builder",
@@ -3254,7 +3493,8 @@
     "F9"
    ],
    "also": [],
-   "id": "condition-builder"
+   "id": "condition-builder",
+   "called": []
   },
   {
    "name": "Field picker",
@@ -3292,7 +3532,8 @@
     "B4"
    ],
    "also": [],
-   "id": "field-picker"
+   "id": "field-picker",
+   "called": []
   },
   {
    "name": "Product name",
@@ -3314,7 +3555,8 @@
     "logo",
     "brand"
    ],
-   "id": "product-name"
+   "id": "product-name",
+   "called": []
   },
   {
    "name": "Count",
@@ -3338,7 +3580,10 @@
     "badge",
     "number"
    ],
-   "id": "count"
+   "id": "count",
+   "called": [
+    "badge"
+   ]
   },
   {
    "name": "Tooltip",
@@ -3357,7 +3602,8 @@
     "hint",
     "hover"
    ],
-   "id": "tooltip"
+   "id": "tooltip",
+   "called": []
   },
   {
    "name": "Identifier",
@@ -3375,7 +3621,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "identifier"
+   "id": "identifier",
+   "called": []
   },
   {
    "name": "Meter",
@@ -3394,7 +3641,10 @@
    ],
    "codes": [],
    "also": [],
-   "id": "meter"
+   "id": "meter",
+   "called": [
+    "progress bar"
+   ]
   },
   {
    "name": "Chart",
@@ -3421,7 +3671,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "chart"
+   "id": "chart",
+   "called": [
+    "graph",
+    "histogram"
+   ]
   },
   {
    "name": "Bars in rows",
@@ -3436,7 +3690,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "bars-in-rows"
+   "id": "bars-in-rows",
+   "called": []
   },
   {
    "name": "Heat map",
@@ -3453,7 +3708,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "heat-map"
+   "id": "heat-map",
+   "called": []
   },
   {
    "name": "History",
@@ -3468,7 +3724,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "history"
+   "id": "history",
+   "called": [
+    "timeline",
+    "activity log"
+   ]
   },
   {
    "name": "Activity",
@@ -3488,7 +3748,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "activity"
+   "id": "activity",
+   "called": []
   },
   {
    "name": "File drop",
@@ -3511,7 +3772,11 @@
     "upload",
     "dropzone"
    ],
-   "id": "file-drop"
+   "id": "file-drop",
+   "called": [
+    "dropzone",
+    "uploader"
+   ]
   },
   {
    "name": "Work tray",
@@ -3534,7 +3799,11 @@
    ],
    "codes": [],
    "also": [],
-   "id": "work-tray"
+   "id": "work-tray",
+   "called": [
+    "notification centre",
+    "inbox"
+   ]
   },
   {
    "name": "Person menu",
@@ -3562,7 +3831,8 @@
    ],
    "codes": [],
    "also": [],
-   "id": "person-menu"
+   "id": "person-menu",
+   "called": []
   },
   {
    "name": "Command menu",
@@ -3593,7 +3863,8 @@
     "ctrl",
     "k"
    ],
-   "id": "command-menu"
+   "id": "command-menu",
+   "called": []
   },
   {
    "name": "Sign-in",
@@ -3634,7 +3905,8 @@
     "log",
     "in"
    ],
-   "id": "sign-in"
+   "id": "sign-in",
+   "called": []
   }
  ],
  "aliases": {
@@ -3676,8 +3948,6 @@
   "photos": "Pictures",
   "thumbnails": "Pictures",
   "image list": "Pictures",
-  "half day": "Segmented control: All day, Morning, Afternoon",
-  "all day": "Segmented control: All day, Morning, Afternoon",
   "kpi": "Figures",
   "metric": "Figures",
   "stat": "Figures",
@@ -3712,7 +3982,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.4.1\""
+   "value": "\"1.5.0\""
   },
   {
    "name": "--neutral-0",
@@ -6954,6 +7224,7 @@
   "data-min",
   "data-mine",
   "data-month",
+  "data-more",
   "data-name",
   "data-nav-toggle",
   "data-none",

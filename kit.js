@@ -1,10 +1,10 @@
-/* Novus design system 1.4, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.5, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.4.1";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.5.0";
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
@@ -83,6 +83,30 @@
     }
     matchMedia("(min-width:1101px)").addEventListener("change", function (e) { rail(e.matches ? (read("rail") || "open") : "closed"); });
   }
+  /* ---- Tabs that do not fit (M20). The row scrolls, the side that hides more fades, and the open tab is
+     in sight when the page opens. The row is scrolled, not the page. ---- */
+  var seenTabs = new WeakSet(), tabSizes = typeof ResizeObserver === "function" ? new ResizeObserver(function (items) { items.forEach(function (i) { tabEdges(i.target); }); }) : null;
+  function tabEdges(list) {
+    var most = list.scrollWidth - list.clientWidth, at = Math.abs(list.scrollLeft);
+    if (most < 2) { list.removeAttribute("data-more"); return; }
+    var before = at > 1, after = at < most - 1;
+    list.setAttribute("data-more", before && after ? "both" : before ? "start" : "end");
+  }
+  function startTabs() {
+    all(".s-tabs-list").forEach(function (list) {
+      if (seenTabs.has(list)) return;
+      seenTabs.add(list);
+      var on = list.querySelector('[aria-current="page"],.s-tab-on,[aria-selected="true"]');
+      if (on) {
+        var tab = on.getBoundingClientRect(), box = list.getBoundingClientRect();
+        if (tab.right > box.right || tab.left < box.left) list.scrollLeft += tab.left - box.left - (box.width - tab.width) / 2;
+      }
+      tabEdges(list);
+      if (tabSizes) tabSizes.observe(list);
+    });
+  }
+  doc.addEventListener("scroll", function (event) { var t = event.target; if (t.nodeType === 1 && t.matches(".s-tabs-list")) tabEdges(t); }, true);
+
   function tip(link, on) {
     all(".s-navlink.is-tip").forEach(function (l) { if (l !== link || !on) l.classList.remove("is-tip"); });
     if (!on || !folded() || link.hasAttribute("aria-expanded") || link.closest(".s-navsub")) return;
@@ -363,6 +387,10 @@
       wait.observe(doc.body, { childList: true, subtree: true });
     }
     if (read("cover") === "paused") cover(true);
+    // Tabs drawn later by a framework, on a new page, are set up as they arrive.
+    startTabs();
+    new MutationObserver(function () { if (all(".s-tabs-list").some(function (l) { return !seenTabs.has(l); })) startTabs(); }).observe(doc.body, { childList: true, subtree: true });
+    if (doc.fonts) doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
     paintChoices();
     all(".s-range>input").forEach(ranged);
     if (doc.readyState === "complete") oneVersion(); else global.addEventListener("load", oneVersion);

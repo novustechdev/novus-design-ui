@@ -9,6 +9,9 @@
 .doc-main>h4{font-size:var(--text-sm);line-height:var(--lh-sm)}
 .doc-main>:is(h2,h3,h4)+*{margin-top:calc(var(--gap-peer) * -1)}
 .doc-main :is(h2,h3,p)[id]{scroll-margin-top:var(--space-4)}
+/* Under a component's heading: the names other kits give it, so it is found under the word one knows. */
+.doc-main>.doc-also{color:var(--text-muted);line-height:var(--lh-sm)}
+.doc-main>.doc-also+*{margin-top:calc(var(--gap-peer) * -1)}
 .doc-lead{font-size:var(--text-lg);line-height:var(--lh-lg);color:var(--text-secondary)}
 .doc-list{display:grid;gap:var(--gap-tight);margin:0;padding-left:1.25rem}
 .doc-list li::marker{color:var(--text-muted)}

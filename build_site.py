@@ -48,7 +48,7 @@ MENU = [
         ("Screens", "table", [
             ("placement", "Order and placement", [("guides/PLACEMENT.md", None)], "What stands where, and in which order"),
             ("screens", "Example screens", [("guides/SCREENS.md", None)], "Each kind of page, drawn and explained"),
-            ("menu", "The menu", [("guides/MENU.md", None)], "Groups, rows with children, folding, the phone"),
+            ("menu", "Navigation", [("guides/MENU.md", None)], "The menu, the way back, tabs, links"),
             ("sign-in", "Sign-in and its cover", [("guides/SIGN-IN.md", None)], "The card, the moving art, every state"),
             ("use", "Everyday use", [("guides/ENTERPRISE.md", None)], "Waiting, undo, approval, queues, failures"),
             ("public", "Public pages", [("guides/PUBLIC.md", None)], "Landing, documentation, status, not found")]),
@@ -177,6 +177,16 @@ def code_block(code, what="Markup"):
             f'<pre class="s-code-b s-code-b--scroll" tabindex="0">{html.escape(code)}</pre></div>')
 
 
+def called():
+    """What other kits call each component, as design.json has it from the table at the end of COMPONENTS.md."""
+    made = HERE / "design.json"
+    return {c["name"]: c.get("called", []) for c in json.loads(made.read_text())["components"]} if made.exists() else {}
+
+
+def said(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+
 def markdown(text, here):
     """The html of a file, and its headings: level, id, words."""
     lines, out, heads, i = text.split("\n"), [], [], 0
@@ -187,6 +197,8 @@ def markdown(text, here):
             level, mark = len(m.group(1)), slug(words)
             heads.append((level, mark, words))
             out.append(f'<h{level} id="{mark}">{inline(words, here)}</h{level}>')
+            if here == CO and level in (2, 3) and CALLED.get(words):
+                out.append(f'<p class="doc-also">Other kits call it {html.escape(said(CALLED[words]))}.</p>')
         elif line.startswith("```"):
             kind, code = line[3:].strip(), []
             i += 1
@@ -324,7 +336,7 @@ def show_screen(names):
     return (f'<figure class="doc-shot" data-width="wide"><div class="s-toolbar">{tabs}'
             '<div class="s-viewsw" role="group" aria-label="Width"><button class="s-viewsw-s s-viewsw-on" type="button" aria-pressed="true" data-shot-width="wide">Desktop</button>'
             '<button class="s-viewsw-s" type="button" aria-pressed="false" data-shot-width="phone">Phone</button></div>'
-            f'{zones}<a class="doc-shot-a" href="screens/{first}.html" target="_blank">Open on its own</a></div>'
+            f'{zones}<a class="doc-shot-a" href="screens/{first}.html">Open on its own</a></div>'
             f'<div class="doc-shot-f"><iframe src="screens/{first}.html" title="{html.escape(SCREENS[first]["title"])}" loading="lazy"></iframe></div>'
             f'<figcaption>{says}</figcaption></figure>')
 
@@ -486,7 +498,7 @@ def nav_html(current):
     return out
 
 
-def wrap(page_slug, title, body, heads, parent=None):
+def wrap(page_slug, title, body, heads):
     aside = ""
     tops = [h for h in heads if h[0] in (2, 3)]
     if len(tops) > 2:
@@ -495,8 +507,8 @@ def wrap(page_slug, title, body, heads, parent=None):
                         for lvl, mark, words in tops if not (lvl > base and len(tops) > 26))
         aside = f'<aside class="doc-toc" aria-label="On this page"><span class="s-aside-h">On this page</span><ol>{items}</ol></aside>'
     page = (HERE / "site-src/page.html").read_text()
-    crumb = f'<nav class="s-crumbs" aria-label="Back to"><ol><li><span>{parent}</span></li></ol></nav>' if parent else ""
-    for key, value in {"title": html.escape(title), "nav": nav_html(page_slug), "body": body, "toc": aside, "crumb": crumb, "version": VERSION,
+    # Every page of this site is in its menu, so none has a way back (M17).
+    for key, value in {"title": html.escape(title), "nav": nav_html(page_slug), "body": body, "toc": aside, "version": VERSION,
                        "text": f'<a class="s-btn s-btn3" href="{page_slug}.md">As text</a>' if page_slug not in ("index", "") else "", "search": ico("search"), "down": ico("chevron-down"), "menu": ico("menu"), "close": ico("close")}.items():
         page = page.replace("{{" + key + "}}", value)
     return page
@@ -504,6 +516,7 @@ def wrap(page_slug, title, body, heads, parent=None):
 
 # Other names people look for a thing by, so the search finds it under the word they know.
 ALSO = json.loads((HERE / "tools/also.json").read_text())
+CALLED = called()
 
 
 def write_ready():
@@ -552,7 +565,7 @@ def main():
         marks = [h[1] for h in heads]
         for mark in {m for m in marks if marks.count(m) > 1}:
             problems.append(f"{page_slug}: two headings make the address #{mark}")
-        built[f"{page_slug}.html"] = wrap(page_slug, title, body, heads, parent)
+        built[f"{page_slug}.html"] = wrap(page_slug, title, body, heads)
         search.append([title, parent or group or "", f"{page_slug}.html", ""])
         search += [[re.sub("`", "", words), title, f"{page_slug}.html#{mark}", ""] for lvl, mark, words in heads if lvl < 4]
         for code, words in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(t for _, t in texts[page_slug])):

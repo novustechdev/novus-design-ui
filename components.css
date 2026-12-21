@@ -1,4 +1,4 @@
-/* Novus product design system 1.4, components. Every shared component, written once. A value comes
+/* Novus product design system 1.5, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -21,6 +21,8 @@ b,strong{font-weight:var(--weight-bold)}
 em,i,cite{font-style:normal}
 a{color:var(--accent-text);text-decoration:none;text-underline-offset:3px}
 a:hover,:where(p,.s-hint,.s-lede,.s-callout)>a:not([class]){text-decoration:underline}
+/* A link that leaves the product ends with the external icon, at the size of its words (M22). */
+a:not([class])>.ico{width:1em;height:1em;vertical-align:-.125em}
 button,input,select,textarea{font:inherit;color:inherit}
 code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius-sm)}
@@ -246,17 +248,19 @@ code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 .s-about{width:2rem;height:2rem;min-width:2rem;min-height:2rem}
 /* The way back up, above the title, on a page that stands under another. It names the pages above
    this one; the title names this one. On a phone only the nearest page is left. */
-.s-crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-join) var(--gap-tight);margin:0;padding:0;list-style:none}
+.s-crumbs ol{display:flex;align-items:center;gap:var(--gap-tight);margin:0;padding:0;list-style:none}
 .s-crumbs li{display:flex;align-items:center;gap:var(--gap-tight);min-width:0;color:var(--text-secondary)}
 .s-crumbs li::after{content:"";flex:0 0 auto;width:.375rem;height:.375rem;border:solid var(--text-muted);
   border-width:0 var(--line-firm) var(--line-firm) 0;transform:rotate(-45deg)}
-.s-crumbs a{display:inline-flex;align-items:center;min-height:1.5rem;color:var(--text-secondary);font-weight:var(--weight-medium)}
+/* A step wider than 320 px is cut with three dots; its whole name stays for a screen reader (M18). */
+.s-crumbs a{display:block;max-width:var(--nt-w-m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5rem;
+  color:var(--text-secondary);font-weight:var(--weight-medium)}
 .s-crumbs a:hover{color:var(--accent-text)}
 @media (max-width:620px){
   .s-crumbs li:not(:last-child){display:none}
   .s-crumbs li{flex-direction:row-reverse}
   .s-crumbs li::after{transform:rotate(135deg)}
-  .s-crumbs a{min-height:var(--nt-target)}
+  .s-crumbs a{max-width:100%;line-height:var(--nt-target)}
 }
 .s-grid{display:grid;gap:var(--gap-field)}
 .s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -691,6 +695,13 @@ textarea.s-input{padding:var(--space-3);min-height:5.75rem;max-height:18rem;resi
 .s-tabs-list{display:flex;gap:var(--gap-field);margin:0 0 -1px;padding:0;list-style:none;overflow-x:auto;
   scrollbar-width:none}
 .s-tabs-list::-webkit-scrollbar{display:none}
+/* Tabs that do not fit scroll; kit.js says which side hides more, and that side fades (M20). */
+.s-tabs-list[data-more=end]{-webkit-mask-image:linear-gradient(to right,var(--surface) calc(100% - var(--space-7)),transparent);
+  mask-image:linear-gradient(to right,var(--surface) calc(100% - var(--space-7)),transparent)}
+.s-tabs-list[data-more=start]{-webkit-mask-image:linear-gradient(to left,var(--surface) calc(100% - var(--space-7)),transparent);
+  mask-image:linear-gradient(to left,var(--surface) calc(100% - var(--space-7)),transparent)}
+.s-tabs-list[data-more=both]{-webkit-mask-image:linear-gradient(to right,transparent,var(--surface) var(--space-7),var(--surface) calc(100% - var(--space-7)),transparent);
+  mask-image:linear-gradient(to right,transparent,var(--surface) var(--space-7),var(--surface) calc(100% - var(--space-7)),transparent)}
 .s-tab-i{display:flex;flex:0 0 auto}
 .s-tab{position:relative;display:inline-flex;align-items:center;gap:var(--gap-tight);min-height:3rem;padding:0 2px;
   cursor:pointer;border:0;background:transparent;font-size:var(--text-base);line-height:var(--lh-sm);

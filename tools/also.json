@@ -1,5 +1,5 @@
 {
- "The menu": "sidebar submenu navigation nav drawer hamburger rail",
+ "Navigation": "sidebar submenu navigation nav drawer hamburger rail breadcrumb links link external tab",
  "Menu with children": "submenu nested sidebar accordion",
  "Sign-in and its cover": "login log in password authentication splash animation",
  "Sign-in": "login log in",
@@ -32,7 +32,7 @@
  "Tooltip": "hint hover",
  "File drop": "upload dropzone",
  "Tabs": "tab navigation",
- "Segmented control": "toggle group",
+ "Segmented control": "toggle group half day all day morning afternoon",
  "Product name": "logo brand",
  "Other systems": "carbon material fluent polaris atlassian comparison",
  "In your framework": "install npm npx package yarn pnpm react vue svelte next angular tailwind blazor",

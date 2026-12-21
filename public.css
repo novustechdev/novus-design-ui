@@ -1,4 +1,4 @@
-/* Novus product design system 1.4, public pages. The pages people read before they sign in: landing, product,
+/* Novus product design system 1.5, public pages. The pages people read before they sign in: landing, product,
    documentation, status, legal, not found, down for work (guides/PUBLIC.md, Q1 to Q20).
    Load order: tokens.css, components.css, patterns.css, public.css, then the page's own. A console never loads this
    file. Set class="s-pub" on the body. */

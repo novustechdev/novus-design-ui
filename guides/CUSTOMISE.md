@@ -10,7 +10,7 @@ Two Novus products should look like one family, and each should still be known a
 | Its accent | one stylesheet, made by a command | T3 |
 | Its cover | the sign-in page | one of the four in `covers/`, or a new one from the same parts (S3 to S5) |
 | Its words | its language file | [Words](WORDS.md) |
-| Its menu | the shell | [The menu](MENU.md) |
+| Its menu | the shell | [Navigation](MENU.md) |
 
 **T2. The rest does not change.** The state colours, violet, the typefaces, the sizes, the spaces, the corners, the shadows, the length of a movement and the order of a page are the same in every product. A
 product that needs one of these to be different has found a fault in the kit, or does not need it.
