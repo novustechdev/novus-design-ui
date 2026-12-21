@@ -1,6 +1,6 @@
 {
   "name": "novus-design-kit",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "The Novus design system: tokens, components, patterns, icons, page and document templates, and a checker that keeps people and assistants to them.",
   "type": "module",
   "license": "UNLICENSED",

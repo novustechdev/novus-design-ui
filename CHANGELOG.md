@@ -3,6 +3,24 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.6.1, 21 December 2026
+
+The command menu, repaired.
+
+- A result whose icon was left out put its words in the icon's narrow column, one word to a line, and cut the line under it short. A result is now a
+  row that holds whatever parts it has: the icon in a tile, the name, one line under it, a hint.
+- The line under a name wraps to two lines at most and is never cut short on one.
+- The letters that matched are a `<mark>`, in the accent's text colour. Groups are `role="group"`, named by their heading.
+- On a phone the menu fills the screen, so the keyboard covers no result. The keys at the foot are not shown where there is no keyboard.
+
+The web site:
+
+- Search has groups by kind, an icon for each, the letters that matched, the places most people start from before a word is typed, and what to try
+  when nothing matches. A name from another kit says so: "modal" finds Dialog, which other kits call a modal. The search in the header is wider.
+- The first screenful shows the kit's own parts on a phone too, under the words.
+- The home page shows each part of the kit as a tile with a picture made of the kit itself: foundations, components, patterns, icons and rules. The
+  checker's own words show what an assistant is told.
+
 ## 1.6.0, 21 December 2026
 
 The Novus colours, kept inside the rules.

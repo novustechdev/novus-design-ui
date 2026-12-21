@@ -54,6 +54,63 @@
     <button class="s-icbtn s-hero-pause" type="button" data-cover-pause aria-label="Pause the moving background">{{pause}}{{play}}</button>
   </section>
 
+  <section class="s-pub-band" aria-labelledby="h-kit">
+    <div class="s-pub-in">
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-kit">Everything in the kit</h2><p class="s-pub-lede">Plain CSS and a little script. Every part works in light and dark, at 1440 and 390 px, and nothing comes from another host.</p></div>
+      <div class="doc-bento">
+        <article class="doc-tile doc-tile--wide">
+          <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
+            <div class="doc-art-type"><span class="doc-art-aa">Aa</span><span>Geist, in eight sizes</span></div>
+            <div class="doc-art-sw"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="foundations.html">Foundations</a></h3><p>{{tokens}} tokens for colour, type, space, corners and movement.</p></div>
+        </article>
+        <article class="doc-tile doc-tile--wide">
+          <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true" inert>
+            <div class="doc-art-panel">
+              <div class="s-viewsw" role="group" aria-label="Period"><a class="s-viewsw-s s-viewsw-on" aria-current="true">Day</a><a class="s-viewsw-s">Week</a><a class="s-viewsw-s">Month</a></div>
+              <div class="s-cluster s-cluster--tight"><span class="s-tag s-tag--good">Approved</span><span class="s-tag s-tag--wait">On hold</span><span class="s-tag s-tag--bad">Refused</span><span class="s-tag">Draft</span></div>
+              <div class="s-cluster"><label class="s-switch"><input type="checkbox" role="switch" checked>Live updates</label><button class="s-btn s-btn3" type="button">Export</button></div>
+            </div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="components.html">Components</a></h3><p>{{components}} parts in {{families}} families, each with its markup to copy.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true">
+            <div class="doc-art-page"><span class="doc-art-z doc-art-z--head">Title and state</span><span class="doc-art-z">Filters</span><span class="doc-art-z doc-art-z--rows">Rows</span><span class="doc-art-z">Foot</span></div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="patterns.html">Patterns</a></h3><p>{{screens}} whole screens to copy, and what stands where on them.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
+            <div class="doc-art-icons">{{i:dashboard}}{{i:bank}}{{i:card}}{{i:shield}}{{i:chart-line}}{{i:bell}}{{i:people}}{{i:transfer}}{{i:wallet}}{{i:lock}}{{i:report}}{{i:search}}</div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="icons.html">Icons</a></h3><p>{{icons}} icons on one grid, and a favicon from any mark.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true">
+            <ul class="doc-art-rules"><li><b>C2</b>One solid button</li><li><b>L2</b>The parent sets the space</li><li><b>K5</b>The checker decides</li></ul>
+          </div>
+          <div class="doc-tile-t"><h3><a href="rules.html">Rules</a></h3><p>{{rules}} rules, each with a code to cite in a review or a commit.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-assist">
+    <div class="s-pub-in doc-split">
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-assist">Made for assistants too</h2><p class="s-pub-lede">One contract, five commands and every page as text. An assistant looks a part up, copies it and is checked, so it builds what a person would.</p>
+        <div class="s-cluster"><a class="s-btn s-btn3" href="assistants.html">Build with an assistant</a><a class="s-btn s-btn3" href="llms.txt">llms.txt</a></div></div>
+      <figure class="doc-term"><pre><code><span class="doc-term-c">$ npx novus-design-kit check src</span>
+src/payments.html:4: s-button is not a class of the kit (C1): s-button
+<span class="doc-term-w">    write: s-btn</span>
+src/payments.html:5: a second solid button on the page (C2): Send to compliance
+<span class="doc-term-w">    write: add s-btn3: solid is for the one thing the page is for</span>
+
+2 found in 1 files. "npx novus-design-kit show C2" explains a rule</code></pre><figcaption>What the checker tells an assistant, and what to write instead.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="s-pub-band" aria-labelledby="h-start">
     <div class="s-pub-in">
       <div class="s-pub-head"><h2 class="s-pub-h2" id="h-start">Start where you are</h2><p class="s-pub-lede">Three ways in, by the work you do.</p></div>
@@ -62,26 +119,14 @@
           <ul><li><a href="placement.html">Order and placement</a></li><li><a href="screens.html">Example screens</a></li><li><a href="foundations.html">Foundations</a></li></ul></section>
         <section class="doc-role" aria-labelledby="h-build"><span class="doc-role-ic">{{i:code}}</span><h3 id="h-build">You build screens</h3><p>Install the kit, copy a finished page, then let the checker say what is not in the kit.</p>
           <ul><li><a href="start.html">Put it in a product</a></li><li><a href="frameworks.html">In your framework</a></li><li><a href="components.html">Components</a></li></ul></section>
-        <section class="doc-role" aria-labelledby="h-ai"><span class="doc-role-ic">{{i:spark}}</span><h3 id="h-ai">You work with an assistant</h3><p>One short contract, four commands, and every page as text, so an assistant builds what a person would.</p>
+        <section class="doc-role" aria-labelledby="h-ai"><span class="doc-role-ic">{{i:spark}}</span><h3 id="h-ai">You work with an assistant</h3><p>One short contract, five commands, and every page as text, so an assistant builds what a person would.</p>
           <ul><li><a href="assistants.html">Build with an assistant</a></li><li><a href="llms.txt">llms.txt</a></li><li><a href="design.json">design.json</a></li></ul></section>
       </div>
-    </div>
-  </section>
-
-  <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-in">
-    <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-in">What is inside</h2><p class="s-pub-lede">Plain CSS and a little script. Nothing is loaded from another host, and every part works in light and dark, at 1440 and 390 px.</p></div>
-      <ul class="doc-links doc-links--big">
-        <li><a href="foundations.html"><b>Foundations</b><span class="doc-big">{{tokens}}</span><span>tokens for colour, type, space and movement, and {{icons}} icons</span></a></li>
-        <li><a href="components.html"><b>Components</b><span class="doc-big">{{components}}</span><span>components in {{families}} families, each with its markup</span></a></li>
-        <li><a href="patterns.html"><b>Patterns</b><span class="doc-big">{{screens}}</span><span>whole screens to copy, and what stands where on them</span></a></li>
-        <li><a href="rules.html"><b>Rules</b><span class="doc-big">{{rules}}</span><span>rules, each with a code to cite in a review or a commit</span></a></li>
-      </ul>
       {{install}}
     </div>
   </section>
 
-  <section class="s-pub-band s-pub-band--side" aria-labelledby="h-new">
+  <section class="s-pub-band s-pub-band--side s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
       <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.6: the Novus colours</h2>
         <div class="s-cluster"><a class="s-btn s-btn3" href="customise.html#the-menu-and-the-cover">Try the colours</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.6</a></div></div>

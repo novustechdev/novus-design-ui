@@ -26,7 +26,7 @@ A name that goes away works for one more middle version, and `check` says what r
 ## Take a new version
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.0/novus-design-kit-1.6.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.1/novus-design-kit-1.6.1.tgz
 npx novus-design-kit init --to public/design
 npx novus-design-kit doctor
 npx novus-design-kit check src

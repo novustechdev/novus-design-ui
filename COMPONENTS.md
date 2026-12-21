@@ -1795,12 +1795,23 @@ Enter opens.
 <dialog class="s-cmd" open aria-label="Search">
   <div class="s-cmd-q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><input class="s-cmd-in" aria-label="Search screens and records" value="2041"><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
   <div class="s-cmd-list" role="listbox" aria-label="Results">
-    <div class="s-cmd-g">Cases</div>
-    <button class="s-cmd-i on" type="button" role="option" aria-selected="true"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#case"/></svg></span><span class="s-cmd-l"><span>CASE-2041</span><span class="s-cmd-s">Mule ring, Nuwan Perera</span></span><span class="s-cmd-h"><kbd>Enter</kbd></span></button>
+    <div role="group" aria-labelledby="cmd-g-cases"><div class="s-cmd-g" id="cmd-g-cases">Cases</div>
+      <button class="s-cmd-i on" type="button" role="option" aria-selected="true"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#case"/></svg></span><span class="s-cmd-l"><span>CASE-<mark>2041</mark></span><span class="s-cmd-s">Mule ring, Nuwan Perera</span></span><span class="s-cmd-h"><kbd>Enter</kbd></span></button>
+    </div>
+    <div role="group" aria-labelledby="cmd-g-pay"><div class="s-cmd-g" id="cmd-g-pay">Payments</div>
+      <button class="s-cmd-i" type="button" role="option" aria-selected="false"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#transfer"/></svg></span><span class="s-cmd-l"><span>PAY-<mark>2041</mark>87</span><span class="s-cmd-s">LKR 5,400,000.00 to Lanka Steel, held over the daily limit since this morning and waiting for a second officer</span></span></button>
+    </div>
   </div>
   <div class="s-cmd-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Esc</kbd> close</span></div>
 </dialog>
 ```
+
+- A result is a row: the icon of its kind in a tile, its name, one line under it, and a hint at the end if it helps. Each part but the name may be left out.
+- The line under the name wraps to two lines at most. It is never cut short on one line, so a name or an amount is not lost in the middle.
+- The letters that matched are a `<mark>`, in the accent's text colour.
+- Each group is a `role="group"` named by its heading. Before anything is typed, show the places most people start from, not an empty list.
+- When nothing matches, say what was looked for and one way to find it, such as `Nothing is called "zebra". Try another word.` It is a `<p class="s-cmd-none" role="status">` under the list, which is then hidden: a list of results holds only results.
+- On a phone it fills the screen, so the keyboard covers no result. The keys at the foot are not shown where there is no keyboard.
 
 ### Sign-in
 
