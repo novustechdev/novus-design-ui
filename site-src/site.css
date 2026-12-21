@@ -198,6 +198,19 @@
 /* The first page. */
 .doc-hero-v{margin:0;color:var(--rail-text);font-size:var(--text-sm)}
 .doc-hero-v a{color:var(--rail-ink);text-decoration:underline;text-decoration-color:var(--rail-text)}
+/* Beside the words: a few of the kit's own parts, as they are, in the theme of the page. Not a product's screen, so no menu.
+   Two columns out of step, nothing over anything. They stand still (Q10), take no keys and say nothing to a screen
+   reader: the words say it. */
+.doc-parts{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-field);align-items:start;color:var(--text)}
+@media (min-width:1200px){
+  .s-pub-hero:has(.doc-parts)>.s-pub-in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--pub-cols)}
+  .doc-parts{display:grid}
+}
+.doc-parts-c{display:flex;flex-direction:column;gap:var(--gap-field);min-width:0}
+.doc-parts-c:first-child{padding-block-start:var(--space-8)}
+.doc-parts .s-card{box-shadow:var(--shadow-3)}
+.doc-parts-m b{margin-left:auto}
+.doc-parts .s-ai-draft{border-radius:inherit}
 .doc-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:var(--gap-field)}
 .doc-role{display:flex;flex-direction:column;gap:var(--gap-peer);padding:var(--pad-section);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1)}
 .doc-role>*{margin:0}

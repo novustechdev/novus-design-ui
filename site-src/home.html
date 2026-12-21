@@ -1,4 +1,4 @@
-<section class="s-hero s-pub-hero s-pub-hero--shot">
+<section class="s-hero s-pub-hero">
     <svg class="s-hero-flow" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <path class="s-hero-track" pathLength="100" d="M-40 700 C 160 600, 300 760, 480 640 S 760 460, 860 540"/>
       <path class="s-hero-track" pathLength="100" d="M-40 260 C 140 340, 300 160, 470 260 S 720 380, 860 240"/>
@@ -24,15 +24,35 @@
         <div class="s-pub-acts"><a class="s-btn" href="start.html">Get started</a><a class="s-btn s-btn3" href="components.html">Browse components</a></div>
         <p class="doc-hero-v">Version {{version}}, {{date}}. <a href="changes.html">What changed</a></p>
       </div>
+      <div class="doc-parts" aria-hidden="true" inert>
+        <div class="doc-parts-c">
+          <section class="s-card">
+            <header class="s-head2"><div class="s-head2-row"><h2>Release PAY-204391</h2></div><p class="s-card-desc">LKR 5,400,000.00 to Lanka Steel</p></header>
+            <div class="s-card-body">
+              <div class="s-field"><label for="dp-why">Reason</label><input class="s-input" id="dp-why" value="Confirmed by phone"></div>
+              <label class="s-switch"><input type="checkbox" role="switch" checked>Tell the payer</label>
+              <div class="s-stack s-stack--tight"><div class="s-cluster doc-parts-m"><span>Checks done</span><b>3 of 4</b></div><div class="s-meter s-meter--fill"><i style="--f:75"></i></div></div>
+            </div>
+          </section>
+        </div>
+        <div class="doc-parts-c">
+          <section class="s-card">
+            <header><div class="s-card-head"><h2>Payments on hold</h2><span class="s-count">12</span></div></header>
+            <ul class="s-rows">
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204391</span><span class="s-rows-s">Over the daily limit</span></span><span class="s-rows-e"><span class="s-tag s-tag--bad">Late</span></span></a></li>
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204418</span><span class="s-rows-s">Name does not match</span></span><span class="s-rows-e"><span class="s-tag s-tag--wait">On hold</span></span></a></li>
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204366</span><span class="s-rows-s">Account is closed</span></span><span class="s-rows-e"><span class="s-tag s-tag--good">Released</span></span></a></li>
+            </ul>
+          </section>
+          <div class="s-card"><div class="s-ai-draft">
+            <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Why it stopped</div>
+            <p class="s-ai-prose">The third payment to Lanka Steel this week over the limit. The other two were released after a call.</p>
+          </div></div>
+        </div>
+      </div>
     </div>
     <button class="s-icbtn s-hero-pause" type="button" data-cover-pause aria-label="Pause the moving background">{{pause}}{{play}}</button>
   </section>
-  <div class="s-pub-in s-pub-rise">
-    <figure class="s-pub-shot">
-      <picture class="is-light"><source media="(max-width:699px)" srcset="public/shots/list-phone-light.webp 2x" width="390" height="660"><img src="public/shots/list-light.webp" width="2240" height="1400" fetchpriority="high" alt="A list of payments on hold, built with the kit: the menu, the filters, the table and its tags"></picture>
-      <picture class="is-dark"><source media="(max-width:699px)" srcset="public/shots/list-phone-dark.webp 2x" width="390" height="660"><img src="public/shots/list-dark.webp" width="2240" height="1400" fetchpriority="high" alt="A list of payments on hold, built with the kit: the menu, the filters, the table and its tags"></picture>
-    </figure>
-  </div>
 
   <section class="s-pub-band" aria-labelledby="h-start">
     <div class="s-pub-in">
@@ -61,10 +81,15 @@
     </div>
   </section>
 
-  <section class="s-pub-band" aria-labelledby="h-new">
+  <section class="s-pub-band s-pub-band--side" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.6: the Novus colours</h2><p class="s-pub-lede">The main colour is the light blue of the logo. The menu is navy, or deep blue, white or pale blue when a product chooses. The light of the cover is light blue, or another colour of the logo.</p>
-        <div class="s-cluster"><a class="s-btn s-btn3" href="customise.html#the-menu-and-the-cover">How a product chooses</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.6</a></div></div>
-      {{menus}}
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.6: the Novus colours</h2>
+        <div class="s-cluster"><a class="s-btn s-btn3" href="customise.html#the-menu-and-the-cover">Try the colours</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.6</a></div></div>
+      <ul class="s-pub-rows">
+        <li class="s-pub-row"><h3 class="s-pub-h3">Main colour</h3><div><p>The light blue of the logo, on buttons, links and the place a person is.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Menu</h3><div><p>Navy. A product may choose deep blue, white or pale blue instead, once, for everybody.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Cover light</h3><div><p>Light blue, or another colour of the logo: orange, gold, green or white.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Charts</h3><div><p>The fourth colour is navy, so it is easier to tell from teal.</p></div></li>
+      </ul>
     </div>
   </section>
