@@ -4,20 +4,24 @@
       <path class="s-hero-track" pathLength="100" d="M-40 260 C 140 340, 300 160, 470 260 S 720 380, 860 240"/>
       <path class="s-hero-track" pathLength="100" d="M140 -40 C 220 160, 100 330, 240 480 S 440 720, 380 940"/>
       <path class="s-hero-track" pathLength="100" d="M600 -40 C 560 200, 700 360, 620 560 S 520 820, 640 940"/>
-      <path class="s-hero-pulse" style="--t:11s" pathLength="100" d="M-40 700 C 160 600, 300 760, 480 640 S 760 460, 860 540"/>
-      <path class="s-hero-pulse" style="--t:13s;--d:-5s" pathLength="100" d="M-40 260 C 140 340, 300 160, 470 260 S 720 380, 860 240"/>
-      <path class="s-hero-pulse" style="--t:12s;--d:-8s" pathLength="100" d="M140 -40 C 220 160, 100 330, 240 480 S 440 720, 380 940"/>
-      <path class="s-hero-pulse" style="--t:14s;--d:-2s" pathLength="100" d="M600 -40 C 560 200, 700 360, 620 560 S 520 820, 640 940"/>
-      <circle class="s-hero-ring" style="--t:5s;--d:-0.5s" cx="470" cy="260" r="6"/>
+      <path class="s-hero-pulse" style="--t:11s;--loops:8" pathLength="100" d="M-40 700 C 160 600, 300 760, 480 640 S 760 460, 860 540"/>
+      <path class="s-hero-pulse" style="--t:13s;--d:-5s;--loops:7" pathLength="100" d="M-40 260 C 140 340, 300 160, 470 260 S 720 380, 860 240"/>
+      <path class="s-hero-pulse" style="--t:12s;--d:-8s;--loops:8" pathLength="100" d="M140 -40 C 220 160, 100 330, 240 480 S 440 720, 380 940"/>
+      <path class="s-hero-pulse" style="--t:14s;--d:-2s;--loops:6" pathLength="100" d="M600 -40 C 560 200, 700 360, 620 560 S 520 820, 640 940"/>
+      <circle class="s-hero-ring" style="--t:5s;--d:-0.5s;--loops:17" cx="470" cy="260" r="6"/>
       <circle class="s-hero-node" cx="470" cy="260" r="4"/>
-      <circle class="s-hero-ring" style="--t:5s;--d:-1.7s" cx="240" cy="480" r="6"/>
+      <circle class="s-hero-ring" style="--t:5s;--d:-1.7s;--loops:17" cx="240" cy="480" r="6"/>
       <circle class="s-hero-node" cx="240" cy="480" r="4"/>
-      <circle class="s-hero-ring" style="--t:5s;--d:-3.4s" cx="480" cy="640" r="6"/>
+      <circle class="s-hero-ring" style="--t:5s;--d:-3.4s;--loops:18" cx="480" cy="640" r="6"/>
       <circle class="s-hero-node" cx="480" cy="640" r="4"/>
-      <circle class="s-hero-ring" style="--t:5s;--d:-2.5s" cx="620" cy="560" r="6"/>
+      <circle class="s-hero-ring" style="--t:5s;--d:-2.5s;--loops:18" cx="620" cy="560" r="6"/>
       <circle class="s-hero-node" cx="620" cy="560" r="4"/>
     </svg>
     <div class="s-pub-in">
+      <svg class="doc-flow-join" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="s-hero-track" pathLength="100" d="M20 0 C 20 140, 6 200, 20 300 S 34 460, 20 600"/>
+        <path class="s-hero-pulse" style="--t:10s;--d:-6s;--loops:9" pathLength="100" d="M20 0 C 20 140, 6 200, 20 300 S 34 460, 20 600"/>
+      </svg>
       <div class="s-pub-hero-t">
         <h1 class="s-pub-h1">One look for every Novus product</h1> <!-- text-ok: Q2 -->
         <p class="s-pub-lede">The tokens, components, screens and rules that make a Novus product, its public pages and its documents. Made to be followed by people and by their assistants.</p>
@@ -27,30 +31,54 @@
       <div class="doc-parts" aria-hidden="true" inert>
         <div class="doc-parts-c">
           <section class="s-card">
-            <header class="s-head2"><div class="s-head2-row"><h2>Release PAY-204391</h2></div><p class="s-card-desc">LKR 5,400,000.00 to Lanka Steel</p></header>
+            <header class="s-head2"><div class="s-head2-row"><h2>Request REQ-1042</h2></div><p class="s-card-desc">Access to the shared reports</p></header>
             <div class="s-card-body">
-              <div class="s-field"><label for="dp-why">Reason</label><input class="s-input" id="dp-why" value="Confirmed by phone"></div>
-              <label class="s-switch"><input type="checkbox" role="switch" checked>Tell the payer</label>
-              <div class="s-stack s-stack--tight"><div class="s-cluster doc-parts-m"><span>Checks done</span><b>3 of 4</b></div><div class="s-meter s-meter--fill"><i style="--f:75"></i></div></div>
+              <div class="s-field"><label for="dp-note">Note</label><input class="s-input" id="dp-note" value="Checked with the owner"></div>
+              <div class="s-stack s-stack--tight"><div class="s-cluster doc-parts-m"><span>Steps done</span><b>3 of 4</b></div><div class="s-meter s-meter--fill"><i style="--f:75"></i></div></div>
             </div>
           </section>
+          <div class="s-card"><div class="s-ai-draft">
+            <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Why it waits</div>
+            <p class="s-ai-prose">It waits for one approver, who is away until Monday. Two requests like it were approved by a stand-in.</p>
+          </div></div>
         </div>
         <div class="doc-parts-c">
+          <div class="s-figure">
+            <span class="s-figure-v">86</span><span class="s-figure-k">Done this week</span><span class="s-figure-n">12 more than last week</span>
+            <svg class="doc-parts-bars" viewBox="0 0 280 56" preserveAspectRatio="none">
+              <rect x="0" y="30" width="32" height="26" rx="4"/><rect x="41" y="18" width="32" height="38" rx="4"/><rect x="82" y="24" width="32" height="32" rx="4"/>
+              <rect x="123" y="8" width="32" height="48" rx="4"/><rect x="164" y="14" width="32" height="42" rx="4"/><rect x="205" y="34" width="32" height="22" rx="4"/>
+              <rect class="doc-parts-now" x="246" y="0" width="32" height="56" rx="4"/>
+            </svg>
+          </div>
           <section class="s-card">
-            <header><div class="s-card-head"><h2>Payments on hold</h2><span class="s-count">12</span></div></header>
+            <header><div class="s-card-head"><h2>Requests</h2><span class="s-count">12</span></div></header>
             <ul class="s-rows">
-              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204391</span><span class="s-rows-s">Over the daily limit</span></span><span class="s-rows-e"><span class="s-tag s-tag--bad">Late</span></span></a></li>
-              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204418</span><span class="s-rows-s">Name does not match</span></span><span class="s-rows-e"><span class="s-tag s-tag--wait">On hold</span></span></a></li>
-              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">PAY-204366</span><span class="s-rows-s">Account is closed</span></span><span class="s-rows-e"><span class="s-tag s-tag--good">Released</span></span></a></li>
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">REQ-1042</span><span class="s-rows-s">Access to the shared reports</span></span><span class="s-rows-e"><span class="s-tag s-tag--bad">Late</span></span></a></li>
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">REQ-1047</span><span class="s-rows-s">A new supplier</span></span><span class="s-rows-e"><span class="s-tag s-tag--wait">Waiting</span></span></a></li>
+              <li><a class="s-rows-i"><span class="s-rows-m"><span class="s-rows-t">REQ-1039</span><span class="s-rows-s">Change of address</span></span><span class="s-rows-e"><span class="s-tag s-tag--good">Approved</span></span></a></li>
             </ul>
           </section>
-          <div class="s-card"><div class="s-ai-draft">
-            <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Why it stopped</div>
-            <p class="s-ai-prose">The third payment to Lanka Steel this week over the limit. The other two were released after a call.</p>
-          </div></div>
         </div>
       </div>
     </div>
+    <svg class="doc-flow doc-flow--top" viewBox="0 0 1440 112" aria-hidden="true" focusable="false">
+      <path class="s-hero-track" pathLength="100" d="M-300 76 C -60 40, 360 92, 690 56 S 1060 24, 1240 36 S 1520 72, 1760 52"/>
+      <path class="s-hero-pulse" style="--t:13s;--d:-3s;--loops:7" pathLength="100" d="M-300 76 C -60 40, 360 92, 690 56 S 1060 24, 1240 36 S 1520 72, 1760 52"/>
+      <path class="s-hero-pulse" style="--t:11s;--d:-9s;--loops:9" pathLength="100" d="M1760 52 C 1520 72, 1420 48, 1240 36 S 1020 20, 690 56 S -60 40, -300 76"/>
+      <circle class="s-hero-ring" style="--t:6s;--d:-1s;--loops:14" cx="690" cy="56" r="6"/>
+      <circle class="s-hero-node" cx="690" cy="56" r="4"/>
+      <circle class="s-hero-ring" style="--t:7s;--d:-4s;--loops:13" cx="1240" cy="36" r="6"/>
+      <circle class="s-hero-node" cx="1240" cy="36" r="4"/>
+    </svg>
+    <svg class="doc-flow doc-flow--foot" viewBox="0 0 1440 112" aria-hidden="true" focusable="false">
+      <path class="s-hero-track" pathLength="100" d="M-300 40 C -20 92, 380 24, 690 56 S 1100 80, 1300 68 S 1600 30, 1760 44"/>
+      <path class="s-hero-pulse" style="--t:12s;--d:-7s;--loops:8" pathLength="100" d="M-300 40 C -20 92, 380 24, 690 56 S 1100 80, 1300 68 S 1600 30, 1760 44"/>
+      <path class="s-hero-pulse" style="--t:14s;--d:-1s;--loops:6" pathLength="100" d="M1760 44 C 1600 30, 1500 56, 1300 68 S 1000 88, 690 56 S -20 92, -300 40"/>
+      <circle class="s-hero-ring" style="--t:5s;--d:-2.5s;--loops:18" cx="690" cy="56" r="6"/>
+      <circle class="s-hero-node" cx="690" cy="56" r="4"/>
+      <circle class="s-hero-node" cx="1300" cy="68" r="4"/>
+    </svg>
     <button class="s-icbtn s-hero-pause" type="button" data-cover-pause aria-label="Pause the moving background">{{pause}}{{play}}</button>
   </section>
 

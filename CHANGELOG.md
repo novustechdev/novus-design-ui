@@ -3,6 +3,23 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.6.2, 22 December 2026
+
+The cover comes to rest in one piece, and never looks stuck (S5).
+
+- Every moving part of the four covers stopped after its own number of runs, so they went out one by one between 41 and 96 seconds, and the last light
+  moved alone for up to half a minute. Each part now runs `--loops` times, the whole number that ends it nearest to 85 seconds: a cover's parts rest within
+  ten seconds of each other.
+- Once a cover rests, `kit.js` marks it `data-rested`, and its button says "Play the moving background again" and plays it once more. Before, the
+  button still offered to pause a cover that no longer moved.
+
+The web site:
+
+- The cards on the first screen are a product of no particular trade or country: a request with a note and its steps, what a model drafted about it,
+  a week's figure with its bars, and a list of requests by state. No currency, no bank.
+- On a wide window the cover's lines run where nothing stands: in the band over the cards, in the band under them, and down the gap between the words
+  and the cards. Before, the cards hid most of the lines, so a light showed for a moment and was gone.
+
 ## 1.6.1, 21 December 2026
 
 The command menu, repaired.

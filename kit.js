@@ -4,7 +4,7 @@
    It loads nothing, sends nothing, and stores five small choices in this browser. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.6.1";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.6.2";
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
@@ -296,7 +296,11 @@
       hit.setAttribute("aria-label", shown ? "Show the password" : "Hide the password");
       return;
     }
-    if ((hit = at("[data-cover-pause]"))) { cover(!hit.closest(".s-hero").hasAttribute("data-paused"), true); return; }
+    if ((hit = at("[data-cover-pause]"))) {
+      var hero = hit.closest(".s-hero");
+      if (hero.hasAttribute("data-rested")) coverAgain(hero); else cover(!hero.hasAttribute("data-paused"), true);
+      return;
+    }
     if (at("[data-theme-switch]")) { theme(isDark() ? "light" : "dark"); return; }
     if ((hit = at("[data-open]"))) { doc.getElementById(hit.getAttribute("data-open")).showModal(); return; }
     if ((hit = at("[data-close]"))) { hit.closest("dialog").close(); return; }
@@ -370,14 +374,37 @@
   });
 
   /* ---- The sign-in cover (S5). It stops when a person asks, remembers that, and rests by itself after
-     about a minute and a half, because a sign-in page is often left open all day. ---- */
+     about a minute and a half, because a sign-in page is often left open all day. Once it rests, its button
+     offers to play it once more, so a still cover never looks stuck. ---- */
+  var MOVING = ".s-hero-pulse,.s-hero-ring,.s-hero-tile";
+  function coverSays(hero) {
+    var label = hero.hasAttribute("data-rested") ? "Play the moving background again" : hero.hasAttribute("data-paused") ? "Play the moving background" : "Pause the moving background";
+    all("[data-cover-pause]", hero).forEach(function (b) { b.setAttribute("aria-label", label); });
+  }
   function cover(paused, remember) {
     all(".s-hero").forEach(function (hero) {
       if (paused) hero.setAttribute("data-paused", ""); else hero.removeAttribute("data-paused");
-      all("[data-cover-pause]", hero).forEach(function (b) { b.setAttribute("aria-label", paused ? "Play the moving background" : "Pause the moving background"); });
+      coverSays(hero);
     });
     if (remember) write("cover", paused ? "paused" : null);
   }
+  function coverAgain(hero) {
+    hero.removeAttribute("data-rested");
+    hero.setAttribute("data-again", "");
+    void hero.offsetWidth; // the parts lose their runs here, and take new ones when the mark goes
+    hero.removeAttribute("data-again");
+    coverSays(hero);
+  }
+  // A part has run its last. When it was the last one moving, the cover rests.
+  doc.addEventListener("animationend", function (event) {
+    var el = event.target, hero = el.closest && el.matches(MOVING) && el.closest(".s-hero");
+    if (!hero || !hero.getAnimations) return;
+    var moving = hero.getAnimations({ subtree: true }).some(function (a) {
+      var part = a.effect && a.effect.target;
+      return a.playState !== "finished" && part && part.matches && part.matches(MOVING);
+    });
+    if (!moving) { hero.setAttribute("data-rested", ""); coverSays(hero); }
+  });
 
   function start() {
     if (app()) startMenu();
