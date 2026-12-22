@@ -40,7 +40,8 @@ SECTIONS = [
         ("Start", [
             ("start", "Put it in a product", [(RE, "Put it in a product")], "Install it, copy a finished page, check it"),
             ("frameworks", "In your framework", [("guides/FRAMEWORKS.md", None)], "Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma"),
-            ("assistants", "Build with an assistant", [("guides/ASSISTANTS.md", None)], "The contract, the commands and the tool server")]),
+            ("assistants", "Build with an assistant", [("guides/ASSISTANTS.md", None)], "The contract, the commands and the tool server"),
+            ("delivery", "Delivery and speed", [("guides/DELIVERY.md", None)], "One file each, caching, where files come from, metadata, search engines")]),
         ("Upgrade", [
             ("move", "Move from the old kit", [("guides/MOVE.md", None)], "From 0.x, and from each 1.x"),
             ("changes", "What changed", [("CHANGELOG.md", None)], "Every version, the newest first")])]),
@@ -54,7 +55,7 @@ SECTIONS = [
             ("type", "Type", [(DL, "Type")], "Geist, eight sizes"),
             ("space", "Space and lines", [(DL, "Space"), (DL, "Lines, corners and layers")], "Five gaps, five paddings, three lines"),
             ("icons", "Icons and favicon", [("guides/ICONS.md", None)], "The set, drawing a new one, from a mark to a favicon"),
-            ("motion", "Movement", [("guides/MOTION.md", None)], "Four lengths, every moment, how to make a new one")]),
+            ("motion", "Movement", [("guides/MOTION.md", None)], "Lengths, waits, page changes, every moment, and what a frame may cost")]),
         ("Writing", [
             ("words", "Words", [("guides/WORDS.md", None)], "Lengths, characters, numbers, dates")]),
         ("A product's own", [
@@ -197,7 +198,7 @@ def address(link, here):
     """A link between the files becomes a link between the pages."""
     if link.startswith("#"):
         return HEADS.get((here.split("/")[-1], link[1:]), link)
-    if link.startswith(("http:", "https:", "mailto:", "design/", "design.json", "tokens.json", "llms", "examples/")) or link.endswith(".md") and "/" not in link:
+    if link.startswith(("http:", "https:", "mailto:", "design/", "design.json", "tokens.json", "llms", "examples/")) or link.endswith(".md") and "/" not in link and link == link.lower():
         return link
     name, _, part = link.partition("#")
     name = name.split("/")[-1]
@@ -355,8 +356,8 @@ def show_colours(_):
 
 
 def show_type(_):
-    rows = [("3xl", 600, "LKR 84.2M"), ("2xl", 600, "Payments"), ("xl", 600, "Release this payment?"), ("md", 600, "Why it is on hold"),
-            ("base", 500, "On hold"), ("sm", 400, "The amount is above the limit for one officer."), ("xs", 400, "Day, month, year: 14 03 2026")]
+    rows = [("3xl", 600, "1,284"), ("2xl", 600, "Requests"), ("xl", 600, "Approve this request?"), ("md", 600, "Why it waits"),
+            ("base", 500, "Waiting"), ("sm", 400, "It needs one more approver, who is away until Monday."), ("xs", 400, "Day, month, year: 14 03 2026")]
     return '<section class="s-card"><div class="s-pad">' + "".join(
         f'<div class="ref-ty"><span style="font-size:var(--text-{s});line-height:var(--lh-{s});font-weight:{w}">{t}</span><code>--text-{s}</code></div>'
         for s, w, t in rows) + "</div></section>"
@@ -427,12 +428,15 @@ MOMENTS = [
     ("menu", "A menu opens", '<div class="s-more"><div class="s-menu-pop is-static" data-mo hidden><button class="s-more-i" type="button">Copy the link</button><button class="s-more-i" type="button">Export</button></div></div>'),
     ("dialog", "A dialog opens", '<span class="s-muted">Over this page</span>'),
     ("toast", "A toast comes and goes", '<span class="s-muted">At the foot of this page</span>'),
-    ("enter", "A row is added", '<ul class="s-rows" data-mo><li><span class="s-rows-i"><span class="s-rows-t">PAY-204397</span></span></li></ul>'),
-    ("leave", "A row is taken away", '<ul class="s-rows" data-mo><li><span class="s-rows-i"><span class="s-rows-t">PAY-204418</span></span></li><li><span class="s-rows-i"><span class="s-rows-t">PAY-204397</span></span></li></ul>'),
-    ("flash", "A value changed", '<span class="s-num" data-mo>LKR 1,250,000.00</span>'),
+    ("enter", "A row is added", '<ul class="s-rows" data-mo><li><span class="s-rows-i"><span class="s-rows-t">REQ-1047</span></span></li></ul>'),
+    ("leave", "A row is taken away", '<ul class="s-rows" data-mo><li><span class="s-rows-i"><span class="s-rows-t">REQ-1042</span></span></li><li><span class="s-rows-i"><span class="s-rows-t">REQ-1047</span></span></li></ul>'),
+    ("flash", "A value changed", '<span class="s-num" data-mo>1,284</span>'),
+    ("select", "A dropdown opens", '<select class="s-select" data-mo aria-label="Team"><option>Facilities</option><option selected>Service desk</option><option>Design</option><option>Engineering</option></select>'),
+    ("wait", "A wait, after 0.3 s", '<div class="s-card doc-mo-wait" data-mo><div class="s-pad s-stack"><p class="s-muted">Requests</p><div class="s-skel s-skel-title" hidden></div><div class="s-skel s-skel-line" hidden></div><div class="s-skel s-skel-line" style="--w:60%" hidden></div></div></div>'),
+    ("tip", "A tooltip waits for the pointer", '<span class="s-info" data-mo tabindex="0" aria-describedby="mo-tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="design/icons.svg#info"/></svg><span class="s-info-tip" role="tooltip" id="mo-tip">After 0.3 s</span></span>'),
     ("fold", "A part opens", '<div class="s-fold" data-mo><div><p>Only the parts that are needed are shown.</p></div></div>'),
     ("draw", "A line is drawn", '<div data-mo data-chart="spark" style="width:100%"></div>'),
-    ("caret", "A model is writing", '<span data-mo>It is over the daily limit</span>'),
+    ("caret", "A model is writing", '<span data-mo>It waits for one approver</span>'),
 ]
 
 
@@ -444,7 +448,7 @@ def show_motion(_):
 
 def show_charts(_):
     return "".join(f'<section class="s-card"><header><div class="s-card-head"><h3>{title}</h3></div></header><div class="s-pad"><div data-chart="{kind}"></div></div></section>'
-                   for kind, title in (("line", "Payments by day"), ("bar", "Payments held by day"), ("stack", "Why payments were held"), ("rows", "Held payments by branch")))
+                   for kind, title in (("line", "Requests by day"), ("bar", "Requests waiting by day"), ("stack", "Why requests waited"), ("rows", "Requests waiting by team")))
 
 
 def show_marks(_):
@@ -684,10 +688,62 @@ def doc_page(page_slug, article, heads=(), wide=False):
 TEMPLATE = (HERE / "site-src/page.html").read_text()
 
 
+SITE = json.loads((HERE / "design.json").read_text())["site"]
+FIRST_OF = {key: first for key, name, first, *_ in SECTIONS}
+SHARE = "The look, the parts and the rules of every Novus product, for people and their assistants."
+
+
+def head_of(page_slug, title, about):
+    """What a public page says about itself (Q19, N9, N10): its one address, how it looks when shared, its colours
+    before the style comes, where it stands, and the next page fetched before it is asked for. A page that is not
+    there says noindex and nothing else."""
+    if not page_slug:
+        return '<meta name="robots" content="noindex">'
+    url = SITE if page_slug == "index" else f"{SITE}{page_slug}.html"
+    name = "Novus design system" if page_slug == "index" else f"{title} - Novus design system"
+    tags = [f'<link rel="canonical" href="{url}">', '<meta name="color-scheme" content="light dark">',
+            '<meta name="theme-color" content="#0A1E33" media="(prefers-color-scheme: light)">',
+            '<meta name="theme-color" content="#0D1A28" media="(prefers-color-scheme: dark)">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Novus design system">',
+            f'<meta property="og:title" content="{html.escape(name)}">', f'<meta property="og:description" content="{html.escape(about or SHARE)}">',
+            f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{SITE}og.png">',
+            '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="The first screen of the Novus design system site, with its name and headline">',
+            '<meta name="twitter:card" content="summary_large_image">']
+    if page_slug == "index":
+        data = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Novus design system", "url": SITE},
+                {"@context": "https://schema.org", "@type": "Organization", "name": "Novus Technologies Pte Ltd", "url": "https://novustech.dev/", "logo": f"{SITE}design/apple-touch-icon.png"}]
+    else:
+        key = SECTION_OF.get(page_slug)
+        trail = [("Novus design system", SITE)]
+        if key and FIRST_OF.get(key) != page_slug:
+            trail.append((SECTION_NAME[key], f"{SITE}{FIRST_OF[key]}.html"))
+        trail.append((title, url))
+        data = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]}]
+    tags += [f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in data]
+    tags.append('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[data-no-prefetch]"}}]},"eagerness":"moderate"}]}</script>')
+    return "\n".join(tags)
+
+
+def short(about):
+    """At most 155 characters, as a search engine shows them (Q19): the first sentences that fit, or the words that fit."""
+    about = re.sub(r"\s+", " ", about or SHARE).strip()
+    if len(about) <= 155:
+        return about
+    fit = ""
+    for sentence in re.findall(r"[^.]+\.", about):
+        if len(fit + sentence) > 155:
+            break
+        fit += sentence
+    return fit.strip() or about[:152].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
 def wrap(page_slug, title, body, about=""):
     section = SECTION_OF.get(page_slug)
     page = TEMPLATE
-    for key, value in {"title": html.escape(title), "about": html.escape(about or "The look, the parts and the rules of every Novus product, for people and their assistants."),
+    about = short(about)
+    for key, value in {"title": html.escape(title), "about": html.escape(about), "head": head_of(page_slug, title, about),
                        "links": header_links(section, page_slug), "menulinks": header_links(section, page_slug, ' class="s-more-i"'), "body": body,
                        "version": VERSION, "date": DATE, "repo": REPO, "search": ico("search"), "down": ico("chevron-down"), "menu": ico("menu"), "close": ico("close")}.items():
         page = page.replace("{{" + key + "}}", value)
@@ -999,7 +1055,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "design").mkdir(parents=True)
     (OUT / "screens").mkdir()
-    for name in ("tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"):
+    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"):
         shutil.copy(HERE / name, OUT / "design" / name)
     for name in ("design.json", "tokens.json", "llms.txt"):
         shutil.copy(HERE / name, OUT / name)
@@ -1023,8 +1079,14 @@ def main():
     for path in (HERE / "site-src/favicon").iterdir():
         if path.name != "head.html":
             shutil.copy(path, OUT / "design" / path.name)
-    for name in ("site.css", "site.js", "zones.js", "invoice-2231-1.svg"):
+    for name in ("site.css", "site.js", "zones.js", "invoice-2231-1.svg", "og.png"):
         shutil.copy(HERE / "site-src" / name, OUT / name)
+    # Where search engines find every page, and the day this version came out as the day each last changed (N10).
+    day = __import__("datetime").datetime.strptime(DATE, "%d %B %Y").strftime("%Y-%m-%d")
+    addresses = [SITE] + [f"{SITE}{name}" for name in sorted(built) if name != "index.html"]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"<url><loc>{a}</loc><lastmod>{day}</lastmod></url>\n" for a in addresses) + "</urlset>\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
     for name, page in built.items():
         (OUT / name).write_text(page)

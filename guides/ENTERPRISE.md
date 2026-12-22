@@ -10,7 +10,7 @@ impresses in a meeting and tires people by noon has failed. These are the rules 
 | It takes | Show |
 |---|---|
 | Under 0.3 s | nothing. A sign that flashes is worse than none |
-| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. The button that was pressed says it is working. Once shown, it stays for 0.3 s |
+| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. When the old page or list stays in sight while the new one comes, a loading bar at its top instead. The button that was pressed says it is working. Once shown, it stays for 0.3 s. How each moves is V11 and V12 |
 | Over 10 s | a bar, what it is doing, how far it is, and a way to stop |
 | Over a minute | it runs by itself, people go on working, and the tray says when it is done |
 

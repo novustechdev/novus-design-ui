@@ -13,7 +13,7 @@
      with the best match first, at most six in a group. The letters that matched are marked. Before a word is typed, the
      places most people start from. */
   var dialog = $("#cmd"), input = $("#cmd-q"), list = $("#cmd-l"), at = 0, NS = "http://www.w3.org/2000/svg";
-  var sheet = $('link[href$="tokens.css"]'), sprite = sheet ? sheet.href.replace(/tokens\.css$/, "icons.svg") : "design/icons.svg";
+  var sheet = $('link[href$="kit.css"]'), sprite = sheet ? sheet.href.replace(/kit\.css$/, "icons.svg") : "design/icons.svg";
   var KINDS = { component: ["Components", "package"], page: ["Pages", "file"], heading: ["On a page", "link"], screen: ["Screens", "dashboard"], rule: ["Rules", "rules"] };
   var FIRST = ["Put it in a product", "Build with an assistant", "Components", "Button", "Table", "Colour", "Every rule"];
   function find(text) {
@@ -164,11 +164,11 @@
   /* The charts of the guide, drawn by the kit's own drawer from made-up numbers. */
   var DAYS = ["1 Dec", "2 Dec", "3 Dec", "4 Dec", "5 Dec", "8 Dec", "9 Dec", "10 Dec", "11 Dec", "12 Dec"];
   var CHARTS = {
-    line: { type: "line", title: "Payments by day", x: DAYS, unit: "payments", target: { value: 420, name: "Limit" }, series: [{ name: "Released", values: [301, 322, 318, 347, 360, 338, 371, 389, 402, 396] }, { name: "Held", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] },
-    bar: { type: "bar", title: "Payments held by day", x: DAYS, unit: "payments", series: [{ name: "Held", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] },
-    stack: { type: "stack", title: "Why payments were held", x: DAYS.slice(0, 5), unit: "payments", series: [{ name: "Over the limit", values: [21, 26, 22, 18, 31] }, { name: "Name does not match", values: [14, 16, 17, 13, 20] }, { name: "Other", values: [7, 9, 8, 7, 10], tone: "other" }] },
-    rows: { type: "rows", title: "Held payments by branch", x: ["Kandy", "Colombo Fort", "Galle", "Jaffna"], unit: "payments", series: [{ name: "Held", values: [46, 39, 21, 12] }] },
-    spark: { type: "spark", title: "Held payments, ten days", x: DAYS, unit: "payments", series: [{ name: "Held", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] }
+    line: { type: "line", title: "Requests by day", x: DAYS, unit: "requests", target: { value: 420, name: "Goal" }, series: [{ name: "Done", values: [301, 322, 318, 347, 360, 338, 371, 389, 402, 396] }, { name: "Waiting", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] },
+    bar: { type: "bar", title: "Requests waiting by day", x: DAYS, unit: "requests", series: [{ name: "Waiting", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] },
+    stack: { type: "stack", title: "Why requests waited", x: DAYS.slice(0, 5), unit: "requests", series: [{ name: "An approver away", values: [21, 26, 22, 18, 31] }, { name: "A detail missing", values: [14, 16, 17, 13, 20] }, { name: "Other", values: [7, 9, 8, 7, 10], tone: "other" }] },
+    rows: { type: "rows", title: "Requests waiting by team", x: ["Service desk", "Facilities", "Finance", "People"], unit: "requests", series: [{ name: "Waiting", values: [46, 39, 21, 12] }] },
+    spark: { type: "spark", title: "Requests waiting, ten days", x: DAYS, unit: "requests", series: [{ name: "Waiting", values: [42, 51, 47, 38, 61, 55, 49, 44, 52, 46] }] }
   };
   $$("[data-chart]").forEach(function (el) { if (CHARTS[el.getAttribute("data-chart")]) NovusChart(el, CHARTS[el.getAttribute("data-chart")]); });
 
@@ -178,15 +178,22 @@
     menu: function (el) { el.hidden = true; void el.offsetWidth; el.hidden = false; setTimeout(function () { el.hidden = true; }, 1600); },
     dialog: function () {
       var d = document.createElement("dialog"); d.className = "s-dialog";
-      d.innerHTML = '<div class="s-dialog-head"><h2>Release PAY-204418?</h2></div><p>LKR 1,250,000.00 leaves at 17:00.</p><div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep it on hold</button><button class="s-btn" type="button" data-close>Release payment</button></div>';
+      d.innerHTML = '<div class="s-dialog-head"><h2>Approve REQ-1042?</h2></div><p>Access to the shared reports starts today.</p><div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep it waiting</button><button class="s-btn" type="button" data-close>Approve</button></div>';
       document.body.appendChild(d); d.addEventListener("close", function () { d.remove(); }); d.showModal();
     },
-    toast: function () { NovusKit.toast("Payment released"); },
-    enter: function (el) { var li = document.createElement("li"); li.className = "s-enter"; li.innerHTML = '<span class="s-rows-i"><span class="s-rows-t">PAY-204418</span></span>'; el.insertBefore(li, el.firstChild); setTimeout(function () { li.remove(); }, 1800); },
+    toast: function () { NovusKit.toast("Request approved"); },
+    enter: function (el) { var li = document.createElement("li"); li.className = "s-enter"; li.innerHTML = '<span class="s-rows-i"><span class="s-rows-t">REQ-1051</span></span>'; el.insertBefore(li, el.firstChild); setTimeout(function () { li.remove(); }, 1800); },
     leave: function (el) { var li = el.firstElementChild, copy = li.cloneNode(true); li.classList.add("s-leave"); setTimeout(function () { li.remove(); setTimeout(function () { if (el.children.length < 2) el.insertBefore(copy, el.firstChild); }, 1400); }, 130); },
     flash: function (el) { again(el, "s-flash"); },
     fold: function (el) { el.toggleAttribute("data-open"); },
     draw: function (el) { el.textContent = ""; NovusChart(el, CHARTS.spark); },
+    select: function (el) { var box = el.nextElementSibling; if (box) { box.focus(); box.click(); setTimeout(function () { if (box.getAttribute("aria-expanded") === "true") box.click(); }, 1800); } },
+    wait: function (el) {
+      var shapes = $$(".s-skel", el), words = $("p", el);
+      words.hidden = true; shapes.forEach(function (s) { s.hidden = false; }); NovusKit.wait("Loading", el);
+      setTimeout(function () { NovusKit.wait(false, el); shapes.forEach(function (s) { s.hidden = true; }); words.hidden = false; }, 2400);
+    },
+    tip: function (el) { el.focus(); setTimeout(function () { el.blur(); }, 2000); },
     caret: function (el) { el.classList.add("s-caret"); setTimeout(function () { el.classList.remove("s-caret"); }, 3000); }
   };
   document.addEventListener("click", function (event) { var b = event.target.closest("[data-play]"); if (b) PLAY[b.getAttribute("data-play")]($("[data-mo]", b.closest(".doc-mo-i"))); });

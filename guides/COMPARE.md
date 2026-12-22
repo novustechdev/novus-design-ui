@@ -3,7 +3,7 @@
 The Novus system is its own. It contains no code, colour or component from any other. Its typeface, Geist, is Vercel's, free for anyone to use. What it
 takes from others is what they learned about how people work, because the best of them have tested it with thousands of people and written it down.
 
-Fifteen were read in December 2026. This page says what each is best at, what was taken, and what was decided where they disagree, so nobody has to argue it again.
+Fifteen were read in December 2026, and read again for the controls, movement and delivery of 1.7. This page says what each is best at, what was taken, and what was decided where they disagree, so nobody has to argue it again.
 
 ## What each one is best at
 
@@ -78,6 +78,87 @@ a link takes them out of the product. So the `external` icon shows it, and the s
 **Soft edges or 3 to 1.** Several systems draw a faint edge and some a firm one. Ours are soft by default and firm by choice, or when the device asks (F1). A strict reading of WCAG 1.4.11 asks for
 the firm one, so a product sold on its audit turns it on for everybody.
 
+## Controls, movement, waiting and delivery
+
+Read again in December 2026, for 1.7: how each system draws the parts a browser would otherwise draw, how things move and wait, and how the files
+reach a screen. Where a system publishes no rule, the cell says so.
+
+### The parts a browser draws
+
+| Part | What they do | Ours |
+|---|---|---|
+| Dropdown | the browser's select, restyled, and a drawn list beside it: Carbon, Fluent, Primer, Lightning. Only a drawn list: Atlassian, Material. A drawn list over a hidden select: Spectrum. The browser's: GOV.UK | a drawn list over a hidden select, which stays the truth for the form and for frameworks; `data-native` keeps the browser's (C10) |
+| Combobox | drawn, with the W3C's keys: Carbon, Fluent, Spectrum, Lightning, Atlassian | the same, and it narrows by itself unless the server does |
+| Date | a drawn month: Carbon, Fluent, Spectrum, Atlassian, Polaris. Three typed fields: GOV.UK | typed first, a drawn month on a button ([Date](../COMPONENTS.md#date)) |
+| File | a button or a drop zone, then a list of files: Carbon, Spectrum, Polaris, Lightning. The browser's, and a drop zone on top: GOV.UK | a field with the kit's button, a drop zone for many, the list of files (C10) |
+| Scrollbars | thin, in a token colour: Polaris, Primer. Optional: Atlassian. Hidden: Carbon | thin in the parts that scroll, in token colours everywhere, darker with clearer edges (C10) |
+| Selected text, a filled-in value, the search cross, number arrows | seldom written down | all in the kit's colours, or gone (C10) |
+
+`appearance: base-select`, which lets a page style the browser's own list, is in Chrome 135 and Safari 27 but not yet in Firefox, so a drawn list is still
+the only way to the same look everywhere. When Firefox has it, the kit can draw less.
+
+### Movement
+
+| System | Lengths | Easing | Under reduce motion |
+|---|---|---|---|
+| Material 3 | 50 to 1,000 ms | standard (0.2, 0, 0, 1) | not set by the system |
+| Carbon | 70, 110, 150, 240, 400, 700 ms | productive and expressive | not set |
+| Fluent 2 | 50 to 500 ms | a set of named curves | fades in place of moves |
+| Polaris | 50 to 500 ms | ease, ease-in, ease-out | not set |
+| Atlassian | 50 to 600 ms; what happens often under 150 ms; leaving 50 to 100 ms shorter than coming | a set of curves | the spinner keeps going |
+| Spectrum 2 | 100 to 300 ms, at most 500; in 220 ms, out 190 ms | ease-out in, ease-in out | fades and nothing travels |
+| Primer | 0 to 1,000 ms | a set of curves | the spinner keeps going |
+| Lightning | 75 to 600 ms | not set | not set |
+| Ours | 120, 180, 260 ms, and 300 ms before a wait shows | ease-out, and ease-in-out for what repeats | everything at once, but the spinner and the bar's part (V7) |
+
+Only opacity and transform are drawn without the page doing the work, and `will-change` is a last resort (web.dev, MDN). A frame has 16 ms and an
+answer 100 ms (web.dev's RAIL). So the kit moves only those two, puts `will-change` only on the cover, and a test holds every frame to 33 ms on a laptop
+slowed four times (V15, V16).
+
+### Waiting
+
+| | When a sign shows | Skeleton | A bar for the page |
+|---|---|---|---|
+| Lightning | after 300 ms | a slow fade in and out | no |
+| Polaris | after 500 ms | still | at the top |
+| Primer | after 1 s; its code waits 300 ms and 1 s | a slow fade | no |
+| Fluent 2, Atlassian | after 1 s | a wave or a fade; Atlassian a shimmer only for long waits | no |
+| Carbon | a spinner after 3 s | a fade | a progress bar |
+| Ours | after 0.3 s, and stays 0.3 s once shown (V11) | a slow fade that stops after about 10 s, never a wave (V12) | at the top of the part that waits, while the old one stays (V12) |
+
+A tooltip waits before it shows: Fluent 250 ms, Atlassian 300 ms, Carbon 100 to 300 ms, Spectrum 1.5 s. Ours waits 0.3 s for the pointer and
+nothing for the keys, which ask for it on purpose (V14). One page fades into the next: Fluent does the same, Atlassian moves in 400 ms; ours fades
+in 180 ms and nothing slides (V13).
+
+### Delivery
+
+| System | Style, compressed | Script, compressed | Served from |
+|---|---|---|---|
+| Carbon | 110 KB | per component | npm, or a public CDN |
+| Primer | 157 KB, 24 KB for the core | per component | npm |
+| Bootstrap 5.3 | 31 KB | 24 KB | npm, or a public CDN |
+| Fluent 2, web components | in the script | 66 KB | npm |
+| USWDS | 60 KB | 23 KB | npm, then built by the product |
+| GOV.UK Frontend 6 | 16 KB | 11 KB | the product's own host, the version in the file's name |
+| Pico | 12 KB | none | npm, or a public CDN |
+| Ours | 26 KB with gzip, 22 KB with Brotli | 12 KB with gzip, 10.5 KB with Brotli | the product's own host, the version in the address (N6, N7) |
+
+What a public page says about itself, and the four numbers a person feels, come from Google's and the Open Graph's own pages, not from another system
+(N9 to N11). GOV.UK is the one system that says not to use a public CDN; ours says the same, for privacy, for uptime and for the security policy (N7).
+
+### Where they disagree on these
+
+**A drawn list, or the browser's.** GOV.UK keeps the browser's, which every device knows and which is never wrong. Its readers fill in a form once.
+Ours open a dropdown a hundred times a day, on Windows, Mac and phones, and the browser's list there is three different things, none in the kit's
+colours. So the kit draws it, as Spectrum does, and keeps the browser's select under it as the truth, so a form, a framework and a test that set it
+still work. `data-native` gives the browser's back where it is wanted.
+
+**After 0.3 s or after 1 s.** Fluent, Primer and Atlassian wait a second, so a quick answer never blinks. Lightning waits 0.3 s, so a slow one never
+feels broken. Ours waits 0.3 s, and once a sign has shown it stays 0.3 s, which takes the blink away too (V11).
+
+**A wave or a fade.** A wave moves across the whole page, all the time, and draws the eye to what is not there yet. A slow fade says the same and
+stops after ten seconds, when a wait that long should say so in words (U1, V12).
+
 ## What is ours alone
 
 None of the pages read gives a rule for these, and a bank needs them.
@@ -108,6 +189,10 @@ Read in December 2026. Some of these sites are drawn by scripts, so their publis
 - Vercel: [interface guidelines](https://github.com/vercel-labs/web-interface-guidelines), [Geist type](https://vercel.com/geist/typography)
 - Material 3: the [navigation rail](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md) and [motion](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) notes of its Android library
 - The way back and links: [Carbon's breadcrumb](https://carbondesignsystem.com/components/breadcrumb/usage/), [GOV.UK's breadcrumbs](https://design-system.service.gov.uk/components/breadcrumbs/) and [links](https://design-system.service.gov.uk/styles/links/), [Nielsen Norman Group on breadcrumbs](https://www.nngroup.com/articles/breadcrumbs/). Cloudscape's page could not be read
-- W3C: [menus that open](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), [pause, stop, hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+- W3C: [menus that open](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), [a combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), [pause, stop, hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+- For 1.7, controls: Carbon's [dropdown](https://carbondesignsystem.com/components/dropdown/usage/), [select](https://carbondesignsystem.com/components/select/accessibility/), [date picker](https://carbondesignsystem.com/components/date-picker/usage/) and [file uploader](https://carbondesignsystem.com/components/file-uploader/usage/); Spectrum's [Picker](https://react-spectrum.adobe.com/Picker.md), [DropZone](https://react-spectrum.adobe.com/DropZone.md) and [DatePicker](https://react-spectrum.adobe.com/DatePicker.md); Fluent's [select](https://fluent2.microsoft.design/components/web/react/core/select/usage) and [dropdown](https://fluent2.microsoft.design/components/web/react/core/dropdown/usage); Primer's [select](https://primer.style/product/components/select/guidelines/); Atlassian's [select](https://atlassian.design/components/select/usage), [date and time picker](https://atlassian.design/components/datetime-picker/usage) and [scrollbars](https://unpkg.com/@atlaskit/css-reset@8.4.11/dist/scrollbars.css); Material's [select](https://material-web.dev/components/select/); Polaris's [select](https://shopify.dev/docs/api/app-home/latest/web-components/forms/select) and [drop zone](https://shopify.dev/docs/api/app-home/latest/web-components/forms/drop-zone); Lightning's [select](https://github.com/salesforce-ux/design-system/blob/main/ui/components/select/docs.mdx), [combobox](https://github.com/salesforce-ux/design-system/blob/main/ui/components/combobox/docs.mdx) and [file selector](https://github.com/salesforce-ux/design-system/blob/main/ui/components/file-selector/docs.mdx); GOV.UK's [select](https://design-system.service.gov.uk/components/select/) and [file upload](https://design-system.service.gov.uk/components/file-upload/)
+- For 1.7, movement and waiting: [Carbon](https://carbondesignsystem.com/elements/motion/overview/), [Fluent](https://fluent2.microsoft.design/motion), [Atlassian](https://atlassian.design/foundations/motion), [Spectrum](https://spectrum.adobe.com/foundations/motion/motion-fundamentals), [Primer's tokens](https://github.com/primer/primitives/tree/main/src/tokens/base/motion), [Polaris's tokens](https://github.com/Shopify/polaris-react-archive/blob/main/polaris-tokens/src/themes/base/motion.ts), [Apple](https://developer.apple.com/design/human-interface-guidelines/motion); Atlassian's [spinner](https://atlassian.design/components/spinner/usage), Carbon's [progress bar](https://carbondesignsystem.com/components/progress-bar/usage/), Fluent's [skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage), [Nielsen Norman Group on skeleton screens](https://www.nngroup.com/articles/skeleton-screens/); web.dev on [the compositor](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) and [RAIL](https://web.dev/articles/rail), MDN on [will-change](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change)
+- For 1.7, delivery: web.dev on [caching](https://web.dev/articles/http-cache), [fonts](https://web.dev/articles/font-best-practices), [Core Web Vitals](https://web.dev/articles/vitals) and [their thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds); Google on [titles](https://developers.google.com/search/docs/appearance/title-link); [the Open Graph protocol](https://ogp.me/); MDN on [theme-color](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/theme-color) and [color-scheme](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/color-scheme); the files of [GOV.UK Frontend](https://unpkg.com/govuk-frontend/dist/govuk/govuk-frontend.min.css), [Primer](https://unpkg.com/@primer/css/dist/primer.css), [Lightning](https://unpkg.com/@salesforce-ux/design-system/assets/styles/salesforce-lightning-design-system.min.css), [Polaris](https://unpkg.com/@shopify/polaris@13.9.5/build/esm/styles.css), [Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/), [USWDS](https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/) and [Pico](https://picocss.com/docs)
+- Browser support, from [webstatus.dev](https://webstatus.dev): [customisable select](https://webstatus.dev/features/customizable-select), [scrollbar-color](https://webstatus.dev/features/scrollbar-color), [scrollbar-width](https://webstatus.dev/features/scrollbar-width), [the file button](https://webstatus.dev/features/file-selector-button), [popover](https://webstatus.dev/features/popover), [starting style](https://webstatus.dev/features/starting-style), [page transitions](https://webstatus.dev/features/cross-document-view-transitions), [content-visibility](https://webstatus.dev/features/content-visibility)
 
 Adobe's Spectrum was tried too, but only its page on error messages could be read, so nothing here rests on it.

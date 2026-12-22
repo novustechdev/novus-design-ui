@@ -189,6 +189,8 @@
 .doc-mo-s>*{max-width:100%}
 .doc-mo-f{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);padding:var(--pad-cell) var(--pad-panel)}
 .doc-mo .s-menu-pop{position:static}
+.doc-mo-wait{width:100%;align-self:stretch}
+.doc-mo-wait .s-pad{min-height:100%}
 .doc-marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:var(--gap-field) var(--gap-peer)}
 .doc-marks figure{display:flex;flex-direction:column;gap:var(--gap-tight);margin:0}
 .doc-marks figcaption{display:flex;flex-direction:column}
@@ -298,3 +300,8 @@
 .doc-role-ic{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:var(--radius-md);background:var(--accent-subtle);color:var(--accent-text)}
 .s-pub-band .s-pub-head .s-cluster{margin-top:var(--gap-tight)}
 .doc-lost{padding-block:var(--pub-band)}
+
+/* From page to page (V13): the kit's fade, while the header and the list of pages stand still. Their names are the
+   site's own, because a page shows one header and one list. */
+.s-pub-hdr{view-transition-name:doc-hdr}
+.s-pub-doc-nav{view-transition-name:doc-nav}

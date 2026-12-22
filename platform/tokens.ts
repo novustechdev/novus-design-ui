@@ -1,4 +1,4 @@
-// Novus design system 1.6.2. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.7.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 export const light = {
   bg: "#F3F5F9",
   surface: "#FFFFFF",
@@ -71,6 +71,9 @@ export const light = {
   logo: "#0A549F",
   railLogo: "#6DABE6",
   coverLight: "#6DABE6",
+  selection: "#CDE3FA",
+  scrollThumb: "#A3AFBE",
+  scrollThumbHover: "#7C8A9D",
 } as const;
 export const dark: Record<keyof typeof light, string> = {
   bg: "#0A1420",
@@ -144,6 +147,9 @@ export const dark: Record<keyof typeof light, string> = {
   logo: "#86BDF7",
   railLogo: "#86BDF7",
   coverLight: "#86BDF7",
+  selection: "#1F4466",
+  scrollThumb: "#4A5F77",
+  scrollThumbHover: "#7A8FA7",
 };
 export const size = {
   gapJoin: 4,

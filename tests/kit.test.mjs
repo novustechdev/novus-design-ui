@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { checkText, contrast, design, ROOT } from "../tools/check.mjs";
 import { find, show } from "../tools/lookup.mjs";
 import { theme } from "../tools/theme.mjs";
+import { minCss, minJs } from "../tools/bundle.mjs";
+import { brotliCompressSync } from "node:zlib";
 const BIN = join(ROOT, "bin/novus.mjs"), codes = (code, file = "a.html") => checkText(code, file).map(h => h.code), run = (args, cwd) => spawnSync("node", [BIN, ...args], { cwd, encoding: "utf8" });
 
 test("the checker finds what is not in the kit", () => {
@@ -139,4 +141,26 @@ test("each menu colour and each cover light can be read, and nothing else can be
   assert.ok(codes('<html lang="en" data-menu="green"></html>').includes("T10"));
   assert.ok(codes('<html lang="en" data-light="red"></html>').includes("T11"));
   assert.deepEqual(codes('<html lang="en" data-menu="pale" data-light="orange"></html>').filter(c => /^T1[01]$/.test(c)), []);
+});
+test("the kit is two light files, within the budget of N1", () => {
+  const br = f => brotliCompressSync(readFileSync(join(ROOT, f))).length / 1024;
+  assert.ok(br("kit.css") <= 30, `kit.css is ${br("kit.css").toFixed(1)} KB`); assert.ok(br("kit.min.js") <= 12, `kit.min.js is ${br("kit.min.js").toFixed(1)} KB`);
+  assert.ok(br("icons/icons.svg") <= 5); assert.ok(["fonts/geist.woff2", "fonts/geist-mono.woff2"].reduce((n, f) => n + readFileSync(join(ROOT, f)).length, 0) / 1024 <= 60);
+  const css = readFileSync(join(ROOT, "kit.css"), "utf8"), js = readFileSync(join(ROOT, "kit.min.js"), "utf8");
+  assert.doesNotMatch(css, /@import/); assert.ok(css.includes(`--novus-kit:"${design.version}"`), "kit.css does not carry the version");
+  assert.ok(js.includes(`VERSION = "${design.version}"`), "kit.min.js does not carry the version");
+  for (const c of ["s-btn", "s-select", "s-file", "s-loadbar", "s-skel-line", "s-hero"]) assert.ok(css.includes("." + c), c);
+  assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length, "the braces do not pair");
+});
+test("the minifier keeps what a rule says", () => {
+  assert.equal(minCss('a  >  b , c{ color : red ; /* x */ margin:calc(1px + 2px) }\n.d :is(.e){x:"a  b"}'), 'a > b,c{color : red;margin:calc(1px + 2px)}.d :is(.e){x:"a  b"}\n');
+  assert.equal(minJs('/* a\n b */\nvar a = 1; // keep\n  // gone\n/* one */ var b = "/* not */";\n'), 'var a = 1; // keep\nvar b = "/* not */";\n');
+});
+test("the checker finds what the kit cannot draw, and a page without its head (C10, N9)", () => {
+  assert.ok(codes('<label for="d">From</label><input class="s-input" id="d" type="date">').includes("C10"));
+  assert.ok(codes('<input class="s-input" list="l" aria-label="Team"><datalist id="l"><option>A</option></datalist>').includes("C10"));
+  assert.ok(codes('<label for="f">Statement</label><input type="file" id="f">').includes("C10"));
+  assert.ok(!codes('<label for="f">Statement</label><div class="s-file"><input type="file" id="f"><span class="s-file-n">No file chosen</span></div>').includes("C10"));
+  const head = codes('<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><main><h1>A</h1></main></body></html>');
+  assert.equal(head.filter(c => c === "N9").length, 2);
 });

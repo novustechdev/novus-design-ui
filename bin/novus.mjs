@@ -41,7 +41,7 @@ const HELP = `novus-design-kit ${design.version}
   https://ui-kit.novustech.dev/   Version 0.x, the previous design: https://ui-kit.novustech.dev/v0/`;
 
 /* ---- init */
-const COPY = ["tokens.css", "components.css", "patterns.css", "kit.js", "charts.js"], MORE = { public: "public.css", documents: "documents.css" };
+const COPY = ["kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "kit.js", "charts.js"], MORE = { public: "public.css", documents: "documents.css" };
 const START = "<!-- novus-design-kit: start. Written by npx novus-design-kit init. Change the kit, not these lines. -->", END = "<!-- novus-design-kit: end -->";
 const contract = to => readFileSync(join(ROOT, "agents/contract.md"), "utf8").replaceAll("{{to}}", to).replaceAll("{{version}}", design.version).replaceAll("{{address}}", ADDRESS).trim();
 function between(path, text, head = "") {
@@ -63,7 +63,7 @@ function init() {
   const guess = ["public", "static", "wwwroot"].find(d => existsSync(d)) || (bundled ? "public" : null), to = String(flags.to || (guess ? guess + "/design" : "design")).replace(/\/$/, "");
   const old = leftovers(); if (old.length && !flags.force) stop(`This product still uses the 0.x design:\n${old.slice(0, 6).map(x => "  " + x).join("\n")}\n\nTwo designs on one screen are worse than either. Read ${design.site}move.html, then run init --force.`);
   mkdirSync(to, { recursive: true });
-  const files = bundled ? ["kit.js", "charts.js"] : COPY; for (const f of files) cpSync(join(ROOT, f), join(to, f));
+  const files = bundled ? ["kit.min.js", "kit.js", "charts.js"] : COPY; for (const f of files) cpSync(join(ROOT, f), join(to, f));
   for (const [k, f] of Object.entries(MORE)) if (flags[k] && existsSync(join(ROOT, f))) { cpSync(join(ROOT, f), join(to, f)); if (k === "documents") cpSync(join(ROOT, "fonts/ttf"), join(to, "fonts/ttf"), { recursive: true }); }
   if (!bundled) { mkdirSync(join(to, "fonts"), { recursive: true }); for (const f of readdirSync(join(ROOT, "fonts"))) if (/\.(woff2|txt)$/.test(f)) cpSync(join(ROOT, "fonts", f), join(to, "fonts", f)); }
   cpSync(join(ROOT, "icons/icons.svg"), join(to, "icons.svg"));
@@ -79,7 +79,7 @@ function init() {
   if (flags.mcp) intoJson(".mcp.json", d => ((d.mcpServers ??= {})["novus-design"] = { command: "npx", args: [...START_KIT(), "mcp"] }));
   if (flags.hook) intoJson(".claude/settings.json", d => { const all = ((d.hooks ??= {}).PostToolUse ??= []), cmd = `npx ${START_KIT().join(" ")} hook`; for (const x of all) x.hooks = (x.hooks || []).filter(h => !/novus-design-kit/.test(h.command || "")); d.hooks.PostToolUse = [...all.filter(x => x.hooks.length), { matcher: "Edit|Write", hooks: [{ type: "command", command: cmd }] }]; });
   say(`\nNext
-  1. ${bundled ? 'import "novus-design-kit/kit.css" once, at the root, before the product\'s own stylesheet.' : "Load tokens.css, components.css and patterns.css in that order, then the product's own stylesheet."}
+  1. ${bundled ? 'import "novus-design-kit/kit.css" once, at the root, before the product\'s own stylesheet.' : "Load kit.css, the whole look in one file, then the product's own stylesheet, and kit.min.js with defer (N2)."}
   2. npx novus-design-kit add list ${bundled ? "src/List.tsx" : (to.includes("/") ? to.split("/")[0] + "/" : "") + "list.html"}
   3. npx novus-design-kit check ${bundled ? "src" : to.split("/")[0]}
   4. npx novus-design-kit look ${bundled ? "http://localhost:5173" : (to.includes("/") ? to.split("/")[0] + "/" : "") + "list.html"}

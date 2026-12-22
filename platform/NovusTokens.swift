@@ -1,4 +1,4 @@
-// Novus design system 1.6.2. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.7.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import SwiftUI
 import UIKit
 
@@ -79,6 +79,9 @@ enum NovusColor {
     static let logo = pair(0x0A549F, 0x86BDF7)
     static let railLogo = pair(0x6DABE6, 0x86BDF7)
     static let coverLight = pair(0x6DABE6, 0x86BDF7)
+    static let selection = pair(0xCDE3FA, 0x1F4466)
+    static let scrollThumb = pair(0xA3AFBE, 0x4A5F77)
+    static let scrollThumbHover = pair(0x7C8A9D, 0x7A8FA7)
 }
 
 enum NovusSize {

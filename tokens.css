@@ -9,7 +9,7 @@
 
 :root{
   /* Which version these values are from. kit.js reads it and says so when two versions meet. */
-  --novus-kit:"1.6.2";
+  --novus-kit:"1.7.0";
 
   /* Ramps. Charts and the few marks that need a step of a hue read these; a component reads a
      role below and never a ramp. */
@@ -72,6 +72,8 @@
 
   --dur-fast:120ms;--dur:180ms;--dur-slow:260ms;
   --ease-out:cubic-bezier(.2,.6,.2,1);--ease-in-out:cubic-bezier(.4,0,.2,1);
+  /* A sign of waiting shows only after --wait, and stays at least --wait once shown (U1, V11). */
+  --wait:300ms;
 
   /* Sizes. A control is 40 px on a desktop and 44 px on touch; 36 px in a table row, a toolbar, an
      index, a segmented control and an icon button. */
@@ -80,7 +82,7 @@
   --nt-row-y:calc(var(--space-3) + var(--space-1) / 2);--nt-row-y-dense:var(--space-2);
   --nt-hdr:4rem;--nt-rail:15.5rem;--nt-rail-folded:4.75rem;
   --nt-ai:25rem;--nt-ai-narrow:22rem;--nt-side:var(--nt-ai-narrow);--nt-props:19rem;--nt-list-min:40rem;
-  --nt-drawer:26rem;--nt-halo:0 0 0 3px var(--surface);
+  --nt-drawer:26rem;--nt-loadbar:3px;--nt-halo:0 0 0 3px var(--surface);
   --nt-measure:68ch;
 
   /* The form page: its column, the index beside it, the bar that saves it. */
@@ -137,6 +139,8 @@
   --focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);
   --error-ring:0 0 0 3px color-mix(in srgb,var(--danger) 14%,transparent);
   --error-ring-focus:0 0 0 3px color-mix(in srgb,var(--danger) 28%,transparent);
+  /* What the browser would draw in its own colours: text that is selected, the scrollbars (C10). */
+  --selection:#CDE3FA;--scroll-thumb:#A3AFBE;--scroll-thumb-hover:#7C8A9D;--scroll-track:transparent;
 }
 
 [data-theme="dark"]{
@@ -169,6 +173,7 @@
   --focus-ring:0 0 0 3px color-mix(in srgb,var(--accent-text) 40%,transparent);
   --error-ring:0 0 0 3px color-mix(in srgb,var(--danger) 22%,transparent);
   --error-ring-focus:0 0 0 3px color-mix(in srgb,var(--danger) 36%,transparent);
+  --selection:#1F4466;--scroll-thumb:#4A5F77;--scroll-thumb-hover:#7A8FA7;--scroll-track:transparent;
 }
 
 /* The same dark values for a device that asks for dark and has stored no choice, so the first
@@ -204,6 +209,7 @@
     --focus-ring:0 0 0 3px color-mix(in srgb,var(--accent-text) 40%,transparent);
     --error-ring:0 0 0 3px color-mix(in srgb,var(--danger) 22%,transparent);
     --error-ring-focus:0 0 0 3px color-mix(in srgb,var(--danger) 36%,transparent);
+    --selection:#1F4466;--scroll-thumb:#4A5F77;--scroll-thumb-hover:#7A8FA7;--scroll-track:transparent;
   }
 }
 
@@ -231,17 +237,17 @@
 /* Clearer edges (F1). A person's setting, data-edges="clear" on <html>, and on by itself when the
    device asks for more contrast. Every field and secondary button edge then meets 3:1 against the
    section it stands on (WCAG 1.4.11): 3.5:1 in light, 3.9:1 in dark. */
-:root[data-edges="clear"]{--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC}
-:root[data-edges="clear"][data-theme="dark"]{--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F}
+:root[data-edges="clear"]{--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
+:root[data-edges="clear"][data-theme="dark"]{--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 @media (prefers-color-scheme:dark){
-  :root[data-edges="clear"]:not([data-theme]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F}
+  :root[data-edges="clear"]:not([data-theme]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 @media (prefers-contrast:more){
-  :root:not([data-edges="soft"]){--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC}
-  :root[data-theme="dark"]:not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F}
+  :root:not([data-edges="soft"]){--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
+  :root[data-theme="dark"]:not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 @media (prefers-contrast:more) and (prefers-color-scheme:dark){
-  :root:not([data-theme]):not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F}
+  :root:not([data-theme]):not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 
 @media (prefers-reduced-motion:reduce){

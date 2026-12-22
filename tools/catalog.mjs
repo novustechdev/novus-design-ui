@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { minCss, minJs } from "./bundle.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = f => readFileSync(join(ROOT, f), "utf8");
@@ -144,7 +145,11 @@ for (const t of tokens) {
 for (const g of Object.keys(dtcg)) if (typeof dtcg[g] === "object" && !Object.keys(dtcg[g]).length) delete dtcg[g];
 out["tokens.json"] = JSON.stringify(dtcg, null, 1) + "\n";
 
-out["kit.css"] = `/* Novus design system ${VERSION}: the look, in one import. The order matters. */\n@import "./tokens.css";\n@import "./components.css";\n@import "./patterns.css";\n`;
+/* ---- The two files a product loads (N2): the whole look in one stylesheet, and the behaviour, each without what
+   only a reader needs. One request each, nothing loaded after them. */
+out["kit.css"] = `/* Novus design system ${VERSION}: the whole look in one file, made by tools/catalog.mjs from tokens.css, components.css and patterns.css. Read those; never edit this. */\n`
+  + minCss(["tokens.css", "components.css", "patterns.css"].map(f => read(f)).join("\n"));
+out["kit.min.js"] = `/* Novus design system ${VERSION}: kit.js without its comments, made by tools/catalog.mjs. Read kit.js; never edit this. */\n` + minJs(read("kit.js"));
 
 /* ---- The same values for other platforms. */
 const roles = tokens.filter(t => t.group === "colour" && t.light && hex.test(follow(t.light)) && hex.test(follow(t.dark))), camel = n => n.replace(/^--/, "").replace(/-(\w)/g, (_, c) => c.toUpperCase());

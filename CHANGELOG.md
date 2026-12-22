@@ -3,6 +3,59 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.7.0, 22 December 2026
+
+The browser's own look is gone from every control. Movement and waiting have rules that a test holds them to. The kit is two light files, and a new
+guide says how a product is delivered, cached and found (C10, V11 to V16, N1 to N12).
+
+Controls, in the kit's own look in every browser (C10):
+
+- Dropdown: `kit.js` draws the field and the list of a `select` with `s-select`, with the W3C's keys, groups, hints, answers that cannot be chosen, and a
+  list that opens upwards when the room is there. The select stays in the form as the truth, so a value a framework sets is shown. `data-native` keeps
+  the browser's.
+- Combobox: `kit.js` now narrows the list to what is typed, opens it, moves through it with the keys and picks. `data-filter="none"` when the server
+  narrows it, `data-new` for the row that makes a new value, `data-own` to leave it to the product. Its examples are of no particular trade.
+- File field, new: `s-file`, a field with the kit's button and the name of the file chosen, which takes a file dropped on it. A file drop takes files
+  dropped on it too, and a file dropped beside one no longer opens in place of the page.
+- Scrollbars are thin in the parts that scroll and in the kit's colours everywhere, darker with clearer edges. Selected text, the caret, a value the
+  browser filled in, the file button, a colour well, `progress`, `meter`, `mark` and `hr` take the kit's look. The cross of a search box and the
+  arrows of a number are gone. A new page, What the browser would draw, shows them. Tokens: `--selection`, `--scroll-thumb`, `--scroll-thumb-hover`,
+  `--scroll-track`.
+- `check` finds the browser's date and time pickers, `datalist` and a bare file field (C10).
+- The rows of a list kept their height only while the list was short. Now a long list scrolls and its rows stay whole.
+
+Movement and waiting (V11 to V16, U1):
+
+- A sign of waiting shows only after `--wait`, 0.3 s, and stays at least that long once shown (V11). The loading shapes fade in after it, breathe
+  slowly and stop after about ten seconds (V12). New shapes: `s-skel-line`, `s-skel-title`, `s-skel-av`.
+- Loading bar, new: `s-loadbar` at the top of the part that waits, while the old one stays in sight. `NovusKit.wait("Loading the requests")` and
+  `NovusKit.wait(false)` show it and take it away at the right times. `s-meter--wait` is a bar for work whose end is not known.
+- A tooltip waits 0.3 s for the pointer, and shows at once for the keys (V14).
+- A dialog opens with a short fade and rise, and its backdrop fades. The guide said so before; the style did not do it.
+- One page fades into the next in 180 ms, in browsers that can, while the header and the menu stand still (V13). On by itself; a product turns it off
+  with `@view-transition { navigation: none }`.
+- With reduce motion on, only the spinner and the moving part of a bar still move (V7).
+- Every frame fits in 33 ms on a laptop slowed four times, with the cover, a wait, a list, a dialog and a toast at once (V15). `tests/browser/motion.mjs`
+  measures it (V16).
+- Avatars in a group overlap less, so their initials show.
+
+Delivery (N1 to N12), in the new guide [Delivery and speed](guides/DELIVERY.md), under the new letter N:
+
+- `kit.css` is one file, made small: 22 KB with Brotli, where the three files it imported were 29 KB and asked for four requests. `kit.min.js` is the
+  behaviour in 10.5 KB. The readable files are still there. The finished pages and `init` load the two, the script with `defer` (N2).
+- Budgets for every file, held by `npm test` (N1). Versioned addresses kept for a year, no public CDN, fonts, pictures, the security policy, the head
+  of every page, search engines, the four numbers a person feels and fetching the next page early (N3 to N12).
+- `check` finds a page without a title or a viewport (N9).
+- If a list's field is off the screen when it is opened, the list closes. Before, that threw an error.
+
+The web site:
+
+- Every page has its one address, a picture and words for sharing, its colours for the browser, structured data and a breadcrumb for search engines,
+  and fetches the next page when the pointer rests on a link. `sitemap.xml` and `robots.txt` are new; the pages of the old version say `noindex`.
+- One stylesheet of the kit, and no script holds the page.
+- Movement has three more moments to play: a dropdown, a wait and a tooltip. Its examples, the type scale and the charts are of no particular trade.
+- [Other systems](guides/COMPARE.md) compares how fifteen systems draw controls, move, wait and deliver their files, and why the kit chose as it did.
+
 ## 1.6.2, 22 December 2026
 
 The cover comes to rest in one piece, and never looks stuck (S5).

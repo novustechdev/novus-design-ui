@@ -1,4 +1,4 @@
-// Novus design system 1.6.2. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.7.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 package dev.novustech.design
 
 import androidx.compose.ui.graphics.Color
@@ -77,6 +77,9 @@ class NovusColors(
     val logo: Color,
     val railLogo: Color,
     val coverLight: Color,
+    val selection: Color,
+    val scrollThumb: Color,
+    val scrollThumbHover: Color,
 )
 
 val NovusLight = NovusColors(
@@ -151,6 +154,9 @@ val NovusLight = NovusColors(
     logo = Color(0xFF0A549F),
     railLogo = Color(0xFF6DABE6),
     coverLight = Color(0xFF6DABE6),
+    selection = Color(0xFFCDE3FA),
+    scrollThumb = Color(0xFFA3AFBE),
+    scrollThumbHover = Color(0xFF7C8A9D),
 )
 
 val NovusDark = NovusColors(
@@ -225,6 +231,9 @@ val NovusDark = NovusColors(
     logo = Color(0xFF86BDF7),
     railLogo = Color(0xFF86BDF7),
     coverLight = Color(0xFF86BDF7),
+    selection = Color(0xFF1F4466),
+    scrollThumb = Color(0xFF4A5F77),
+    scrollThumbHover = Color(0xFF7A8FA7),
 )
 
 object NovusSize {

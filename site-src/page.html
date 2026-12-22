@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}} - Novus design system</title>
 <meta name="description" content="{{about}}">
+{{head}}
 <link rel="icon" href="design/favicon.ico" sizes="32x32">
 <link rel="icon" href="design/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="design/apple-touch-icon.png">
@@ -12,9 +13,7 @@
 (function(d,s){try{var t=s.getItem("novus.theme"),e=s.getItem("novus.edges");if(t)d.setAttribute("data-theme",t);if(e)d.setAttribute("data-edges",e)}catch(x){}}(document.documentElement,localStorage));
 </script>
 <link rel="preload" href="design/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="design/tokens.css">
-<link rel="stylesheet" href="design/components.css">
-<link rel="stylesheet" href="design/patterns.css">
+<link rel="stylesheet" href="design/kit.css">
 <link rel="stylesheet" href="design/public.css">
 <link rel="stylesheet" href="site.css">
 <link rel="alternate" type="text/plain" href="llms.txt" title="For assistants">
@@ -78,9 +77,9 @@
   <p class="s-cmd-none" id="cmd-none" role="status" hidden></p>
   <div class="s-cmd-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </dialog>
-<script src="search.js"></script>
-<script src="design/kit.js"></script>
-<script src="design/charts.js"></script>
-<script src="site.js"></script>
+<script src="search.js" defer></script>
+<script src="design/kit.min.js" defer></script>
+<script src="design/charts.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
