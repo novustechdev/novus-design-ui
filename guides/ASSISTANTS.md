@@ -8,7 +8,7 @@ look things up, copy them and be checked by a program.
 In the product's folder:
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.2/novus-design-kit-1.6.2.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz
 npx novus-design-kit init --to public/design --mcp --hook
 ```
 

@@ -10,7 +10,13 @@ body:not(:has(.s-app)){overflow:auto}
 .s-mono{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-secondary)}
 
 /* Loading holds the shape of what is coming. */
-.s-skel{border-radius:var(--radius-md);background:var(--bg-muted);min-height:var(--nt-ctl-sm)}
+/* The shape of what is coming (U1, V11, V12). It shows only after --wait, so a quick answer never flashes it, then
+   breathes, every block in step, until about ten seconds, when a wait that long needs words and a bar instead. */
+.s-skel{border-radius:var(--radius-md);background:var(--bg-muted);min-height:var(--nt-ctl-sm);
+  animation:s-fade var(--dur) var(--ease-out) var(--wait) both,s-breathe 1.6s var(--ease-in-out) calc(var(--wait) + var(--dur)) 6 alternate}
+.s-skel-line{min-height:0;height:.75rem;width:var(--w,100%);border-radius:var(--radius-pill)}
+.s-skel-title{min-height:0;height:1.25rem;width:var(--w,40%);border-radius:var(--radius-sm)}
+.s-skel-av{min-height:0;width:2.25rem;height:2.25rem;flex:0 0 auto;border-radius:var(--radius-pill)}
 .s-skel-panel{min-height:9rem}
 .s-skel-tall{min-height:22.5rem}
 
@@ -244,6 +250,20 @@ body:not(:has(.s-app)){overflow:auto}
 .s-meter>i:nth-child(3){background:var(--chart-3)}
 .s-meter>i:nth-child(4){background:var(--chart-4)}
 .s-meter--fill>i{flex:1 1 auto;transform-origin:left;transform:scaleX(calc(var(--f,0) / 100));transition:transform var(--dur-slow) var(--ease-out)}
+/* How far is not known yet: a part goes across, and stops when the wait does (V6). */
+.s-meter--wait{position:relative}
+.s-meter--wait::before,.s-loadbar:not([aria-valuenow])::before{content:"";position:absolute;inset:0 auto 0 0;width:40%;border-radius:inherit;
+  background:var(--chart-1);transform:translateX(-100%);animation:s-going 1.2s var(--ease-in-out) var(--wait) infinite}
+/* A page, or a list, on its way while the old one stays in sight (V11, V12). The first part of the region that is
+   loading, s-main for a page. It shows after --wait, fills when the page is there, and fades. kit.js: NovusKit.wait(). */
+.s-loadbar{position:sticky;top:0;z-index:var(--z-bar);height:var(--nt-loadbar);margin-bottom:calc(var(--nt-loadbar) * -1);
+  overflow:hidden;pointer-events:none;animation:s-fade var(--dur) var(--ease-out) var(--wait) both;
+  transition:opacity var(--dur-fast) var(--ease-out) var(--dur-slow)}
+.s-loadbar[aria-valuenow]::before{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;
+  transform:scaleX(calc(var(--f,0) / 100));transition:transform var(--dur-slow) var(--ease-out)}
+.s-loadbar:not([aria-valuenow])::before{background:var(--accent);border-radius:0}
+.s-loadbar[data-done]{opacity:0}
+.s-loadbar[data-done]::before{width:100%;transform:none;animation:none}
 .s-meter>i[data-tone="good"]{background:var(--success)}
 .s-meter>i[data-tone="warn"]{background:var(--warning)}
 .s-meter>i[data-tone="bad"]{background:var(--danger)}
@@ -505,7 +525,9 @@ th[aria-sort] .s-sort .ico{color:var(--accent-text)}
 .s-av--sm{width:1.75rem;height:1.75rem;font-size:var(--text-xs)}
 .s-avs{display:inline-flex;align-items:center}
 .s-avs>.s-av{box-shadow:var(--nt-halo)}
-.s-avs>.s-av+.s-av{margin-inline-start:calc(var(--space-2) * -1)}
+/* People overlap by no more than the room beside their letters, so every initial can be read. */
+.s-avs>.s-av+.s-av{margin-inline-start:calc(var(--space-1) * -1)}
+.s-avs>.s-av--sm+.s-av--sm{margin-inline-start:calc(var(--space-1) / -2)}
 
 /* Things inside things: branches, accounts under a customer, a chart of accounts. */
 .s-tree,.s-tree ul{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
@@ -596,7 +618,7 @@ body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
 .s-heat td{width:2rem;height:1.75rem;border-radius:var(--radius-sm);background:color-mix(in oklab,var(--chart-seq-hi) calc(var(--f) * 1%),var(--chart-seq-lo));text-align:center}
 .s-heat td[data-none]{background:var(--chart-track)}
 
-/* Movement (V1 to V12). Each is for one moment, runs once, and ends where it began. */
+/* Movement (V1 to V16). Each is for one moment, runs once, and ends where it began. */
 .s-enter{animation:s-in var(--dur) var(--ease-out) both}
 .s-leave{animation:s-leave var(--dur-fast) var(--ease-in-out) both}
 .s-flash{animation:s-flash 1.6s var(--ease-out) both}
@@ -612,11 +634,24 @@ body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
 @keyframes s-leave{to{opacity:0;transform:translateY(-4px)}}
 @keyframes s-flash{from{background-color:var(--accent-subtle)}60%{background-color:var(--accent-subtle)}}
 @keyframes s-live{50%{opacity:.35}}
+@keyframes s-breathe{to{opacity:.6}}
+@keyframes s-going{to{transform:translateX(250%)}}
 @keyframes s-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes s-rise{from{transform:scaleY(0)}}
+/* One page gives way to the next (V13): a fade of --dur, while the header and the menu stand still. Nothing
+   slides. On between the pages of one product, in browsers that can; a product turns it off with
+   @view-transition { navigation: none } in its own style. */
+@view-transition{navigation:auto}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:var(--dur);animation-timing-function:var(--ease-out)}
+.s-hdr{view-transition-name:s-hdr}
+.s-nav{view-transition-name:s-nav}
 @media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .s-enter,.s-leave,.s-flash,.s-live,.s-caret::after,.s-draw,.s-rise{animation:none}
   .s-fold{transition:none}
+  /* A wait still waits --wait before it shows; its shapes then stand still. The spinner and the part that goes
+     across a bar keep going: they are the only sign the page has not stopped (V7, WCAG 2.2.2). */
+  .s-skel{animation:s-fade 0s var(--wait) both}
 }
 
 /* A toast with a way back. */

@@ -1,4 +1,4 @@
-# Novus design system 1.6.2
+# Novus design system 1.7.0
 
 > The look, the parts and the rules of every Novus product screen and document. Plain CSS with the class prefix `s-`, optional `kit.js`, Geist. Package: `novus-design-kit` 1.x. Version 0.x (Carlito, classes such as `btn` and `card`) is the previous design, at https://ui-kit.novustech.dev/v0/. Never mix the two.
 
@@ -19,6 +19,7 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [Put it in a product](https://ui-kit.novustech.dev/start.md): Install it, copy a finished page, check it
 - [In your framework](https://ui-kit.novustech.dev/frameworks.md): Plain HTML, React, Vue, Blazor, Tailwind, Keycloak, phones, Figma
 - [Build with an assistant](https://ui-kit.novustech.dev/assistants.md): The contract, the commands and the tool server
+- [Delivery and speed](https://ui-kit.novustech.dev/delivery.md): One file each, caching, where files come from, metadata, search engines
 - [Move from the old kit](https://ui-kit.novustech.dev/move.md): From 0.x, and from each 1.x
 - [What changed](https://ui-kit.novustech.dev/changes.md): Every version, the newest first
 - [Foundations](https://ui-kit.novustech.dev/foundations.md): The values every part is made of, and the rules that hold them together.
@@ -29,7 +30,7 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [Type](https://ui-kit.novustech.dev/type.md): Geist, eight sizes
 - [Space and lines](https://ui-kit.novustech.dev/space.md): Five gaps, five paddings, three lines
 - [Icons and favicon](https://ui-kit.novustech.dev/icons.md): The set, drawing a new one, from a mark to a favicon
-- [Movement](https://ui-kit.novustech.dev/motion.md): Four lengths, every moment, how to make a new one
+- [Movement](https://ui-kit.novustech.dev/motion.md): Lengths, waits, page changes, every moment, and what a frame may cost
 - [Words](https://ui-kit.novustech.dev/words.md): Lengths, characters, numbers, dates
 - [Make it a product's own](https://ui-kit.novustech.dev/customise.md): Accent, menu colour, cover light, a customer's brand
 - [Checks](https://ui-kit.novustech.dev/checks.md): The command, and the list before a screen is done

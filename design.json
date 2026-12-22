@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.6.2",
+ "version": "1.7.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -187,7 +187,7 @@
   },
   "C10": {
    "title": "The browser's own look never shows",
-   "text": "No default triangle on a disclosure, no number spinner, no\ngrey select arrow, no blue default checkbox, no dotted focus line. Each has the kit's own.",
+   "text": "No default triangle on a disclosure, no number spinner, no\ngrey select arrow, no blue default checkbox, no dotted focus line. Nor the open list of a dropdown, the\nscrollbars, the button and words of a file field, the yellow of a value the browser filled in, the cross in\na search box, or the colour of selected text. Each has the kit's own. What the kit cannot style, it does\nnot use: the browser's date and time pickers, and `datalist`.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "B1": {
@@ -450,6 +450,66 @@
    "text": "The theme: light, dark or as the device. Clearer edges. The menu folded or open. The columns of a table. Nothing else: no font size, because the browser has it, and no colours.",
    "file": "guides/CUSTOMISE.md"
   },
+  "N1": {
+   "title": "A budget for every file, checked on every build",
+   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.7.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 22 KB |\n| `kit.min.js`, the behaviour | 12 KB | 10.5 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css` or `kit.min.js` is over its budget. A part that would push the kit over is taken out of it, or\nwritten smaller, before it is added. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N2": {
+   "title": "One stylesheet and one script",
+   "text": "A page loads `kit.css`, then the product's own stylesheet; then `kit.min.js` and the product's own script,\nboth with `defer`. Nothing is loaded with `@import`, because each import waits for the file before it. `tokens.css`, `components.css`,\n`patterns.css` and `kit.js` are the same kit to read, and for a bundler: `import \"novus-design-kit/kit.css\"` makes one file of everything.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N3": {
+   "title": "Only what the screen uses",
+   "text": "`charts.js` only on a page with a chart, `public.css` only on a public page, `documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N4": {
+   "title": "Two fonts, there before they are needed",
+   "text": "Geist and Geist Mono, each one variable file in woff2 that holds every weight. Geist is\npreloaded, with `crossorigin`; Geist Mono is not, because few screens need it first. `kit.css` sets `font-display: swap`, so words are read at\nonce in the device's own face and change to Geist when it comes. No other face, and no font from another host.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N5": {
+   "title": "Pictures carry their size",
+   "text": "`width` and `height` on every picture, so nothing moves when it arrives. WebP or AVIF. `loading=\"lazy\"` below\nthe first screen, and `fetchpriority=\"high\"` on the largest picture in it. Icons come from the one sprite, never from an icon font.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N6": {
+   "title": "A file's address says its version, so it is kept for a year",
+   "text": "The kit is served from an address with its version in it, such as\n`/design/1.7.0/kit.css`, or with a hash of its contents in the name, and with `Cache-Control: public, max-age=31536000, immutable`. The page\nitself is served with `Cache-Control: no-cache` and an ETag, so a new version is seen on the next visit. A query such as `?v=1.7.0` is not enough\nalone: some caches leave it out.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N7": {
+   "title": "Files come from the product's own host",
+   "text": "Or from a CDN the organisation runs for it, which counts as its own host. Never from a public\nCDN such as unpkg, jsDelivr, cdnjs or Google Fonts: it learns who uses the product, it is down when it is down, and the product's security policy\nwould have to trust it. A file that must come from another host carries `integrity` and `crossorigin`. The server compresses with Brotli, and\ngzip for the rest, over HTTP/2 or HTTP/3. `npx novus-design-kit check` finds a file from another host (C10).",
+   "file": "guides/DELIVERY.md"
+  },
+  "N8": {
+   "title": "The kit asks little of a Content Security Policy",
+   "text": "It needs `style-src 'self'` and `script-src 'self'`: it has no `eval` and no script\nwritten into the page by itself. Three things are allowed by name. The one-line script in the head that sets the theme before the first paint, by its\nhash. The speculation rules of N12, by `'inline-speculation-rules'` in `script-src`. And the `style` attribute the kit's markup uses for a value,\nsuch as `--f` on a meter: `style-src-attr 'unsafe-inline'`, or set the value from a script, which a policy allows. `kit.js` itself writes no\n`style` attribute: it sets what it places, such as a list under its field, through the style of the element, which a policy allows.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N9": {
+   "title": "Every page carries its head",
+   "text": "| In the head | A product, behind sign-in | A public page |\n|---|---|---|\n| `<html lang>`, `charset`, `viewport` | yes | yes |\n| Title | the page, then the product: \"Requests - Service desk\" | the same, at most 60 characters (Q19) |\n| Icons | the set from [icons](ICONS.md) | the same |\n| `color-scheme` | `light dark` | `light dark` |\n| `theme-color` | one for light and one for dark, the colour of the header | the same |\n| Robots | `noindex, nofollow`, and the header `X-Robots-Tag: noindex` | indexed |\n| Description, canonical address, sharing | no | yes (Q19) |\n\nA screen behind a sign-in is never in a search engine, and nor is the sign-in page. `noindex` keeps a page out; `robots.txt` only asks a crawler\nnot to come. So do not also shut those pages in `robots.txt`, or the crawler never reads their `noindex`.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N10": {
+   "title": "A public site is found, and understood",
+   "text": "Q19's six things on every page, and:\n\n- `sitemap.xml` with every page and the day it last changed, named in `robots.txt`.\n- Structured data in JSON-LD: `WebSite` and `Organization` on the first page, `BreadcrumbList` on every page that has a way back.\n- `og:type`, `og:image` at 1200 by 630 px, and `og:image:alt`, beside Q19's sharing tags.\n- The page is written in HTML by the server, so it is read whole without a script (Q20).",
+   "file": "guides/DELIVERY.md"
+  },
+  "N11": {
+   "title": "Four numbers, on a phone, for three people out of four",
+   "text": "The largest thing on the screen is there within 2.5 s (LCP). A press is answered\nwithin 200 ms (INP). Nothing jumps by more than 0.1 (CLS). A page opened again from the cache is there within 1 s. The kit itself moves nothing\nwhile a page loads: the fonts swap in place, a wait holds the shape of what comes (V11), and a part that its script draws, such as the dropdown,\nis the same size before and after.",
+   "file": "guides/DELIVERY.md"
+  },
+  "N12": {
+   "title": "The next page may be fetched before it is asked for",
+   "text": "Between the pages of a product, speculation rules fetch a link when the pointer rests on\nit, in browsers that can. Never one that changes something when it is opened: Sign out is a button that sends a form, and a link that must not be\nfetched early says `data-no-prefetch`.",
+   "file": "guides/DELIVERY.md"
+  },
   "D1": {
    "title": "Choose the file by what the reader does with it",
    "text": "Not by what is easiest to make.\n\n| The reader | Make | Start from |\n|---|---|---|\n| reads it, signs it, keeps it | a PDF report | `documents/report.html` |\n| decides on one thing | a paper of one page | `documents/one-page.html` |\n| gets it as a person, with a name and a date | a letter | `documents/letter.html` |\n| hears somebody speak to it | slides | `documents/slides.html`, or `documents/novus.pptx` |\n| changes the words, or adds to them | Word | `documents/novus.docx` |\n| sorts, filters or adds up | Excel | `documents/novus.xlsx` |\n| has to act now, and is not in the product | an email | `documents/email.html` with `documents/email.txt` |\n| works on the code | Markdown | `documents/README-template.md` |\n| has to see how parts meet | a diagram | `documents/diagram.svg` |\n\nTwo people who need two things get two files. A deck that is also the report is too full to show and too thin to read.",
@@ -577,7 +637,7 @@
   },
   "U1": {
    "title": "Say what is happening, according to how long it takes",
-   "text": "| It takes | Show |\n|---|---|\n| Under 0.3 s | nothing. A sign that flashes is worse than none |\n| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. The button that was pressed says it is working. Once shown, it stays for 0.3 s |\n| Over 10 s | a bar, what it is doing, how far it is, and a way to stop |\n| Over a minute | it runs by itself, people go on working, and the tray says when it is done |\n\nA list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind \"4 new payments\".",
+   "text": "| It takes | Show |\n|---|---|\n| Under 0.3 s | nothing. A sign that flashes is worse than none |\n| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. When the old page or list stays in sight while the new one comes, a loading bar at its top instead. The button that was pressed says it is working. Once shown, it stays for 0.3 s. How each moves is V11 and V12 |\n| Over 10 s | a bar, what it is doing, how far it is, and a way to stop |\n| Over a minute | it runs by itself, people go on working, and the tray says when it is done |\n\nA list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind \"4 new payments\".",
    "file": "guides/ENTERPRISE.md"
   },
   "U2": {
@@ -867,7 +927,7 @@
   },
   "V2": {
    "title": "Four lengths, by how far it goes",
-   "text": "| Token | Length | For |\n|---|---|---|\n| `--dur-fast` | 120 ms | a colour, an edge, a button giving under the press, something leaving |\n| `--dur` | 180 ms | a menu, a popover, a row that opens |\n| `--dur-slow` | 260 ms | a drawer, a dialog, a chart's bars |\n| 1.6 s, `s-flash` only | | a tint that fades from what changed |",
+   "text": "| Token | Length | For |\n|---|---|---|\n| `--dur-fast` | 120 ms | a colour, an edge, a button giving under the press, something leaving |\n| `--dur` | 180 ms | a menu, a popover, a row that opens |\n| `--dur-slow` | 260 ms | a drawer, a dialog, a chart's bars |\n| 1.6 s, `s-flash` only | | a tint that fades from what changed |\n| `--wait` | 300 ms | not a movement: how long a wait is hidden, and how long its sign stays once shown (V11) |",
    "file": "guides/MOTION.md"
   },
   "V3": {
@@ -877,7 +937,7 @@
   },
   "V4": {
    "title": "Only opacity and transform move",
-   "text": "Not width, height, top or a shadow, because they make the browser measure the page again at every step. A row that opens is the one exception, with\n`s-fold`.",
+   "text": "Not width, height, top or a shadow, because they make the browser measure the page again at every step. Colours of an edge or a ground may\nchange in `--dur-fast`, because that repaints only the thing itself. Two exceptions move a size, and both are measured by the frame test (V16): a row that opens, with `s-fold`,\nand the menu when it folds.",
    "file": "guides/MOTION.md"
   },
   "V5": {
@@ -886,18 +946,48 @@
    "file": "guides/MOTION.md"
   },
   "V6": {
-   "title": "Four things may repeat",
-   "text": "A dot beside a live feed, a spinner, the caret of a model that is writing, and the cover of the sign-in page. Each stops when its reason does, and the cover can be\npaused (S5).",
+   "title": "Six things may repeat",
+   "text": "A dot beside a live feed, a spinner, the part that goes across a loading bar, the shapes of a page that is loading, the caret of a model that is writing,\nand the cover of the sign-in page. Each stops when its reason does. The shapes stop by themselves after about ten seconds, when U1 asks for words instead, and the cover can be paused (S5).",
    "file": "guides/MOTION.md"
   },
   "V7": {
    "title": "Less, when asked",
-   "text": "With \"reduce motion\" on, everything above happens at once. The durations become 0 by themselves and the kit's classes stop. If a movement is the only sign of something, it\nwas wrong before.",
+   "text": "With \"reduce motion\" on, everything above happens at once. The durations become 0 by themselves and the kit's classes stop. Two keep going: the spinner and the\npart that goes across a loading bar, because they are the only sign the page has not stopped (WCAG 2.2.2). If any other movement is the only sign of something, it was wrong before.",
    "file": "guides/MOTION.md"
   },
   "V8": {
    "title": "Never move what is being read",
    "text": "New rows wait behind a button (U1). A toast comes from the edge. Nothing pushes the line somebody is on.",
+   "file": "guides/MOTION.md"
+  },
+  "V11": {
+   "title": "A wait is seen only when it is one",
+   "text": "Every sign of waiting stays hidden for `--wait`, 300 ms, so an answer that comes quickly never flashes one. Once shown, it stays at least\n`--wait`, so it never blinks. The kit does both by itself: the shapes and the bar carry the delay in their style, and `NovusKit.wait()` keeps the bar long enough. One wait has one\nsign: never shapes and a spinner and a bar for the same thing.",
+   "file": "guides/MOTION.md"
+  },
+  "V12": {
+   "title": "Each sign of waiting has one movement",
+   "text": "| Sign | How it moves | Class |\n|---|---|---|\n| The shapes of what is coming | they fade in, then breathe together, 1.6 s each way, six times, and stand still | `s-skel`, `s-skel-line`, `s-skel-title`, `s-skel-av` |\n| A page or a list on its way, the old one in sight | a 3 px bar at the top of the region; a part goes across in 1.2 s; it fills and fades when the page is there | `s-loadbar`, `NovusKit.wait()` |\n| Work whose end is known | the bar only grows, and never goes back | `s-meter` with `--f` |\n| Work whose end is not known yet | a part goes across, as above | `s-meter s-meter--wait` |\n| No room for a shape | it turns, once in 0.8 s, at an even speed | `s-spinner` |\n| The button that was pressed | its own small spinner, and it cannot be pressed twice | `aria-busy=\"true\"` |\n\nThe shapes move together, not in a wave, and never shimmer: a wave across ten blocks is the loudest thing on a page, and it repaints them all at every step. Breathing changes\nonly their opacity.",
+   "file": "guides/MOTION.md"
+  },
+  "V13": {
+   "title": "One page gives way to the next with a fade",
+   "text": "Of `--dur`, and nothing slides. The header and the menu stand still, which is the point of it: the eye stays on the part that\nchanged. The kit turns it on between the pages of a product, in browsers that can (`@view-transition { navigation: auto }`); elsewhere the next page simply shows. A product\nthat does not want it writes this in its own style:",
+   "file": "guides/MOTION.md"
+  },
+  "V14": {
+   "title": "A tooltip waits for the pointer, not for the keys",
+   "text": "Pointed at, it shows after `--wait`, so a pointer on its way somewhere else does not flash it. Reached with Tab, it is\nthere at once. It goes at once in both cases, and Escape closes it.",
+   "file": "guides/MOTION.md"
+  },
+  "V15": {
+   "title": "Every frame fits",
+   "text": "A frame has 16 ms. A movement is drawn by the compositor, from opacity and transform (V4), so it costs the page nothing while the page works.\n\n- No frame over 33 ms while anything moves, on a laptop slowed four times. The test below measures it.\n- At most one large thing moves at a time: a dialog, a drawer or a page. The small ones of V6 may run beside it.\n- `will-change` only on what repeats (the cover), never on a list of rows.\n- No script moves anything frame by frame. Script only adds and removes a class; style does the movement.\n- What cannot be seen does not move: a part off the screen, in a closed tab, behind a dialog. The browser stops style movements there by itself; a script that draws must stop\n  too.\n- A list does not move its rows one after another (V5), and nothing moves while a person scrolls.",
+   "file": "guides/MOTION.md"
+  },
+  "V16": {
+   "title": "A movement ships only after it is tested",
+   "text": "`tests/browser/behaviour.mjs` and the frame test in `tests/browser/motion.mjs` check, in a real browser:\n\n1. Each moment in the table below plays, and ends where it began.\n2. With reduce motion on, nothing moves but V7's two, and the page is still right.\n3. No frame over 33 ms on the four-times-slower laptop, with the cover, a dialog, a list opening and a wait at once.\n4. Waits under `--wait` never show a sign, and a sign once shown stays `--wait`.",
    "file": "guides/MOTION.md"
   },
   "V9": {
@@ -907,7 +997,7 @@
   },
   "V10": {
    "title": "In a framework",
-   "text": "The same classes, and the same tokens for a library: 0.12, 0.18 and 0.26 seconds, and `[0.2, 0.6, 0.2, 1]`. On Android `FastOutSlowInEasing` with the same lengths, on iOS\n`.easeOut`. The phone's own movement between screens is kept.",
+   "text": "The same classes, and the same tokens for a library: 0.12, 0.18 and 0.26 seconds, 0.3 seconds for a wait, and `[0.2, 0.6, 0.2, 1]`. On Android `FastOutSlowInEasing` with\nthe same lengths, on iOS `.easeOut`. The phone's own movement between screens is kept.",
    "file": "guides/MOTION.md"
   },
   "P1": {
@@ -1612,7 +1702,7 @@
    "about": "Choose the control by the answer (F10).",
    "markup": [],
    "rules": [],
-   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | A choice of periods, such as \"Last 7 days\" |",
+   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One file, or a few, as part of a form | File field |\n| Many files, or files as the page's main act | File drop |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | A choice of periods, such as \"Last 7 days\" |",
    "classes": [],
    "codes": [
     "F10"
@@ -1833,33 +1923,57 @@
   {
    "name": "Dropdown",
    "section": "Fields",
-   "about": "Five or more fixed answers, or a list the organisation defines. For two to four, show them as radio buttons or choice cards.",
+   "about": "Five or more fixed answers, or a list the organisation defines. For two to four, show them as radio buttons or choice cards. Write a plain `select`: `kit.js` draws the field and the list in the kit's look, the same in every browser and on every device, and the select stays in the form (C10).",
    "markup": [
-    "<div class=\"s-field s-w-m\">\n  <label for=\"f-queue\">Queue</label>\n  <select class=\"s-select\" id=\"f-queue\"><option>Card fraud</option><option>Account takeover</option><option>Mule accounts</option></select>\n</div>"
+    "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"f-team\">Team</label><p class=\"s-hint\" id=\"f-team-h\">The team that answers the request.</p></div>\n  <select class=\"s-select\" id=\"f-team\" aria-describedby=\"f-team-h\">\n    <optgroup label=\"Operations\">\n      <option>Facilities</option>\n      <option selected>Service desk</option>\n      <option data-hint=\"Requests over the limit\">Finance approvals</option>\n    </optgroup>\n    <optgroup label=\"Product\">\n      <option>Design</option>\n      <option>Engineering</option>\n      <option disabled>Research, closed until March</option>\n    </optgroup>\n  </select>\n</div>"
    ],
-   "rules": [],
+   "rules": [
+    "The list opens under its field, or above it when there is more room there, and is never cut by the section it stands in. The chosen answer has a tick as well as its tint.",
+    "The keys are the W3C's for a dropdown: Enter, Space or the arrows open it; the arrows, Home, End, Page Up and Page Down move; Enter picks; Escape closes and keeps the old answer; Tab picks and goes on. Letters jump to the answer that starts with them.",
+    "`data-hint` on an option adds a line under it. `optgroup` heads a group, and `disabled` shows an answer that cannot be picked now.",
+    "The select stays the truth. The form sends it, `change` fires on it, and a value set by a script or a framework is shown at once. A select with `data-native` keeps the browser's own list, for a page that must work without the script.",
+    "Over about fifteen answers, or when people know what they want by name, it is a combobox."
+   ],
    "classes": [
     "s-field",
     "s-w-m",
+    "s-field-q",
+    "s-hint",
     "s-select"
    ],
-   "codes": [],
+   "codes": [
+    "C10"
+   ],
    "also": [
     "select",
-    "combobox"
+    "combobox",
+    "picker",
+    "listbox",
+    "option",
+    "optgroup"
    ],
    "id": "dropdown",
-   "called": []
+   "called": [
+    "select",
+    "picker",
+    "listbox"
+   ]
   },
   {
    "name": "Combobox",
    "section": "Fields",
-   "about": "A long list, or one that takes a new value: type to narrow, a description on each answer. The list is a listbox under the field; the arrows move through it, Enter picks, Escape closes.",
+   "about": "A long list, or one that takes a new value: type to narrow, a description on each answer. The list is the kit's, under the field, as a dropdown's is. The first example shows it open, as a picture; the second is a working one.",
    "markup": [
-    "<div class=\"s-field s-w-l\">\n  <label for=\"cb-set\">Rule set</label>\n  <div class=\"s-combo\">\n    <div class=\"s-ctl\"><input id=\"cb-set\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"cb-set-l\" aria-autocomplete=\"list\" value=\"Card\"></div>\n    <ul class=\"s-listbox is-static\" id=\"cb-set-l\" role=\"listbox\">\n      <li class=\"s-opt is-active\" role=\"option\" aria-selected=\"true\"><span class=\"s-opt-t\">Card fraud rules</span><span class=\"s-opt-c\">RS-CARD</span><span class=\"s-opt-k\">Live</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\"><span class=\"s-opt-t\">Card not present</span><span class=\"s-opt-c\">RS-CNP</span></li>\n      <li class=\"s-opt s-opt-new\" role=\"option\" aria-selected=\"false\"><span class=\"s-opt-t\">Create \"Card\" as a new set</span></li>\n    </ul>\n  </div>\n</div>"
+    "<div class=\"s-field s-w-l\">\n  <label for=\"cb-cc\">Cost centre</label>\n  <div class=\"s-combo\">\n    <div class=\"s-ctl\"><input id=\"cb-cc\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"cb-cc-l\" aria-autocomplete=\"list\" value=\"Field\"></div>\n    <ul class=\"s-listbox is-static\" id=\"cb-cc-l\" role=\"listbox\">\n      <li class=\"s-opt is-active\" role=\"option\" aria-selected=\"false\"><span class=\"s-opt-t\">Field sales</span><span class=\"s-opt-c\">CC-250</span><span class=\"s-opt-k\">Yours</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\"><span class=\"s-opt-t\">Field service</span><span class=\"s-opt-c\">CC-240</span></li>\n      <li class=\"s-opt s-opt-new\" role=\"option\" aria-selected=\"false\"><span class=\"s-opt-t\">Create \"Field\" as a new cost centre</span></li>\n    </ul>\n  </div>\n</div>",
+    "<div class=\"s-field s-w-l\">\n  <label for=\"cb-live\">Cost centre</label>\n  <div class=\"s-combo\">\n    <div class=\"s-ctl\"><input id=\"cb-live\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"cb-live-l\" aria-autocomplete=\"list\"></div>\n    <ul class=\"s-listbox\" id=\"cb-live-l\" role=\"listbox\" hidden>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-110\"><span class=\"s-opt-t\">Facilities</span><span class=\"s-opt-c\">CC-110</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-250\"><span class=\"s-opt-t\">Field sales</span><span class=\"s-opt-c\">CC-250</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-240\"><span class=\"s-opt-t\">Field service</span><span class=\"s-opt-c\">CC-240</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-310\"><span class=\"s-opt-t\">Finance</span><span class=\"s-opt-c\">CC-310</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-420\"><span class=\"s-opt-t\">People</span><span class=\"s-opt-c\">CC-420</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"CC-510\"><span class=\"s-opt-t\">Service desk</span><span class=\"s-opt-c\">CC-510</span></li>\n      <li class=\"s-opt s-opt-new\" role=\"option\" aria-selected=\"false\" data-new=\"Create &quot;{}&quot; as a new cost centre\"><span class=\"s-opt-t\"></span></li>\n    </ul>\n  </div>\n</div>"
    ],
    "rules": [
-    "`is-static` is for this page only, so the list shows in place. In a product the list floats over what follows and opens only while the field is in use."
+    "Keys, the W3C's for an editable combobox with a list: Down and Up open the list and move through it, Alt with Down opens it where it is, Enter picks, Escape closes, Tab leaves. Letters are typed.",
+    "kit.js narrows the list to the answers that hold what is typed, in their name or their code. A product that asks its server instead puts `data-filter=\"none\"` on `s-combo`, fills the list as the words change, and the kit still opens it, moves through it and picks.",
+    "The answer picked is written in the field and its `data-value` in the field's `data-value`; the field sends `input` and `change`. A new value leaves `data-value` empty.",
+    "`s-opt-new`, with `{}` in its `data-new` for the words, shows while what is typed matches no answer.",
+    "Write the list with `hidden`, so it never shows before the script. `is-static` is for this page only.",
+    "`data-own` on `s-combo` leaves the field to the product's own script."
    ],
    "classes": [
     "s-field",
@@ -1886,7 +2000,7 @@
    "section": "Fields",
    "about": "Several values from a list, each a token: a blue tint inside a blue edge, so it stands off a soft or clear field in both themes (on a filled field the tint and its words carry it). Each token has its own remove button. The field still takes a new value where its list allows one.",
    "markup": [
-    "<div class=\"s-field s-w-l\">\n  <label for=\"tv-ch\">Channel</label>\n  <div class=\"s-ctl s-tagin\">\n    <span class=\"s-tok s-mono\">card_ecom<button type=\"button\" aria-label=\"Remove card_ecom\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span>\n    <span class=\"s-tok s-mono\">card_pos<button type=\"button\" aria-label=\"Remove card_pos\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span>\n    <input id=\"tv-ch\" placeholder=\"Add a value\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"list\">\n  </div>\n</div>"
+    "<div class=\"s-field s-w-l\">\n  <label for=\"tv-ch\">Regions</label>\n  <div class=\"s-ctl s-tagin\">\n    <span class=\"s-tok s-mono\">eu-west<button type=\"button\" aria-label=\"Remove eu-west\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span>\n    <span class=\"s-tok s-mono\">ap-south<button type=\"button\" aria-label=\"Remove ap-south\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span>\n    <input id=\"tv-ch\" placeholder=\"Add a value\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"list\">\n  </div>\n</div>"
    ],
    "rules": [
     "Blue means chosen. A token is never violet (that is a model's) and never a state colour.",
@@ -1928,6 +2042,49 @@
    "called": [
     "textarea",
     "multiline"
+   ]
+  },
+  {
+   "name": "File field",
+   "section": "Fields",
+   "about": "One file, or a few, as part of a form: a statement, a photo of a receipt. The whole field opens the chooser, a file dropped on it is taken, and it says which file was chosen, in the kit's words (C10).",
+   "markup": [
+    "<div class=\"s-field s-w-l\">\n  <div class=\"s-field-q\"><label for=\"ff-1\">Statement</label><p class=\"s-hint\" id=\"ff-1h\">A PDF, up to 10 MB.</p></div>\n  <div class=\"s-file\">\n    <input type=\"file\" id=\"ff-1\" accept=\".pdf\" title=\"\" aria-describedby=\"ff-1h ff-1n\">\n    <span class=\"s-file-b\" aria-hidden=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#upload\"/></svg>Choose a file</span>\n    <span class=\"s-file-n\" id=\"ff-1n\">No file chosen</span>\n  </div>\n</div>"
+   ],
+   "rules": [
+    "The browser's own button and its words never show: they differ in every browser, and they are in capitals. `title=\"\"` keeps the browser's tooltip away.",
+    "Once sent, the file stands under the field as a row of [Files](#files), with its size and a way to take it away. A mistake says what to send instead.",
+    "Many files, or files as the main act of the page, are a [file drop](#file-drop)."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-l",
+    "s-field-q",
+    "s-hint",
+    "s-file",
+    "s-file-b",
+    "s-file-n"
+   ],
+   "codes": [
+    "C10"
+   ],
+   "also": [
+    "file",
+    "input",
+    "upload",
+    "attach",
+    "attachment",
+    "browse",
+    "choose",
+    "file",
+    "picker",
+    "trigger"
+   ],
+   "id": "file-field",
+   "called": [
+    "file input",
+    "file picker",
+    "file trigger"
    ]
   },
   {
@@ -3120,30 +3277,92 @@
   {
    "name": "Loading",
    "section": "Messages and states",
-   "about": "Holds the shape of what is coming, so the page does not jump. Use it when the wait is longer than about a third of a second.",
+   "about": "Holds the shape of what is coming, so the page does not jump when it comes (U1). The shapes show only after 0.3 s, so a quick answer never flashes them, then breathe together for about ten seconds (V11, V12).",
    "markup": [
-    "<div class=\"s-grid\" aria-hidden=\"true\"><div class=\"s-skel\"></div><div class=\"s-skel s-skel-panel\"></div></div>"
+    "<section class=\"s-card\" aria-busy=\"true\">\n  <div class=\"s-pad s-stack\" aria-hidden=\"true\">\n    <div class=\"s-cluster\"><div class=\"s-skel s-skel-av\"></div><div class=\"s-skel s-skel-title\"></div></div>\n    <div class=\"s-skel s-skel-line\"></div>\n    <div class=\"s-skel s-skel-line\" style=\"--w:86%\"></div>\n    <div class=\"s-skel s-skel-line\" style=\"--w:62%\"></div>\n    <div class=\"s-skel s-skel-panel\"></div>\n  </div>\n  <p class=\"s-sr\" role=\"status\">Loading the request</p>\n</section>"
    ],
-   "rules": [],
+   "rules": [
+    "Draw the shapes of what will come: a title, lines of text, a person, a panel. Not a spinner in the middle of an empty section.",
+    "`--w` sets the width of a line. Make the last line of a paragraph shorter, as text is.",
+    "The region says `aria-busy=\"true\"` while it loads, and one line for screen readers says what is loading. The shapes themselves are hidden from them."
+   ],
    "classes": [
-    "s-grid",
+    "s-card",
+    "s-pad",
+    "s-stack",
+    "s-cluster",
     "s-skel",
-    "s-skel-panel"
+    "s-skel-av",
+    "s-skel-title",
+    "s-skel-line",
+    "s-skel-panel",
+    "s-sr"
    ],
-   "codes": [],
+   "codes": [
+    "U1",
+    "V11",
+    "V12"
+   ],
    "also": [
     "skeleton",
-    "spinner"
+    "spinner",
+    "placeholder",
+    "shimmer",
+    "pulse"
    ],
    "id": "loading",
    "called": [
-    "loader"
+    "loader",
+    "skeleton",
+    "placeholder",
+    "shimmer"
+   ]
+  },
+  {
+   "name": "Loading bar",
+   "section": "Messages and states",
+   "about": "A page or a list on its way while the old one stays in sight: after a filter changes, or when a product moves to its next page without loading it again. A thin bar at the top of the region, which shows only after 0.3 s and fills when the page is there (V11, V12).",
+   "markup": [
+    "<section class=\"s-card\">\n  <div class=\"s-loadbar\" role=\"progressbar\" aria-label=\"Loading the requests\"></div>\n  <div class=\"s-pad\"><p>The list stays here, and can still be read, until the new one comes.</p></div>\n</section>"
+   ],
+   "rules": [
+    "From a script: `NovusKit.wait(\"Loading the requests\")` when it starts, `NovusKit.wait(false)` when it is there. It goes at the top of `s-main`, or of the region given second, and says `aria-busy`.",
+    "When how far is known, give it `aria-valuenow` and `--f`, from 0 to 100. It only grows.",
+    "One sign for one wait: never the bar and the shapes for the same list."
+   ],
+   "classes": [
+    "s-card",
+    "s-loadbar",
+    "s-pad"
+   ],
+   "codes": [
+    "V11",
+    "V12"
+   ],
+   "also": [
+    "progress",
+    "bar",
+    "linear",
+    "indeterminate",
+    "top",
+    "loader",
+    "nprogress",
+    "route",
+    "navigation",
+    "busy"
+   ],
+   "id": "loading-bar",
+   "called": [
+    "loading bar",
+    "top progress",
+    "linear progress",
+    "progress bar"
    ]
   },
   {
    "name": "Long work",
    "section": "Messages and states",
-   "about": "Work that takes over ten seconds (U1): what it is doing, how far it is, what is left, and a way to stop. Over a minute, people go on working and the tray tells them when it is done.",
+   "about": "Work that takes over ten seconds (U1): what it is doing, how far it is, what is left, and a way to stop. Over a minute, people go on working and the tray tells them when it is done. Until how far is known, the bar is `s-meter s-meter--wait`, and a part goes across it.",
    "markup": [
     "<div class=\"s-job\">\n  <div class=\"s-job-h\"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>\n  <div class=\"s-meter\" role=\"progressbar\" aria-valuenow=\"34\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reading settlement file\"><i style=\"--f:34\"></i></div>\n  <div class=\"s-job-f\"><span>About 2 minutes left</span><button class=\"s-btn s-btn3\" type=\"button\">Stop</button></div>\n</div>"
    ],
@@ -3885,6 +4104,46 @@
    "called": []
   },
   {
+   "name": "What the browser would draw",
+   "section": "Shared parts of a product",
+   "about": "What the browser would otherwise draw in its own colours, the kit draws in its own: scrollbars, selected text, the caret, a value the browser filled in, the arrows of a number, the cross of a search box, the button of a file field, a colour well, a bar of progress, and a word found on the page (C10). It needs no class: it is in the kit's style for every page.",
+   "markup": [
+    "<div class=\"s-stack\">\n  <div class=\"s-scroll\" style=\"--h:6rem\" tabindex=\"0\" role=\"region\" aria-label=\"Words that scroll\"><p>A part that scrolls has a thin bar in the kit's colours. The page itself keeps the device's width, so it is easy to take hold of. Select these words to see the kit's colour for selected text.</p><p>The thumb is the edge colour of a field, and darker when it is pointed at. With clearer edges, it reaches 3:1 against the page.</p></div>\n  <progress value=\"40\" max=\"100\" aria-label=\"Sent\">40%</progress>\n  <p>The search found <mark>shared reports</mark> twice.</p>\n</div>"
+   ],
+   "rules": [
+    "A value the browser filled in, such as a saved address, looks typed: the browser's yellow or blue wash is held off.",
+    "`progress` and `meter` take the look of the kit's [meter](#meter); `mark` takes the blue of selected text, never amber, which is a state.",
+    "What the kit cannot style, it does not use: the browser's date and time pickers, `datalist`, and the list of a select with `data-native` in browsers that cannot style it yet.",
+    "A part that scrolls and holds nothing to press takes `tabindex=\"0\"`, a role and a name, so the keys can scroll it too.",
+    "A phone draws its own thin bars over the page, which no page can colour, and `s-scroll` lets a table run down the page there instead of across."
+   ],
+   "classes": [
+    "s-stack",
+    "s-scroll"
+   ],
+   "codes": [
+    "C10"
+   ],
+   "also": [
+    "scrollbar",
+    "scrollbars",
+    "scroll",
+    "selection",
+    "autofill",
+    "caret",
+    "progress",
+    "meter",
+    "mark",
+    "highlight",
+    "native"
+   ],
+   "id": "what-the-browser-would-draw",
+   "called": [
+    "scrollbar",
+    "scroll area"
+   ]
+  },
+  {
    "name": "Sign-in",
    "section": "Shared parts of a product",
    "about": "The menu's navy with a moving cover on one side, one card on the other; on a phone the navy is a band at the top. The whole page is `templates/signin.html`, each card is in `templates/signin/`, and the rules are in [the sign-in guide](guides/SIGN-IN.md).",
@@ -3962,6 +4221,9 @@
   "divider": "nothing: sections are separated by space (E2)",
   "dropzone": "File drop and Files",
   "uploader": "File drop and Files",
+  "file input": "File field",
+  "file picker": "File field",
+  "file trigger": "File field",
   "gallery": "Pictures",
   "photos": "Pictures",
   "thumbnails": "Pictures",
@@ -3970,6 +4232,9 @@
   "metric": "Figures",
   "stat": "Figures",
   "loader": "Loading, Spinner, Long work",
+  "loading bar": "Loading bar",
+  "top progress": "Loading bar",
+  "linear progress": "Loading bar",
   "modal": "Dialog",
   "popup": "Dialog",
   "lightbox": "Dialog",
@@ -3984,7 +4249,15 @@
   "pagination": "Pages of a list",
   "pill": "Tag, or Chip in a filter",
   "popover": "s-menu-pop, as in Person menu",
-  "progress bar": "Meter, Long work",
+  "progress bar": "Meter, Long work, Loading bar",
+  "scrollbar": "What the browser would draw",
+  "scroll area": "What the browser would draw",
+  "select": "Dropdown",
+  "picker": "Dropdown",
+  "listbox": "Dropdown",
+  "skeleton": "Loading",
+  "placeholder": "Loading",
+  "shimmer": "Loading",
   "rating": "none. Ask in words",
   "stars": "none. Ask in words",
   "snackbar": "Toast",
@@ -4000,7 +4273,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.6.2\""
+   "value": "\"1.7.0\""
   },
   {
    "name": "--neutral-0",
@@ -4570,6 +4843,11 @@
    "value": "cubic-bezier(.4,0,.2,1)"
   },
   {
+   "name": "--wait",
+   "group": "colour",
+   "value": "300ms"
+  },
+  {
    "name": "--nt-ctl",
    "group": "size",
    "value": "2.5rem"
@@ -4653,6 +4931,11 @@
    "name": "--nt-drawer",
    "group": "size",
    "value": "26rem"
+  },
+  {
+   "name": "--nt-loadbar",
+   "group": "size",
+   "value": "3px"
   },
   {
    "name": "--nt-halo",
@@ -5294,6 +5577,30 @@
    "light": "0 0 0 3px color-mix(in srgb,var(--danger) 28%,transparent)",
    "dark": "0 0 0 3px color-mix(in srgb,var(--danger) 36%,transparent)",
    "use": "the faint red glow around a field with a mistake"
+  },
+  {
+   "name": "--selection",
+   "group": "colour",
+   "light": "#CDE3FA",
+   "dark": "#1F4466"
+  },
+  {
+   "name": "--scroll-thumb",
+   "group": "colour",
+   "light": "#A3AFBE",
+   "dark": "#4A5F77"
+  },
+  {
+   "name": "--scroll-thumb-hover",
+   "group": "colour",
+   "light": "#7C8A9D",
+   "dark": "#7A8FA7"
+  },
+  {
+   "name": "--scroll-track",
+   "group": "colour",
+   "light": "transparent",
+   "dark": "transparent"
   }
  ],
  "icons": [
@@ -6834,6 +7141,9 @@
   "s-figure-v",
   "s-figure-v--txt",
   "s-figures",
+  "s-file",
+  "s-file-b",
+  "s-file-n",
   "s-files",
   "s-filled",
   "s-filterbar",
@@ -6929,6 +7239,7 @@
   "s-listfoot",
   "s-listfoot-n",
   "s-live",
+  "s-loadbar",
   "s-logo",
   "s-logo-m",
   "s-logo-n",
@@ -6947,6 +7258,7 @@
   "s-menu-rowt",
   "s-meter",
   "s-meter--fill",
+  "s-meter--wait",
   "s-mono",
   "s-more",
   "s-more-i",
@@ -6978,6 +7290,8 @@
   "s-num",
   "s-opt",
   "s-opt-c",
+  "s-opt-d",
+  "s-opt-g",
   "s-opt-h",
   "s-opt-k",
   "s-opt-new",
@@ -7118,6 +7432,7 @@
   "s-selbar",
   "s-select",
   "s-select--wrap",
+  "s-select-list",
   "s-set",
   "s-set-a",
   "s-set-i",
@@ -7135,8 +7450,11 @@
   "s-signin-sso",
   "s-signin-theme",
   "s-skel",
+  "s-skel-av",
+  "s-skel-line",
   "s-skel-panel",
   "s-skel-tall",
+  "s-skel-title",
   "s-skip",
   "s-slot",
   "s-sort",
@@ -7244,18 +7562,24 @@
   "data-autofocus",
   "data-burn",
   "data-caps",
+  "data-chosen",
   "data-close",
   "data-col",
   "data-copy",
   "data-cover-pause",
   "data-day",
+  "data-done",
   "data-drawer",
   "data-drawer-folded",
+  "data-drawn",
   "data-echo",
   "data-edges",
   "data-edges-set",
   "data-eye",
+  "data-filter",
+  "data-hint",
   "data-icons",
+  "data-index",
   "data-ink",
   "data-keep",
   "data-label",
@@ -7268,9 +7592,12 @@
   "data-month",
   "data-more",
   "data-name",
+  "data-native",
   "data-nav-toggle",
+  "data-new",
   "data-none",
   "data-open",
+  "data-own",
   "data-paused",
   "data-pop",
   "data-rail",
@@ -7283,7 +7610,8 @@
   "data-theme-switch",
   "data-toast",
   "data-tone",
-  "data-unit"
+  "data-unit",
+  "data-value"
  ],
  "variables": [
   "--accent",
@@ -7451,6 +7779,7 @@
   "--nt-lh-section",
   "--nt-lh-title",
   "--nt-list-min",
+  "--nt-loadbar",
   "--nt-measure",
   "--nt-page",
   "--nt-props",
@@ -7516,6 +7845,10 @@
   "--say",
   "--scrim",
   "--scroll",
+  "--scroll-thumb",
+  "--scroll-thumb-hover",
+  "--scroll-track",
+  "--selection",
   "--shadow-1",
   "--shadow-2",
   "--shadow-3",
@@ -7559,6 +7892,7 @@
   "--tracking-tight",
   "--tracking-wide",
   "--txt",
+  "--w",
   "--wait",
   "--warning",
   "--warning-subtle",
@@ -7604,12 +7938,12 @@
    "s-field--error",
    "s-field-q",
    "s-set-q",
-   "s-w-l",
-   "s-w-m"
+   "s-w-l"
   ],
   "input": [
    "s-cb-val",
    "s-ctl",
+   "s-file",
    "s-filled",
    "s-menu-row",
    "s-range",

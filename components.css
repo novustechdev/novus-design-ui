@@ -4,7 +4,8 @@
 
 /* 1. Ground ----------------------------------------------------------------------------------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;accent-color:var(--accent);-webkit-tap-highlight-color:transparent;
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
 html,body{margin:0;padding:0;height:100%}
 body{font-family:var(--font-sans);font-size:var(--text-sm);line-height:var(--lh-sm);
   font-weight:var(--weight-regular);background:var(--bg);color:var(--text);
@@ -26,6 +27,51 @@ a:not([class])>.ico{width:1em;height:1em;vertical-align:-.125em}
 button,input,select,textarea{font:inherit;color:inherit}
 code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* The browser's own look never shows (C10). What it would draw in its own colours is drawn in the kit's:
+   selected text, the caret, the scrollbars, a value it filled in, the cross in a search box, a number's
+   spinner, the button of a file field, a colour well, a bar of progress, a word that was found. */
+::selection{background:var(--selection);color:inherit}
+:where(input,textarea,[contenteditable]){caret-color:var(--accent-text)}
+/* The page keeps the device's width of scrollbar, so it is easy to take hold of. A panel inside it, a menu
+   or a list has a thin one. Safari, which has no scrollbar-color yet, takes the same colours below. */
+:where(textarea,dialog,.s-listbox,.s-menu-pop,.s-more-menu,.s-cal,.s-pick-opts,.s-pick-nav,.s-tray-b,.s-cmd-list,
+  .s-nav-list,.s-scroll,.s-code-b--scroll,.s-beside-l,.s-doc-b,.s-pub-doc-nav){scrollbar-width:thin}
+@supports not (scrollbar-color:auto){
+  ::-webkit-scrollbar{width:.75rem;height:.75rem;background:var(--scroll-track)}
+  ::-webkit-scrollbar-thumb{background:var(--scroll-thumb) padding-box;border:3px solid transparent;border-radius:var(--radius-pill)}
+  ::-webkit-scrollbar-thumb:hover{background-color:var(--scroll-thumb-hover)}
+  ::-webkit-scrollbar-corner{background:transparent}
+}
+/* A value the browser filled in looks typed: its yellow or blue wash is held off. */
+:where(input,textarea,select):is(:autofill,:-webkit-autofill){-webkit-text-fill-color:var(--text);
+  transition:background-color 0s 86400s,color 0s 86400s}
+:where(input[type="search"])::-webkit-search-cancel-button,:where(input[type="search"])::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+:where(input[type="number"]){-moz-appearance:textfield;appearance:textfield}
+:where(input[type="number"])::-webkit-inner-spin-button,:where(input[type="number"])::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+:where(input[type="file"]){max-width:100%;font-size:var(--text-sm);color:var(--text-secondary)}
+:where(input[type="file"])::file-selector-button{min-height:var(--nt-ctl-sm);margin:0 var(--gap-peer) 0 0;padding:0 var(--space-3);
+  font:inherit;font-weight:var(--weight-medium);color:var(--text);background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--radius-md);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+:where(input[type="file"]):hover::file-selector-button{background:var(--bg-subtle);border-color:var(--field-edge-hover)}
+:where(input[type="color"]){width:var(--nt-ctl);height:var(--nt-ctl);padding:var(--space-1);background:var(--field);
+  border:1px solid var(--field-edge);border-radius:var(--radius-md);cursor:pointer;-webkit-appearance:none;appearance:none}
+:where(input[type="color"])::-webkit-color-swatch-wrapper{padding:0}
+:where(input[type="color"])::-webkit-color-swatch,:where(input[type="color"])::-moz-color-swatch{border:0;border-radius:var(--radius-sm)}
+:where(progress,meter){display:block;width:100%;height:.375rem;border:0;border-radius:var(--radius-pill);overflow:hidden;
+  background:var(--chart-track);-webkit-appearance:none;appearance:none}
+:where(progress)::-webkit-progress-bar{background:var(--chart-track)}
+:where(progress)::-webkit-progress-value{background:var(--chart-1);border-radius:var(--radius-pill)}
+:where(progress)::-moz-progress-bar{background:var(--chart-1);border-radius:var(--radius-pill)}
+:where(meter)::-webkit-meter-bar{background:var(--chart-track);border:0;border-radius:var(--radius-pill);height:.375rem}
+:where(meter)::-webkit-meter-optimum-value{background:var(--success)}
+:where(meter)::-webkit-meter-suboptimum-value{background:var(--warning)}
+:where(meter)::-webkit-meter-even-less-good-value{background:var(--danger)}
+:where(meter):-moz-meter-optimum::-moz-meter-bar{background:var(--success)}
+:where(meter):-moz-meter-sub-optimum::-moz-meter-bar{background:var(--warning)}
+:where(meter):-moz-meter-sub-sub-optimum::-moz-meter-bar{background:var(--danger)}
+mark{color:inherit;background:var(--selection)}
+hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
 .s-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .s-app,.s-signin{--nt-ink:var(--text);
@@ -221,6 +267,8 @@ code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
   gap:var(--gap-field);min-width:0}
 @keyframes s-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes s-pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes s-fade{from{opacity:0}}
+@keyframes s-pop-up{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
 
 /* Five layout parts carry every gap on a page. --gap on s-stack and s-cluster picks the step. */
 .s-stack{display:flex;flex-direction:column;gap:var(--gap,var(--gap-field));min-width:0}
@@ -337,6 +385,17 @@ textarea.s-input{padding:var(--space-3);min-height:5.75rem;max-height:18rem;resi
 }
 .s-select option{background:var(--surface);color:var(--text)}
 .s-select--wrap{display:flex;align-items:center;height:auto;padding-block:var(--space-2);white-space:normal}
+/* The dropdown kit.js draws (C10). The select stays in the form, out of sight, and stays the truth: the form
+   sends it and a framework sets it. A field drawn by the kit stands in its place and opens the kit's own list,
+   the same in every browser and on every device. Without the script the closed field looks the same. */
+select.s-select[data-drawn]{position:absolute!important;width:1px!important;min-width:0!important;height:1px!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+div.s-select{display:flex;align-items:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+div.s-select>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+div.s-select--wrap>span{white-space:normal}
+div.s-select.is-empty>span{color:var(--text-muted)}
+div.s-select[aria-expanded="true"]{background-color:var(--surface);border-color:var(--accent);box-shadow:var(--focus-ring)}
+div.s-select[aria-disabled="true"]{cursor:not-allowed}
 :is(.s-input,.s-select,.s-ctl):is([aria-invalid="true"],.is-invalid),.s-field--error :is(.s-input,.s-select,.s-ctl){
   border-color:var(--danger);box-shadow:var(--field-lift),var(--error-ring)}
 :is(.s-input,.s-select):is([aria-invalid="true"],.is-invalid):focus,.s-field--error :is(.s-input,.s-select):focus,
@@ -361,6 +420,26 @@ textarea.s-input{padding:var(--space-3);min-height:5.75rem;max-height:18rem;resi
 .s-ctl>input[type="number"]{-moz-appearance:textfield}
 .s-ctl>input::-webkit-inner-spin-button,.s-ctl>input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .s-ctl-ad{flex:0 0 auto;color:var(--text-secondary);font-weight:var(--weight-medium);white-space:nowrap}
+/* A file field: one file, or a few, in a form. The whole field opens the chooser, and the kit's words stand in
+   it, not the browser's (C10). A large target for many files is s-drop. */
+.s-file{position:relative;display:flex;align-items:center;gap:var(--gap-peer);min-height:var(--nt-ctl);
+  padding:var(--space-1) var(--space-3) var(--space-1) var(--space-1);background:var(--field);border:1px solid var(--field-edge);
+  border-radius:var(--radius-md);box-shadow:var(--field-lift);
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.s-file>input[type="file"]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.s-file-b{display:inline-flex;align-items:center;gap:var(--gap-tight);flex:0 0 auto;min-height:calc(var(--nt-ctl) - var(--space-2) - 2px);
+  padding:0 var(--space-3);font-weight:var(--weight-medium);color:var(--text);background:var(--bg-muted);border-radius:var(--radius-sm);
+  transition:background-color var(--dur-fast) var(--ease-out)}
+.s-file-b .ico{width:1rem;height:1rem}
+.s-file-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
+.s-file[data-chosen] .s-file-n{color:var(--text)}
+.s-file:hover{border-color:var(--field-edge-hover)}
+.s-file:hover .s-file-b{background:var(--field-filled-hover)}
+.s-file:focus-within{background-color:var(--surface);border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-file.s-drop-over{border-color:var(--accent);background:var(--accent-subtle)}
+.s-field--error .s-file,.s-file:has(>input[aria-invalid="true"]){border-color:var(--danger);box-shadow:var(--field-lift),var(--error-ring)}
+.s-file:has(>input:disabled){color:var(--text-muted);background:transparent;border:1px dashed var(--field-off);box-shadow:none}
+.s-file:has(>input:disabled)>input{cursor:not-allowed}
 .s-ctl>svg{flex:0 0 auto;color:var(--text-muted)}
 
 /* The field: the question (its label, and the hint under it), then the control, then the error.
@@ -396,8 +475,18 @@ textarea.s-input{padding:var(--space-3);min-height:5.75rem;max-height:18rem;resi
 .s-listbox{position:absolute;z-index:var(--z-pop);top:calc(100% + var(--space-1));left:0;right:0;display:flex;flex-direction:column;
   gap:2px;max-height:18rem;overflow:auto;margin:0;padding:var(--space-1);list-style:none;background:var(--surface-raised);
   border-radius:var(--radius-md);box-shadow:var(--shadow-2);animation:s-pop var(--dur-fast) var(--ease-out) both}
+.s-listbox>*{flex-shrink:0}
 .s-listbox[hidden]{display:none}
 .s-listbox.is-static{position:static;animation:none}
+/* A list over everything, a dropdown's: kit.js places it under its field, or over it when the room is above. */
+.s-listbox[popover],.s-select-list{position:fixed;inset:auto;z-index:var(--z-menu);margin:0;border:0;color:var(--text)}
+.s-listbox[popover]:not(:popover-open){display:none}
+.s-listbox.s-up{animation-name:s-pop-up}
+.s-opt[aria-disabled="true"]{color:var(--text-muted);background:none;cursor:not-allowed}
+.s-opt[aria-disabled="true"] .s-opt-t{color:inherit}
+.s-opt-d{grid-column:1;font-size:var(--text-xs);color:var(--text-secondary)}
+.s-opt>.ico{grid-column:2;grid-row:1/3;width:1rem;height:1rem;color:var(--accent-text)}
+.s-opt-g{display:flex;flex-direction:column;gap:2px}
 .s-opt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px var(--gap-peer);
   min-height:var(--nt-ctl);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);cursor:pointer}
 .s-opt:hover,.s-opt.is-active{background:var(--bg-muted)}
@@ -923,9 +1012,12 @@ kbd,.s-kbd{display:inline-block;min-width:1.25rem;padding:1px var(--space-1);bor
 .s-info-tip{position:absolute;z-index:var(--z-tip);top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;
   max-width:min(22rem,calc(100vw - 32px));padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);
   line-height:1.5;box-shadow:var(--shadow-2);text-align:left;white-space:normal;
-  opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-out)}
+  opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-out),visibility 0s linear var(--dur-fast)}
 .s-info-tip::before{content:"";position:absolute;inset:-8px 0 auto;height:8px}
 .s-info:is(:hover,:focus-visible,:focus-within) .s-info-tip{opacity:1;visibility:visible}
+/* Pointed at, it waits --wait, so a pointer passing over does not flash it; reached by the keyboard, it is there at once (V14). */
+.s-info:hover .s-info-tip{transition-delay:var(--wait),var(--wait)}
+.s-info:is(:focus-visible,:focus-within) .s-info-tip{transition-delay:0s,0s}
 .s-info.is-closed .s-info-tip{opacity:0;visibility:hidden}
 
 /* One disclosure: a plain label and a chevron that turns. */
@@ -1032,7 +1124,10 @@ dialog{font:inherit;color:var(--text)}
 dialog::backdrop{background:var(--scrim)}
 dialog.s-dialog{width:calc(100% - 2 * var(--space-5));max-width:35rem;padding:var(--space-6);border:0;
   border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-3)}
-dialog.s-dialog[open]{display:flex;flex-direction:column;gap:var(--gap-field)}
+dialog.s-dialog[open]{display:flex;flex-direction:column;gap:var(--gap-field);animation:s-dialog var(--dur-slow) var(--ease-out) both}
+/* It comes up from just below where it stands, and the page dims behind it at the same time (V2, V3). */
+dialog.s-dialog[open]::backdrop{animation:s-fade var(--dur-slow) var(--ease-out) both}
+@keyframes s-dialog{from{opacity:0;transform:translateY(8px) scale(.98)}}
 dialog.s-dialog>*{margin:0}
 .s-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-field)}
 .s-dialog-head h2{font-size:var(--nt-text-dialog);line-height:var(--nt-lh-dialog)}

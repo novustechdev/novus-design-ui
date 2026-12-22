@@ -8,7 +8,7 @@ The look, the parts and the rules of every Novus product, for people and for the
 ## Put it in a product
 
 ```bash
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.2/novus-design-kit-1.6.2.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz
 npx novus-design-kit init --to public/design     # files, fonts, icons, and the rules for your assistants
 npx novus-design-kit add list public/list.html   # a finished page to start from
 npx novus-design-kit check public src            # what is not in the kit, and what to write instead
@@ -20,7 +20,7 @@ In a bundler, one import brings the look:
 import "novus-design-kit/kit.css";
 ```
 
-Load order without the import: `tokens.css`, `components.css`, `patterns.css`, then the product's own stylesheet. `kit.js` gives plain HTML its behaviour. Nothing is loaded from another host.
+Without a bundler, load two files: `kit.css`, the whole look in one file, then the product's own stylesheet; and `kit.min.js` with `defer`, which gives plain HTML its behaviour. Both carry the version in their path, and nothing is loaded from another host ([delivery](guides/DELIVERY.md)).
 
 | You use | Read |
 |---|---|
@@ -40,9 +40,9 @@ On npm the name `novus-design-kit` still gives 0.x, the old design, until versio
 | `DESIGN-LANGUAGE.md` | the rules: principles, colour, type, space, lines, fields, consistency |
 | `COMPONENTS.md` | each component: when to use it, its markup, what not to do |
 | `guides/` | placement, screens, the menu, sign-in, words, icons, everyday use, movement, charts, access, customising, documents, public pages, frameworks, assistants, moving, versions |
-| `tokens.css`, `components.css`, `patterns.css` | the look. `kit.css` imports the three |
+| `tokens.css`, `components.css`, `patterns.css` | the look, to read and change. `kit.css` is the three in one file, made, without comments |
 | `public.css`, `documents.css` | public pages, and paper |
-| `kit.js`, `charts.js` | what the components do, and a small drawer of charts. Both optional |
+| `kit.js`, `charts.js` | what the components do, and a small drawer of charts. Both optional. `kit.min.js` is `kit.js` without comments, made |
 | `fonts/`, `icons/`, `covers/` | Geist, 114 icons with a maker of favicons, four moving covers |
 | `pages/`, `documents/` | finished pages, and files for PDF, PowerPoint, Word, Excel and email |
 | `design.json`, `tokens.json`, `platform/`, `llms.txt` | the same for programs: assistants, design tools, Android, iOS, Flutter. Made, never edited |

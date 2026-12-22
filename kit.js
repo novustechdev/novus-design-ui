@@ -1,10 +1,10 @@
-/* Novus design system 1.5, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.7, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.6.2";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.7.0";
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
@@ -105,7 +105,23 @@
       if (tabSizes) tabSizes.observe(list);
     });
   }
-  doc.addEventListener("scroll", function (event) { var t = event.target; if (t.nodeType === 1 && t.matches(".s-tabs-list")) tabEdges(t); }, true);
+  var placing = 0;
+  doc.addEventListener("scroll", function (event) {
+    var t = event.target;
+    if (t.nodeType === 1 && t.matches(".s-tabs-list")) tabEdges(t);
+    if (picked && !picked.list.contains(t) && !placing) placing = requestAnimationFrame(function () { placing = 0; placeSelect(); });
+  }, true);
+  global.addEventListener("resize", function () { closeSelect(); });
+  doc.addEventListener("focusout", function (event) {
+    if (picked && event.target === picked.key && !(event.relatedTarget && picked.list.contains(event.relatedTarget))) closeSelect();
+  });
+  // The pointer marks an answer only when it moves: a list that opens under a still pointer keeps the chosen one.
+  doc.addEventListener("pointermove", function (event) {
+    var row = picked && event.target.closest && event.target.closest(".s-opt");
+    if (row && !picked.list.contains(row)) return;
+    if (row && row.classList.contains("is-active")) return;
+    if (row && row.getAttribute("aria-disabled") !== "true") activate(+row.dataset.index, true);
+  });
 
   function tip(link, on) {
     all(".s-navlink.is-tip").forEach(function (l) { if (l !== link || !on) l.classList.remove("is-tip"); });
@@ -233,9 +249,395 @@
     wait();
   }
 
+  /* ---- The dropdown (C10). A select with s-select keeps its place in the form, out of sight, and stays the
+     truth: the form sends it, and a value a framework sets is shown. A field drawn by the kit stands in for it
+     and opens the kit's own list, the same in every browser and on every device. data-native keeps the
+     browser's. The keys are the W3C's for a select-only combobox: the arrows, Home, End, Page Up and Down,
+     Enter, Space, Escape, Tab, Alt with an arrow, and letters to jump to an answer. ---- */
+  var SELECT = "select.s-select:not([multiple]):not([data-native])", TICK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var drawn = new WeakMap(), owner = new WeakMap(), every = [], picked = null, made = 0, typed = "", typedAt = 0;
+  var realIndex = Object.getOwnPropertyDescriptor(global.HTMLSelectElement.prototype, "selectedIndex");
+  function nameOf(option) { return (option.label || option.textContent).trim(); }
+  function drawSelect(select) {
+    if (drawn.has(select) || select.size > 1) return;
+    var box = doc.createElement("div"), list = doc.createElement("div"), id = select.id || "s-select-" + (++made);
+    box.setAttribute("role", "combobox");
+    box.setAttribute("aria-haspopup", "listbox");
+    box.setAttribute("aria-expanded", "false");
+    box.setAttribute("aria-controls", list.id = id + "-list");
+    box.appendChild(doc.createElement("span"));
+    list.className = "s-listbox s-select-list";
+    list.setAttribute("role", "listbox");
+    list.tabIndex = -1;
+    if (list.showPopover) list.setAttribute("popover", "manual"); else list.hidden = true;
+    // A press on the list keeps the focus on the field, so the field stays the one place the keys go.
+    list.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    drawn.set(select, { box: box, list: list });
+    owner.set(box, select);
+    every.push(select);
+    select.insertAdjacentElement("afterend", box);
+    box.insertAdjacentElement("afterend", list);
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+    select.addEventListener("focus", function () { if (box.getAttribute("aria-disabled") !== "true") box.focus(); });
+    // A value set by a script or a framework is shown at once.
+    ["value", "selectedIndex"].forEach(function (name) {
+      var real = Object.getOwnPropertyDescriptor(global.HTMLSelectElement.prototype, name);
+      Object.defineProperty(select, name, { configurable: true, get: function () { return real.get.call(this); },
+        set: function (v) { real.set.call(this, v); showSelect(this); } });
+    });
+    new MutationObserver(function () { showSelect(select); if (picked && picked.select === select) fillList(select); })
+      .observe(select, { childList: true, subtree: true, characterData: true, attributes: true });
+    if (select.form) select.form.addEventListener("reset", function () { setTimeout(function () { showSelect(select); }); });
+    showSelect(select);
+  }
+  function showSelect(select) {
+    var parts = drawn.get(select);
+    if (!parts) return;
+    var box = parts.box, list = parts.list, option = select.options[select.selectedIndex], off = select.matches(":disabled");
+    var label = select.labels && select.labels[0], by = select.getAttribute("aria-labelledby"), name = select.getAttribute("aria-label");
+    if (!select.hasAttribute("data-drawn")) select.setAttribute("data-drawn", "");
+    box.className = select.className + (option && option.value === "" && (option.disabled || option.hidden) ? " is-empty" : "");
+    box.firstChild.textContent = option ? nameOf(option) : "";
+    box.tabIndex = off ? -1 : 0;
+    if (off) box.setAttribute("aria-disabled", "true"); else box.removeAttribute("aria-disabled");
+    if (select.required) box.setAttribute("aria-required", "true"); else box.removeAttribute("aria-required");
+    ["aria-invalid", "aria-describedby"].forEach(function (a) { if (select.hasAttribute(a)) box.setAttribute(a, select.getAttribute(a)); else box.removeAttribute(a); });
+    if (label) { if (!label.id) label.id = list.id.replace(/-list$/, "") + "-label"; by = label.id; }
+    [box, list].forEach(function (el) {
+      if (by) el.setAttribute("aria-labelledby", by); else el.removeAttribute("aria-labelledby");
+      if (!by && name) el.setAttribute("aria-label", name); else el.removeAttribute("aria-label");
+    });
+  }
+  function fillList(select) {
+    var list = drawn.get(select).list, groups = 0;
+    list.textContent = "";
+    function add(option, into) {
+      if (option.hidden) return;
+      var row = doc.createElement("div"), words = doc.createElement("span"), hint = option.dataset.hint;
+      row.className = "s-opt";
+      row.id = list.id + "-" + option.index;
+      row.dataset.index = option.index;
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(option.selected));
+      if (option.matches(":disabled")) row.setAttribute("aria-disabled", "true");
+      words.className = "s-opt-t";
+      words.textContent = nameOf(option);
+      row.appendChild(words);
+      if (hint) { var d = doc.createElement("span"); d.className = "s-opt-d"; d.textContent = hint; row.appendChild(d); }
+      if (option.selected) row.insertAdjacentHTML("beforeend", TICK);
+      into.appendChild(row);
+    }
+    Array.prototype.forEach.call(select.children, function (child) {
+      if (child.tagName === "OPTION") add(child, list);
+      else if (child.tagName === "OPTGROUP") {
+        var group = doc.createElement("div"), head = doc.createElement("div"), rows = doc.createElement("div");
+        group.setAttribute("role", "group");
+        head.className = "s-opt-h";
+        head.id = list.id + "-g" + (++groups);
+        head.textContent = child.label;
+        group.setAttribute("aria-labelledby", head.id);
+        rows.className = "s-opt-g";
+        rows.setAttribute("role", "presentation");
+        group.appendChild(head);
+        group.appendChild(rows);
+        Array.prototype.forEach.call(child.children, function (option) { add(option, rows); });
+        list.appendChild(group);
+      }
+    });
+  }
+  function placeSelect() {
+    if (!picked) return;
+    var box = picked.box.getBoundingClientRect(), list = picked.list, gap = 4, edge = 8;
+    if (box.bottom < 0 || box.top > innerHeight) { closeSelect(); return; }
+    list.style.minWidth = box.width + "px";
+    list.style.maxWidth = Math.max(box.width, Math.min(480, innerWidth - 2 * edge)) + "px";
+    list.style.maxHeight = "";
+    var want = list.offsetHeight, below = innerHeight - box.bottom - gap - edge, above = box.top - gap - edge;
+    var up = want > below && above > below;
+    list.style.maxHeight = Math.min(want, Math.max(120, up ? above : below)) + "px";
+    var tall = list.offsetHeight, w = list.offsetWidth;
+    list.style.left = Math.max(edge, Math.min(box.left, innerWidth - w - edge)) + "px";
+    list.style.top = (up ? box.top - gap - tall : box.bottom + gap) + "px";
+    list.classList.toggle("s-up", up);
+  }
+  function openSelect(select) {
+    var parts = drawn.get(select);
+    if (!parts || select.matches(":disabled")) return;
+    closeSelect();
+    hide();
+    showSelect(select);
+    fillList(select);
+    if (parts.list.showPopover) parts.list.showPopover(); else parts.list.hidden = false;
+    parts.box.setAttribute("aria-expanded", "true");
+    picked = { select: select, box: parts.box, list: parts.list, key: parts.box };
+    placeSelect();
+    if (picked) activate(select.selectedIndex); // a field off the screen closes its list at once
+  }
+  function closeSelect(choose) {
+    if (!picked) return;
+    var was = picked;
+    picked = null;
+    if (was.list.hidePopover) { if (was.list.matches(":popover-open")) was.list.hidePopover(); } else was.list.hidden = true;
+    was.key.setAttribute("aria-expanded", "false");
+    was.key.removeAttribute("aria-activedescendant");
+    if (!was.select) { all(".s-opt.is-active", was.list).forEach(function (r) { r.classList.remove("is-active"); }); if (choose > -1) pickCombo(was, choose); return; }
+    if (choose > -1 && choose !== was.select.selectedIndex) {
+      realIndex.set.call(was.select, choose);
+      showSelect(was.select);
+      was.select.dispatchEvent(new Event("input", { bubbles: true }));
+      was.select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+  function choices() { return picked ? all('[role="option"]:not([aria-disabled="true"]):not([hidden])', picked.list) : []; }
+  function activeIndex() { var row = picked && picked.list.querySelector(".s-opt.is-active"); return row ? +row.dataset.index : -1; }
+  function activate(index, keep) {
+    if (!picked) return;
+    var rows = choices(), row = rows.filter(function (r) { return +r.dataset.index === index; })[0] || rows[0], list = picked.list;
+    all(".s-opt.is-active", list).forEach(function (r) { r.classList.remove("is-active"); });
+    if (!row) return;
+    row.classList.add("is-active");
+    picked.key.setAttribute("aria-activedescendant", row.id);
+    if (keep) return;
+    var top = row.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - 4;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (top + row.offsetHeight + 8 > list.scrollTop + list.clientHeight) list.scrollTop = top + row.offsetHeight + 8 - list.clientHeight;
+  }
+  function step(by) {
+    var rows = choices(), at = rows.map(function (r) { return +r.dataset.index; }).indexOf(activeIndex());
+    var to = rows[Math.max(0, Math.min(rows.length - 1, at + by))];
+    if (to) activate(+to.dataset.index);
+  }
+  // Letters jump to the answer that starts with them; the same letter again goes to the next one.
+  function jump(select, letter) {
+    var now = Date.now();
+    typed = now - typedAt > 600 ? letter : typed + letter;
+    typedAt = now;
+    var one = typed.split("").every(function (c) { return c === typed[0]; }), word = (one ? typed[0] : typed).toLowerCase();
+    var options = Array.prototype.filter.call(select.options, function (o) { return !o.hidden && !o.matches(":disabled"); });
+    var from = picked ? activeIndex() : select.selectedIndex, at = options.map(function (o) { return o.index; }).indexOf(from) + (one ? 1 : 0);
+    var order = options.slice(Math.max(0, at)).concat(options.slice(0, Math.max(0, at)));
+    var hit = order.filter(function (o) { return nameOf(o).toLowerCase().indexOf(word) === 0; })[0];
+    return hit ? hit.index : -1;
+  }
+  function keySelect(event, box) {
+    var select = owner.get(box), key = event.key, alt = event.altKey, isOpen = !!picked && picked.box === box;
+    if (!select || box.getAttribute("aria-disabled") === "true" || event.ctrlKey || event.metaKey) return;
+    var letter = key.length === 1 && key !== " " ? key : key === " " && now() - typedAt < 600 ? " " : "";
+    if (!isOpen) {
+      if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].indexOf(key) > -1 && !letter) {
+        event.preventDefault();
+        openSelect(select);
+        var rows = choices();
+        if (key === "Home" && rows[0]) activate(+rows[0].dataset.index);
+        if (key === "End" && rows.length) activate(+rows[rows.length - 1].dataset.index);
+      } else if (letter) {
+        event.preventDefault();
+        var found = jump(select, letter);
+        openSelect(select);
+        if (found > -1) activate(found);
+      }
+      return;
+    }
+    if (letter) { event.preventDefault(); var to = jump(select, letter); if (to > -1) activate(to); return; }
+    var all_ = choices();
+    switch (key) {
+      case "ArrowDown": event.preventDefault(); if (!alt) step(1); break;
+      case "ArrowUp": event.preventDefault(); if (alt) closeSelect(activeIndex()); else step(-1); break;
+      case "PageDown": event.preventDefault(); step(10); break;
+      case "PageUp": event.preventDefault(); step(-10); break;
+      case "Home": event.preventDefault(); if (all_[0]) activate(+all_[0].dataset.index); break;
+      case "End": event.preventDefault(); if (all_.length) activate(+all_[all_.length - 1].dataset.index); break;
+      case "Enter": case " ": event.preventDefault(); closeSelect(activeIndex()); break;
+      case "Escape": event.preventDefault(); event.stopPropagation(); closeSelect(); break;
+      case "Tab": closeSelect(activeIndex()); break;
+    }
+  }
+  /* ---- The combobox (C10): a field that is typed in, with the kit's list under it. The kit narrows the list to
+     what is typed, unless the product fills it as it goes (data-filter="none" on s-combo), and keeps the W3C's keys
+     for an editable combobox with a list: the arrows, Alt with an arrow, Enter, Escape, Tab. The answer picked is
+     written in the field, its data-value in the field's data-value, and the field sends input and change.
+     data-own on s-combo leaves it to the product's own script. ---- */
+  var COMBO = '.s-combo:not([data-own]) input[role="combobox"]', combos = new WeakMap(), quiet = false;
+  var realValue = Object.getOwnPropertyDescriptor(global.HTMLInputElement.prototype, "value");
+  function drawCombo(input) {
+    var list = doc.getElementById(input.getAttribute("aria-controls"));
+    if (combos.has(input) || !list || list.classList.contains("is-static") || !list.showPopover) return;
+    list.setAttribute("popover", "manual");
+    list.hidden = false;
+    list.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("autocomplete", "off");
+    combos.set(input, { select: null, box: input.closest(".s-ctl") || input, list: list, key: input });
+  }
+  function narrow(parts) {
+    var input = parts.key, words = input.value.trim().toLowerCase(), holder = parts.list.closest(".s-combo"), every_ = holder && holder.getAttribute("data-filter") === "none";
+    var shown = 0, exact = false;
+    all('[role="option"]', parts.list).forEach(function (row, i) {
+      if (!row.id) row.id = parts.list.id + "-" + i;
+      row.dataset.index = i;
+      if (row.classList.contains("s-opt-new")) return;
+      var name = (row.querySelector(".s-opt-t") || row).textContent.trim().toLowerCase();
+      row.hidden = !(every_ || !words || row.textContent.toLowerCase().indexOf(words) > -1);
+      if (!row.hidden) shown++;
+      if (name === words) exact = true;
+    });
+    all(".s-opt-new", parts.list).forEach(function (row) {
+      var say = row.getAttribute("data-new");
+      row.hidden = !words || exact;
+      if (say && !row.hidden) (row.querySelector(".s-opt-t") || row).textContent = say.replace("{}", input.value.trim());
+      if (!row.hidden) shown++;
+    });
+    return shown;
+  }
+  function openCombo(input) {
+    var parts = combos.get(input);
+    if (!parts || input.disabled || input.readOnly) return;
+    var open = !!picked && picked.key === input;
+    if (!narrow(parts)) { if (open) closeSelect(); return; }
+    if (!open) {
+      closeSelect();
+      hide();
+      parts.list.showPopover();
+      input.setAttribute("aria-expanded", "true");
+      picked = parts;
+    }
+    placeSelect();
+  }
+  function pickCombo(parts, index) {
+    var rows = all('[role="option"]', parts.list), row = rows[index], input = parts.key;
+    if (!row) return;
+    rows.forEach(function (r) { r.setAttribute("aria-selected", r === row ? "true" : "false"); });
+    quiet = true;
+    if (!row.classList.contains("s-opt-new")) realValue.set.call(input, (row.querySelector(".s-opt-t") || row).textContent.trim());
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    quiet = false;
+    if (row.hasAttribute("data-value") && !row.classList.contains("s-opt-new")) input.dataset.value = row.getAttribute("data-value"); else delete input.dataset.value;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function keyCombo(event, input) {
+    var key = event.key, open = !!picked && picked.key === input, rows;
+    if (event.ctrlKey || event.metaKey) return;
+    if (key === "ArrowDown" || key === "ArrowUp") {
+      event.preventDefault();
+      if (open && event.altKey && key === "ArrowUp") { closeSelect(); return; }
+      if (!open) openCombo(input);
+      if (!picked || (!open && event.altKey)) return;
+      rows = choices();
+      if (activeIndex() > -1) step(key === "ArrowDown" ? 1 : -1);
+      else if (rows.length) activate(+rows[key === "ArrowDown" ? 0 : rows.length - 1].dataset.index);
+      return;
+    }
+    if (!open) return;
+    if (key === "Enter") { if (activeIndex() > -1) { event.preventDefault(); closeSelect(activeIndex()); } else closeSelect(); }
+    else if (key === "Escape") { event.preventDefault(); event.stopPropagation(); closeSelect(); }
+    else if (key === "Tab") closeSelect();
+  }
+  function now() { return Date.now(); }
+  /* A select drawn by a framework after the page is there is drawn as it arrives; a field left behind by a
+     select the framework took away goes with it. */
+  function sweep() {
+    all(SELECT).forEach(drawSelect);
+    all(COMBO).forEach(drawCombo);
+    every = every.filter(function (select) {
+      if (select.isConnected) return true;
+      var parts = drawn.get(select);
+      if (picked && picked.select === select) closeSelect();
+      parts.box.remove();
+      parts.list.remove();
+      return false;
+    });
+  }
+
+  /* ---- Files. A file dropped on a drop target or a file field is taken as if it were chosen, and the field says
+     which. A file dropped anywhere else does not open in place of the page and lose what was typed. ---- */
+  function filesSay(input) {
+    var holder = input.closest(".s-drop,.s-file"), out = holder && holder.querySelector(".s-drop-t,.s-file-n");
+    if (!out) return;
+    if (out.dataset.none === undefined) out.dataset.none = out.textContent;
+    var names = Array.prototype.map.call(input.files || [], function (f) { return f.name; });
+    out.textContent = !names.length ? out.dataset.none : names.length < 3 ? names.join(", ") : names.length + " files chosen";
+    if (names.length) holder.dataset.chosen = ""; else delete holder.dataset.chosen;
+  }
+  function withFiles(event) { var dt = event.dataTransfer; return !!dt && Array.prototype.indexOf.call(dt.types || [], "Files") > -1; }
+  function dropOf(event) { var t = event.target; return t && t.closest ? t.closest(".s-drop,.s-file") : null; }
+  ["dragenter", "dragover"].forEach(function (kind) {
+    doc.addEventListener(kind, function (event) {
+      if (!withFiles(event) || event.defaultPrevented) return; // a target of the product's own took it
+      event.preventDefault();
+      var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), takes = !!input && !input.disabled;
+      event.dataTransfer.dropEffect = takes ? "copy" : "none";
+      all(".s-drop-over").forEach(function (d) { if (d !== target) d.classList.remove("s-drop-over"); });
+      if (takes) target.classList.add("s-drop-over");
+    });
+  });
+  doc.addEventListener("dragleave", function (event) {
+    var target = dropOf(event);
+    if (target && !target.contains(event.relatedTarget)) target.classList.remove("s-drop-over");
+  });
+  doc.addEventListener("drop", function (event) {
+    if (!withFiles(event)) return;
+    all(".s-drop-over").forEach(function (d) { d.classList.remove("s-drop-over"); });
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), files = event.dataTransfer.files;
+    if (!input || input.disabled || !files.length) return;
+    if (!input.multiple && files.length > 1 && global.DataTransfer) { var one = new DataTransfer(); one.items.add(files[0]); files = one.files; }
+    input.files = files;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
+  /* ---- Waiting (U1, V11, V12). NovusKit.wait("Loading the requests") when a page or a list is on its way and the old
+     one stays in sight, NovusKit.wait(false) when it is there. The bar shows only after --wait and, once shown,
+     stays at least as long, so it never flashes. The second argument is the region: s-main when left out. ---- */
+  var waits = new WeakMap();
+  function waitMs() { return parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300; }
+  function wait(on, where) {
+    var region = where || doc.querySelector(".s-main") || doc.body, was = waits.get(region);
+    if (on) {
+      if (was) return;
+      var bar = doc.createElement("div");
+      bar.className = "s-loadbar";
+      bar.setAttribute("role", "progressbar");
+      bar.setAttribute("aria-label", typeof on === "string" ? on : "Loading");
+      region.insertBefore(bar, region.firstChild);
+      region.setAttribute("aria-busy", "true");
+      waits.set(region, { bar: bar, at: now() });
+      return;
+    }
+    if (!was) return;
+    waits.delete(region);
+    region.removeAttribute("aria-busy");
+    var gone = now() - was.at, ms = waitMs();
+    if (gone < ms) { was.bar.remove(); return; } // it was never seen
+    setTimeout(function () {
+      was.bar.dataset.done = "";
+      setTimeout(function () { was.bar.remove(); }, 2 * ms);
+    }, Math.max(0, 2 * ms - gone));
+  }
+
   /* ---- One listener for each kind of act. ---- */
   doc.addEventListener("click", function (event) {
     var at = function (selector) { return event.target.closest ? event.target.closest(selector) : null; }, hit, panel;
+
+    if ((hit = at(".s-opt")) && picked && picked.list.contains(hit)) {
+      if (hit.getAttribute("aria-disabled") !== "true") { var back = picked.key; closeSelect(+hit.dataset.index); back.focus(); }
+      return;
+    }
+    if (at(".s-select-list") || (picked && picked.list.contains(event.target))) return;
+    if ((hit = at(COMBO))) { if (!(picked && picked.key === hit)) openCombo(hit); return; }
+    if ((hit = at('div.s-select[role="combobox"]'))) {
+      if (picked && picked.box === hit) closeSelect(); else openSelect(owner.get(hit));
+      return;
+    }
+    if (picked) closeSelect();
+    // A dropdown's label leads to the kit's field. Left alone, the browser would open its own list.
+    if ((hit = at("label")) && hit.control && drawn.has(hit.control)) {
+      event.preventDefault();
+      if (!hit.control.matches(":disabled")) drawn.get(hit.control).box.focus();
+      return;
+    }
 
     if ((hit = at("[data-nav-toggle]"))) { rail(app().getAttribute("data-rail") === "open" ? "closed" : "open", true); return; }
     if (at(".s-navscrim")) { rail("closed"); return; }
@@ -324,16 +726,27 @@
     input.style.setProperty("--at", (input.value - min) / (max - min) * 100 + "%");
     if (out) out.textContent = (+input.value).toLocaleString("en-GB") + (input.getAttribute("data-unit") || "");
   }
-  doc.addEventListener("input", function (event) { if (event.target.matches(".s-range>input")) ranged(event.target); });
+  doc.addEventListener("input", function (event) {
+    var el = event.target;
+    if (el.matches(".s-range>input")) ranged(el);
+    if (!quiet && combos.has(el)) {
+      delete el.dataset.value;
+      openCombo(el);
+      if (picked && picked.key === el) { all(".s-opt.is-active", picked.list).forEach(function (r) { r.classList.remove("is-active"); }); el.removeAttribute("aria-activedescendant"); }
+    }
+  });
   doc.addEventListener("change", function (event) {
     var el = event.target;
     if (el.matches("[data-theme-set]")) theme(el.getAttribute("data-theme-set"));
     if (el.matches("[data-edges-set]")) edges(el.checked ? "clear" : "soft");
     if (el.matches(".s-date input")) { var date = parseDate(el.value); if (date && el.value !== writeDate(date)) give(el, writeDate(date)); }
+    if (el.matches('.s-drop input[type="file"],.s-file input[type="file"]')) filesSay(el);
   });
 
   doc.addEventListener("keydown", function (event) {
     var key = event.key, active = doc.activeElement, day_ = active && active.closest && active.closest(".s-cal-d");
+    if (active && owner.has(active)) { keySelect(event, active); return; }
+    if (active && combos.has(active)) { keyCombo(event, active); return; }
     if (key === "Escape") {
       var fly = doc.querySelector(".s-navp.is-fly");
       if (fly) { closeFly(fly); fly.firstElementChild.focus(); return; }
@@ -414,9 +827,14 @@
       wait.observe(doc.body, { childList: true, subtree: true });
     }
     if (read("cover") === "paused") cover(true);
-    // Tabs drawn later by a framework, on a new page, are set up as they arrive.
+    // Tabs and dropdowns drawn later by a framework, on a new page, are set up as they arrive: once a frame.
     startTabs();
-    new MutationObserver(function () { if (all(".s-tabs-list").some(function (l) { return !seenTabs.has(l); })) startTabs(); }).observe(doc.body, { childList: true, subtree: true });
+    sweep();
+    var later = 0;
+    new MutationObserver(function () {
+      if (later) return;
+      later = requestAnimationFrame(function () { later = 0; if (all(".s-tabs-list").some(function (l) { return !seenTabs.has(l); })) startTabs(); sweep(); });
+    }).observe(doc.body, { childList: true, subtree: true });
     if (doc.fonts) doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
     paintChoices();
     all(".s-range>input").forEach(ranged);
@@ -432,5 +850,5 @@
     if (css.getPropertyValue("--doc-body") || /Carlito/.test(css.getPropertyValue("--font-sans"))) console.error("Novus kit: the 0.x design is on this page too. Remove its stylesheet.");
   }
 
-  global.NovusKit = { version: VERSION, theme: theme, edges: edges, rail: rail, toast: toast, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start };
+  global.NovusKit = { version: VERSION, theme: theme, edges: edges, rail: rail, toast: toast, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start };
 }(window));

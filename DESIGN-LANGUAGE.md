@@ -23,6 +23,7 @@ review, a test or a commit can point to it.
 | D | documents: PDF, slides, Word, Excel, email | [guides/DOCUMENTS.md](guides/DOCUMENTS.md) |
 | Q | public pages | [guides/PUBLIC.md](guides/PUBLIC.md) |
 | K | how an assistant works with the kit | [guides/ASSISTANTS.md](guides/ASSISTANTS.md) |
+| N | delivery: weight, caching, where files come from, what a page says about itself | [guides/DELIVERY.md](guides/DELIVERY.md) |
 
 Whole screens to start from are in [guides/SCREENS.md](guides/SCREENS.md).
 
@@ -329,7 +330,10 @@ field. A mistake is the red edge.
 until a person accepts or changes it.
 
 **C10. The browser's own look never shows.** No default triangle on a disclosure, no number spinner, no
-grey select arrow, no blue default checkbox, no dotted focus line. Each has the kit's own.
+grey select arrow, no blue default checkbox, no dotted focus line. Nor the open list of a dropdown, the
+scrollbars, the button and words of a file field, the yellow of a value the browser filled in, the cross in
+a search box, or the colour of selected text. Each has the kit's own. What the kit cannot style, it does
+not use: the browser's date and time pickers, and `datalist`.
 
 ## 8. Condition builders
 

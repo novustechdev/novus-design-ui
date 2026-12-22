@@ -6,7 +6,7 @@
  "Date": "calendar datepicker picker",
  "Dialog": "modal popup confirm",
  "Drawer": "side panel sheet",
- "Dropdown": "select combobox",
+ "Dropdown": "select combobox picker listbox option optgroup",
  "Tag": "badge pill status label",
  "Count": "badge number",
  "Note": "alert banner callout",
@@ -15,7 +15,7 @@
  "Table": "grid data list rows",
  "Toast": "snackbar notification message",
  "Long work": "progress bar loading spinner",
- "Loading": "skeleton spinner",
+ "Loading": "skeleton spinner placeholder shimmer pulse",
  "Section": "card panel box",
  "Switch": "toggle",
  "Figures": "kpi stat metric number",
@@ -38,5 +38,8 @@
  "In your framework": "install npm npx package yarn pnpm react vue svelte next angular tailwind blazor",
  "Without Node in the product": "npm java php python dotnet laravel django",
  "Set it up once": "install npm mcp claude cursor copilot codex agents",
- "Take a new version": "upgrade update npm changelog"
+ "Take a new version": "upgrade update npm changelog",
+ "File field": "file input upload attach attachment browse choose file picker trigger",
+ "Loading bar": "progress bar linear indeterminate top loader nprogress route navigation busy",
+ "What the browser would draw": "scrollbar scrollbars scroll selection autofill caret progress meter mark highlight native"
 }

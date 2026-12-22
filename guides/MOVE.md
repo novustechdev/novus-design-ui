@@ -18,7 +18,7 @@ one screen are worse than either.
 
 ## In what order
 
-1. Copy `tokens.css`, `components.css`, `patterns.css`, `fonts/`, `icons/icons.svg` and `kit.js` into one folder of the product. Do not load the old and the new stylesheets on one page: both
+1. Copy `kit.css`, `kit.min.js`, `fonts/` and `icons/icons.svg` into one folder of the product, with the readable `tokens.css`, `components.css`, `patterns.css` and `kit.js` beside them (`init` does it). Pages load `kit.css` and `kit.min.js`. Do not load the old and the new stylesheets on one page: both
    define `--space-5`, `--accent` and `--text-sm`, with different values.
 2. Make the shell: the menu (the steps in [Navigation](MENU.md)), the header, the person's menu.
 3. Change the shared components, with the tables below. Most screens are then nearly right.
@@ -108,6 +108,21 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | `s-banner`, `s-tree`, `s-chat`, `s-files`, `s-remarks`, `s-beside`, `s-doc`, `s-range` | the same |
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
+
+## From 1.6
+
+Copy the files again with `npx novus-design-kit init`, then run `check`. Load `kit.css` and `kit.min.js` in place of the three stylesheets and `kit.js` (N2): the
+readable files are still there, the same kit. What a product may have done by itself before:
+
+| New in 1.7 | Look for |
+|---|---|
+| A `select` with `s-select` opens the kit's own list (C10) | a script of your own that draws a list over a select: remove it, or put `data-native` on the select |
+| An `s-combo` field narrows, opens and picks by itself | a script of your own for it: remove it, or put `data-own` on `s-combo` |
+| Scrollbars, selected text, the file button, a filled-in value and the search cross have the kit's colours | rules of your own for `::-webkit-scrollbar` and the like: remove them |
+| `s-file`, `s-loadbar`, `s-skel-line`, `s-skel-title`, `s-skel-av`, `s-meter--wait`, `NovusKit.wait` | a class of your own with the same name |
+| A sign of waiting shows only after 0.3 s, and stays at least 0.3 s (V11) | a spinner of your own that shows at once: let the kit's show it |
+| One page fades into the next, in browsers that can (V13) | nothing; `@view-transition { navigation: none }` in your style turns it off |
+| `check` finds the browser's date pickers, `datalist`, a bare file field (C10), and a page without a title or viewport (N9) | `type="date"`: use `s-date` |
 
 ## From 1.5
 

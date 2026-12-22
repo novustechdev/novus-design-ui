@@ -15,6 +15,11 @@
   "about": "The contract, the commands and the tool server"
  },
  {
+  "slug": "delivery",
+  "title": "Delivery and speed",
+  "about": "One file each, caching, where files come from, metadata, search engines"
+ },
+ {
   "slug": "move",
   "title": "Move from the old kit",
   "about": "From 0.x, and from each 1.x"
@@ -67,7 +72,7 @@
  {
   "slug": "motion",
   "title": "Movement",
-  "about": "Four lengths, every moment, how to make a new one"
+  "about": "Lengths, waits, page changes, every moment, and what a frame may cost"
  },
  {
   "slug": "words",

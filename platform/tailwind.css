@@ -1,4 +1,4 @@
-/* Novus design system 1.6.2. Made by tools/catalog.mjs from tokens.css. Do not edit. */
+/* Novus design system 1.7.0. Made by tools/catalog.mjs from tokens.css. Do not edit. */
 /* Tailwind 4. After @import "tailwindcss" and novus-design-kit/kit.css. Only these names give a value. */
 @theme {
   --color-*: initial;
@@ -42,6 +42,9 @@
   --color-info-text: var(--info-text);
   --color-logo: var(--logo);
   --color-cover-light: var(--cover-light);
+  --color-selection: var(--selection);
+  --color-scroll-thumb: var(--scroll-thumb);
+  --color-scroll-thumb-hover: var(--scroll-thumb-hover);
   --color-transparent: transparent;
   --color-current: currentColor;
   --spacing-join: var(--gap-join);

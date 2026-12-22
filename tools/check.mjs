@@ -8,7 +8,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
 const CLASSES = new Set([...design.classes]), ICONS = new Set(design.icons.map(i => i.name)), ATTRS = new Set(design.attributes);
 const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables]);
-const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "charts.js"]);
+const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };
@@ -103,7 +103,7 @@ function checkCss(raw, known) {
 
 /* ---- 2. Markup, in pages and in scripts. */
 const VOID = new Set("area base br col embed hr img input link meta source track wbr path line rect circle ellipse polyline polygon use".split(" "));
-const HTML = new Set("a button input select textarea table dialog label img iframe html main h1 h2 section nav ul ol li td th tr thead tbody tfoot form details summary link script use svg div span header footer aside article p b i small strong em video audio source meta head body title".split(" "));
+const HTML = new Set("a button input select datalist textarea table dialog label img iframe html main h1 h2 section nav ul ol li td th tr thead tbody tfoot form details summary link script use svg div span header footer aside article p b i small strong em video audio source meta head body title".split(" "));
 /* Tags with their attributes. Braces and quotes are followed, so `{a > b}` and arrow functions do not end a tag. */
 function* tags(text) {
   const re = /<(\/?)([a-zA-Z][\w-]*)/g; let m;
@@ -142,6 +142,10 @@ function checkMarkup(text, path, known) {
     if (t.tag === "button" && !cls.length && !a[":class"] && !(holder && holder.cls.some(c => (design.bare.button || []).includes(c))) && !/role|class/.test(Object.keys(a).join())) add(t.at, "C2", "a button without a class of the kit", "s-btn s-btn3, or s-icbtn for an icon alone", text.slice(t.at, t.at + 50));
     if (t.tag === "button" && a.type === undefined && page && stack.some(x => x.tag === "form")) add(t.at, "F9", "a button in a form without a type", 'type="button", or type="submit" on the one that sends', words.slice(0, 40));
     if (t.tag === "select" && !has("s-select") && !(holder && /s-(ctl|cb|filterbar)/.test(holder.cls.join(" ")))) add(t.at, "C10", "a dropdown with the browser's look", "s-select", "select");
+    // What the kit cannot draw in its own look is not used (C10).
+    if (t.tag === "input" && /^(date|time|datetime-local|month|week)$/.test(a.type || "")) add(t.at, "C10", "the browser's own date or time picker", "a Date (s-date) that can be typed, or a short format field. Run show date", `type="${a.type}"`);
+    if (t.tag === "datalist") add(t.at, "C10", "a list the browser draws", "a combobox (s-combo)", "datalist");
+    if (t.tag === "input" && a.type === "file" && !inside("s-file") && !inside("s-drop") && !has("s-sr")) add(t.at, "C10", "a file field with the browser's button and words", "s-file, or s-drop for many files", 'type="file"');
     if (t.tag === "table" && !cls.length && !holder?.cls.includes("s-scroll")) add(t.at, "C1", "a table without the kit's class", "s-tbl inside s-scroll", "table");
     if (["input", "textarea"].includes(t.tag) && !/^(hidden|checkbox|radio|file|range|submit|button|color)$/.test(a.type || "") && !has("s-input") && !cls.length && !a[":class"] && !(holder && holder.cls.some(c => (design.bare[t.tag] || []).includes(c)))) add(t.at, "F1", "a field with the browser's look", "s-input, or inside s-ctl", `${t.tag} ${a.name || a.id || ""}`);
     if ((t.tag === "button" || t.tag === "a") && !t.self && body && !words && !named && a.title === undefined && !/\{|\$\{/.test(body.replace(/<svg[\s\S]*?<\/svg>/g, ""))) add(t.at, "Y2", "a button or link with no name", "an aria-label that says what it does", text.slice(t.at, t.at + 60));
@@ -178,6 +182,9 @@ function checkMarkup(text, path, known) {
     for (const [at, id, name] of need) if (!id || !labels.has(id)) add(at, "F4", "a field without a label", 'a <label for="..."> above it', name || id || "field");
     // A page that a script fills has its title in the script.
     if (whole && h1 !== 1 && !/\{\{main\}\}/.test(text) && /<main\b|class="[^"]*\bs-(view|signin|pub|pg-head)/.test(text)) add(0, "C5", `${h1} main titles on the page`, "one h1", "h1");
+    // A whole page says what it is before anything is drawn (N9).
+    if (whole && !/<title[\s>]/i.test(text)) add(0, "N9", "a page without a title", "<title>The page - The product</title>", "<title>");
+    if (whole && !/name=["']viewport["']/i.test(text)) add(0, "N9", "a page without a viewport", '<meta name="viewport" content="width=device-width, initial-scale=1">', "viewport");
     if (solid.length > 1) for (const [at, words] of solid.slice(1)) add(at, "C2", "a second solid button on the page", "add s-btn3: solid is for the one thing the page is for", words.slice(0, 40));
     if (tabs.length > 1) add(tabs[1], "P4", "a second row of tabs on the page", "a segmented control, or another page", "s-tabs-list");
   }

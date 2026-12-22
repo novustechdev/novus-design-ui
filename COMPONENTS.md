@@ -285,6 +285,8 @@ Choose the control by the answer (F10).
 | One of two to four short answers | Radio buttons |
 | One of two to four, each needing a sentence | Choice cards |
 | One of five or more, or a list the organisation defines | Dropdown |
+| One file, or a few, as part of a form | File field |
+| Many files, or files as the page's main act | File drop |
 | One of many, or one that can be new | Combobox: type to narrow, a description on each |
 | Several from a list | Checkboxes up to about six; values in a field beyond that |
 | On or off, saved with the form | Checkbox |
@@ -443,36 +445,87 @@ One value on a record that people change often. Pressing it turns it into its fi
 ### Dropdown
 
 Five or more fixed answers, or a list the organisation defines. For two to four, show them as radio
-buttons or choice cards.
+buttons or choice cards. Write a plain `select`: `kit.js` draws the field and the list in the kit's look,
+the same in every browser and on every device, and the select stays in the form (C10).
 
 ```html
 <div class="s-field s-w-m">
-  <label for="f-queue">Queue</label>
-  <select class="s-select" id="f-queue"><option>Card fraud</option><option>Account takeover</option><option>Mule accounts</option></select>
+  <div class="s-field-q"><label for="f-team">Team</label><p class="s-hint" id="f-team-h">The team that answers the request.</p></div>
+  <select class="s-select" id="f-team" aria-describedby="f-team-h">
+    <optgroup label="Operations">
+      <option>Facilities</option>
+      <option selected>Service desk</option>
+      <option data-hint="Requests over the limit">Finance approvals</option>
+    </optgroup>
+    <optgroup label="Product">
+      <option>Design</option>
+      <option>Engineering</option>
+      <option disabled>Research, closed until March</option>
+    </optgroup>
+  </select>
 </div>
 ```
+
+- The list opens under its field, or above it when there is more room there, and is never cut by the
+  section it stands in. The chosen answer has a tick as well as its tint.
+- The keys are the W3C's for a dropdown: Enter, Space or the arrows open it; the arrows, Home, End,
+  Page Up and Page Down move; Enter picks; Escape closes and keeps the old answer; Tab picks and goes on.
+  Letters jump to the answer that starts with them.
+- `data-hint` on an option adds a line under it. `optgroup` heads a group, and `disabled` shows an
+  answer that cannot be picked now.
+- The select stays the truth. The form sends it, `change` fires on it, and a value set by a script or a
+  framework is shown at once. A select with `data-native` keeps the browser's own list, for a page that
+  must work without the script.
+- Over about fifteen answers, or when people know what they want by name, it is a combobox.
 
 ### Combobox
 
 A long list, or one that takes a new value: type to narrow, a description on each answer. The list
-is a listbox under the field; the arrows move through it, Enter picks, Escape closes.
+is the kit's, under the field, as a dropdown's is. The first example shows it open, as a picture; the
+second is a working one.
 
 ```html
 <div class="s-field s-w-l">
-  <label for="cb-set">Rule set</label>
+  <label for="cb-cc">Cost centre</label>
   <div class="s-combo">
-    <div class="s-ctl"><input id="cb-set" role="combobox" aria-expanded="true" aria-controls="cb-set-l" aria-autocomplete="list" value="Card"></div>
-    <ul class="s-listbox is-static" id="cb-set-l" role="listbox">
-      <li class="s-opt is-active" role="option" aria-selected="true"><span class="s-opt-t">Card fraud rules</span><span class="s-opt-c">RS-CARD</span><span class="s-opt-k">Live</span></li>
-      <li class="s-opt" role="option" aria-selected="false"><span class="s-opt-t">Card not present</span><span class="s-opt-c">RS-CNP</span></li>
-      <li class="s-opt s-opt-new" role="option" aria-selected="false"><span class="s-opt-t">Create "Card" as a new set</span></li>
+    <div class="s-ctl"><input id="cb-cc" role="combobox" aria-expanded="true" aria-controls="cb-cc-l" aria-autocomplete="list" value="Field"></div>
+    <ul class="s-listbox is-static" id="cb-cc-l" role="listbox">
+      <li class="s-opt is-active" role="option" aria-selected="false"><span class="s-opt-t">Field sales</span><span class="s-opt-c">CC-250</span><span class="s-opt-k">Yours</span></li>
+      <li class="s-opt" role="option" aria-selected="false"><span class="s-opt-t">Field service</span><span class="s-opt-c">CC-240</span></li>
+      <li class="s-opt s-opt-new" role="option" aria-selected="false"><span class="s-opt-t">Create "Field" as a new cost centre</span></li>
     </ul>
   </div>
 </div>
 ```
 
-- `is-static` is for this page only, so the list shows in place. In a product the list floats over
-  what follows and opens only while the field is in use.
+```html
+<div class="s-field s-w-l">
+  <label for="cb-live">Cost centre</label>
+  <div class="s-combo">
+    <div class="s-ctl"><input id="cb-live" role="combobox" aria-expanded="false" aria-controls="cb-live-l" aria-autocomplete="list"></div>
+    <ul class="s-listbox" id="cb-live-l" role="listbox" hidden>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-110"><span class="s-opt-t">Facilities</span><span class="s-opt-c">CC-110</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-250"><span class="s-opt-t">Field sales</span><span class="s-opt-c">CC-250</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-240"><span class="s-opt-t">Field service</span><span class="s-opt-c">CC-240</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-310"><span class="s-opt-t">Finance</span><span class="s-opt-c">CC-310</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-420"><span class="s-opt-t">People</span><span class="s-opt-c">CC-420</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="CC-510"><span class="s-opt-t">Service desk</span><span class="s-opt-c">CC-510</span></li>
+      <li class="s-opt s-opt-new" role="option" aria-selected="false" data-new="Create &quot;{}&quot; as a new cost centre"><span class="s-opt-t"></span></li>
+    </ul>
+  </div>
+</div>
+```
+
+- Keys, the W3C's for an editable combobox with a list: Down and Up open the list and move through
+  it, Alt with Down opens it where it is, Enter picks, Escape closes, Tab leaves. Letters are typed.
+- kit.js narrows the list to the answers that hold what is typed, in their name or their code. A
+  product that asks its server instead puts `data-filter="none"` on `s-combo`, fills the list as the
+  words change, and the kit still opens it, moves through it and picks.
+- The answer picked is written in the field and its `data-value` in the field's `data-value`; the
+  field sends `input` and `change`. A new value leaves `data-value` empty.
+- `s-opt-new`, with `{}` in its `data-new` for the words, shows while what is typed matches no answer.
+- Write the list with `hidden`, so it never shows before the script. `is-static` is for this page only.
+- `data-own` on `s-combo` leaves the field to the product's own script.
 
 ### Values in a field
 
@@ -482,10 +535,10 @@ a new value where its list allows one.
 
 ```html
 <div class="s-field s-w-l">
-  <label for="tv-ch">Channel</label>
+  <label for="tv-ch">Regions</label>
   <div class="s-ctl s-tagin">
-    <span class="s-tok s-mono">card_ecom<button type="button" aria-label="Remove card_ecom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
-    <span class="s-tok s-mono">card_pos<button type="button" aria-label="Remove card_pos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
+    <span class="s-tok s-mono">eu-west<button type="button" aria-label="Remove eu-west"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
+    <span class="s-tok s-mono">ap-south<button type="button" aria-label="Remove ap-south"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span>
     <input id="tv-ch" placeholder="Add a value" role="combobox" aria-expanded="false" aria-autocomplete="list">
   </div>
 </div>
@@ -504,6 +557,28 @@ It grows as it is written, up to about twelve lines, and has no resize handle.
   <textarea class="s-input" id="f-note" aria-describedby="f-note-h"></textarea>
 </div>
 ```
+
+### File field
+
+One file, or a few, as part of a form: a statement, a photo of a receipt. The whole field opens the
+chooser, a file dropped on it is taken, and it says which file was chosen, in the kit's words (C10).
+
+```html
+<div class="s-field s-w-l">
+  <div class="s-field-q"><label for="ff-1">Statement</label><p class="s-hint" id="ff-1h">A PDF, up to 10 MB.</p></div>
+  <div class="s-file">
+    <input type="file" id="ff-1" accept=".pdf" title="" aria-describedby="ff-1h ff-1n">
+    <span class="s-file-b" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#upload"/></svg>Choose a file</span>
+    <span class="s-file-n" id="ff-1n">No file chosen</span>
+  </div>
+</div>
+```
+
+- The browser's own button and its words never show: they differ in every browser, and they are in
+  capitals. `title=""` keeps the browser's tooltip away.
+- Once sent, the file stands under the field as a row of [Files](#files), with its size and a way to
+  take it away. A mistake says what to send instead.
+- Many files, or files as the main act of the page, are a [file drop](#file-drop).
 
 ### Checkbox
 
@@ -1260,17 +1335,50 @@ shows the data it hides, not even a count. When the message is the whole page (n
 
 ### Loading
 
-Holds the shape of what is coming, so the page does not jump. Use it when the wait is longer than
-about a third of a second.
+Holds the shape of what is coming, so the page does not jump when it comes (U1). The shapes show only
+after 0.3 s, so a quick answer never flashes them, then breathe together for about ten seconds (V11, V12).
 
 ```html
-<div class="s-grid" aria-hidden="true"><div class="s-skel"></div><div class="s-skel s-skel-panel"></div></div>
+<section class="s-card" aria-busy="true">
+  <div class="s-pad s-stack" aria-hidden="true">
+    <div class="s-cluster"><div class="s-skel s-skel-av"></div><div class="s-skel s-skel-title"></div></div>
+    <div class="s-skel s-skel-line"></div>
+    <div class="s-skel s-skel-line" style="--w:86%"></div>
+    <div class="s-skel s-skel-line" style="--w:62%"></div>
+    <div class="s-skel s-skel-panel"></div>
+  </div>
+  <p class="s-sr" role="status">Loading the request</p>
+</section>
 ```
+
+- Draw the shapes of what will come: a title, lines of text, a person, a panel. Not a spinner in the
+  middle of an empty section.
+- `--w` sets the width of a line. Make the last line of a paragraph shorter, as text is.
+- The region says `aria-busy="true"` while it loads, and one line for screen readers says what is
+  loading. The shapes themselves are hidden from them.
+
+### Loading bar
+
+A page or a list on its way while the old one stays in sight: after a filter changes, or when a
+product moves to its next page without loading it again. A thin bar at the top of the region, which
+shows only after 0.3 s and fills when the page is there (V11, V12).
+
+```html narrow
+<section class="s-card">
+  <div class="s-loadbar" role="progressbar" aria-label="Loading the requests"></div>
+  <div class="s-pad"><p>The list stays here, and can still be read, until the new one comes.</p></div>
+</section>
+```
+
+- From a script: `NovusKit.wait("Loading the requests")` when it starts, `NovusKit.wait(false)` when it
+  is there. It goes at the top of `s-main`, or of the region given second, and says `aria-busy`.
+- When how far is known, give it `aria-valuenow` and `--f`, from 0 to 100. It only grows.
+- One sign for one wait: never the bar and the shapes for the same list.
 
 ### Long work
 
 Work that takes over ten seconds (U1): what it is doing, how far it is, what is left, and a way to stop. Over a minute, people go on working and the tray tells
-them when it is done.
+them when it is done. Until how far is known, the bar is `s-meter s-meter--wait`, and a part goes across it.
 
 ```html narrow
 <div class="s-job">
@@ -1813,6 +1921,32 @@ Enter opens.
 - When nothing matches, say what was looked for and one way to find it, such as `Nothing is called "zebra". Try another word.` It is a `<p class="s-cmd-none" role="status">` under the list, which is then hidden: a list of results holds only results.
 - On a phone it fills the screen, so the keyboard covers no result. The keys at the foot are not shown where there is no keyboard.
 
+### What the browser would draw
+
+What the browser would otherwise draw in its own colours, the kit draws in its own: scrollbars, selected
+text, the caret, a value the browser filled in, the arrows of a number, the cross of a search box, the
+button of a file field, a colour well, a bar of progress, and a word found on the page (C10). It needs no
+class: it is in the kit's style for every page.
+
+```html narrow
+<div class="s-stack">
+  <div class="s-scroll" style="--h:6rem" tabindex="0" role="region" aria-label="Words that scroll"><p>A part that scrolls has a thin bar in the kit's colours. The page itself keeps the device's width, so it is easy to take hold of. Select these words to see the kit's colour for selected text.</p><p>The thumb is the edge colour of a field, and darker when it is pointed at. With clearer edges, it reaches 3:1 against the page.</p></div>
+  <progress value="40" max="100" aria-label="Sent">40%</progress>
+  <p>The search found <mark>shared reports</mark> twice.</p>
+</div>
+```
+
+- A value the browser filled in, such as a saved address, looks typed: the browser's yellow or blue
+  wash is held off.
+- `progress` and `meter` take the look of the kit's [meter](#meter); `mark` takes the blue of selected
+  text, never amber, which is a state.
+- What the kit cannot style, it does not use: the browser's date and time pickers, `datalist`, and the
+  list of a select with `data-native` in browsers that cannot style it yet.
+- A part that scrolls and holds nothing to press takes `tabindex="0"`, a role and a name, so the keys
+  can scroll it too.
+- A phone draws its own thin bars over the page, which no page can colour, and `s-scroll` lets a table
+  run down the page there instead of across.
+
 ### Sign-in
 
 The menu's navy with a moving cover on one side, one card on the other; on a phone the navy is a band at the top. The whole page is
@@ -1866,9 +2000,11 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Description list, property list, key value, details list | [Facts](#facts) |
 | Divider | nothing: sections are separated by space (E2) |
 | Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
+| File input, file picker, file trigger | [File field](#file-field) |
 | Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
 | KPI, metric, stat | [Figures](#figures) |
 | Loader | [Loading](#loading), [Spinner](#spinner), [Long work](#long-work) |
+| Loading bar, top progress, linear progress | [Loading bar](#loading-bar) |
 | Modal, popup, lightbox | [Dialog](#dialog) |
 | Multi-select, tag input | [Values in a field](#values-in-a-field) |
 | Navigation rail, sidebar | the menu in [Shell](#shell), and [Menu with children](#menu-with-children) |
@@ -1877,7 +2013,10 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Pagination | [Pages of a list](#pages-of-a-list) |
 | Pill | [Tag](#tag), or [Chip](#chip) in a filter |
 | Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
-| Progress bar | [Meter](#meter), [Long work](#long-work) |
+| Progress bar | [Meter](#meter), [Long work](#long-work), [Loading bar](#loading-bar) |
+| Scrollbar, scroll area | [What the browser would draw](#what-the-browser-would-draw) |
+| Select, picker, listbox | [Dropdown](#dropdown) |
+| Skeleton, placeholder, shimmer | [Loading](#loading) |
 | Rating, stars | none. Ask in words |
 | Snackbar | [Toast](#toast) |
 | Stepper, wizard | [Steps](#steps) for something done once, [Form page](#form-page) for daily work |

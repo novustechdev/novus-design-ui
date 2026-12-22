@@ -3,7 +3,7 @@
 The kit is stylesheets, icons and markup. Any framework can show it. The package is `novus-design-kit`, and this design is version 1. Nothing is loaded from another host.
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.2/novus-design-kit-1.6.2.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz
 ```
 
 On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
@@ -12,11 +12,12 @@ On npm the name `novus-design-kit` still gives 0.x, the old design, until versio
 
 ```text
 npx novus-design-kit init --to public/design
-npx novus-design-kit add list public/payments.html
-npx novus-design-kit look public/payments.html
+npx novus-design-kit add list public/requests.html
+npx novus-design-kit look public/requests.html
 ```
 
-`init` copies the files, and `add` writes a finished page that loads them. `kit.js` gives the menu, dialogs, tabs, dates and the rest their behaviour.
+`init` copies the files, and `add` writes a finished page that loads them: `kit.css` for the look and `kit.min.js` for the behaviour of the menu, dialogs,
+tabs, dates, dropdowns and the rest, one file each (N2).
 
 ## Vite, Next.js, Nuxt, SvelteKit, Angular
 
@@ -68,9 +69,17 @@ export function Field({ label, hint, error, width = "m", ...input }: { label: st
 ```
 
 `kit.js` works on the whole document and can run beside a framework for the parts that hold no data: menus, the folded menu, tips, dialogs. For tabs, dates and choices, let the framework hold the value and set the same classes and `aria-`
-attributes. `kit.js` is short and shows what each one does. Load it once, from `public/`, at the end of the body: `<script src="/design/kit.js"></script>`.
+attributes. `kit.js` is short and shows what each one does; `kit.min.js` is the same, smaller. Load it once, from `public/`, in the head with `defer`:
+`<script src="/design/kit.min.js" defer></script>`.
 
 - A date it picks or tidies is told as an `input` event, so `onChange` in React and `v-model` in Vue hear it.
+- A dropdown stays a `select`: render `<select className="s-select" value={team} onChange={...}>` as usual. `kit.js` draws its field and list
+  beside it, shows the value the framework sets, and tells a choice with `input` and `change`. A select the framework renders later, or takes away,
+  is drawn or taken away with it. `data-native` keeps the browser's own.
+- A combobox picks with `input` and `change` too, and puts the answer's `data-value` on the field. A component that fetches its answers puts
+  `data-filter="none"` on `s-combo` and renders the rows; one that wants to do all of it itself puts `data-own`.
+- `NovusKit.wait("Loading the requests")` and `NovusKit.wait(false)` show and take away the loading bar, at the times of V11, so a component does not
+  need its own timer.
 - It sets up the menu when the page appears. If your own code holds the menu instead, begin with `data-rail="closed"` under 1100 px, or a phone starts with the menu open.
 
 ## Tailwind 4
@@ -121,5 +130,5 @@ The same roles, as files for the phone's own tools. The look of a control is the
 A product in Java, PHP, .NET or Python needs the files, not the package. This copies them, and is run again for a new version:
 
 ```text
-npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.6.2/novus-design-kit-1.6.2.tgz init --to public/design
+npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz init --to public/design
 ```
