@@ -29,7 +29,8 @@ ICONS = {p.stem: re.sub(r"\s*\n\s*", "", re.search(r"<svg[^>]*>(.*)</svg>", p.re
 problems = []
 
 DL, CO, RE = "DESIGN-LANGUAGE.md", "COMPONENTS.md", "README.md"
-DATE = re.search(r"Version [\d.]+, (\d{1,2} \w+ \d{4})", (HERE / CO).read_text()).group(1)
+# The day this version came out, from its part of the changelog. The guides carry the day of the minor version only.
+DATE = re.search(r"^## " + re.escape(VERSION) + r", (\d{1,2} \w+ \d{4})", (HERE / "CHANGELOG.md").read_text(), re.M).group(1)
 
 # ---- What the site holds: five sections, as in the header. A section: its key, its name, its first page, what it is
 # for, and its groups. A page: address, title, its sources, what it is for. A source is a file and, for a file that
