@@ -382,7 +382,8 @@ body:not(:has(.s-app)){overflow:auto}
 /* The cover. Four things stand on it: the lockup, the art, one headline and one line. The art is
    drawn from shared parts, so every product's cover is the same hand: a track is a still line, a
    pulse is light travelling along it, a node is where lines meet, a ring leaves a node, a tile lights
-   in its turn. All of it is decoration: aria-hidden, behind the words, and it can be paused (S5). */
+   in its turn. All of it is decoration: aria-hidden, behind the words, and it can be paused (S5).
+   Each part runs --loops times, chosen so that all of them rest together, after about 85 seconds. */
 .s-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:4.5rem;
   padding:var(--space-4) var(--space-5);background:var(--rail);color:var(--rail-ink)}
 .s-hero-body{display:none;min-width:0;flex-direction:column;gap:var(--gap-peer)}
@@ -422,9 +423,11 @@ body:not(:has(.s-app)){overflow:auto}
   .s-hero-pause:hover{background:var(--rail-on);color:var(--rail-ink)}
 }
 .s-hero-pause:focus-visible{outline-color:var(--rail-mark)}
-.s-hero-pause .is-play,.s-hero[data-paused] .s-hero-pause .is-pause{display:none}
-.s-hero[data-paused] .s-hero-pause .is-play{display:block}
+.s-hero-pause .is-play,.s-hero:is([data-paused],[data-rested]) .s-hero-pause .is-pause{display:none}
+.s-hero:is([data-paused],[data-rested]) .s-hero-pause .is-play{display:block}
 .s-hero[data-paused],.s-hero[data-paused] *,.s-hero[data-paused]::before{animation-play-state:paused!important}
+/* Once every part has run its last (data-rested), the button plays the cover once more: for a moment the parts lose their runs. */
+.s-hero[data-again] :is(.s-hero-pulse,.s-hero-ring,.s-hero-tile),.s-hero[data-again]::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){
   .s-hero::before,.s-hero :is(.s-hero-pulse,.s-hero-ring,.s-hero-tile,.s-hero-body,.s-hero-flow){animation:none}
   .s-hero-pulse{stroke-dasharray:none;opacity:.25}

@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.6.1",
+ "version": "1.6.2",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -1122,7 +1122,7 @@
   },
   "S5": {
    "title": "It can be stopped, and it stops by itself",
-   "text": "Movement that starts alone, lasts more than five seconds and stands beside other content\nneeds a way to pause it. That is WCAG 2.2.2, level A, and decoration is not excused. So:\n\n- the pause button is always there, works from the keyboard, and its answer is kept on that device;\n- every part runs a fixed number of times, about a minute and a half in all, and rests. A sign-in page is often left open all day;\n- a device that asks for less motion gets a still picture of the same art, with no button;\n- nothing moves on the card side, ever.",
+   "text": "Movement that starts alone, lasts more than five seconds and stands beside other content\nneeds a way to pause it. That is WCAG 2.2.2, level A, and decoration is not excused. So:\n\n- the pause button is always there, works from the keyboard, and its answer is kept on that device;\n- every part runs a fixed number of times (`--loops`), chosen so that all of them rest together, after about a minute and a half.\n  A sign-in page is often left open all day. Parts that stop one by one look stuck;\n- once it rests, the button offers to play it once more;\n- a device that asks for less motion gets a still picture of the same art, with no button;\n- nothing moves on the card side, ever.",
    "file": "guides/SIGN-IN.md"
   },
   "S6": {
@@ -3892,7 +3892,7 @@
     "<div class=\"s-signin\">\n  <section class=\"s-hero\"><span class=\"s-logo\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></span></section>\n  <div class=\"s-signin-panel\">\n    <div class=\"s-signin-card\">\n      <div class=\"s-signin-head\"><h1>Sign in</h1><p class=\"s-lede\">Use your work account.</p></div>\n      <div class=\"s-signin-sso\"><a class=\"s-btn\" href=\"#\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#key\"/></svg>Sign in with SSO</a></div>\n      <div class=\"s-signin-or\"><span>or use a password</span></div>\n      <form onsubmit=\"return false\">\n        <div class=\"s-field\"><label for=\"si-u\">Username or email</label><input class=\"s-input\" id=\"si-u\" autocomplete=\"username\"></div>\n        <div class=\"s-field\"><label for=\"si-p\">Password</label><div class=\"s-signin-pw\"><input class=\"s-input\" id=\"si-p\" type=\"password\" autocomplete=\"current-password\"><button class=\"s-icbtn s-signin-eye\" type=\"button\" data-eye=\"si-p\" aria-pressed=\"false\" aria-label=\"Show the password\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#eye\"/></svg></button></div></div>\n        <button class=\"s-btn\" type=\"submit\">Sign in</button>\n      </form>\n      <div class=\"s-signin-row\"><a href=\"#\">Forgot your password?</a></div>\n    </div>\n  </div>\n</div>"
    ],
    "rules": [
-    "The cover's parts are `s-hero-track`, `s-hero-pulse`, `s-hero-node`, `s-hero-ring` and `s-hero-tile`, in an `s-hero-flow` drawing of 800 by 900. `--t` is how long one run takes, `--d` where it starts, below zero. `s-hero-pause` is the button that stops it, and is never left out (S5).",
+    "The cover's parts are `s-hero-track`, `s-hero-pulse`, `s-hero-node`, `s-hero-ring` and `s-hero-tile`, in an `s-hero-flow` drawing of 800 by 900. `--t` is how long one run takes, `--d` where it starts, below zero, and `--loops` how many runs it makes: the whole number that ends it nearest to 85 seconds, so every part rests at about the same time. `s-hero-pause` is the button that stops it, and is never left out (S5). Once the cover rests, `kit.js` marks it `data-rested` and the same button plays it once more.",
     "`s-otp` is the field for a code. `s-signin-list` holds rows to choose an account."
    ],
    "classes": [
@@ -4000,7 +4000,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.6.1\""
+   "value": "\"1.6.2\""
   },
   {
    "name": "--neutral-0",
@@ -7239,6 +7239,7 @@
   "on"
  ],
  "attributes": [
+  "data-again",
   "data-at",
   "data-autofocus",
   "data-burn",
@@ -7273,6 +7274,7 @@
   "data-paused",
   "data-pop",
   "data-rail",
+  "data-rested",
   "data-s",
   "data-set",
   "data-state",

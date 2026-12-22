@@ -64,7 +64,9 @@ a tile. Keep the lower left quiet, because the words stand there. The art fades 
 needs a way to pause it. That is WCAG 2.2.2, level A, and decoration is not excused. So:
 
 - the pause button is always there, works from the keyboard, and its answer is kept on that device;
-- every part runs a fixed number of times, about a minute and a half in all, and rests. A sign-in page is often left open all day;
+- every part runs a fixed number of times (`--loops`), chosen so that all of them rest together, after about a minute and a half.
+  A sign-in page is often left open all day. Parts that stop one by one look stuck;
+- once it rests, the button offers to play it once more;
 - a device that asks for less motion gets a still picture of the same art, with no button;
 - nothing moves on the card side, ever.
 

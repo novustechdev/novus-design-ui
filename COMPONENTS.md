@@ -1838,7 +1838,9 @@ The menu's navy with a moving cover on one side, one card on the other; on a pho
 ```
 
 - The cover's parts are `s-hero-track`, `s-hero-pulse`, `s-hero-node`, `s-hero-ring` and `s-hero-tile`, in an `s-hero-flow` drawing of 800 by 900. `--t`
-  is how long one run takes, `--d` where it starts, below zero. `s-hero-pause` is the button that stops it, and is never left out (S5).
+  is how long one run takes, `--d` where it starts, below zero, and `--loops` how many runs it makes: the whole number that ends it
+  nearest to 85 seconds, so every part rests at about the same time. `s-hero-pause` is the button that stops it, and is never left out (S5).
+  Once the cover rests, `kit.js` marks it `data-rested` and the same button plays it once more.
 - `s-otp` is the field for a code. `s-signin-list` holds rows to choose an account.
 
 ## 12. Names from other kits

@@ -34,6 +34,16 @@ await it("every moment can be played", async () => { const n = await p.locator("
 await it("a toast offers Undo, and Undo is done once", async () => { await eye(() => { window.undone = 0; NovusKit.toast("Payment released", { undo: () => window.undone++ }); }); await p.locator(".s-toast button", { hasText: "Undo" }).click(); assert.equal(await eye(() => window.undone), 1); });
 await go("screens/sign-in.html");
 await it("the password shows, and the cover can be stopped", async () => { await p.locator("[data-eye]").first().click(); assert.equal(await eye(() => document.querySelector("[data-eye]").getAttribute("aria-pressed")), "true"); await p.click("[data-cover-pause]"); await p.waitForTimeout(400); assert.equal(await eye(() => document.getAnimations().filter(a => a.playState === "running").length), 0); });
+await it("a cover rests with every part together, and its button plays it again", async () => {
+  const label = () => p.getAttribute("[data-cover-pause]", "aria-label"), moving = () => eye(() => document.getAnimations().filter(a => a.playState === "running" && a.effect.target.matches?.(".s-hero-pulse,.s-hero-ring,.s-hero-tile")).length);
+  await p.click("[data-cover-pause]"); assert.ok(await moving() > 0, "it did not play");
+  const ends = await eye(() => document.getAnimations().filter(a => a.effect.target.matches?.(".s-hero-pulse,.s-hero-ring,.s-hero-tile")).map(a => a.effect.getComputedTiming().endTime / 1000));
+  assert.ok(Math.max(...ends) - Math.min(...ends) <= 12 && Math.max(...ends) <= 95, `the parts rest from ${Math.min(...ends)} to ${Math.max(...ends)} s`);
+  await eye(() => document.getAnimations().forEach(a => { a.currentTime = 95000; })); await p.waitForTimeout(100);
+  assert.equal(await label(), "Play the moving background again");
+  await p.click("[data-cover-pause]"); await p.waitForTimeout(100);
+  assert.ok(await moving() > 0, "it did not play again"); assert.equal(await label(), "Pause the moving background");
+});
 await go("screens/list.html");
 await it("a family of the menu opens by key, and beside the folded menu", async () => { const f = p.locator(".s-app>.s-nav button.s-navlink", { hasText: "Merchants" }); await f.focus(); await p.keyboard.press("Enter"); assert.equal(await f.getAttribute("aria-expanded"), "true"); await p.keyboard.press("Tab"); assert.equal(await at(), "Shops"); await p.click(".s-navtoggle"); await f.click(); await p.waitForTimeout(150); assert.ok(await eye(() => document.querySelector(".s-app .is-fly>.s-navsub").getBoundingClientRect().left >= 70)); await p.keyboard.press("Escape"); await p.click(".s-navtoggle"); });
 await go("screens/list.html");
