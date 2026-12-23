@@ -155,7 +155,7 @@ function checkMarkup(text, path, known) {
     if (t.tag === "a" && a.target === "_blank" && a.href !== undefined && !/^(https?:|mailto:|tel:|\{|\$)/.test(a.href) && !/\.(pdf|csv|xlsx?|docx?|pptx?|png|jpe?g|svg|txt|zip)([?#]|$)/i.test(a.href)) add(t.at, "M22", "a link inside the product that opens a new tab", "leave target out: people open a new tab themselves", a.href);
     else if (t.tag === "a" && a.target === "_blank" && !/external/.test(body)) add(t.at, "M22", "a link that opens a new tab without saying so", 'the external icon after its words, and "(opens a new tab)" in s-sr', a.href || words.slice(0, 40));
     // A public page's body links to each place once; the header, the foot and a nav may repeat it (Q23). A part of the same page is not a place.
-    if (pub && t.tag === "a" && a.href && !/^#|[{$]/.test(a.href) && !stack.some(x => ["header", "footer", "nav"].includes(x.tag))) {
+    if (pub && t.tag === "a" && a.href && !/^#|[{$]/.test(a.href) && !stack.some(x => ["header", "footer", "nav"].includes(x.tag)) && !inside("s-pub-hdr") && !inside("s-pub-foot")) {
       const place = a.href.trim().replace(/^\.\//, "").replace(/(^|\/)index\.html?(?=$|[?#])/, "$1");
       if (places.has(place)) add(t.at, "Q23", `a second way to ${a.href} in the body of a public page`, "one link or button to each place: take this one out, or send it somewhere else. The header, the foot and a nav may repeat it", a.href.slice(0, 60)); else places.add(place);
     }
