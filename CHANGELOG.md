@@ -3,6 +3,29 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## Unreleased: table and layout parts
+
+A person can lay out a list for their own work, and change a value where it stands. An admin chooses a colour and is told at once
+whether it will work (U7, U19, U20, Y10).
+
+- Columns a person chooses, new: a Columns menu of ticks on a table's section, `data-cols` and `data-col`. The first column always stays,
+  and the choice is kept on the device, by the table's id.
+- Column widths, new: `data-resize` on a table puts an edge, `s-colsize`, in each head. It is dragged, pressed then pressed again, or moved
+  with the W3C's keys for a splitter; a double press puts it back. 7rem at least, and words wrap, never cut. Kept like the columns.
+- Row details, new: `s-expand-b`, a button in the first cell with `aria-expanded` and `aria-controls`, opens `s-expand`, a row under it.
+- Value edited in place, in a table: `data-edit` on `s-edit`. Enter or F2 opens it, Enter saves, Escape puts it back, Tab saves and opens the
+  next. Saving, Saved or why not stands under the value, and a refused value opens again with what was typed. `novus:edit` tells the product.
+- List beside the record: `s-beside-sep`, the edge between the two, with `role="separator"` and the W3C's keys, Enter included. Kept on the
+  device; on a phone there is none. At exactly 62rem the list and the record stood one above the other with neither shown well: the list
+  now shows from 62rem.
+- Colour picker, new: `s-colour`, `s-swatches`, `s-swatch` and `s-colour-well`. A main colour near green, amber, red or violet, one nearly grey,
+  and one that cannot be read are refused in words; a label's colour must stand 3 to 1 in both themes.
+- `tables.js` and `colour.js`, new and optional, so `kit.min.js` stays within N1. The colour check is one piece of code: `colour.js` holds the
+  pairs and the arithmetic, and `npx novus-design-kit theme` and `check` run it too, with the same results as before.
+- Rules: U19, a value changed where it stands says what became of it, and U20, a colour people choose is checked where they choose it. T9 counts
+  the widths and the edge among what a person may set. Keys for the new parts in ACCESS.md, and a table of what other systems do in COMPARE.md.
+- In the examples on the site, a menu on a section's title line opens toward its end, as in a product.
+
 ## 1.7.1, 23 December 2026
 
 Every example is of no particular trade or country. They were a bank's payments in one country's money; now they are a company's requests, teams

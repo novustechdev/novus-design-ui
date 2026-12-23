@@ -97,6 +97,19 @@ reach a screen. Where a system publishes no rule, the cell says so.
 `appearance: base-select`, which lets a page style the browser's own list, is in Chrome 135 and Safari 27 but not yet in Firefox, so a drawn list is still
 the only way to the same look everywhere. When Firefox has it, the kit can draw less.
 
+### Tables, panes and colours
+
+Read in December 2026. Where a system publishes no keys, the cell says so.
+
+| Part | What they do | Ours |
+|---|---|---|
+| Columns a person chooses | a dialog of ticks, some of which cannot be cleared, often with an order to drag: Cloudscape, Fiori, PatternFly. None in Carbon or Primer | a menu of ticks on the section's title line, the first column always kept, the choice kept on the device (U7) |
+| Column widths | an edge to drag: Cloudscape, Lightning (50 to 1,000 px), Spectrum, Fluent. Keys through a menu on the head, then the arrows: Spectrum, Fluent. None in Carbon | an edge in every head that takes the focus, with the W3C's keys for a splitter, a press then a press for those who cannot drag, and 7rem at least (Y10) |
+| Row details | a chevron button at the start of the row: Carbon, Cloudscape, PatternFly | the same, a button with `aria-expanded`, and never in a list whose rows open the record |
+| A value edited in a cell | a field with a tick and a cross, Enter saves and Escape cancels: Atlassian, Cloudscape. A bar at the foot that saves all the cells changed: Lightning. A save that waits for the server: Atlassian, Cloudscape | Enter and F2, Enter, Escape and Tab, no tick or cross, and Saving, Saved or why not under the value, one value at a time (U19) |
+| Panes that can be resized | the W3C's window splitter: arrows, Enter folds and restores, Home and End. Cloudscape's split panel, Atlassian's side menu | the list beside the record, with the W3C's keys, kept on the device, and no edge on a phone |
+| Colour picker | swatches and a field for the code: Lightning, Spectrum. A drawn square of hue and shade: Polaris, Lightning, Spectrum. None in Carbon. None of them refuses a colour that cannot be read | a few swatches and the code, and a colour near a state, a model's violet or one that cannot be read is refused, in words (U20, T4) |
+
 ### Movement
 
 | System | Lengths | Easing | Under reduce motion |

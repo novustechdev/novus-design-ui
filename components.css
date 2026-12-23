@@ -459,7 +459,7 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-hint{margin:0;font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary);max-width:var(--nt-measure)}
 .s-field__error{display:flex;align-items:flex-start;gap:var(--gap-join);margin:0;font-size:var(--text-xs);
   line-height:var(--lh-xs);font-weight:var(--weight-medium);color:var(--danger-text)}
-.s-field__error:empty{display:none}
+.s-field__error:empty,.s-field__error[hidden]{display:none}
 .s-field__error svg{flex:0 0 auto;width:1rem;height:1rem;margin-top:1px}
 
 /* Two short fields on one row share the row's lines, so the controls line up whatever their hints
@@ -955,6 +955,23 @@ table.s-tbl{width:100%;border-collapse:collapse;font-size:var(--text-sm);line-he
 .s-tbl ins{padding:2px var(--space-1);border-radius:var(--radius-sm);background:var(--chip);color:var(--chip-ink);
   font-weight:var(--weight-medium);text-decoration:none}
 
+/* What a person arranges in a table (U7): the columns shown and their widths, which tables.js keeps. A table with widths
+   holds them, and its last column takes what is left. An edge is found by pointing at the head, and is blue while it moves. */
+.s-tbl :is(tr,th,td)[hidden]{display:none}
+.s-tbl[data-sized] :is(th,td).s-num{white-space:nowrap}
+.s-colsize{position:absolute;inset-block:0;inset-inline-end:0;width:var(--space-3);cursor:col-resize;touch-action:none}
+.s-colsize::after{content:"";position:absolute;inset-block:var(--space-2);inset-inline-end:0;border-inline-end:var(--line) solid transparent}
+.s-tbl thead:hover .s-colsize::after{border-inline-end-color:var(--border-strong)}
+.s-colsize:is(:hover,:focus-visible,[data-moving])::after{inset-block:0;border-inline-end:var(--line-focus) solid var(--accent)}
+.s-colsize:focus-visible{outline:var(--line-focus) solid var(--accent-text);outline-offset:calc(var(--line-focus) * -1);border-radius:var(--radius-sm)}
+.s-tbl thead th:not(:has(~ th:not([hidden]))) .s-colsize{display:none}
+/* A row's details open under it, on a tint, lined up with the words of its first cell (E5). */
+.s-tbl td:has(.s-expand-b,>.s-edit,>.s-input){padding-block:var(--space-2)}
+.s-expand-b .ico{transition:transform var(--dur) var(--ease-out)}
+.s-expand-b[aria-expanded="true"] .ico{transform:rotate(90deg)}
+.s-tbl tr:has(.s-expand-b[aria-expanded="true"])>*{border-bottom-color:transparent}
+.s-tbl .s-expand>td{padding-block:var(--space-2) var(--pad-section);padding-inline-start:calc(var(--nt-inset) + var(--nt-ctl-sm) + var(--gap-tight))}
+
 /* A short list of links that is not worth a table: linked records, files, recent work. */
 .s-rows{margin:0;padding:0 0 var(--pad-list);list-style:none}
 .s-rows>li+li{border-top:1px solid var(--border)}
@@ -1258,6 +1275,8 @@ dialog.s-dialog>*{margin:0}
     min-height:var(--nt-target)}
   .s-num>a{justify-content:flex-end}
   .s-check,.s-det>summary,.s-pick-cat{min-height:var(--nt-target)}
+  .s-swatch{width:var(--nt-target);height:var(--nt-target)}
+  .s-colsize{width:var(--space-5)}
   .s-cb-more{width:var(--nt-target);min-width:var(--nt-target)}
   :is(.s-tok button,.s-info,.s-id-copy){position:relative}
   :is(.s-tok button,.s-info,.s-id-copy)::after{content:"";position:absolute;left:50%;top:50%;width:var(--nt-target);height:var(--nt-target);transform:translate(-50%,-50%)}
@@ -1295,6 +1314,10 @@ dialog.s-dialog>*{margin:0}
   .s-tbl td:first-child,.s-tbl tbody th{display:block;font-weight:var(--weight-bold)}
   .s-tbl tbody th,.s-tbl tbody th:first-child{padding:var(--space-1) 0;border-bottom:0;color:var(--text)}
   .s-tbl td:empty{display:none}
+  .s-tbl tr:has(.s-expand-b[aria-expanded="true"]){border-bottom:0}
+  .s-tbl tr.s-expand{padding-top:0}
+  .s-tbl .s-expand>td{padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);font-weight:var(--weight-regular)}
+  .s-tbl .s-expand .s-kv{grid-template-columns:auto minmax(0,1fr)}
   .s-scroll{max-height:none;overflow:visible}
 }
 @media (max-width:520px){

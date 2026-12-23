@@ -41,5 +41,11 @@
  "Take a new version": "upgrade update npm changelog",
  "File field": "file input upload attach attachment browse choose file picker trigger",
  "Loading bar": "progress bar linear indeterminate top loader nprogress route navigation busy",
- "What the browser would draw": "scrollbar scrollbars scroll selection autofill caret progress meter mark highlight native"
+ "What the browser would draw": "scrollbar scrollbars scroll selection autofill caret progress meter mark highlight native",
+ "Columns a person chooses": "columns column chooser picker visibility hide show management personalise preferences",
+ "Column widths": "resize resizable column width drag edge splitter",
+ "Row details": "expand expandable row expansion nested detail disclosure",
+ "Value edited in place": "inline edit editable cell spreadsheet edit in place",
+ "List beside the record": "split view splitter resizable panes panel master detail",
+ "Colour picker": "color picker swatch swatches palette hex brand accent label colour"
 }

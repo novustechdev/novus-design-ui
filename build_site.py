@@ -1066,7 +1066,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "design").mkdir(parents=True)
     (OUT / "screens").mkdir()
-    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"):
+    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js"):
         shutil.copy(HERE / name, OUT / "design" / name)
     for name in ("design.json", "tokens.json", "llms.txt"):
         shutil.copy(HERE / name, OUT / name)

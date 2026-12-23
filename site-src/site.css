@@ -121,6 +121,7 @@
 .ref-demo{position:relative;min-width:0}
 .ref-demo:has(.s-more-menu:not([hidden])){min-height:13rem}
 .ref-demo .s-more-menu{inset-inline:0 auto}
+.ref-demo .s-card-acts .s-more-menu{inset-inline:auto 0}
 .ref-demo--frame{height:19rem;overflow:hidden;transform:translateZ(0);padding:0;background:var(--bg-muted)}
 .ref-demo :is(.s-tray,.s-apps-panel){max-width:100%}
 .ref-demo .s-app{height:24rem}

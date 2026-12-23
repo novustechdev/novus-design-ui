@@ -1,7 +1,8 @@
 /* Novus design system 1.7, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
-   It loads nothing, sends nothing, and stores five small choices in this browser. */
+   It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
+   is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
   var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.7.1";
@@ -651,6 +652,13 @@
     if (!at(".s-navp.is-fly")) all(".s-navp.is-fly").forEach(closeFly);
     if (at(".s-nav a") && !wide()) rail("closed");
 
+    // A row's details, under it (Row details).
+    if ((hit = at(".s-expand-b[aria-controls]"))) {
+      var more = doc.getElementById(hit.getAttribute("aria-controls")), on = hit.getAttribute("aria-expanded") !== "true";
+      hit.setAttribute("aria-expanded", String(on));
+      if (more) more.hidden = !on;
+      return;
+    }
     if ((hit = at("[data-pop]"))) {
       panel = doc.getElementById(hit.getAttribute("data-pop"));
       if (open && open.panel === panel) { hide(true); return; }

@@ -11,6 +11,10 @@ The target is WCAG 2.2, level AA. It is also what makes a screen quick: a clear 
 | Menu, popover | goes into it when open | move | does it | closes, and goes back to its button |
 | Dropdown, combobox, date | goes to the field | move in the list | takes it | closes, and keeps the old value |
 | Table row | goes to the row | | opens the record | |
+| A row's details | goes to its button | | opens or closes them | |
+| A value edited in a cell | goes to the value; while open, saves and opens the next | | Enter or F2 opens it, Enter saves | puts the old value back |
+| The edge of a column or a pane | goes to the edge | moves it; Home and End to its ends | a pane's: makes the list narrow, and puts it back | puts back an edge picked up by a press |
+| Swatches of a colour | goes to the chosen one | move and choose | | |
 | Dialog, drawer | stays inside | | | closes, unless something was typed |
 | Slider | goes to it | one step | | |
 | Chart | goes to it | the next point | | |

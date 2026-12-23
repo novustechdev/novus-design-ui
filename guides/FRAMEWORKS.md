@@ -80,6 +80,11 @@ attributes. `kit.js` is short and shows what each one does; `kit.min.js` is the 
   `data-filter="none"` on `s-combo` and renders the rows; one that wants to do all of it itself puts `data-own`.
 - `NovusKit.wait("Loading the requests")` and `NovusKit.wait(false)` show and take away the loading bar, at the times of V11, so a component does not
   need its own timer.
+- `tables.js` is for a product without a framework. In one, the component keeps the hidden columns, the widths and the place of an edge for the person,
+  and renders the same classes and `aria-` attributes: `s-colsize` and `s-beside-sep` with `role="separator"`, `s-expand-b` with `aria-expanded`.
+  With `tables.js`, a cell edited in place sends `novus:edit` with `detail.value`, `detail.before` and `detail.wait(promise)`.
+- The colour picker's check is `NovusColour.accent(hex)` and `NovusColour.label(hex)` from `colour.js`, the same the `theme` command runs. Each
+  gives `problems`, a list of words, empty when the colour may be used.
 - It sets up the menu when the page appears. If your own code holds the menu instead, begin with `data-rail="closed"` under 1100 px, or a phone starts with the menu open.
 
 ## Tailwind 4
