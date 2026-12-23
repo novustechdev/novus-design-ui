@@ -516,21 +516,21 @@ SCREENS = {}
 TABS = {"loading": "Loading", "empty": "Empty", "no-match": "No match", "error": "Error", "not-allowed": "Not allowed", "not-found": "Not found",
         "sign-in": "Sign in", "sign-in-mistake": "Mistake", "sign-in-code": "Code", "signed-out": "Signed out", "list": "List", "record": "Record",
         "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision"}
-ROWS = [("PAY-204391", "Over the daily limit", "5,400,000.00", "bad", "Late", "Nuwan Perera", "Today, 09:00"),
-        ("PAY-204418", "Over the daily limit", "6,250,000.00", "wait", "On hold", "Nuwan Perera", "Today, 17:00"),
-        ("PAY-204397", "Name does not match the account", "184,000.00", "wait", "On hold", "Ishara Mendis", "Today, 17:00"),
-        ("PAY-204366", "Account is closed", "22,750.00", "wait", "On hold", "Nobody yet", "21 Dec, 12:00"),
-        ("PAY-204352", "Over the daily limit", "7,100,000.00", "wait", "On hold", "Nobody yet", "21 Dec, 12:00"),
-        ("PAY-204340", "Over the daily limit", "5,020,000.00", "wait", "On hold", "Ishara Mendis", "21 Dec, 12:00"),
-        ("PAY-204318", "Name does not match the account", "61,900.00", "wait", "On hold", "Nobody yet", "21 Dec, 17:00"),
-        ("PAY-204307", "Over the daily limit", "9,800,000.00", "info", "Asked the customer", "Nuwan Perera", "21 Dec, 17:00"),
-        ("PAY-204299", "Account is closed", "140,250.00", "wait", "On hold", "Nobody yet", "22 Dec, 12:00"),
-        ("PAY-204281", "Name does not match the account", "318,000.00", "wait", "On hold", "Ishara Mendis", "22 Dec, 12:00")]
+ROWS = [("REQ-1047", "Supplier is not approved yet", "18,400.00", "bad", "Late", "Alex Morgan", "Today, 09:00"),
+        ("REQ-1051", "Over the team's budget", "6,250.00", "wait", "Waiting", "Alex Morgan", "Today, 17:00"),
+        ("REQ-1049", "Supplier is not approved yet", "1,840.00", "wait", "Waiting", "Mei Chen", "Today, 17:00"),
+        ("REQ-1044", "Cost centre is closed", "227.50", "wait", "Waiting", "Nobody yet", "21 Dec, 12:00"),
+        ("REQ-1053", "Over the team's budget", "7,100.00", "wait", "Waiting", "Nobody yet", "21 Dec, 12:00"),
+        ("REQ-1040", "Over the team's budget", "5,020.00", "wait", "Waiting", "Mei Chen", "21 Dec, 12:00"),
+        ("REQ-1036", "Supplier is not approved yet", "619.00", "wait", "Waiting", "Nobody yet", "21 Dec, 17:00"),
+        ("REQ-1033", "Over the team's budget", "9,800.00", "info", "Asked the requester", "Alex Morgan", "21 Dec, 17:00"),
+        ("REQ-1031", "Cost centre is closed", "1,402.50", "wait", "Waiting", "Nobody yet", "22 Dec, 12:00"),
+        ("REQ-1028", "Supplier is not approved yet", "3,180.00", "wait", "Waiting", "Mei Chen", "22 Dec, 12:00")]
 
 
 def rows(some, owner=True):
     return "\n".join(
-        f'        <tr tabindex="0"><td><a href="record.html">{p}</a></td><td data-label="Reason">{why}</td><td class="s-num" data-label="Amount">LKR {amount}</td>'
+        f'        <tr tabindex="0"><td><a href="record.html">{p}</a></td><td data-label="Reason">{why}</td><td class="s-num" data-label="Cost">USD {amount}</td>'
         f'<td data-label="State"><span class="s-tag s-tag--{tone}">{state}</span></td>'
         + (f'<td class="s-col-low" data-label="Owner">{who}</td>' if owner else "") + f'<td data-label="Due">{due}</td></tr>'
         for p, why, amount, tone, state, who, due in some)
@@ -553,7 +553,7 @@ def read_screens():
         for path in sorted((HERE / "templates" / folder).glob("*.html")):
             head, _, body = path.read_text().partition("\n---\n")
             meta = dict(line.split(": ", 1) for line in head.strip().split("\n"))
-            first_three = [("PAY-204391",), ("PAY-204418",), ("PAY-204397",)]
+            first_three = [("REQ-1047",), ("REQ-1051",), ("REQ-1049",)]
             by_id = {r[0]: r for r in ROWS}
             body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False)).replace("{{bars}}", bars())
             after = ""
@@ -1016,6 +1016,10 @@ def main():
         problems.append(f"search: nothing is called {name}")
 
     home = (HERE / "site-src/home.html").read_text()
+    minor = ".".join(VERSION.split(".")[:2])
+    for words in (f"New in {minor}", f"Everything in {minor}"):
+        if words not in home:
+            problems.append(f"site-src/home.html: it should say \"{words}\", the version this is")
     install = re.search(r"(?ms)^```bash\n(.*?)^```", part(RE, "Put it in a product")).group(1).rstrip()
     for key, value in {"components": str(len(PARTS)), "families": str(len(FAMILY_LIST)), "icons": str(len(ICONS)), "version": VERSION, "date": DATE,
                        "rules": str(len(CODES)), "screens": str(len(SCREENS)), "tokens": str(len(made_json["tokens"])),
@@ -1063,7 +1067,10 @@ def main():
     shutil.copytree(HERE / "templates/public", OUT / "public")
     shutil.copytree(HERE / "documents", OUT / "documents", ignore=shutil.ignore_patterns("*.mjs", "*.py", "__pycache__"))
     for path in list((OUT / "public").glob("*.html")) + list((OUT / "documents").glob("*.html")):
-        path.write_text(re.sub(r'href="\.\./(?=tokens|documents)', 'href="../design/', path.read_text().replace('href="/favicon.svg"', 'href="/design/icon.svg"').replace("/design/", "../design/")))
+        text = path.read_text()
+        if text.startswith("title: "):  # a template's head is for the catalogue, not the page: before <!doctype> it shows and makes the page quirky
+            text = text.partition("\n---\n")[2]
+        path.write_text(re.sub(r'href="\.\./(?=tokens|documents)', 'href="../design/', text.replace('href="/favicon.svg"', 'href="/design/icon.svg"').replace("/design/", "../design/")))
     shutil.copytree(HERE / "brand", OUT / "brand")
     # Each page as plain text, for assistants and for whoever prefers it. Links go to the text of the other pages.
     whole = []
@@ -1079,7 +1086,7 @@ def main():
     for path in (HERE / "site-src/favicon").iterdir():
         if path.name != "head.html":
             shutil.copy(path, OUT / "design" / path.name)
-    for name in ("site.css", "site.js", "zones.js", "invoice-2231-1.svg", "og.png"):
+    for name in ("site.css", "site.js", "zones.js", "quote-2231-1.svg", "og.png"):
         shutil.copy(HERE / "site-src" / name, OUT / name)
     # Where search engines find every page, and the day this version came out as the day each last changed (N10).
     day = __import__("datetime").datetime.strptime(DATE, "%d %B %Y").strftime("%Y-%m-%d")

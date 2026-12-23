@@ -56,7 +56,7 @@ a wide shape 18 by 14, a tall one 14 by 18. Points stand on whole or half units.
 do not close up at 16 px. A dot is a line of no length, or a small circle.
 
 **I7. The idea.** One object, seen straight from the front, in as few parts as possible: five at most. The object people would draw on paper: a
-card, a bank, a folder. Nothing that only a programmer knows, no letters, no hands, no flags of countries. If it needs explaining, use a word.
+calendar, a lock, a folder. Nothing that only a programmer knows, no letters, no hands, no flags of countries. If it needs explaining, use a word.
 
 **I8. The test.** Put it among twenty others at 18 px. Can somebody who has not seen it say what it is? Is it as heavy as the ones beside it? Is it
 different from every other at 16 px? Then:
@@ -66,7 +66,7 @@ python3 icons/build_icons.py     # checks the grid, the stroke and the names, an
 ```
 
 Add a line to `names.tsv`: its name, its group, what it means, and the words people would search for. The name is what it shows or what it means, in
-one or two plain words: `card`, `sign-out`.
+one or two plain words: `calendar`, `sign-out`.
 
 ## The product's mark
 
@@ -127,7 +127,7 @@ simpler one for that size and pass it with `--small`.
 **I12. In the page's head, in this order.**
 
 ```text
-<title>Payments - novasample</title>
+<title>Requests - novasample</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -135,7 +135,7 @@ simpler one for that size and pass it with `--small`.
 <meta name="theme-color" content="#0A1E33">
 ```
 
-**I13. The tab says the page first.** "Payments - novasample", "PAY-204418 - novasample". People with twenty tabs open see the first twelve letters. The name
+**I13. The tab says the page first.** "Requests - novasample", "REQ-1051 - novasample". People with twenty tabs open see the first twelve letters. The name
 changes with every page, and it is the page's own title (C5). Where work waits, a count may stand in front: "(3) Approvals - novasample". The icon itself
 never blinks or changes.
 

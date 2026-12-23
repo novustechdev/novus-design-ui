@@ -50,7 +50,7 @@ the files in Arial when people outside will edit them: `python3 make_office.py -
 | What is asked, what is new | `--accent-subtle` | Accent 1, lighter 90% |
 | A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |
 | The series of a chart, in order | `--chart-1` to `--chart-4` | Accent 1 to 4 |
-| Released, waiting, returned | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |
+| Approved, waiting, sent back | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |
 | A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |
 
 **D5. The page is A4, with 22 mm around it.** The foot has the document's name and who may read it on the left, and the page on the right: "3 of 5". The cover
@@ -78,7 +78,7 @@ the About sheet of a workbook. The same title goes into the file's own propertie
 
 Leave out a part that has nothing to say. Do not write an introduction, a background or a conclusion.
 
-**D9. A title says what was found.** "The daily limit holds the most and stops the least", not "Analysis of holds". A slide's title is a full sentence of at
+**D9. A title says what was found.** "The budget check stops the most and slows the least", not "Analysis of waits". A slide's title is a full sentence of at
 most 12 words. A section of a report may be shorter. Rules W2 to W11 hold for the rest, and the same number is written the same way in every file.
 
 **D10. A table is read across, so it has lines across.** Thin lines between rows, none between columns, no filled head on paper, no stripes.
@@ -91,8 +91,8 @@ the chart. In PowerPoint and Excel it is a real chart and not a picture of one, 
 **D12. One kind of box, for what must not be missed.** Blue ground for what is asked, amber for what waits, red for what has gone wrong. At most one on a page.
 A state is a word with its colour, never a colour alone.
 
-**D13. A model's work is marked.** Text that a model drafted stands on violet ground, with a line that says who checked it: "A model's draft, checked by Ishara
-Mendis". What it read is written under it. A file that a model made from start to end and nobody read is not sent.
+**D13. A model's work is marked.** Text that a model drafted stands on violet ground, with a line that says who checked it: "A model's draft, checked by Mei
+Chen". What it read is written under it. A file that a model made from start to end and nobody read is not sent.
 
 **D14. Everybody can read it.**
 
@@ -133,7 +133,7 @@ properties, so change it in File, Info. From five pages up, add References, Tabl
 
 **D18. Excel: one table to a sheet.** The data starts in the first cell, with one row for each thing and one head row that stays in view.
 
-- A number is a number and a date is a date. The unit is in the head: "Amount, LKR". A reference such as an account number is text, so its zeros stay.
+- A number is a number and a date is a date. The unit is in the head: "Cost, USD". A reference such as an order number is text, so its zeros stay.
 - Nothing is merged, and there is no empty row or title above the data.
 - Filters are on. Columns are as wide as what they hold. Money has two decimals.
 - Totals stand on their own sheet, as formulas. Under the data they would be sorted away.
@@ -160,7 +160,7 @@ features. `npx novus-design-kit check README.md` reads it.
 only one. Violet is a model.
 
 - Left to right, then down. Lines are straight, turn once, and do not cross.
-- A line has a word when it could mean two things: "Release", "Return".
+- A line has a word when it could mean two things: "Approve", "Send back".
 - At most nine shapes. More is two diagrams.
 - Text is 13 px or more at the size it is shown.
 - It is an SVG with its text as text, a title and a description. Each colour is a token with its value behind it, so it is right in a product, in a README and in the dark.
@@ -168,8 +168,8 @@ only one. Violet is a model.
 **D22. A product's screen prints as a page.** `components.css` takes away the menu, the bars and the buttons. The product adds three things at the top, for print only:
 the product's name, who printed it and when, and the filter that was on. A list prints all its rows up to 500, and above that the person gets an export.
 
-**D23. A file's name sorts itself.** Date, what it is, version: `2026-12-04 Payments on hold v1.0.pdf`. No "final", no "new", no name of a person. An export adds its range: `Payments on
-hold 2026-11-23 to 2026-11-30.xlsx`. The name never holds a customer's name or number.
+**D23. A file's name sorts itself.** Date, what it is, version: `2026-12-04 Requests waiting v1.0.pdf`. No "final", no "new", no name of a person. An export adds its range: `Requests
+waiting 2026-11-23 to 2026-11-30.xlsx`. The name never holds a person's name or number.
 
 ## Make one
 
@@ -184,7 +184,7 @@ hold 2026-11-23 to 2026-11-30.xlsx`. The name never holds a customer's name or n
 ### PDF and slides from HTML
 
 ```bash
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.1/novus-design-kit-1.7.1.tgz
 npx novus-design-kit add report docs/report.html
 npx novus-design-kit pdf docs/report.html
 ```
@@ -218,10 +218,10 @@ for shape in deck.slide_master.shapes:
 
 layout = {one.name: one for one in deck.slide_layouts}
 slide = deck.slides.add_slide(layout["Figures"])
-slide.shapes.title.text = "One payment in 167 was held"
+slide.shapes.title.text = "One request in 167 waited"
 figure = slide.placeholders[11].text_frame        # 11 to 14, from the left
 figure.text = "1,284"
-for level, words in ((1, "Payments held"), (2, "0.6% of those sent")):
+for level, words in ((1, "Requests that waited"), (2, "0.6% of those sent")):
     line = figure.add_paragraph()
     line.level, line.text = level, words
 for spare in (12, 13, 14):                        # what is not used is taken out
@@ -255,7 +255,7 @@ Titles, lists, tables, captions, quotes and code come out in the right styles. N
 
 ### Excel
 
-Load `novus.xlsx` with openpyxl. It has three sheets: Payments for the data, By reason for the totals, About. Replace the rows and the words, and keep the widths, the number formats,
+Load `novus.xlsx` with openpyxl. It has three sheets: Requests for the data, By reason for the totals, About. Replace the rows and the words, and keep the widths, the number formats,
 the frozen head and the print settings. Set the range of the table to the new last row. Formulas are written as formulas. Open the file once in Excel or LibreOffice before it is sent, so that each has its result.
 
 **D25. Look at it before it is sent.** A check finds what is too long, and not what is ugly or wrong. Turn it into pictures and look at each page.

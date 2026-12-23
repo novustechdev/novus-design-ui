@@ -6,13 +6,13 @@ says: One thing to do on a page. The set on the left, the text in the middle, wh
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Send a first payment - novasample</title>
-<meta name="description" content="Send one payment in the test bank and follow it until it settles.">
-<link rel="canonical" href="https://novasample.example/docs/first-payment">
+<title>Send a first request - novasample</title>
+<meta name="description" content="Send one request in the test workspace and follow it until it is approved.">
+<link rel="canonical" href="https://novasample.example/docs/first-request">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Send a first payment">
-<meta property="og:description" content="Send one payment in the test bank and follow it until it settles.">
-<meta property="og:url" content="https://novasample.example/docs/first-payment">
+<meta property="og:title" content="Send a first request">
+<meta property="og:description" content="Send one request in the test workspace and follow it until it is approved.">
+<meta property="og:url" content="https://novasample.example/docs/first-request">
 <meta property="og:image" content="https://novasample.example/share.png">
 <link rel="icon" href="/design/favicon.ico" sizes="32x32">
 <link rel="icon" href="/design/icon.svg" type="image/svg+xml">
@@ -41,32 +41,32 @@ says: One thing to do on a page. The set on the left, the text in the middle, wh
     <details class="s-pub-doc-nav">
       <summary>All pages<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
       <nav class="s-pub-doc-g" aria-label="Documentation">
-        <section aria-label="Start"><h2>Start</h2><ul><li><a href="#">Before you start</a></li><li><a href="document.html" aria-current="page">Send a first payment</a></li><li><a href="#">Test accounts</a></li></ul></section>
-        <section aria-label="Payments"><h2>Payments</h2><ul><li><a href="#">States</a></li><li><a href="#">Limits</a></li><li><a href="#">Return a payment</a></li></ul></section>
+        <section aria-label="Start"><h2>Start</h2><ul><li><a href="#">Before you start</a></li><li><a href="document.html" aria-current="page">Send a first request</a></li><li><a href="#">Test people</a></li></ul></section>
+        <section aria-label="Requests"><h2>Requests</h2><ul><li><a href="#">States</a></li><li><a href="#">Limits</a></li><li><a href="#">Send a request back</a></li></ul></section>
         <section aria-label="Reference"><h2>Reference</h2><ul><li><a href="#">Addresses</a></li><li><a href="#">Mistakes and codes</a></li><li><a href="#">Releases</a></li></ul></section>
       </nav>
     </details>
     <article class="s-pub-prose">
-      <h1>Send a first payment</h1> <!-- text-ok: Q2 -->
-      <p class="s-pub-lede">Send one payment in the test bank and follow it until it settles. It takes about ten minutes.</p>
+      <h1>Send a first request</h1> <!-- text-ok: Q2 -->
+      <p class="s-pub-lede">Send one request in the test workspace and follow it until it is approved. It takes about ten minutes.</p>
       <h2 id="need">What you need</h2>
-      <ul><li>A key for the test bank, from <strong>Settings, Keys</strong>.</li><li>Two test accounts. <a href="#">The list is here</a>.</li></ul>
+      <ul><li>A key for the test workspace, from <strong>Settings, Keys</strong>.</li><li>Two test people: one asks, one approves. <a href="#">The list is here</a>.</li></ul>
       <h2 id="send">Send it</h2>
-      <p>Post the amount and the two accounts. The amount is in cents, so <code>250000</code> is 2,500.00.</p>
-      <div class="s-code"><div class="s-code-h">Request<button class="s-icbtn" type="button" data-copy="c-req" aria-label="Copy request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-req" tabindex="0" role="region" aria-label="Request">curl -X POST https://test.novasample.example/v1/payments \
+      <p>Post the cost, the team and the supplier. The cost is in cents, so <code>250000</code> is 2,500.00.</p>
+      <div class="s-code"><div class="s-code-h">Request<button class="s-icbtn" type="button" data-copy="c-req" aria-label="Copy request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-req" tabindex="0" role="region" aria-label="Request">curl -X POST https://test.novasample.example/v1/requests \
   -H "Authorization: Bearer $KEY" \
-  -d amount=250000 -d currency=LKR \
-  -d from=ACC-1001 -d to=ACC-2002</pre></div>
-      <p>The answer holds the number of the payment and its state.</p>
-      <div class="s-code"><div class="s-code-h">Answer<button class="s-icbtn" type="button" data-copy="c-ans" aria-label="Copy answer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-ans" tabindex="0" role="region" aria-label="Answer">{ "id": "PAY-204391", "state": "on_hold", "reason": "over_daily_limit" }</pre></div>
-      <div class="s-callout"><span>A payment sent twice with the same <code>reference</code> is sent once. The second answer is a copy of the first.</span></div>
+  -d cost=250000 -d currency=USD \
+  -d team=TEAM-1001 -d supplier=SUP-2002</pre></div>
+      <p>The answer holds the number of the request and its state.</p>
+      <div class="s-code"><div class="s-code-h">Answer<button class="s-icbtn" type="button" data-copy="c-ans" aria-label="Copy answer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></div><pre class="s-code-b" id="c-ans" tabindex="0" role="region" aria-label="Answer">{ "id": "REQ-1060", "state": "waiting", "reason": "over_team_budget" }</pre></div>
+      <div class="s-callout"><span>A request sent twice with the same <code>reference</code> is made once. The second answer is a copy of the first.</span></div>
       <h2 id="follow">Follow it</h2>
-      <p>A payment moves through these states. The last two are final.</p>
-      <div class="s-scroll" tabindex="0" role="region" aria-label="States of a payment"><table class="s-tbl"><thead><tr><th scope="col">State</th><th scope="col">What it means</th></tr></thead><tbody>
-        <tr><td>on_hold</td><td data-label="What it means">It waits for a person</td></tr><tr><td>sent</td><td data-label="What it means">It left for the other bank</td></tr><tr><td>settled</td><td data-label="What it means">The money has arrived</td></tr><tr><td>returned</td><td data-label="What it means">The money came back</td></tr></tbody></table></div>
+      <p>A request moves through these states. The last two are final.</p>
+      <div class="s-scroll" tabindex="0" role="region" aria-label="States of a request"><table class="s-tbl"><thead><tr><th scope="col">State</th><th scope="col">What it means</th></tr></thead><tbody>
+        <tr><td>waiting</td><td data-label="What it means">It waits for a person</td></tr><tr><td>sent_back</td><td data-label="What it means">It went back to the requester</td></tr><tr><td>approved</td><td data-label="What it means">It can go ahead</td></tr><tr><td>refused</td><td data-label="What it means">It stops here</td></tr></tbody></table></div>
       <h2 id="wrong">When it does not work</h2>
       <p>Each mistake has a code and a sentence that says what to change. <a href="#">All the codes are here</a>.</p>
-      <nav class="s-pub-next" aria-label="Pages beside this one"><a href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-left"/></svg>Before you start</a><a href="#">Test accounts<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-right"/></svg></a></nav>
+      <nav class="s-pub-next" aria-label="Pages beside this one"><a href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-left"/></svg>Before you start</a><a href="#">Test people<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#arrow-right"/></svg></a></nav>
       <p class="s-hint">Last changed 20 December 2026, for version 2.4</p>
     </article>
     <nav class="s-pub-toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#need">What you need</a></li><li><a href="#send">Send it</a></li><li><a href="#follow">Follow it</a></li><li><a href="#wrong">When it does not work</a></li></ol></nav>

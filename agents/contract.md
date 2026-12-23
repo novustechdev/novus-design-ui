@@ -32,7 +32,7 @@ Always:
 - Space separates things. A component has no outer margin: its parent sets the gap with `s-stack`, `s-cluster`, `s-form` or `s-group`.
 - Green, amber and red only say a state. Violet only marks a model's work.
 - Words are short and plain, in sentence case. No paragraph under a title: at most one line of 12 words where the title is not enough. No long dash, curly quote, arrow, emoji, "please", "successfully" or "Oops".
-- A button says its verb: "Release payment", not "Submit" or "OK".
+- A button says its verb: "Approve request", not "Submit" or "OK".
 - Nothing is loaded from another host.
 
 Never:

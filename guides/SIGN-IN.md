@@ -21,7 +21,7 @@ navy band 72 px tall with the product's name in it, and nothing moves. The card 
 | A caption | under it | one sentence, at most 60 characters |
 | The pause button | bottom right | an icon, with its name for a screen reader |
 
-"Decide, alert, investigate, report." and "Fraud and financial crime, decided in real time." is the pattern: what people do here, then
+"Ask, approve, track, report." and "Every request, decided in one place." is the pattern: what people do here, then
 for what. No customer's logo, no photograph, no number of users, no version, no slogan that would fit any product.
 
 ## The cover that moves
@@ -32,10 +32,10 @@ for what. No customer's logo, no photograph, no number of users, no version, no 
 
 | Cover | It shows | For a product that |
 |---|---|---|
-| `flow` | streams that cross at points where something is decided | decides or watches: payments, fraud, messages |
-| `hub` | one place that many things reach | connects: cards, QR, gateways, branches |
+| `flow` | streams that cross at points where something is decided | decides or watches: requests, alerts, messages |
+| `hub` | one place that many things reach | connects: services, devices, partners, sites |
 | `grid` | cells that light up in turn | keeps and finds: documents, search, records |
-| `match` | two lists paired off line by line | compares: reconciliation, settlement, checks |
+| `match` | two lists paired off line by line | compares: records, stock counts, checks |
 
 The product's own mark stands very large and very quiet behind the art (`s-hero-art`). A mark made of closed shapes is drawn thinner with
 `--art-w`, so it stays behind.

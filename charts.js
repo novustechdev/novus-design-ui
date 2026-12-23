@@ -1,12 +1,12 @@
-/* Novus design system 1.6, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+/* Novus design system 1.7, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
    kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
 
      NovusChart(element, {
        type: "line",                       // line, bar, stack, rows, spark
-       title: "Payments by day",           // what it shows, for people who cannot see it
+       title: "Requests by day",           // what it shows, for people who cannot see it
        x: ["1 Dec", "2 Dec", "3 Dec"],
-       series: [{ name: "Released", values: [12, 18, 9] }, { name: "Held", values: [3, 4, 2], tone: "warning" }],
-       unit: "payments",                   // said in the tooltip and the table
+       series: [{ name: "Approved", values: [12, 18, 9] }, { name: "Waiting", values: [3, 4, 2], tone: "warning" }],
+       unit: "requests",                   // said in the tooltip and the table
        target: { value: 15, name: "Limit" }, // a dashed line, if there is one
        height: 220
      });

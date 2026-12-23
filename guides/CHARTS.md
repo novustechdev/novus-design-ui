@@ -19,7 +19,7 @@ A chart is for seeing a shape: more, less, earlier, later. If people need the ex
 | Who, where, or anything with more than about eight names | a table, sorted |
 | Share of a whole, at one moment | bars in rows with the percentage. Not a pie: people cannot compare slices |
 
-**G2. One chart answers one question, and its title is the answer's name.** "Payments held by day", not "Analytics". If there are two questions there are two charts.
+**G2. One chart answers one question, and its title is the answer's name.** "Requests waiting by day", not "Analytics". If there are two questions there are two charts.
 
 ## How it is drawn
 
@@ -31,7 +31,7 @@ marks: 0, 20, 40, 60.
 **G4. Four series, in the kit's order.** `--chart-1` to `--chart-4`, always the same series in the same colour on every screen. The fifth and the rest are added up as Other. More than four lines that matter are small
 charts side by side with the same axis.
 
-**G5. State colours mean states.** Approved, held and refused may be green, amber and red, because that is what those colours mean. No other series is. Violet is a model's, so "found by the model" beside "found by a rule" is
+**G5. State colours mean states.** Approved, waiting and refused may be green, amber and red, because that is what those colours mean. No other series is. Violet is a model's, so "found by the model" beside "found by a rule" is
 blue and teal, and the words say which.
 
 **G6. Quiet lines, thin marks.** A hair of a grid, no frame, no ground. Lines 2 px. Bars with 2 px between them and a 3 px corner at the free end only. No shadow, no gradient, no 3D, no pattern unless it is printed.
@@ -50,15 +50,15 @@ never turned: if they do not fit, show every second one.
 `charts.js` draws the first five from numbers, with all of the above done. A product with its own library uses that, with the colours below.
 
 ```text
-<div id="held"></div>
+<div id="waiting"></div>
 <script src="/design/charts.js"></script>
 <script>
-  NovusChart(document.getElementById("held"), {
+  NovusChart(document.getElementById("waiting"), {
     type: "line",
-    title: "Payments by day",
+    title: "Requests by day",
     x: ["1 Dec", "2 Dec", "3 Dec", "4 Dec"],
-    series: [{ name: "Released", values: [120, 141, 133, 150] }, { name: "Held", values: [12, 18, 9, 14] }],
-    unit: "payments",
+    series: [{ name: "Approved", values: [120, 141, 133, 150] }, { name: "Waiting", values: [12, 18, 9, 14] }],
+    unit: "requests",
     target: { value: 160, name: "Limit" }
   });
 </script>
@@ -89,6 +89,6 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
 
 ## Figures
 
-**G11. A figure has three parts.** What it is, the number, and what makes it mean something: "Held today, 46, 12 more than yesterday". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.
+**G11. A figure has three parts.** What it is, the number, and what makes it mean something: "Waiting today, 46, 12 more than yesterday". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.
 
 **G12. Up is not always good.** The arrow says the direction and the words say what it is compared with. Only a limit that was passed takes a state colour.

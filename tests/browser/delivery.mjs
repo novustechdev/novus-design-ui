@@ -77,6 +77,7 @@ await it("every page of the site says what it is, to browsers and search engines
   assert.match(robots, new RegExp(`Sitemap: ${site}sitemap.xml`)); assert.doesNotMatch(robots, /Disallow: \/\S/);
   assert.match(readFileSync(join(SITE, "404.html"), "utf8"), /name="robots" content="noindex"/);
   assert.ok(readFileSync(join(SITE, "og.png")).length > 1000);
+  for (const f of pagesOf()) assert.match(readFileSync(join(SITE, f), "utf8"), /^<!doctype html>/i, `${f} does not begin with <!doctype html>, so the browser draws it in quirks mode`);
 });
 
 await browser.close(); server.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

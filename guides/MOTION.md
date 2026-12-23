@@ -122,8 +122,8 @@ Press Play to see each one. These are all there are.
 ```html
 <div class="s-cluster">
   <span class="s-cluster s-cluster--tight"><span class="s-live" aria-hidden="true"></span>Live</span>
-  <span class="s-flash">LKR 1,250,000.00</span>
-  <span class="s-caret">It is over the daily limit</span>
+  <span class="s-flash">USD 1,250.00</span>
+  <span class="s-caret">It is over the team's budget</span>
 </div>
 ```
 

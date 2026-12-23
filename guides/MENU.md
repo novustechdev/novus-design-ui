@@ -12,26 +12,26 @@ rules are at the end of this page.
       <ul class="s-navl"><li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#dashboard"/></svg></span><span class="s-navlink-t">Dashboard</span></a></li></ul>
       <div class="s-navgroup"><span class="s-navhead" id="mx-1">Work</span>
         <ul class="s-navl" aria-labelledby="mx-1">
-          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#transfer"/></svg></span><span class="s-navlink-t">Payments</span><span class="s-badge-n">12</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">Requests</span><span class="s-badge-n">12</span></a></li>
         </ul></div>
-      <div class="s-navgroup"><span class="s-navhead" id="mx-2">Money</span>
+      <div class="s-navgroup"><span class="s-navhead" id="mx-2">Spending</span>
         <ul class="s-navl" aria-labelledby="mx-2">
-          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="true" aria-controls="mx-c1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bank"/></svg></span><span class="s-navlink-t">Settlement</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="true" aria-controls="mx-c1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chart-bar"/></svg></span><span class="s-navlink-t">Budgets</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
             <ul class="s-navsub" id="mx-c1">
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Files</span></a></li>
-              <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Differences</span><span class="s-badge-n">2</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Bank holidays</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Plans</span></a></li>
+              <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Overruns</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Closing dates</span></a></li>
             </ul></li>
-          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="false" aria-controls="mx-c2"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#percent"/></svg></span><span class="s-navlink-t">Fees</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
-            <ul class="s-navsub" id="mx-c2"><li><a class="s-navlink" href="#"><span class="s-navlink-t">Tables</span></a></li><li><a class="s-navlink" href="#"><span class="s-navlink-t">Exceptions</span></a></li></ul></li>
+          <li class="s-navp"><button class="s-navlink" type="button" aria-expanded="false" aria-controls="mx-c2"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#building"/></svg></span><span class="s-navlink-t">Suppliers</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+            <ul class="s-navsub" id="mx-c2"><li><a class="s-navlink" href="#"><span class="s-navlink-t">Approved</span></a></li><li><a class="s-navlink" href="#"><span class="s-navlink-t">Contracts</span></a></li></ul></li>
         </ul></div>
     </div>
   </nav>
-  <main class="s-main"><div class="s-view"><div class="s-pg-head"><div class="s-pg-head-main"><h1 class="s-h1">Differences</h1></div></div></div></main>
+  <main class="s-main"><div class="s-view"><div class="s-pg-head"><div class="s-pg-head-main"><h1 class="s-h1">Overruns</h1></div></div></div></main>
 </div>
 ```
 
-Press Settlement and Fees to open and close them. The same markup, ready to copy, is in `templates/shell.html`.
+Press Budgets and Suppliers to open and close them. The same markup, ready to copy, is in `templates/shell.html`.
 
 ## Its shape
 
@@ -47,7 +47,7 @@ level in the menu cannot be drawn in 248 px or kept in anybody's head.
 | Is it a different thing, opened on its own, that belongs to a family? | a child |
 | Does somebody open it first thing in the morning? | a row of its own |
 | Is it used twice a year? | a child under set-up, or a section of Settings |
-| Is it an act, such as "New payment"? | a button on the page it belongs to |
+| Is it an act, such as "New request"? | a button on the page it belongs to |
 
 **M3. A row with children only opens.** It is a button, not a link. Nobody has to guess whether pressing it goes somewhere, and the first
 child is where its own page would have been. If the family needs a page of its own, that page is the first child, with its own name:
@@ -60,15 +60,15 @@ things they do it for, then money and reports, then set-up at the end. Children 
 often they are used. The order of the alphabet is only for names people look up, such as countries.
 
 **M6. Names are things, in the words people say.** One or two words, 18 characters at most, so nothing is cut short at 248 px. A noun:
-"Payments", not "Manage payments". Not the name of a module, a team or a project. A child does not repeat its parent: Settlement, then
-Files, not "Settlement files". Every name appears once in the whole menu, and it is the title of the page it opens (C5).
+"Requests", not "Manage requests". Not the name of a module, a team or a project. A child does not repeat its parent: Budgets, then
+Plans, not "Budget plans". Every name appears once in the whole menu, and it is the title of the page it opens (C5).
 
 | Not this | This |
 |---|---|
-| Transaction Management Module | Payments |
-| TM-Ops Console | Payments |
-| Master Data > Merchant Master | Merchants > Shops |
-| Settlement > Settlement Files | Settlement > Files |
+| Request Management Module | Requests |
+| RM-Ops Console | Requests |
+| Master Data > Team Master | Organisation > Teams |
+| Budgets > Budget Plans | Budgets > Plans |
 | View reports | Reports |
 | Misc, Others, General | put each where it belongs |
 
@@ -126,20 +126,20 @@ blank page. An address never changes when a screen moves in the menu.
 
 ```html
 <div class="s-pg-head"><div class="s-pg-head-main">
-  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Shops</a></li><li><a href="#">Lanka Steel, Kandy</a></li></ol></nav>
-  <div class="s-h1-row"><h1 class="s-h1">Terminal KDY-04</h1><span class="s-tag s-tag--good">Working</span></div>
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Teams</a></li><li><a href="#">Field sales</a></li></ol></nav>
+  <div class="s-h1-row"><h1 class="s-h1">Budget FS-2027</h1><span class="s-tag s-tag--good">Open</span></div>
 </div>
-<nav class="s-tabs" aria-label="Sections of Terminal KDY-04">
+<nav class="s-tabs" aria-label="Sections of Budget FS-2027">
   <ul class="s-tabs-list">
-    <li class="s-tab-i"><a class="s-tab s-tab-on" href="#" aria-current="page"><span>Payments</span></a></li>
-    <li class="s-tab-i"><a class="s-tab" href="#"><span>Settlement</span></a></li>
-    <li class="s-tab-i"><a class="s-tab" href="#"><span>Faults</span><span class="s-tab-n">2</span></a></li>
+    <li class="s-tab-i"><a class="s-tab s-tab-on" href="#" aria-current="page"><span>Requests</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Approvals</span></a></li>
+    <li class="s-tab-i"><a class="s-tab" href="#"><span>Overruns</span><span class="s-tab-n">2</span></a></li>
     <li class="s-tab-i"><a class="s-tab" href="#"><span>History</span></a></li>
   </ul>
 </nav></div>
 ```
 
-The terminal is a part of a shop, and the shop is a row of the list Shops. Shops is a child of the family Merchants, which is not a page,
+The budget is a part of a team, and the team is a row of the list Teams. Teams is a child of the family Organisation, which is not a page,
 so it is not a step back.
 
 **M17. The way back holds only pages that exist.** Each step is a link to a page, in the words of that page's title. A family is not a step,
@@ -163,13 +163,13 @@ link is its name. A press on a `div`, a `span` or a cell is not a link. A button
 
 **M22. A new tab only to leave the product.** Inside the product a link opens where it is, never in a new tab by itself: people do that
 with Ctrl when they want to. A link to another site, or to help from the middle of a task, opens a new tab. It ends with the `external`
-icon and tells a screen reader so, and it has `rel="noopener"`. A link that downloads a file says what it gives: "Statement, PDF, 240 KB".
+icon and tells a screen reader so, and it has `rel="noopener"`. A link that downloads a file says what it gives: "Report, PDF, 240 KB".
 
 ```html
-<a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener">Central Bank rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>
+<a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">The W3C's accessibility rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>
 ```
 
-**M23. A link's words say where it goes.** The name of the page or the thing: "Lanka Steel, Kandy", "Payment rules". Never "here", "click
+**M23. A link's words say where it goes.** The name of the page or the thing: "Field sales, North office", "Request rules". Never "here", "click
 here", "more", "read more" or a bare address. The same words lead to the same place everywhere, and two places on one page never share
 words.
 
@@ -178,12 +178,12 @@ place says it, so the line shows only when it is pointed at.
 
 | Not this | This |
 |---|---|
-| Merchants > Shops > Lanka Steel, Kandy, on the shop's own page | Shops |
+| Organisation > Teams > Field sales, on the team's own page | Teams |
 | A way back on a page of the menu | none: the menu shows where you are |
 | A way back to the list that forgets its filters | the list's address, with its filters |
-| A `div` with a click that opens PAY-204418 | an `<a>` with the payment's own address, and PAY-204418 as its words |
+| A `div` with a click that opens REQ-1051 | an `<a>` with the request's own address, and REQ-1051 as its words |
 | A link to another page of the product with `target="_blank"` | a plain link |
-| "For the rules, click here." | "See the payment rules." |
+| "For the rules, click here." | "See the request rules." |
 
 ## Set one up, step by step
 

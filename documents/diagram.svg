@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" role="img" aria-labelledby="d-title d-desc">
-  <title id="d-title">What happens to a payment in novasample</title>
-  <desc id="d-desc">A payment arrives and goes through four checks. If nothing is found it is sent. If something is found it is held for an officer. The officer returns it, or asks for its release, which a supervisor approves before it is sent.</desc>
+  <title id="d-title">What happens to a request in novasample</title>
+  <desc id="d-desc">A request arrives and goes through four checks. If nothing is found it is approved. If something is found it waits for an approver. The approver sends it back, or approves it, and then a supervisor confirms it.</desc>
   <!-- Each colour is a token with its value behind it, so the file looks right inside a product, where the tokens are,
        and on its own, in a README or a document, where they are not. Every line of text is 13 px or more at full size.
        Rectangle: somebody or something acts. Pill: it begins or ends. Blue: the part the picture is about. -->
@@ -30,16 +30,16 @@
     <path class="line" d="M348 240V328H774" marker-end="url(#d-tip)"/>
   </g>
 
-  <rect class="end" x="24" y="40" width="152" height="48" rx="24"/><text class="name mid" x="100" y="69">Payment arrives</text>
-  <rect class="main" x="248" y="32" width="200" height="64" rx="10"/><text class="name mid" x="348" y="60">Four checks</text><text class="note mid" x="348" y="80">Limit, name, account, payee</text>
-  <rect class="box" x="248" y="176" width="200" height="64" rx="10"/><text class="name mid" x="348" y="204">Officer decides</text><text class="note mid" x="348" y="224">The payment is on hold</text>
-  <rect class="box" x="536" y="176" width="200" height="64" rx="10"/><text class="name mid" x="636" y="204">Supervisor approves</text><text class="note mid" x="636" y="224">Never the same person</text>
-  <rect class="end" x="776" y="40" width="160" height="48" rx="24"/><text class="name mid" x="856" y="69">Payment sent</text>
-  <rect class="end" x="776" y="304" width="160" height="48" rx="24"/><text class="name mid" x="856" y="333">Payment returned</text>
+  <rect class="end" x="24" y="40" width="152" height="48" rx="24"/><text class="name mid" x="100" y="69">Request arrives</text>
+  <rect class="main" x="248" y="32" width="200" height="64" rx="10"/><text class="name mid" x="348" y="60">Four checks</text><text class="note mid" x="348" y="80">Budget, supplier, cost centre</text>
+  <rect class="box" x="248" y="176" width="200" height="64" rx="10"/><text class="name mid" x="348" y="204">Approver decides</text><text class="note mid" x="348" y="224">The request waits</text>
+  <rect class="box" x="536" y="176" width="200" height="64" rx="10"/><text class="name mid" x="636" y="204">Supervisor confirms</text><text class="note mid" x="636" y="224">Never the same person</text>
+  <rect class="end" x="776" y="40" width="160" height="48" rx="24"/><text class="name mid" x="856" y="69">Request approved</text>
+  <rect class="end" x="776" y="304" width="160" height="48" rx="24"/><text class="name mid" x="856" y="333">Request sent back</text>
 
   <text class="note" x="464" y="54">Nothing found</text>
   <text class="note" x="360" y="140">Something found</text>
-  <text class="note" x="464" y="198">Release</text>
-  <text class="note" x="752" y="198">Approve</text>
-  <text class="note" x="464" y="318">Return</text>
+  <text class="note" x="464" y="198">Approve</text>
+  <text class="note" x="752" y="198">Confirm</text>
+  <text class="note" x="464" y="318">Send back</text>
 </svg>

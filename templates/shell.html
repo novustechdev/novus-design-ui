@@ -26,20 +26,20 @@
       </ul>
       <div class="s-navgroup"><span class="s-navhead" id="nav-work">Work</span>
         <ul class="s-navl" aria-labelledby="nav-work">
-          <li><a class="s-navlink" href="list.html"><span class="s-navlink-ic">{{i:transfer}}</span><span class="s-navlink-t">Payments</span><span class="s-badge-n" aria-label="12 on hold">12</span></a></li>
+          <li><a class="s-navlink" href="list.html"><span class="s-navlink-ic">{{i:inbox}}</span><span class="s-navlink-t">Requests</span><span class="s-badge-n" aria-label="12 waiting">12</span></a></li>
           <li><a class="s-navlink" href="approve.html"><span class="s-navlink-ic">{{i:audit}}</span><span class="s-navlink-t">Approvals</span><span class="s-badge-n" data-late aria-label="3, one is late">3</span></a></li>
-          <li><a class="s-navlink" href="#"><span class="s-navlink-ic">{{i:flag}}</span><span class="s-navlink-t">Disputes</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic">{{i:flag}}</span><span class="s-navlink-t">Flagged</span></a></li>
         </ul>
       </div>
-      <div class="s-navgroup"><span class="s-navhead" id="nav-who">Customers</span>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-who">Company</span>
         <ul class="s-navl" aria-labelledby="nav-who">
-          <li><a class="s-navlink" href="#"><span class="s-navlink-ic">{{i:people}}</span><span class="s-navlink-t">Customers</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic">{{i:package}}</span><span class="s-navlink-t">Suppliers</span></a></li>
           <li class="s-navp">
-            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-merchants"><span class="s-navlink-ic">{{i:store}}</span><span class="s-navlink-t">Merchants</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
-            <ul class="s-navsub" id="nav-merchants">
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Shops</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Terminals</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Contracts</span></a></li>
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-org"><span class="s-navlink-ic">{{i:building}}</span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-org">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Teams</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Offices</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">People</span></a></li>
             </ul>
           </li>
         </ul>
@@ -47,11 +47,11 @@
       <div class="s-navgroup"><span class="s-navhead" id="nav-money">Money</span>
         <ul class="s-navl" aria-labelledby="nav-money">
           <li class="s-navp">
-            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-settle"><span class="s-navlink-ic">{{i:bank}}</span><span class="s-navlink-t">Settlement</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
-            <ul class="s-navsub" id="nav-settle">
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Files</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Differences</span><span class="s-badge-n">2</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Bank holidays</span></a></li>
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-budgets"><span class="s-navlink-ic">{{i:chart-bar}}</span><span class="s-navlink-t">Budgets</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-budgets">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Cost centres</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Overspend</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Forecasts</span></a></li>
             </ul>
           </li>
           <li><a class="s-navlink" href="#"><span class="s-navlink-ic">{{i:report}}</span><span class="s-navlink-t">Reports</span></a></li>
@@ -61,10 +61,10 @@
         <ul class="s-navl" aria-labelledby="nav-setup">
           <li><a class="s-navlink" href="form.html"><span class="s-navlink-ic">{{i:sliders}}</span><span class="s-navlink-t">Limits</span></a></li>
           <li class="s-navp">
-            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-org"><span class="s-navlink-ic">{{i:building}}</span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
-            <ul class="s-navsub" id="nav-org">
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">People</span></a></li>
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-access"><span class="s-navlink-ic">{{i:key}}</span><span class="s-navlink-t">Access</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-access">
               <li><a class="s-navlink" href="#"><span class="s-navlink-t">Roles</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Audit log</span></a></li>
               <li><a class="s-navlink" href="settings.html"><span class="s-navlink-t">Settings</span></a></li>
             </ul>
           </li>
@@ -80,9 +80,9 @@
       <button class="s-icbtn" type="button" aria-label="Help">{{i:help}}</button>
       <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting">{{i:bell}}</button>
       <div class="s-more">
-        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Nuwan Perera, your menu"><span class="s-av" aria-hidden="true">NP</span><span class="s-who-n">Nuwan Perera</span></button>
+        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
         <div class="s-menu-pop" id="who" hidden>
-          <div class="s-menu-id"><span class="s-av" aria-hidden="true">NP</span><span class="s-menu-idt"><span class="who">Nuwan Perera</span><span class="s-menu-role">Operations officer</span></span></div>
+          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
           <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
           <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
           <a class="s-btn s-btn3 s-menu-act" href="signed-out.html">Sign out</a>

@@ -23,7 +23,7 @@ A screen that answers two of these is two screens. A wizard is not a kind: work 
 - Open with the pile that needs work, already filtered, not with everything. The tab or the filter says so.
 - A row opens the record. Where people glance at many, it opens the drawer first (P16).
 - 25 rows a page to start with, and the choice is kept. Pages, not endless scrolling: people say "it was on page 3", and the foot can be reached.
-- Ticking a row brings the bar of acts. The tick in the head ticks this page only, and the bar offers the rest: "All 12 on hold".
+- Ticking a row brings the bar of acts. The tick in the head ticks this page only, and the bar offers the rest: "All 12 waiting".
   Changing a filter, the order or the page clears the ticks.
 - Two answers to one filter widen the list, and two filters narrow it. "Clear filters" stands after the last one when any is on.
 - One coloured tag in a row at most. What is finished is plain, so what is open stands out.

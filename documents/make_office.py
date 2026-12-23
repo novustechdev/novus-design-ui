@@ -90,8 +90,8 @@ def settle(path, change=None):
 
 # ---- What the samples say. All of it is made up, and the same as in report.html and slides.html. ----
 WEEKS = ["1 to 7 Nov", "8 to 14 Nov", "15 to 21 Nov", "22 to 30 Nov"]
-REASONS = [("Over the daily limit", (148, 162, 171, 221), 702, 671, 22, "3%"), ("Name does not match", (79, 82, 77, 93), 331, 268, 52, "16%"),
-           ("Account is closed", (36, 34, 41, 37), 148, 58, 86, "58%"), ("New payee", (22, 27, 24, 30), 103, 96, 4, "4%")]
+REASONS = [("Over the team's budget", (148, 162, 171, 221), 702, 671, 22, "3%"), ("Supplier is not approved yet", (79, 82, 77, 93), 331, 268, 52, "16%"),
+           ("Cost centre is closed", (36, 34, 41, 37), 148, 58, 86, "58%"), ("New supplier", (22, 27, 24, 30), 103, 96, 4, "4%")]
 
 
 # ======================================================================== The typeface, one file for each weight
@@ -284,7 +284,7 @@ def make_pptx(path, face):
     new = parse_xml(f'<p:sldMaster {NS}><p:cSld>{back(scheme("bg1"))}' + tree([
         hold("Title", "title", None, (LEFT, 56, WIDE, 104), "Say the finding in one sentence"),
         hold("Text", "body", 1, (LEFT, 208, WIDE, 400), ["At most four short lines", "A detail"]),
-        words("Deck name", (LEFT, 656, 900, 28), "<a:r>RPR<a:t>Fewer holds, same safety</a:t></a:r>", FOOT, quiet),
+        words("Deck name", (LEFT, 656, 900, 28), "<a:r>RPR<a:t>Fewer waits, same checks</a:t></a:r>", FOOT, quiet),
         words("Slide number", (1108, 656, 100, 28), '<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum">RPR<a:t>1</a:t></a:fld>', FOOT, quiet, "r"),
     ]) + f'</p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
         f'<p:txStyles><p:titleStyle>{level(1, TITLE, tx, True, line=102)}</p:titleStyle><p:bodyStyle>{levels}</p:bodyStyle><p:otherStyle>{"".join(level(n, BODY) for n in range(1, 10))}</p:otherStyle></p:txStyles></p:sldMaster>')
@@ -371,24 +371,24 @@ def make_pptx(path, face):
         frame._element.find(".//{*}cNvPr").set("descr", text)
 
     levels3 = lambda *rows: [(i % 3, row) for i, row in enumerate(rows)]
-    slide("Title", {0: "Fewer holds, same safety", 1: "A new daily limit for settled accounts. Nuwan Perera, 4 Dec 2026"})
-    slide("Agenda", {0: "What we cover today", 1: ["What was held in November", "Why most limit holds are released", "What a new limit would do", "The decision we need"]})
-    slide("Section", {0: "What was held in November", 1: "Part 1 of 4"})
-    slide("Statement", {0: "Officers release 96 of every 100 payments held for the daily limit.", 1: "671 of 702 payments, November 2026"})
-    slide("Figures", {0: "One payment in 167 was held", 11: levels3("1,284", "Payments held", "0.6% of those sent"), 12: levels3("1,093", "Released", "85% of those held"), 13: levels3("164", "Returned", "13% of those held"), 14: levels3("27", "Still on hold", "All from after 26 Nov")})
-    slide("Two columns", {0: "The limit is old, and payments have grown", 11: "The limit", 12: ["LKR 5,000,000 a day for every account", "Set in 2021 and not changed since", "One limit for new and old accounts"], 13: "The payments it holds", 14: ["Salary files, 288", "A supplier paid before, 241", "Property and vehicles, 97"]})
-    shown = table(slide("Table", {0: "The daily limit holds the most and stops the least"}),
-                  [["Reason", "Held", "Released", "Returned", "Returned, share"]] + [[r[0], str(r[2]), str(r[3]), str(r[4]), r[5]] for r in REASONS] + [["All", "1,284", "1,093", "164", "13%"]],
+    slide("Title", {0: "Fewer waits, same checks", 1: "A new budget for known suppliers. Alex Morgan, 4 Dec 2026"})
+    slide("Agenda", {0: "What we cover today", 1: ["What was flagged in November", "Why most budget flags are approved", "What a new budget would do", "The decision we need"]})
+    slide("Section", {0: "What was flagged in November", 1: "Part 1 of 4"})
+    slide("Statement", {0: "Approvers let through 96 of every 100 requests flagged for the budget.", 1: "671 of 702 requests, November 2026"})
+    slide("Figures", {0: "One request in 167 was flagged", 11: levels3("1,284", "Requests flagged", "0.6% of those sent"), 12: levels3("1,093", "Approved", "85% of those flagged"), 13: levels3("164", "Sent back", "13% of those flagged"), 14: levels3("27", "Still waiting", "All from after 26 Nov")})
+    slide("Two columns", {0: "The budget is old, and orders have grown", 11: "The budget", 12: ["USD 5,000 a day for every team", "Set in 2021 and not changed since", "One budget for new and known suppliers"], 13: "The requests it flags", 14: ["Monthly contracts, 288", "A supplier used before, 241", "Laptops and desks, 97"]})
+    shown = table(slide("Table", {0: "The budget check flags the most and stops the least"}),
+                  [["Reason", "Flagged", "Approved", "Sent back", "Sent back, share"]] + [[r[0], str(r[2]), str(r[3]), str(r[4]), r[5]] for r in REASONS] + [["All", "1,284", "1,093", "164", "13%"]],
                   [416, 160, 180, 180, 200], total=True)
-    describe(shown, "Payments held in November 2026 by reason, with how many were released and returned.")
+    describe(shown, "Requests flagged in November 2026 by reason, with how many were approved and sent back.")
 
-    made = slide("Chart", {0: "Limit holds grew every week of November", 12: "Payments held each week. The last bar is nine days, not seven."})
+    made = slide("Chart", {0: "Budget flags grew every week of November", 12: "Requests flagged each week. The last bar is nine days, not seven."})
     data = CategoryChartData()
     data.categories = WEEKS
     for name, values, *_ in REASONS:
         data.add_series(name, values)
     frame = next(h for h in made.placeholders if h.placeholder_format.idx == 11).insert_chart(XL_CHART_TYPE.COLUMN_STACKED, data)
-    describe(frame, "Payments held each week of November, by reason. It rises from 285 to 381, and the daily limit is the largest part every week.")
+    describe(frame, "Requests flagged each week of November, by reason. It rises from 285 to 381, and the team's budget is the largest part every week.")
     chart = frame.chart
     chart.font.size, chart.font.color.theme_color = Pt(14), MSO_THEME_COLOR.ACCENT_5
     chart.has_title, chart.has_legend = False, True
@@ -409,22 +409,22 @@ def make_pptx(path, face):
     from pptx.enum.chart import XL_TICK_MARK
     value.major_tick_mark = names.major_tick_mark = XL_TICK_MARK.NONE
 
-    made = slide("Process", {0: "One question is added before the limit", 11: levels3("1", "Payment arrives", "From the app, a branch or a file"), 12: levels3("2", "How old is the account?", "LKR 8,000,000 if over two years"), 13: levels3("3", "Four checks", "Limit, name, account and payee"), 14: levels3("4", "Officer decides", "Only for what a check holds")})
+    made = slide("Process", {0: "One question is added before the budget", 11: levels3("1", "Request arrives", "From the app, an email or a file"), 12: levels3("2", "Is the supplier known?", "USD 8,000 if used over two years"), 13: levels3("3", "Four checks", "Budget, supplier and cost centre"), 14: levels3("4", "Approver decides", "Only for what a check flags")})
     changed = next(h for h in made.placeholders if h.placeholder_format.idx == 12)  # the step that is new stands on blue
     changed.fill.solid()
     changed.fill.fore_color.theme_color, changed.fill.fore_color.brightness = MSO_THEME_COLOR.ACCENT_1, .9
     both = lambda head, *rows: [(0, head)] + [(1 + i % 2, row) for i, row in enumerate(rows)]
-    slide("Comparison", {0: "A new limit saves 62 hours a month", 11: both("Now", "702", "payments held for the limit", "22 of 22", "returned payments stopped", "105 hours", "of officers' time in a month"),
-                         12: both("New limit", "291", "payments held for the limit", "22 of 22", "returned payments stopped", "44 hours", "of officers' time in a month")})
-    slide("Decision", {0: "We ask for one decision today", 11: [(0, "Raise the daily limit to LKR 8,000,000 for accounts older than two years."), (1, "From 4 Jan 2027. All other accounts stay at LKR 5,000,000.")],
-                       12: "If yes", 13: "Branches hear one week before. We count returns each week.", 14: "If not now", 15: "About 400 payments a month go on waiting for an officer."})
-    slide("Closing", {0: "Questions to Nuwan Perera", 1: "nuwan.perera@example.com. The full report is in novasample, under Reports."})
+    slide("Comparison", {0: "A new budget saves 62 hours a month", 11: both("Now", "702", "requests flagged for the budget", "22 of 22", "requests sent back still caught", "105 hours", "of approvers' time in a month"),
+                         12: both("New budget", "291", "requests flagged for the budget", "22 of 22", "requests sent back still caught", "44 hours", "of approvers' time in a month")})
+    slide("Decision", {0: "We ask for one decision today", 11: [(0, "Raise the team's budget to USD 8,000 for suppliers used over two years."), (1, "From 4 Jan 2027. All other suppliers stay at USD 5,000.")],
+                       12: "If yes", 13: "Teams hear one week before. We count cancelled orders each week.", 14: "If not now", 15: "About 400 requests a month go on waiting for an approver."})
+    slide("Closing", {0: "Questions to Alex Morgan", 1: "alex.morgan@example.com. The full report is in novasample, under Reports."})
 
     for made in prs.slides:  # a screen reader needs the language of every run
         for run in made._element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}rPr"):
             run.set("lang", "en-GB")
     about = prs.core_properties
-    about.title, about.author, about.last_modified_by, about.subject, about.keywords, about.comments = "Fewer holds, same safety", "Novus Technologies", "Novus Technologies", "The Novus slide layouts, with one sample slide for each", "", ""
+    about.title, about.author, about.last_modified_by, about.subject, about.keywords, about.comments = "Fewer waits, same checks", "Novus Technologies", "Novus Technologies", "The Novus slide layouts, with one sample slide for each", "", ""
     about.language, about.created, about.modified, about.revision = "en-GB", WHEN, WHEN, 1
     # The file it starts from is 4:3, remembers a printer and has a picture of an empty slide. None of it belongs here.
     for rels in (prs.part.rels, package._rels):
@@ -533,42 +533,42 @@ def make_docx(path, face):
         return out + "</w:tbl>"
 
     fact = lambda label, value: para("Label", label) + para("TableText", ("Strong", value))
-    amounts = ["3,412.6", "286.4", "41.9", "118.3"]
-    rows = [["Reason", "Held", "Amount, LKR M", "Released", "Returned"]] + [[r[0], str(r[2]), a, str(r[3]), str(r[4])] for r, a in zip(REASONS, amounts)] + [["All", "1,284", "3,859.2", "1,093", "164"]]
+    amounts = ["4,212.6", "364.1", "59.2", "154.5"]
+    rows = [["Reason", "Flagged", "Cost, USD K", "Approved", "Sent back"]] + [[r[0], str(r[2]), a, str(r[3]), str(r[4])] for r, a in zip(REASONS, amounts)] + [["All", "1,284", "4,790.4", "1,093", "164"]]
     content = "".join([
-        para("Title", "Payments on hold"),
-        para("Subtitle", "What was held in November 2026, why, and what to change"),
-        grid([[fact("For", "Anusha Fernando, head of payments"), fact("Written by", "Nuwan Perera, payment operations")],
-              [fact("Date", "4 Dec 2026, version 1.0"), fact("Who may read it", "novasample staff only")]], [AREA // 2, AREA // 2], "Facts", about="For whom, by whom, when, and who may read it"),
+        para("Title", "Requests waiting"),
+        para("Subtitle", "What was flagged in November 2026, why, and what to change"),
+        grid([[fact("For", "Sam Okafor, head of finance"), fact("Written by", "Alex Morgan, operations")],
+              [fact("Date", "4 Dec 2026, version 1.0"), fact("Who may read it", "Example Ltd staff only")]], [AREA // 2, AREA // 2], "Facts", about="For whom, by whom, when, and who may read it"),
         para("Heading1", "Summary"),
-        para("Lead", "More than half of all holds in November came from one limit. Officers released 96 of every 100 of those payments without a change."),
-        para("Note", ("Strong", "What we ask"), ("break", ""), "Raise the daily limit from LKR 5,000,000 to LKR 8,000,000 for accounts older than two years. Start on 4 Jan 2027."),
-        para("ListBullet", "The daily limit held 702 payments. Only 22 of them went back to the sender."),
-        para("ListBullet", "With the new limit, November would have had 411 fewer holds."),
-        para("ListBullet", "That gives payment officers back 62 hours a month."),
-        para("Heading1", "What was held"),
-        para("", "novasample holds a payment when one of four checks finds something. An officer then releases it or returns it."),
-        para("Caption", "Payments held in November 2026, by reason"),
-        grid(rows, [3412, 1300, 1800, 1500, 1400], total=True, about="Payments held in November 2026, by reason"),
-        para("Source", "From the novasample payment record, 1 to 30 Nov 2026, read on 2 Dec 2026."),
-        para("Heading2", "Why limit holds are released"),
-        para("", "The limit of LKR 5,000,000 was set in 2021. Salaries, suppliers and property payments have grown since, and the limit has not. One officer wrote:"),
-        para("Quote", "The same company, the same staff, the same day each month. I have released this file nine times this year."),
-        para("ModelDraft", ("ModelName", "A model's draft, checked by Ishara Mendis"), ("break", ""), "In the 22 returned payments, the account was under one year old in 19 cases. In the other 3, the payee had been added on the same day."),
+        para("Lead", "More than half of all flags in November came from one check. Approvers let 96 of every 100 of those requests through without a change."),
+        para("Note", ("Strong", "What we ask"), ("break", ""), "Raise the team's budget from USD 5,000 to USD 8,000 for suppliers used over two years. Start on 4 Jan 2027."),
+        para("ListBullet", "The team's budget flagged 702 requests. Only 22 of them were sent back."),
+        para("ListBullet", "With the new budget, November would have had 411 fewer flags."),
+        para("ListBullet", "That gives approvers back 62 hours a month."),
+        para("Heading1", "What was flagged"),
+        para("", "novasample flags a request when one of four checks finds something. An approver then approves it or sends it back."),
+        para("Caption", "Requests flagged in November 2026, by reason"),
+        grid(rows, [3412, 1300, 1800, 1500, 1400], total=True, about="Requests flagged in November 2026, by reason"),
+        para("Source", "From the novasample request record, 1 to 30 Nov 2026, read on 2 Dec 2026."),
+        para("Heading2", "Why budget flags are approved"),
+        para("", "The budget of USD 5,000 a day was set in 2021. Prices, teams and regular orders have grown since, and the budget has not. One approver wrote:"),
+        para("Quote", "The same supplier, the same contract, the same day each month. I have approved this request nine times this year."),
+        para("ModelDraft", ("ModelName", "A model's draft, checked by Mei Chen"), ("break", ""), "In the 22 requests sent back, the supplier was under one year old in 19 of them. In the other 3, the supplier had been added on the same day."),
         para("Heading2", "What happens next"),
         para("Heading3", "If the answer is yes"),
-        para("ListNumber", "Branches get the new limit and one example on 28 Dec 2026."),
-        para("ListNumber", "The limit changes on 4 Jan 2027, with a second person's approval in novasample."),
-        para("ListNumber", "Nuwan Perera reports the returns each Monday until 5 Apr 2027."),
+        para("ListNumber", "Teams get the new budget and one example on 28 Dec 2026."),
+        para("ListNumber", "The budget changes on 4 Jan 2027, with a second person's approval in novasample."),
+        para("ListNumber", "Alex Morgan reports cancelled orders each Monday until 5 Apr 2027."),
         para("Caption", "Decision"),
-        grid([["Name", "Role", "Decision", "Date"], ["Ishara Mendis", "Risk", "Approved", "4 Dec 2026"], ["Anusha Fernando", "Head of payments", "Waiting", ""]], [2900, 2900, 1900, 1712], numbers=False, about="Who decides, and what they decided"),
+        grid([["Name", "Role", "Decision", "Date"], ["Mei Chen", "Purchasing", "Approved", "4 Dec 2026"], ["Sam Okafor", "Head of finance", "Waiting", ""]], [2900, 2900, 1900, 1712], numbers=False, about="Who decides, and what they decided"),
     ])
     mm = lambda v: round(v * 1440 / 25.4)
     document = (f'{TOP}<w:document {W}><w:body>{content}<w:sectPr><w:headerReference w:type="first" r:id="rId6"/><w:headerReference w:type="default" r:id="rId7"/><w:footerReference w:type="first" r:id="rId8"/><w:footerReference w:type="default" r:id="rId8"/>'
                 f'<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="{mm(24)}" w:right="1247" w:bottom="{mm(24)}" w:left="1247" w:header="{mm(16)}" w:footer="{mm(12)}" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>')
     field = lambda code, shown: f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {code} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{shown}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
     say = lambda text: f'<w:r><w:t xml:space="preserve">{text}</w:t></w:r>'
-    footer = f'{TOP}<w:ftr {W}><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>{field("TITLE", "Payments on hold, November 2026")}{say(". For novasample staff only")}<w:r><w:tab/></w:r>{field("PAGE", "1")}{say(" of ")}{field("NUMPAGES", "2")}</w:p></w:ftr>'
+    footer = f'{TOP}<w:ftr {W}><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>{field("TITLE", "Requests waiting, November 2026")}{say(". For Example Ltd staff only")}<w:r><w:tab/></w:r>{field("PAGE", "1")}{say(" of ")}{field("NUMPAGES", "2")}</w:p></w:ftr>'
     cx, cy = round(34 * 36000), round(34 * 36000 * 135 / 900)
     logo = (f'<w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="1" name="Novus" descr="Novus Technologies"/>'
             f'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="novus-wordmark-colour.png" descr="Novus Technologies"/><pic:cNvPicPr/></pic:nvPicPr>'
@@ -610,7 +610,7 @@ def make_docx(path, face):
         "word/media/novus-wordmark-colour.png": (HERE / "logos" / "novus-wordmark-colour.png").read_bytes(),
         "word/settings.xml": f'{TOP}<w:settings {W}><w:zoom w:percent="100"/>' + ("<w:embedTrueTypeFonts/>" if face.geist else "") + '<w:defaultTabStop w:val="720"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat><w:themeFontLang w:val="en-GB"/><w:clrSchemeMapping w:bg1="light1" w:t1="dark1" w:bg2="light2" w:t2="dark2" w:accent1="accent1" w:accent2="accent2" w:accent3="accent3" w:accent4="accent4" w:accent5="accent5" w:accent6="accent6" w:hyperlink="hyperlink" w:followedHyperlink="followedHyperlink"/></w:settings>',
         "word/fontTable.xml": f'{TOP}<w:fonts {W}>{fonts}</w:fonts>',
-        "docProps/core.xml": f'{TOP}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Payments on hold, November 2026</dc:title><dc:creator>Novus Technologies</dc:creator><cp:lastModifiedBy>Novus Technologies</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:modified><dc:language>en-GB</dc:language></cp:coreProperties>',
+        "docProps/core.xml": f'{TOP}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Requests waiting, November 2026</dc:title><dc:creator>Novus Technologies</dc:creator><cp:lastModifiedBy>Novus Technologies</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:modified><dc:language>en-GB</dc:language></cp:coreProperties>',
         "docProps/app.xml": APP,
     }
     if font_files:
@@ -636,20 +636,20 @@ def make_xlsx(path, face):
     under, firm = Side(style="thin", color=BORDER), Side(style="thin", color=STRONG)
     MONEY, COUNT, SHARE, MOMENT = "#,##0.00", "#,##0", "0.0%", "d mmm yyyy, hh:mm"
 
-    # -- Forty made-up payments. The same seed gives the same forty.
+    # -- Forty made-up requests. The same seed gives the same forty.
     dice, rows = random.Random(2999), []
-    people = ["Ayesha Jayasuriya", "Chamara Dias", "Dilani Silva", "Kasun Bandara", "Malini Wickrama", "Priya Nadarajah", "Ruwan Alwis", "Shenali Gomes", "Tharindu Peiris", "Yasmin Cader"]
-    payees = ["Lanka Paper Mills", "Kandy Tea House", "Galle Road Motors", "Island Cold Stores", "Nuwara Seeds", "Harbour Freight", "Perera and Sons", "Southern Printers"]
+    people = ["Daniel Ruiz", "Grace Kim", "Lena Novak", "Omar Haddad", "Priya Shah", "Sam Okafor", "Tom Becker", "Yuki Tanaka"]
+    suppliers = ["Harbour Supplies Ltd", "Brightline Freight", "Larkspur Stationery", "Tidewell Software", "Fernmoor Travel", "Willowmere Cleaning", "Inkbridge Print", "Oakhollow Furniture"]
     moment = dt.datetime(2026, 11, 23, 8, 4)
     for n in range(40):
         moment += dt.timedelta(minutes=dice.randint(20, 210))
         if moment.hour > 18 or moment.hour < 8:
             moment = (moment + dt.timedelta(days=1)).replace(hour=8, minute=dice.randint(1, 50))
         reason = dice.choices([r[0] for r in REASONS], [55, 26, 12, 8])[0]
-        amount = dice.randrange(5_050_000, 9_900_000, 12_500) if reason == REASONS[0][0] else dice.randrange(18_000, 2_400_000, 750) + dice.choice([0, 0, .5])
-        state = "On hold" if n > 35 else "Returned" if dice.random() < (.5 if reason == "Account is closed" else .1) else "Released"
-        done = None if state == "On hold" else moment + dt.timedelta(minutes=dice.randint(25, 410))
-        rows.append([f"PAY-{204118 + n * 7}", moment, dice.choice(people), dice.choice(payees), reason, amount, state, None if done is None else dice.choice(["Ishara Mendis", "Nuwan Perera"]), done])
+        amount = dice.randrange(5_050, 9_900, 5) + dice.choice([0, .25, .5]) if reason == REASONS[0][0] else dice.randrange(120, 4_800, 5) + dice.choice([0, 0, .5])
+        state = "Waiting" if n > 35 else "Sent back" if dice.random() < (.5 if reason == "Cost centre is closed" else .1) else "Approved"
+        done = None if state == "Waiting" else moment + dt.timedelta(minutes=dice.randint(25, 410))
+        rows.append([f"REQ-{1001 + n}", moment, dice.choice(people), dice.choice(suppliers), reason, amount, state, None if done is None else dice.choice(["Mei Chen", "Alex Morgan"]), done])
 
     book = Workbook()
     book.loaded_theme = theme(face, "x")
@@ -670,15 +670,15 @@ def make_xlsx(path, face):
         sheet.sheet_properties.pageSetUpPr.fitToPage = True
         margins = sheet.page_margins
         margins.left = margins.right = margins.top = margins.bottom = .7
-        sheet.oddFooter.left.text, sheet.oddFooter.right.text = "Payments on hold, 23 to 30 Nov 2026. For novasample staff only", "&P of &N"
+        sheet.oddFooter.left.text, sheet.oddFooter.right.text = "Requests waiting, 23 to 30 Nov 2026. For Example Ltd staff only", "&P of &N"
         for side in (sheet.oddFooter.left, sheet.oddFooter.right):
             side.size, side.color = 10, MUTED
 
     from openpyxl.worksheet.properties import PageSetupProperties
-    # -- The data: one table, one row for each payment, nothing above it and nothing under it.
+    # -- The data: one table, one row for each request, nothing above it and nothing under it.
     data = book.active
-    data.title, data.sheet_properties.pageSetUpPr, data.sheet_properties.tabColor = "Payments", PageSetupProperties(), ACCENT
-    names = ["Payment", "Arrived", "From", "To", "Reason", "Amount, LKR", "State", "Decided by", "Decided"]
+    data.title, data.sheet_properties.pageSetUpPr, data.sheet_properties.tabColor = "Requests", PageSetupProperties(), ACCENT
+    names = ["Request", "Arrived", "From", "Supplier", "Reason", "Cost, USD", "State", "Decided by", "Decided"]
     head(data, 1, names, right=(6,), buttons=True)
     for r, row in enumerate(rows, 2):
         data.row_dimensions[r].height = 20
@@ -690,16 +690,16 @@ def make_xlsx(path, face):
             if c == 6:
                 cell.number_format = MONEY
     last = len(rows) + 1
-    for c, width in enumerate([16, 23, 23, 23, 25, 19, 14, 19, 23], 1):
+    for c, width in enumerate([16, 23, 23, 23, 31, 19, 14, 19, 23], 1):
         data.column_dimensions[letter(c)].width = width
     data.freeze_panes = "B2"
-    table = Table(displayName="Payments", ref=f"A1:{letter(len(names))}{last}")
+    table = Table(displayName="Requests", ref=f"A1:{letter(len(names))}{last}")
     table.tableStyleInfo = TableStyleInfo(name=None, showRowStripes=False)
     data.add_table(table)
-    states = DataValidation(type="list", formula1='"Released,Returned,On hold"', allow_blank=False, showErrorMessage=True, errorTitle="State", error="Choose Released, Returned or On hold.")
+    states = DataValidation(type="list", formula1='"Approved,Sent back,Waiting"', allow_blank=False, showErrorMessage=True, errorTitle="State", error="Choose Approved, Sent back or Waiting.")
     states.add(f"G2:G{last}")
     data.add_data_validation(states)
-    for word, tone in (("Released", "success"), ("Returned", "danger"), ("On hold", "warning")):
+    for word, tone in (("Approved", "success"), ("Sent back", "danger"), ("Waiting", "warning")):
         data.conditional_formatting.add(f"G2:G{last}", CellIsRule(operator="equal", formula=[f'"{word}"'], font=Font(color=token(f"{tone}-text")), fill=PatternFill(bgColor=token(f"{tone}-subtle"))))
     page(data, True)
     data.print_title_rows = "1:1"
@@ -707,9 +707,9 @@ def make_xlsx(path, face):
     # -- The totals stand on their own sheet, so a person can sort and filter the data without breaking them.
     totals = book.create_sheet("By reason")
     totals.sheet_properties.pageSetUpPr = PageSetupProperties()
-    head(totals, 1, ["Reason", "Held", "Share of held", "Amount, LKR", "Released", "Returned", "On hold"], right=range(2, 8))
+    head(totals, 1, ["Reason", "Flagged", "Share of flagged", "Cost, USD", "Approved", "Sent back", "Waiting"], right=range(2, 8))
     known, end = {}, len(REASONS) + 2
-    why, money, what = (f"Payments!${c}$2:${c}${last}" for c in "EFG")
+    why, money, what = (f"Requests!${c}$2:${c}${last}" for c in "EFG")
     count = lambda reason=None, state=None: sum((reason is None or r[4] == reason) and (state is None or r[6] == state) for r in rows)
     for r in range(2, end + 1):
         reason = REASONS[r - 2][0] if r < end else None
@@ -718,7 +718,7 @@ def make_xlsx(path, face):
                  (f"=COUNTIF({why},A{r})" if reason else total("B"), count(reason), COUNT),
                  (f"=IF(B${end}=0,0,B{r}/B${end})", count(reason) / len(rows), SHARE),
                  (f"=SUMIF({why},A{r},{money})" if reason else total("D"), sum(x[5] for x in rows if reason in (None, x[4])), MONEY)]
-        for c, state in zip("EFG", ("Released", "Returned", "On hold")):
+        for c, state in zip("EFG", ("Approved", "Sent back", "Waiting")):
             cells.append((f'=COUNTIFS({why},$A{r},{what},{c}$1)' if reason else total(c), count(reason, state), COUNT))
         totals.row_dimensions[r].height = 20
         for c, (value, result, shape) in enumerate(cells, 1):
@@ -727,7 +727,7 @@ def make_xlsx(path, face):
             cell.border = Border(top=firm) if not reason else Border(bottom=under) if r < end - 1 else Border()
             if shape:
                 cell.number_format, known[cell.coordinate] = shape, result
-    for c, width in enumerate([26, 12, 15, 20, 13, 13, 13], 1):
+    for c, width in enumerate([31, 12, 18, 20, 13, 13, 13], 1):
         totals.column_dimensions[letter(c)].width = width
     totals.freeze_panes = "B2"
     page(totals, True)
@@ -735,11 +735,11 @@ def make_xlsx(path, face):
     # -- What this file is. A workbook is sent on without its message, so it says so itself.
     about = book.create_sheet("About")
     about.sheet_properties.pageSetUpPr = PageSetupProperties()
-    about["A1"] = "Payments on hold, 23 to 30 Nov 2026"
+    about["A1"] = "Requests waiting, 23 to 30 Nov 2026"
     about["A1"].font, about["A1"].alignment = font(size=16, bold=True), Alignment(vertical="center", indent=1)
     about.row_dimensions[1].height = 30
-    facts = [("What it is", "40 payments that novasample held, one row for each"), ("Where it comes from", "novasample, Payments, On hold. Filter: arrived 23 to 30 Nov 2026"), ("Taken out", dt.datetime(2026, 12, 2, 9, 12)), ("By", "Nuwan Perera, payment operations"),
-             ("Times", "Colombo, UTC+5:30"), ("Money", "Sri Lankan rupees, in full. Not rounded"), ("Left out", "Account numbers and customer addresses"), ("Who may read it", "novasample staff only")]
+    facts = [("What it is", "40 requests that novasample flagged, one row for each"), ("Where it comes from", "novasample, Requests, Waiting. Filter: arrived 23 to 30 Nov 2026"), ("Taken out", dt.datetime(2026, 12, 2, 9, 12)), ("By", "Alex Morgan, operations"),
+             ("Times", "UTC"), ("Money", "US dollars, in full. Not rounded"), ("Left out", "Staff numbers and cost centre codes"), ("Who may read it", "Example Ltd staff only")]
     for r, (label, value) in enumerate(facts, 3):
         about.row_dimensions[r].height = 20
         a, b = about.cell(r, 1, label), about.cell(r, 2, value)
@@ -749,9 +749,9 @@ def make_xlsx(path, face):
         if isinstance(value, dt.datetime):
             b.number_format = MOMENT
     start = 3 + len(facts) + 1
-    head(about, start, ["Column in Payments", "What it holds"])
-    for r, (label, value) in enumerate([("Payment", "The payment's number in novasample"), ("Arrived", "When novasample received it"), ("From, To", "Who pays, and who is paid"), ("Reason", "The first check that found something"),
-                                        ("Amount, LKR", "What was to be paid"), ("State", "Released, Returned or On hold, at the time it was taken out"), ("Decided by, Decided", "The officer and the time. Empty while it is on hold")], start + 1):
+    head(about, start, ["Column in Requests", "What it holds"])
+    for r, (label, value) in enumerate([("Request", "The request's number in novasample"), ("Arrived", "When novasample received it"), ("From, Supplier", "Who asked, and the supplier it is for"), ("Reason", "The first check that found something"),
+                                        ("Cost, USD", "What it would cost"), ("State", "Approved, Sent back or Waiting, at the time it was taken out"), ("Decided by, Decided", "The approver and the time. Empty while it waits")], start + 1):
         about.row_dimensions[r].height = 20
         for c, text in enumerate((label, value), 1):
             cell = about.cell(r, c, text)
@@ -760,7 +760,7 @@ def make_xlsx(path, face):
     page(about, False)
 
     says = book.properties
-    says.title, says.creator, says.lastModifiedBy, says.created, says.modified, says.language = "Payments on hold, 23 to 30 Nov 2026", "Novus Technologies", "Novus Technologies", WHEN, WHEN, "en-GB"
+    says.title, says.creator, says.lastModifiedBy, says.created, says.modified, says.language = "Requests waiting, 23 to 30 Nov 2026", "Novus Technologies", "Novus Technologies", WHEN, WHEN, "en-GB"
     book.calculation.fullCalcOnLoad = True
     book.save(path)
 

@@ -8,7 +8,7 @@ look things up, copy them and be checked by a program.
 In the product's folder:
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.0/novus-design-kit-1.7.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.1/novus-design-kit-1.7.1.tgz
 npx novus-design-kit init --to public/design --mcp --hook
 ```
 
@@ -63,7 +63,7 @@ Say who uses the screen, what they came to do, and what they decide there. Leave
 
 | Not this | This |
 |---|---|
-| Make a modern dashboard for settlements | Settlement officers open this at 8 in the morning to see which files did not match last night. They open a difference, fix it or send it on |
+| Make a modern dashboard for budgets | Team leads open this at 8 in the morning to see which budgets ran over last night. They open an overrun, fix it or send it on |
 | Make it look better | The state is hard to find on this page. Move it and the due time to where P1 puts them |
 | Add a settings page with everything | These nine settings, for administrators. Say what each one does in one line |
 
@@ -73,9 +73,9 @@ Give it real words and real amounts. With "Item 1" nobody sees that a name is to
 
 ```text
 $ npx novus-design-kit check src
-src/payments.html:24: s-button is not a class of the kit (C1): s-button
+src/requests.html:24: s-button is not a class of the kit (C1): s-button
     write: did you mean s-btn?
-src/payments.html:31: a second solid button on the page (C2): Export
+src/requests.html:31: a second solid button on the page (C2): Export
     write: add s-btn3: solid is for the one thing the page is for
 src/app.css:12: a colour of its own (C1): color: #0B5FB8
     write: a role, such as --surface, --text-secondary, --accent or --danger-subtle

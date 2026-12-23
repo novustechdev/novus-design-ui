@@ -1,10 +1,10 @@
 A change waits for your approval
 
-Nuwan Perera asks you to approve a change to the daily limit. It waits until 8 Dec 2026, 17:00.
+Alex Morgan asks you to approve a change to the team's budget. It waits until 8 Dec 2026, 17:00.
 
-Change: Daily limit from LKR 5,000,000.00 to LKR 8,000,000.00
-For: Accounts older than two years
-Asked by: Nuwan Perera, 4 Dec 2026, 09:12
+Change: Team's budget from USD 5,000.00 to USD 8,000.00 a day
+For: Suppliers used over two years
+Asked by: Alex Morgan, 4 Dec 2026, 09:12
 Reference: CHG-2026-0412
 
 Open the change:
@@ -12,7 +12,7 @@ https://novasample.example/changes/CHG-2026-0412
 
 If nobody decides by then, the change is closed and nothing changes.
 
-You get this message because you approve changes to limits in novasample. Choose which messages you get:
+You get this message because you approve changes to budgets in novasample. Choose which messages you get:
 https://novasample.example/settings/messages
 
 Novus Technologies Pte Ltd, 152 Beach Road, #13-05 Gateway East, Singapore 189721
