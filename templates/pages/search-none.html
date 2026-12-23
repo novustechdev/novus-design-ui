@@ -1,0 +1,20 @@
+title: Search
+says: Nothing matches. It says what was looked for, offers the nearest word, and takes away the filter that narrows it, each in one press.
+---
+<div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Search</h1></div></div></div>
+<div class="s-filterbar">
+  <div class="s-filterbar-search">
+    <label class="s-sr" for="q">Search everything</label>
+    <input class="s-input" id="q" type="search" value="harbur">
+    {{i:search}}
+  </div>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Kind</span><span class="s-fsel-v">Any</span>{{i:chevron-down}}</summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Any</button><button class="s-chip" type="button" aria-pressed="false">Requests</button><button class="s-chip" type="button" aria-pressed="false">Suppliers</button><button class="s-chip" type="button" aria-pressed="false">Files</button><button class="s-chip" type="button" aria-pressed="false">People</button></div>
+  </details>
+  <details class="s-filterbar-g s-fsel" data-set="true">
+    <summary><span class="s-filterbar-l">Period</span><span class="s-fsel-v">Last 30 days</span>{{i:chevron-down}}</summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="false">Any time</button><button class="s-chip" type="button" aria-pressed="false">Last 7 days</button><button class="s-chip" type="button" aria-pressed="true">Last 30 days</button></div>
+  </details>
+</div>
+<section class="s-card"><div class="s-empty"><b>Nothing matches "harbur"</b><span>Check the spelling, or look further back than 30 days.</span><div class="s-cluster"><a class="s-btn s-btn3" href="search.html">Search for "harbour"</a><button class="s-btn s-btn3" type="button">Search any time</button></div></div></section>

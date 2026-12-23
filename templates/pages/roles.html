@@ -1,0 +1,35 @@
+title: Roles
+nav: roles.html
+says: Roles and permissions. What each role allows and who holds it, in one table that everyone can read, so a person without a right finds who has it (U13, U21).
+---
+<div class="s-pg-head">
+  <div class="s-pg-head-main">
+    <div class="s-h1-row"><h1 class="s-h1">Roles</h1></div>
+    <div class="s-subtitle">Only administrators change roles. Ask Priya Shah.</div>
+  </div>
+  <div class="s-pg-actions"><button class="s-btn s-btn3" type="button">Export</button></div>
+</div>
+<section class="s-card" aria-labelledby="roles-h">
+  <header><div class="s-card-head"><h2 id="roles-h">Who can do what</h2><div class="s-card-meta"><span class="s-count">5 roles</span></div></div></header>
+  <div class="s-scroll">
+    <table class="s-tbl">
+      <thead><tr><th scope="col">What it allows</th><th scope="col"><a href="#">Requester</a></th><th scope="col"><a href="#">Approver</a></th><th scope="col"><a href="#">Finance approver</a></th><th scope="col"><a href="#">Supervisor</a></th><th scope="col"><a href="#">Administrator</a></th></tr></thead>
+      <tbody>
+        <tr class="s-tbl-g"><th colspan="6" scope="rowgroup">Requests</th></tr>
+        <tr><th scope="row">Create a request</th><td data-label="Requester">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Finance approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator">{{i:check}}<span class="s-sr">Yes</span></td></tr>
+        <tr><th scope="row">See every request</th><td data-label="Requester"></td><td data-label="Approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Finance approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr><th scope="row">Approve up to USD 5,000</th><td data-label="Requester"></td><td data-label="Approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Finance approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr><th scope="row">Approve above USD 5,000</th><td data-label="Requester"></td><td data-label="Approver"></td><td data-label="Finance approver"></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr class="s-tbl-g"><th colspan="6" scope="rowgroup">Budgets</th></tr>
+        <tr><th scope="row">See team budgets</th><td data-label="Requester"></td><td data-label="Approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Finance approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr><th scope="row">Change a budget</th><td data-label="Requester"></td><td data-label="Approver"></td><td data-label="Finance approver">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Supervisor"></td><td data-label="Administrator"></td></tr>
+        <tr class="s-tbl-g"><th colspan="6" scope="rowgroup">Set-up</th></tr>
+        <tr><th scope="row">Change limits</th><td data-label="Requester"></td><td data-label="Approver"></td><td data-label="Finance approver"></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr><th scope="row">Open the audit log</th><td data-label="Requester"></td><td data-label="Approver"></td><td data-label="Finance approver"></td><td data-label="Supervisor">{{i:check}}<span class="s-sr">Yes</span></td><td data-label="Administrator"></td></tr>
+        <tr><th scope="row">Give people roles</th><td data-label="Requester"></td><td data-label="Approver"></td><td data-label="Finance approver"></td><td data-label="Supervisor"></td><td data-label="Administrator">{{i:check}}<span class="s-sr">Yes</span></td></tr>
+        <tr class="s-tbl-g"><th colspan="6" scope="rowgroup">People</th></tr>
+        <tr><th scope="row">Held by</th><td data-label="Requester"><a href="#">214 people</a></td><td data-label="Approver"><a href="#">12 people</a></td><td data-label="Finance approver">Alex Morgan, Mei Chen</td><td data-label="Supervisor">Sam Okafor, Priya Shah</td><td data-label="Administrator">Priya Shah</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

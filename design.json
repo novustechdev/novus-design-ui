@@ -725,6 +725,26 @@
    "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.",
    "file": "guides/ENTERPRISE.md"
   },
+  "U21": {
+   "title": "Rights come with a role, and anyone can see who holds them",
+   "text": "A person gets a right by holding a role, never one by one. Each role says in words\nwhat it allows and who holds it. Everybody may read that page, so a person without a right finds who has it (U13). A change to what a role allows goes\nto a second person (U4). Who gave which role, and when, is in the audit log (U5).",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U22": {
+   "title": "An import checks the whole file before it writes anything",
+   "text": "It says what it will do, in numbers: how many it creates, changes and leaves out.\nA row with a mistake names its row, its column and what to write instead, and those rows can be exported, fixed and imported again. Nothing is written\nuntil a person presses Import, and the rows that are right can go in without the others. A large file is long work (U1): people may leave, and the\ntray says when it is done.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U23": {
+   "title": "People choose how they are told, not whether their work reaches them",
+   "text": "For each kind of event: in the product or not, and email at once, in a\ndaily summary, or never. Work that waits for this person is always in the product, so the page shows that as a fact, not as a switch that cannot move.\nA notice says what happened and opens it. It holds nothing sensitive (U14), and an email says no more than the product would show.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U24": {
+   "title": "A lost connection is said once, and the page stays",
+   "text": "One banner across the top says since when, and what happens to what is typed (U2).\nNothing empties: lists and figures stay, with the time they are from (U11). An act that needs the server says so when it is pressed. A decision is\nnever sent later without being read again (U4). When the connection returns, the banner goes, a toast says what was sent, and new rows wait behind\ntheir count (U1).",
+   "file": "guides/ENTERPRISE.md"
+  },
   "I1": {
    "title": "One set",
    "text": "Every icon on a Novus screen comes from this set. Not one from another library, not an emoji, not a picture. If one is missing,\ndraw it (below) and add it here, so the next product has it.",
@@ -6728,10 +6748,28 @@
  ],
  "templates": [
   {
+   "name": "account",
+   "kind": "page",
+   "file": "pages/account.html",
+   "about": "Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces."
+  },
+  {
    "name": "approve",
    "kind": "page",
    "file": "pages/approve.html",
    "about": "A decision for a second person. What changes is shown before and after, with who asked and why. The two answers stay in sight in the bar at the foot."
+  },
+  {
+   "name": "audit-entry",
+   "kind": "page",
+   "file": "pages/audit-entry.html",
+   "about": "One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5)."
+  },
+  {
+   "name": "audit",
+   "kind": "page",
+   "file": "pages/audit.html",
+   "about": "A log. Who did what and when, newest first, at the exact time. A row opens the change beside the list. Nobody can edit an entry (U5)."
   },
   {
    "name": "dashboard",
@@ -6746,16 +6784,64 @@
    "about": "A form. One column, the fields in the order a person would answer them aloud, the save bar at the foot."
   },
   {
+   "name": "import-check",
+   "kind": "page",
+   "file": "pages/import-check.html",
+   "about": "Import, step 3 of 3. Nothing is written yet. It says what the import does, and each row with a mistake says what to change (U22)."
+  },
+  {
+   "name": "import-columns",
+   "kind": "page",
+   "file": "pages/import-columns.html",
+   "about": "Import, step 2 of 3. Each column of the file is matched to a field, by its name where it can be. A column it cannot match says so where it is."
+  },
+  {
+   "name": "import-running",
+   "kind": "page",
+   "file": "pages/import-running.html",
+   "about": "Import, running. Long work says what it does, how far it is and how to stop it. People can leave, and the tray says when it is done (U1, U22)."
+  },
+  {
+   "name": "import",
+   "kind": "page",
+   "file": "pages/import.html",
+   "about": "Import a file, step 1 of 3: upload. Something done once is a form with steps. It says what the file holds, and earlier imports stay in sight."
+  },
+  {
    "name": "list",
    "kind": "page",
    "file": "pages/list.html",
    "about": "A list. People work down it, so the rows start in the first screenful."
   },
   {
+   "name": "notifications",
+   "kind": "page",
+   "file": "pages/notifications.html",
+   "about": "Notifications. For each kind of event, in the product or not, and by email at once, in a daily summary or never. Work that waits for the person always reaches them (U23)."
+  },
+  {
    "name": "record",
    "kind": "page",
    "file": "pages/record.html",
    "about": "A record. It opens on its state and the reason for it. Evidence, related things and history follow in that order."
+  },
+  {
+   "name": "roles",
+   "kind": "page",
+   "file": "pages/roles.html",
+   "about": "Roles and permissions. What each role allows and who holds it, in one table that everyone can read, so a person without a right finds who has it (U13, U21)."
+  },
+  {
+   "name": "search-none",
+   "kind": "page",
+   "file": "pages/search-none.html",
+   "about": "Nothing matches. It says what was looked for, offers the nearest word, and takes away the filter that narrows it, each in one press."
+  },
+  {
+   "name": "search",
+   "kind": "page",
+   "file": "pages/search.html",
+   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked, and each group opens its own list with the same words."
   },
   {
    "name": "settings",
@@ -6822,6 +6908,18 @@
    "kind": "state",
    "file": "pages/not-found.html",
    "about": "No such page or record. It never says whether a record exists that this person may not see."
+  },
+  {
+   "name": "offline-back",
+   "kind": "state",
+   "file": "pages/offline-back.html",
+   "about": "Back online. The banner goes, a toast says what was sent, and the list catches up without moving the row in sight (U24)."
+  },
+  {
+   "name": "offline",
+   "kind": "state",
+   "file": "pages/offline.html",
+   "about": "Offline. One banner across the top of every page says since when, and what happens to what is typed. The page keeps what it showed, with its time (U24)."
   },
   {
    "name": "document",
@@ -7914,10 +8012,12 @@
  ],
  "bare": {
   "a": [
+   "s-card-body",
    "s-col-pin",
    "s-crumbs",
    "s-index",
    "s-index-strip",
+   "s-kv",
    "s-props-v",
    "s-pub-doc-g",
    "s-pub-foot-c",

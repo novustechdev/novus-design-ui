@@ -516,7 +516,10 @@ SHOW = {"example-head": lambda _: '<h2 class="s-sr" id="example">Example</h2>', 
 SCREENS = {}
 TABS = {"loading": "Loading", "empty": "Empty", "no-match": "No match", "error": "Error", "not-allowed": "Not allowed", "not-found": "Not found",
         "sign-in": "Sign in", "sign-in-mistake": "Mistake", "sign-in-code": "Code", "signed-out": "Signed out", "list": "List", "record": "Record",
-        "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision"}
+        "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision",
+        "roles": "Roles", "import": "File", "import-columns": "Columns", "import-check": "Check", "import-running": "Importing",
+        "audit": "Audit log", "audit-entry": "One entry", "account": "Account", "notifications": "Notifications",
+        "search": "Results", "search-none": "Nothing matches", "offline": "Offline", "offline-back": "Back online"}
 ROWS = [("REQ-1047", "Supplier is not approved yet", "18,400.00", "bad", "Late", "Alex Morgan", "Today, 09:00"),
         ("REQ-1051", "Over the team's budget", "6,250.00", "wait", "Waiting", "Alex Morgan", "Today, 17:00"),
         ("REQ-1049", "Supplier is not approved yet", "1,840.00", "wait", "Waiting", "Mei Chen", "Today, 17:00"),
@@ -557,11 +560,18 @@ def read_screens():
             first_three = [("REQ-1047",), ("REQ-1051",), ("REQ-1049",)]
             by_id = {r[0]: r for r in ROWS}
             body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False)).replace("{{bars}}", bars())
-            after = ""
-            if "<dialog" in body:
-                body, _, rest = body.partition("<dialog")
-                after = "<dialog" + rest.rstrip()
-            page = (HERE / "templates" / shell).read_text().replace("{{main}}", body.rstrip()).replace("{{after}}", after)
+            # A banner is true on every page, so it stands before the app (Banner). A drawer and a dialog stand beside the page, after it.
+            before, after = "", ""
+            if body.lstrip().startswith('<div class="s-banner'):
+                before, _, body = body.lstrip().partition("\n")
+                before += "\n"
+            cut = [i for i in (body.find('<aside class="s-drawer'), body.find("<dialog")) if i > -1]
+            if cut:
+                body, after = body[:min(cut)], body[min(cut):].rstrip()
+            page = (HERE / "templates" / shell).read_text().replace("{{main}}", body.rstrip()).replace("{{after}}", after).replace("{{before}}", before)
+            if after.startswith('<aside class="s-drawer'):
+                # An open drawer: a sheet over the list (Drawer).
+                page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
             if "cover" in meta:
                 page = page.replace("{{cover}}", (HERE / "covers" / f'{meta["cover"]}.html').read_text().rstrip())

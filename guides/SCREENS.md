@@ -90,11 +90,75 @@ A second person answers for what the first one did, so this screen shows what wi
 
 The whole recipe is in [Sign-in and its cover](SIGN-IN.md).
 
+## Screens most products need
+
+Each of these is one of the seven kinds, drawn once so that no product draws it again. The rules behind them are U21 to U24 in
+[Everyday use](ENTERPRISE.md).
+
+### Roles
+
+<!-- show: screen roles -->
+
+- A list: one table, the rights down the side in groups, the roles across, and who holds each role in the last row. Past six roles, it is a
+  list of roles, each opening its own page.
+- Everybody may open it (U21). A person without a right reads along its row to the role, and down that column to who holds it (U13).
+- An administrator sees Create role on the title line, and each role's name opens its page, where its rights and its people change.
+  Everybody else sees who changes roles, in the line under the title.
+- A tick, and "Yes" for a screen reader. No is an empty cell. On a phone each right lists only the roles that have it.
+- Past about fifteen rights, a search above the table finds one by what it lets a person do (P1).
+
+### Import a file
+
+<!-- show: screen import import-columns import-check import-running -->
+
+- Done once, so a form with steps: File, Columns, Check (Steps). It is reached from the list it fills, and the way back goes there.
+  The save bar names the next step.
+- File: what the file must hold, a file to start from, and the imports before this one.
+- Columns: each column of the file, its first value and the field it fills, matched by name where it can be. A column that matches
+  nothing says so in its own row, and the save bar counts them (F9).
+- Check: nothing is written yet. Figures say what the import will do. Each row with a mistake names its row and column, shows what the
+  file holds exactly as it is, and says what to change (U22, W10).
+- Importing: long work (U1). People may leave. The tray says when it is done, and this page then shows what it did, with the rows left
+  out as a file to fix.
+
+### Audit log
+
+<!-- show: screen audit audit-entry -->
+
+- A list that is a log: newest first, at the exact time, never "ago" (W11). The filters a reviewer asks with: when, who, what was done,
+  and to what.
+- Who is a person by name, or the part of the product that did it, such as "The queue" (W12).
+- A row opens its entry in a drawer: the time to the second, who, from where, who approved it, a reference to quote, and What changed,
+  before and after (U5).
+- Nobody edits or deletes an entry, and the line under the title says so. Export takes the list as it is filtered.
+- A person who may not open it does not see it in the menu, and an old link gets Not allowed, with who may (U13, M16).
+
+### Your settings
+
+<!-- show: screen account notifications -->
+
+- One person's own settings, opened from their menu in the header, never from the main menu (M15). Two tabs: Account and Notifications.
+- Account: name and email, password and two-step sign-in, the devices signed in, and language and time zone. Each row acts at once.
+- A new password asks for the one it replaces and signs out the other devices. A new email address is used once its link is opened.
+- Notifications: the kinds of event, grouped by whose they are, with a switch for the product and a choice for email: at once, a daily
+  summary or never (U23).
+- Work that waits for this person always reaches them in the product, so its cell says Always.
+
+### Search results
+
+<!-- show: screen search search-none -->
+
+- The header's search finds as it is typed (Command menu). Enter opens this page with every result.
+- Results are grouped by kind, the best match first in each, with the words that matched marked. A group shows a few and "See all 9
+  requests", which opens that list with the same words (U7).
+- The filters narrow by kind and by time. The words stay in the search before them.
+- Nothing matches says what was looked for, and offers each way out in one press: the nearest word, and the filter that narrowed it (W7).
+
 ## The other states
 
 Design these with the screen, not after it.
 
-<!-- show: screen loading empty no-match error not-allowed not-found -->
+<!-- show: screen loading empty no-match error not-allowed not-found offline offline-back -->
 
 | State | Says | Offers |
 |---|---|---|
@@ -104,3 +168,8 @@ Design these with the screen, not after it.
 | Error | what failed and what to do, with a reference to quote | try again, in the part that failed |
 | Not allowed | what the page is and who may open it | the way back, and who to ask |
 | Not found | that the address leads nowhere | the way back |
+| Offline | in one banner across the top, since when, and that what is typed is kept | nothing: it says so when the connection is back |
+
+Offline is not a page of its own. The connection is lost for every page at once, so it is a [banner](../COMPONENTS.md#banner) over whichever page is
+open, and that page keeps what it showed, with the time it is from. When the connection returns, the banner goes and a toast says what was sent
+(U24).

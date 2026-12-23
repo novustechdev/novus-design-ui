@@ -95,6 +95,28 @@ can be made longer, signing in needs no puzzle, dragging has another way.
 
 **U18. First days.** No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.
 
+## Rights, notices, files, connection
+
+The screens most products share are in [Example screens](SCREENS.md#screens-most-products-need). These are the rules behind them.
+
+**U21. Rights come with a role, and anyone can see who holds them.** A person gets a right by holding a role, never one by one. Each role says in words
+what it allows and who holds it. Everybody may read that page, so a person without a right finds who has it (U13). A change to what a role allows goes
+to a second person (U4). Who gave which role, and when, is in the audit log (U5).
+
+**U22. An import checks the whole file before it writes anything.** It says what it will do, in numbers: how many it creates, changes and leaves out.
+A row with a mistake names its row, its column and what to write instead, and those rows can be exported, fixed and imported again. Nothing is written
+until a person presses Import, and the rows that are right can go in without the others. A large file is long work (U1): people may leave, and the
+tray says when it is done.
+
+**U23. People choose how they are told, not whether their work reaches them.** For each kind of event: in the product or not, and email at once, in a
+daily summary, or never. Work that waits for this person is always in the product, so the page shows that as a fact, not as a switch that cannot move.
+A notice says what happened and opens it. It holds nothing sensitive (U14), and an email says no more than the product would show.
+
+**U24. A lost connection is said once, and the page stays.** One banner across the top says since when, and what happens to what is typed (U2).
+Nothing empties: lists and figures stay, with the time they are from (U11). An act that needs the server says so when it is pressed. A decision is
+never sent later without being read again (U4). When the connection returns, the banner goes, a toast says what was sent, and new rows wait behind
+their count (U1).
+
 ## What the good products of today have in common
 
 Not a colour or a style that will be old next year. These are the parts that last:

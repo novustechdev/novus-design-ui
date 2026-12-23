@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="s-skip" href="#main">Skip to the page</a>
-<div class="s-app" data-rail="open">
+{{before}}<div class="s-app" data-rail="open">
   <!-- The menu. Keep only the rows this product has (M2), and the product's own name and mark. -->
   <nav class="s-nav" aria-label="Main">
     <div class="s-nav-head">
@@ -63,8 +63,8 @@
           <li class="s-navp">
             <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-access"><span class="s-navlink-ic">{{i:key}}</span><span class="s-navlink-t">Access</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
             <ul class="s-navsub" id="nav-access">
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Roles</span></a></li>
-              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Audit log</span></a></li>
+              <li><a class="s-navlink" href="roles.html"><span class="s-navlink-t">Roles</span></a></li>
+              <li><a class="s-navlink" href="audit.html"><span class="s-navlink-t">Audit log</span></a></li>
               <li><a class="s-navlink" href="settings.html"><span class="s-navlink-t">Settings</span></a></li>
             </ul>
           </li>
@@ -85,6 +85,7 @@
           <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
           <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
           <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
+          <a class="s-btn s-btn3 s-menu-act" href="account.html">Your settings</a>
           <a class="s-btn s-btn3 s-menu-act" href="signed-out.html">Sign out</a>
         </div>
       </div>
