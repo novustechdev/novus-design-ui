@@ -50,7 +50,8 @@ SECTIONS = [
         ("Basics", [
             ("principles", "Principles", [(DL, "Principles")], "Seven, and the order they are weighed in"),
             ("consistency", "Consistency", [(DL, "Consistency")], "One name, one look, one place"),
-            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test")]),
+            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test"),
+            ("conformance", "Conformance report", [("guides/ACR.md", None)], "WCAG 2.2 A and AA, each criterion and how it is known")]),
         ("Style", [
             ("colour", "Colour", [(DL, "Colour")], "Roles, states, the menu, both themes"),
             ("type", "Type", [(DL, "Type")], "Geist, eight sizes"),
@@ -1065,7 +1066,7 @@ def main():
     for words in (f"New in {minor}", f"Everything in {minor}"):
         if words not in home:
             problems.append(f"site-src/home.html: it should say \"{words}\", the version this is")
-    # One way to each place: no page is linked twice on the home page, so no two buttons or links compete (Q3).
+    # One way to each place: no page is linked twice in the home page's body, so no two buttons or links compete (Q23).
     for link in {h for h in re.findall(r'href="([^"#][^"]*)"', home) if re.findall(r'href="([^"#][^"]*)"', home).count(h) > 1}:
         problems.append(f"site-src/home.html: {link} is linked twice; give each place one way in")
     # The weight of the kit, as a server sends it: Brotli, as N1 counts it.

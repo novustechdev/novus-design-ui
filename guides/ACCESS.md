@@ -54,4 +54,6 @@ A part with keys of the product's own does the same.
 4. Turn on "more contrast", "reduce motion" and forced colours, one at a time.
 5. Run axe on every page, in both themes. It finds about a third of what is wrong. Steps 1 to 4 find the rest.
 
-Write what you found and when. A product sold to a large company is asked for it.
+**Y13. Say what was tested, and what was not.** A product sold to a large company is asked for a conformance report. It gives each criterion of WCAG 2.2,
+whether it is met, and how that is known. Start from the kit's own [Conformance report](ACR.md): a product keeps what its parts were tested for, and answers for
+its own words, pictures and flows. A criterion nobody has checked with a screen reader says so. Write who checked, with what, and when.

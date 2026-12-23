@@ -127,7 +127,7 @@ function checkMarkup(text, path, known) {
     if (known.has("." + word) || CLASSES.has(word)) return;
     const m = meant(word), n = !m && near(word, CLASSES); add(at, "C1", `${word} is not a class of the kit`, m || (n ? `did you mean ${n}?` : `there is none. Run find "${word.replace(/^s-/, "").replace(/-/g, " ")}"`), word);
   };
-  const stack = [], ids = new Map(), labels = new Set(), need = []; let h1 = 0, solid = [], tabs = [], whole = false;
+  const stack = [], ids = new Map(), labels = new Set(), need = [], places = new Set(), pub = /\bs-pub\b/.test(text); let h1 = 0, solid = [], tabs = [], whole = false;
   for (const t of tags(text)) {
     if (t.close) { const i = stack.map(x => x.tag).lastIndexOf(t.tag); if (i > -1) stack.length = i; continue; }
     const a = t.attrs, cls = listOf(a.class ?? a.className ?? a[":class"]), has = c => cls.includes(c), inside = c => stack.some(x => x.cls.includes(c)), named = a["aria-label"] !== undefined || a["aria-labelledby"] !== undefined || a[":aria-label"] !== undefined;
@@ -155,6 +155,11 @@ function checkMarkup(text, path, known) {
     else if (t.tag === "a" && /^https?:\/\/\S+$/.test(words)) add(t.at, "M23", "a bare address as a link's words", "the name of the site or the page", words.slice(0, 60));
     if (t.tag === "a" && a.target === "_blank" && a.href !== undefined && !/^(https?:|mailto:|tel:|\{|\$)/.test(a.href) && !/\.(pdf|csv|xlsx?|docx?|pptx?|png|jpe?g|svg|txt|zip)([?#]|$)/i.test(a.href)) add(t.at, "M22", "a link inside the product that opens a new tab", "leave target out: people open a new tab themselves", a.href);
     else if (t.tag === "a" && a.target === "_blank" && !/external/.test(body)) add(t.at, "M22", "a link that opens a new tab without saying so", 'the external icon after its words, and "(opens a new tab)" in s-sr', a.href || words.slice(0, 40));
+    // A public page's body links to each place once; the header, the foot and a nav may repeat it (Q23). A part of the same page is not a place.
+    if (pub && t.tag === "a" && a.href && !/^#|[{$]/.test(a.href) && !stack.some(x => ["header", "footer", "nav"].includes(x.tag)) && !inside("s-pub-hdr") && !inside("s-pub-foot")) {
+      const place = a.href.trim().replace(/^\.\//, "").replace(/(^|\/)index\.html?(?=$|[?#])/, "$1");
+      if (places.has(place)) add(t.at, "Q23", `a second way to ${a.href} in the body of a public page`, "one link or button to each place: take this one out, or send it somewhere else. The header, the foot and a nav may repeat it", a.href.slice(0, 60)); else places.add(place);
+    }
     // The menu's colour and the cover's light are chosen from short lists (T10, T11).
     if (a["data-menu"] !== undefined && !["navy", "deep", "white", "pale"].includes(a["data-menu"])) add(t.at, "T10", `a menu colour the kit does not have: ${a["data-menu"]}`, 'data-menu="deep", "white" or "pale" on <html>, or nothing for navy', "data-menu");
     if (a["data-light"] !== undefined && !["blue", "orange", "gold", "green", "white"].includes(a["data-light"])) add(t.at, "T11", `a cover light the kit does not have: ${a["data-light"]}`, 'data-light="orange", "gold", "green" or "white" on <html>, or nothing for light blue', "data-light");

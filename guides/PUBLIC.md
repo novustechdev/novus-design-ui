@@ -37,6 +37,10 @@ A headline that would fit another company's product is the wrong one. Cover the 
 Beside it stands one quiet button for people who are not ready. The same act comes back at the end as plain contact details. A page for developers may
 add one line to copy, `s-pub-line`.
 
+**Q23. One way to each place.** The body of a public page links to each place once, so no two buttons or links compete for the same click. The header, the foot
+and a `nav`, such as the pages of a document, may repeat a link: people look for it there (Q13, Q14). So the act at the top leads to the contact band, and
+the band holds the address (Q3). A link to a part of the same page is not counted. `check` finds the second way in.
+
 **Q4. A band is ground and space.** White and tinted ground take turns, over the full width. No line between them, no frame around them.
 In `s-pub-band--side` the head stands on the left and stays there while its rows pass on the right. Use it when there are three rows or more, and the full
 width when there is a picture.

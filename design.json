@@ -290,6 +290,11 @@
    "text": "In a page that reads right to left (W17), the left arrow goes to what stands on the left: in a\nmonth, the next day, and the right arrow the day before. Up and down do not change, and Tab follows the order the page is read, from the right.\nA part with keys of the product's own does the same.",
    "file": "guides/ACCESS.md"
   },
+  "Y13": {
+   "title": "Say what was tested, and what was not",
+   "text": "A product sold to a large company is asked for a conformance report. It gives each criterion of WCAG 2.2,\nwhether it is met, and how that is known. Start from the kit's own [Conformance report](ACR.md): a product keeps what its parts were tested for, and answers for\nits own words, pictures and flows. A criterion nobody has checked with a screen reader says so. Write who checked, with what, and when.",
+   "file": "guides/ACCESS.md"
+  },
   "K1": {
    "title": "The page comes first",
    "text": "It says which kind of page it is and starts from the finished one. An empty file is where the average website begins.",
@@ -1158,6 +1163,11 @@
   "Q3": {
    "title": "One act",
    "text": "The page has one solid button, in the first screenful. It says what happens: \"Ask for a demo\", \"Open the design kit\".\nBeside it stands one quiet button for people who are not ready. The same act comes back at the end as plain contact details. A page for developers may\nadd one line to copy, `s-pub-line`.",
+   "file": "guides/PUBLIC.md"
+  },
+  "Q23": {
+   "title": "One way to each place",
+   "text": "The body of a public page links to each place once, so no two buttons or links compete for the same click. The header, the foot\nand a `nav`, such as the pages of a document, may repeat a link: people look for it there (Q13, Q14). So the act at the top leads to the contact band, and\nthe band holds the address (Q3). A link to a part of the same page is not counted. `check` finds the second way in.",
    "file": "guides/PUBLIC.md"
   },
   "Q4": {

@@ -3,6 +3,19 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## Unreleased: proof
+
+- Pictures: `tests/browser/pictures.mjs` holds every finished page and the examples of 12 components, in light and dark at 1440 and 390 px, to the pictures in
+  `tests/pictures/`. A view fails when more than 0.1% of it changed, and a picture of the difference goes to `.novus-pictures/`. `--update` makes them again
+  on purpose; CONTRIBUTING.md says how. Chrome Headless Shell draws them with font hinting off, so builds 149 to 161 drew every view the same. A light
+  `--accent` of another blue failed 35 views, and a field gap 4 px smaller failed 67. CI runs it, with the build of Chrome that playwright-core names.
+- The tooltip test (V14) no longer fails on a busy machine. It opens the page in a tab of its own, since Chrome sometimes skips the first transition after a
+  page change in the same tab, and it stops the page's clock to read each step at its time. 60 of 60 runs held, against 46 of 60 before.
+- Conformance report, new: `guides/ACR.md` takes each WCAG 2.2 criterion of levels A and AA, says whether the kit meets it, and how that is known. 37
+  supported, 11 partly, 0 not, 7 not applicable. Nobody has heard the kit with a screen reader yet, and the report says so where it matters. Y13: a product
+  says what was tested and what was not, starting from it.
+- Q23, new: a public page's body links to each place once. The header, the foot and a nav may repeat a link. `check` finds the second way in.
+
 ## Unreleased: table and layout parts
 
 A person can lay out a list for their own work, and change a value where it stands. An admin chooses a colour and is told at once
