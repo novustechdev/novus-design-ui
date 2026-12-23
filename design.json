@@ -92,7 +92,7 @@
   },
   "F1": {
    "title": "A field is a soft frame",
-   "text": "A white well, one even 1 px light edge the same on all four sides, and\na 1 px lift under it. Never only a bottom line, and never a darker bottom edge. Clearer edges raises the\nedge to 3:1. A field without an edge, only a fill, is used for a search box and a toolbar filter only,\nand always has a sign inside: the magnifier or the chevron.",
+   "text": "A white well, one even 1 px edge of 3:1 the same on all four sides,\nand a 1 px lift under it. Never only a bottom line, and never a darker bottom edge. Clearer edges makes\nthe edge firmer still. A field without an edge, only a fill, is used for a search box and a toolbar filter only,\nand always has a sign inside: the magnifier or the chevron.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "F2": {
@@ -282,7 +282,7 @@
   },
   "Y8": {
    "title": "What arrives by itself is said",
-   "text": "A result of what the person did is `role=\"status\"`. A failure is `role=\"alert\"`. Nothing that counts or ticks is announced each time.",
+   "text": "A result of what the person did is `role=\"status\"`. A failure is `role=\"alert\"`. Nothing that counts or ticks is announced each time. The status is in the page before its words arrive, and inside the open dialog when there is one: a status put in with its words already in it, or one behind a dialog, is not heard by every reader. `NovusKit.announce(words)` does this, and a toast uses it.",
    "file": "guides/ACCESS.md"
   },
   "Y9": {

@@ -856,7 +856,8 @@
       if (!g.hidden) n += left;
     });
     all("[data-none]", box).forEach(function (e) { e.hidden = n > 0; });
-    if (!quiet) all("[data-said]", box).forEach(function (e) { e.textContent = n ? say("found", { count: n }) : say("noneFound"); });
+    // Said a moment later: the chip gives the focus back to its menu first, and what a reader says of the focus would cut it off.
+    if (!quiet) all("[data-said]", box).forEach(function (e) { var words = n ? say("found", { count: n }) : say("noneFound"); e.textContent = ""; setTimeout(function () { e.textContent = words; }, 300); });
   }
 
   /* ---- One listener for each kind of act. ---- */

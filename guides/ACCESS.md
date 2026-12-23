@@ -34,7 +34,7 @@ there for everyone who needs more (F1).
 
 **Y7. It holds together when it is made big or narrow.** At 320 px wide, and with the text doubled, nothing is lost and nothing scrolls sideways. A table becomes cards, and each cell brings its head along in `data-label`.
 
-**Y8. What arrives by itself is said.** A result of what the person did is `role="status"`. A failure is `role="alert"`. Nothing that counts or ticks is announced each time.
+**Y8. What arrives by itself is said.** A result of what the person did is `role="status"`. A failure is `role="alert"`. Nothing that counts or ticks is announced each time. The status is in the page before its words arrive, and inside the open dialog when there is one: a status put in with its words already in it, or one behind a dialog, is not heard by every reader. `NovusKit.announce(words)` does this, and a toast uses it.
 
 **Y9. Time is given.** Nobody is signed out without a warning and a way to stay (S11). Nothing that must be read goes away by itself, so a toast never carries the only copy.
 

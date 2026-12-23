@@ -376,10 +376,10 @@ await it("the filters of search narrow the results at once, and say how many are
   const shown = () => eye(() => [...document.querySelectorAll("[data-kind]")].filter(g => !g.hidden).map(g => g.dataset.kind + ":" + g.querySelector(".s-count").textContent).join(" "));
   const pick = async (menu, chip) => { await p.locator(".s-fsel summary", { hasText: menu }).click(); await p.locator(".s-fsel[open] .s-chip", { hasText: chip }).click(); await p.waitForTimeout(60); };
   assert.equal(await shown(), "requests:4 suppliers:2 files:1 people:1");
-  await pick("Kind", "Files"); assert.equal(await shown(), "files:1"); assert.equal(await p.textContent("[data-said]"), "1 result");
-  await pick("Kind", "Any"); await pick("Period", "Last 7 days"); assert.equal(await shown(), "requests:2 files:1"); assert.equal(await p.textContent("[data-said]"), "3 results");
+  await pick("Kind", "Files"); assert.equal(await shown(), "files:1"); await p.waitForTimeout(400); assert.equal(await p.textContent("[data-said]"), "1 result");
+  await pick("Kind", "Any"); await pick("Period", "Last 7 days"); assert.equal(await shown(), "requests:2 files:1"); await p.waitForTimeout(400); assert.equal(await p.textContent("[data-said]"), "3 results");
   assert.equal(await eye(() => [...document.querySelectorAll("[data-kind=requests] [data-age]")].filter(r => !r.hidden).length), 2);
-  await pick("Kind", "People"); assert.equal(await shown(), ""); assert.ok(await p.isVisible("[data-none]")); assert.equal(await p.textContent("[data-said]"), "No results");
+  await pick("Kind", "People"); assert.equal(await shown(), ""); assert.ok(await p.isVisible("[data-none]")); await p.waitForTimeout(400); assert.equal(await p.textContent("[data-said]"), "No results");
   await pick("Period", "Any time"); assert.equal(await shown(), "people:1"); assert.ok(!await p.isVisible("[data-none]"));
 });
 /* WCAG 1.4.11 and 2.4.7: what marks the focus, and the edge of a field at rest, are 3 to 1 on the ground they stand on (C8, F1). */
