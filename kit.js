@@ -375,11 +375,18 @@
   /* What a screen reader says once (Y8). A status waits in the page, in the open dialog when there is one, since a
      reader hears nothing outside it, and takes the words a moment later: a status put in with its words already in
      it is not heard by every reader. A failure is an alert. */
+  // A status a reader hears is in the page before its words arrive: Safari's VoiceOver misses one made the moment it speaks (Y8).
+  function ears(home) {
+    return ["status", "alert"].map(function (kind) {
+      var live = home.querySelector(":scope>.s-said[role=" + kind + "]");
+      if (!live) { live = doc.createElement("div"); live.className = "s-sr s-said"; live.setAttribute("role", kind); live.made = Date.now(); home.appendChild(live); }
+      return live;
+    });
+  }
   function announce(words, bad) {
-    var home = doc.querySelector("dialog[open]") || doc.body, kind = bad ? "alert" : "status", live = home.querySelector(":scope>.s-said[role=" + kind + "]");
-    if (!live) { live = doc.createElement("div"); live.className = "s-sr s-said"; live.setAttribute("role", kind); home.appendChild(live); }
+    var live = ears(doc.querySelector("dialog[open]") || doc.body)[bad ? 1 : 0];
     live.textContent = "";
-    setTimeout(function () { live.textContent = words; }, 150);
+    setTimeout(function () { live.textContent = words; }, Date.now() - live.made < 600 ? 700 : 150);
     clearTimeout(live.ends);
     live.ends = setTimeout(function () { live.textContent = ""; }, 7000);
   }
@@ -963,7 +970,7 @@
     }
     if (at("[data-theme-switch]")) { theme(isDark() ? "light" : "dark"); return; }
     if ((hit = at("[data-check]")) && !sure(hit.closest("dialog,form") || doc)) return;
-    if ((hit = at("[data-open]"))) { doc.getElementById(hit.getAttribute("data-open")).showModal(); return; }
+    if ((hit = at("[data-open]"))) { var box = doc.getElementById(hit.getAttribute("data-open")); box.showModal(); ears(box); return; }
     if ((hit = at("[data-close]"))) {
       var shut = hit.closest("dialog");
       if (hit.hasAttribute("data-check")) { put(shut); all("input,textarea", shut).forEach(function (f) { f.defaultValue = f.type === "password" ? "" : f.value; }); }
@@ -1100,6 +1107,7 @@
   });
 
   function start() {
+    ears(doc.body);
     if (app()) startMenu();
     else {
       // A framework draws the page after this script has run. The menu is set up the moment it is there, before it is painted.
