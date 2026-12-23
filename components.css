@@ -1,4 +1,4 @@
-/* Novus product design system 1.9, components. Every shared component, written once. A value comes
+/* Novus product design system 1.10, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -298,7 +298,8 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
 .s-view{display:flex;flex-direction:column;gap:var(--gap-field);max-width:96rem;margin:0 auto;
   animation:s-in var(--dur-slow) var(--ease-out) both}
 .s-view>*{margin-block:0;min-width:0}
-.s-view>:empty,.s-view>[hidden]{display:none}
+/* An empty part takes no room; a status waits drawn, or a reader misses the words it takes later (Y8). */
+.s-view>:empty:not([role=status],[role=alert],[aria-live]),.s-view>[hidden]{display:none}
 .s-view>div:not([class]),.s-record-body,.s-record-body>div:not([class]){display:flex;flex-direction:column;
   gap:var(--gap-field);min-width:0}
 @keyframes s-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -539,8 +540,8 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-pair>.s-field>:first-child{grid-row:1;padding-bottom:var(--gap-tight)}
 .s-pair>.s-field>:not(:first-child):not(.s-field__error){grid-row:2}
 .s-pair>.s-field>.s-field__error{grid-row:3;padding-top:var(--gap-tight)}
-/* A sentence written ahead waits hidden until a check finds the mistake (F9); what a filter bar leaves out goes. */
-.s-field__error[hidden],[data-kind][hidden],[data-age][hidden],[data-none][hidden]{display:none}
+/* What a filter bar leaves out goes. */
+[data-kind][hidden],[data-age][hidden],[data-none][hidden]{display:none}
 
 /* Combobox: a field that offers a list and still takes what is typed. The list is a listbox. */
 .s-combo{position:relative}

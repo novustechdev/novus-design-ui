@@ -156,41 +156,36 @@ src/requests.html:5: a second solid button on the page (C2): Send for approval
 
   <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.9</h2><p class="s-pub-lede">The parts the kit was still missing: screens most products need, every language, and tables people shape.</p>
-        <a class="s-btn s-btn3" href="changes.html">Everything in 1.9</a></div>
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.10</h2><p class="s-pub-lede">The gaps 1.9 left open: real screen readers listen to the kit, every edge and focus mark is 3 to 1, and forms check themselves.</p>
+        <a class="s-btn s-btn3" href="changes.html">Everything in 1.10</a></div>
       <div class="doc-bento">
         <article class="doc-tile">
-          <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true" inert>
-            <div class="doc-art-pick">
-              <div class="s-more-menu is-static" role="menu">
-                <span class="s-more-i" role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Request</span>
-                <span class="s-more-i" role="menuitemcheckbox" aria-checked="true">Owner</span>
-                <span class="s-more-i" role="menuitemcheckbox" aria-checked="false">Team</span>
-                <span class="s-more-i" role="menuitemcheckbox" aria-checked="true">Cost</span>
-              </div>
-            </div>
-          </div>
-          <div class="doc-tile-t"><h3><a href="columns-a-person-chooses.html">Tables people shape</a></h3><p>Choose the columns, move their edges, open a row, and change a cell where it stands.</p></div>
-        </article>
-        <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
-            <div class="doc-art-langs">
-              <span lang="en-GB">7 September 2026</span>
-              <span lang="de">7. September 2026</span>
-              <span lang="ar" dir="rtl">7 سبتمبر 2026</span>
-              <span lang="ja">2026年9月7日</span>
+            <div class="doc-art-heard">
+              <span>Change your name, dialog</span>
+              <span>Name, edit, required, invalid entry</span>
+              <span>Enter your name.</span>
+              <span>Request type, combo box, Purchase, collapsed</span>
             </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="words.html">Every language, both ways</a></h3><p>The kit's own words, dates and numbers in the page's language, and every screen right to left.</p></div>
+          <div class="doc-tile-t"><h3><a href="conformance.html">Heard by screen readers</a></h3><p>VoiceOver, NVDA and Orca listen to the kit on every change, and the report says what they heard.</p></div>
         </article>
         <article class="doc-tile">
-          <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true">
-            <div class="doc-art-panel doc-art-import">
-              <b>Check the file</b>
-              <div class="doc-art-nums"><span><b>212</b>to create</span><span><b>38</b>to change</span><span><b>4</b>with a mistake</span></div>
+          <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true" inert>
+            <div class="doc-art-panel doc-art-form">
+              <div class="s-field"><label for="nw-sup">Supplier</label><input class="s-input" id="nw-sup" value="Harbour Supplies Ltd" tabindex="-1"></div>
+              <span class="doc-art-ratio">Its edge, 3 to 1 or more</span>
             </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="use.html">Screens most products need</a></h3><p>Roles, importing a file, the audit log, your settings, search and a lost connection, with the rules behind them.</p></div>
+          <div class="doc-tile-t"><h3><a href="field.html">Edges you can see</a></h3><p>Every field's edge is 3 to 1 on its ground, and so is every mark of the focus, in both themes.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true" inert>
+            <div class="doc-art-panel doc-art-form">
+              <div class="s-field s-field--error"><label for="nw-name">Name</label><input class="s-input" id="nw-name" aria-invalid="true" tabindex="-1"><p class="s-field__error">{{i:alert}}<span>Enter your name.</span></p></div>
+            </div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="checking-a-form.html">Forms that check themselves</a></h3><p>A save button finds every mistake, says it under its field, and takes the person to the first.</p></div>
         </article>
       </div>
     </div>

@@ -1,7 +1,8 @@
 name: Screen readers
 
 # The kit heard by real screen readers on every pull request: VoiceOver with Safari's engine on macOS, NVDA with
-# Chrome on Windows, Orca with Firefox on Linux. tests/screen-readers says what each must hear (Y13).
+# Chrome on Windows, Orca with Firefox on Linux. tests/screen-readers says what each must hear (Y13). VoiceOver and
+# NVDA decide. Orca on a Linux runner does not follow every focus move yet, so what it hears is kept, not held.
 
 on:
   pull_request:
@@ -75,7 +76,11 @@ jobs:
         run: npx playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} ${{ matrix.browser }}
       - name: Listen
         working-directory: tests/screen-readers
+        continue-on-error: ${{ matrix.reader == 'Orca' }}
         run: ${{ matrix.wrap }} npx playwright test -c playwright.config.mjs --project ${{ matrix.browser }}
+      - name: What was heard
+        if: always()
+        run: node tests/screen-readers/summary.mjs ${{ matrix.reader }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

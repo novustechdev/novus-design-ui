@@ -1,4 +1,4 @@
-# Novus design system 1.9.0
+# Novus design system 1.10.0
 
 > The look, the parts and the rules of every Novus product screen and document. Plain CSS with the class prefix `s-`, optional `kit.js`, Geist. Package: `novus-design-kit` 1.x. Version 0.x (Carlito, classes such as `btn` and `card`) is the previous design, at https://ui-kit.novustech.dev/v0/. Never mix the two.
 
