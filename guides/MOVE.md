@@ -109,6 +109,17 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.9
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`. A few things look or work differently by themselves.
+
+| New in 1.10 | Look for |
+|---|---|
+| A field's edge is 3:1, darker than before (F1) | a rule of your own that set `--field-edge` back to the soft grey: remove it |
+| Secondary buttons and chips take `--button-edge` | a rule of your own on `--field-edge` meant for a button: use `--button-edge` |
+| A toast is no longer a status itself; `kit.js` speaks it through a status that waits in the page (Y8) | a test of your own that read `.s-toast[role=status]`: read the words of `.s-toast` |
+| A save button may check its dialog or form, `data-check` (F9) | a check of your own in script: keep it, or let the kit's do it |
+
 ## From 1.8
 
 Nothing has to change. Copy the files again with `npx novus-design-kit init`. A few things work differently by themselves.

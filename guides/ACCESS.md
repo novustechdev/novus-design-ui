@@ -34,7 +34,7 @@ there for everyone who needs more (F1).
 
 **Y7. It holds together when it is made big or narrow.** At 320 px wide, and with the text doubled, nothing is lost and nothing scrolls sideways. A table becomes cards, and each cell brings its head along in `data-label`.
 
-**Y8. What arrives by itself is said.** A result of what the person did is `role="status"`. A failure is `role="alert"`. Nothing that counts or ticks is announced each time.
+**Y8. What arrives by itself is said.** A result of what the person did is `role="status"`. A failure is `role="alert"`. Nothing that counts or ticks is announced each time. The status is in the page before its words arrive, and inside the open dialog when there is one: a status put in with its words already in it, or one behind a dialog, is not heard by every reader. `NovusKit.announce(words)` does this, and a toast uses it.
 
 **Y9. Time is given.** Nobody is signed out without a warning and a way to stay (S11). Nothing that must be read goes away by itself, so a toast never carries the only copy.
 
@@ -53,6 +53,8 @@ A part with keys of the product's own does the same.
 3. Make the window 320 px wide, then make the text 200%.
 4. Turn on "more contrast", "reduce motion" and forced colours, one at a time.
 5. Run axe on every page, in both themes. It finds about a third of what is wrong. Steps 1 to 4 find the rest.
+6. Hold what a screen reader says in a test, as the kit does in `tests/screen-readers`. It keeps what step 2 found from coming back.
+   It does not replace step 2: a test hears only what it was told to listen for.
 
 **Y13. Say what was tested, and what was not.** A product sold to a large company is asked for a conformance report. It gives each criterion of WCAG 2.2,
 whether it is met, and how that is known. Start from the kit's own [Conformance report](ACR.md): a product keeps what its parts were tested for, and answers for

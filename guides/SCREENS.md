@@ -149,9 +149,10 @@ Each of these is one of the seven kinds, drawn once so that no product draws it 
 <!-- show: screen search search-none -->
 
 - The header's search finds as it is typed (Command menu). Enter opens this page with every result.
-- Results are grouped by kind, the best match first in each, with the words that matched marked. A group shows a few and "See all 9
+- Results are grouped by kind, the best match first in each, with the words that matched marked. A group shows a few and "See all
   requests", which opens that list with the same words (U7).
-- The filters narrow by kind and by time. The words stay in the search before them.
+- The filters narrow by kind and by time, at once, and a status says how many are left. The words stay in the search before them.
+  `data-sift` on the filter bar does it on the page: `data-show` and `data-days` on the chips, `data-kind` on a group, `data-age` on a row.
 - Nothing matches says what was looked for, and offers each way out in one press: the nearest word, and the filter that narrowed it (W7).
 
 ## The other states

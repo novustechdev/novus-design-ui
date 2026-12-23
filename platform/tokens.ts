@@ -1,4 +1,4 @@
-// Novus design system 1.9.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.10.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 export const light = {
   bg: "#F3F5F9",
   surface: "#FFFFFF",
@@ -13,9 +13,11 @@ export const light = {
   borderStrong: "#C6D0DC",
   controlEdge: "#7C8A9D",
   field: "#FFFFFF",
-  fieldEdge: "#C6D0DC",
-  fieldEdgeHover: "#9AA7B7",
+  fieldEdge: "#7C8A9D",
+  fieldEdgeHover: "#5C6C81",
   fieldSplit: "#E3E9F0",
+  buttonEdge: "#C6D0DC",
+  buttonEdgeHover: "#9AA7B7",
   fieldOff: "#C6D0DC",
   fieldLine: "#D5DDE7",
   fieldFilled: "#EAEFF5",
@@ -98,9 +100,11 @@ export const dark: Record<keyof typeof light, string> = {
   borderStrong: "#35495F",
   controlEdge: "#667C94",
   field: "#0F1B29",
-  fieldEdge: "#35495F",
-  fieldEdgeHover: "#667C94",
+  fieldEdge: "#667C94",
+  fieldEdgeHover: "#8FA1B5",
   fieldSplit: "#223447",
+  buttonEdge: "#35495F",
+  buttonEdgeHover: "#667C94",
   fieldOff: "#35495F",
   fieldLine: "#2B3D52",
   fieldFilled: "#1C2D40",

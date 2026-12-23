@@ -37,11 +37,16 @@ When a change of look is meant, run it first and open the pictures of the differ
 `--update` and commit them with the change, so the reviewer sees them too. After several changes of look are merged, make them all again at once. The stored
 pictures are halved and their colours rounded, so they are small files to compare, not pictures of the look.
 
+`tests/screen-readers/` is heard by real screen readers on GitHub, in `.github/workflows/screen-readers.yml`: VoiceOver on a Mac,
+NVDA on Windows and Orca on Linux. Each test does what a person does and holds what the reader said to what it must say. The run's
+summary page shows what each reader heard, word for word. A screen reader needs a whole machine, so it runs there and not on yours.
+When a part changes how it is heard, run the workflow on your branch and read what was heard, not only whether it passed.
+
 **This repository is public.** No customer's name, logo or photograph, no real data, no password, no inside address.
 
 ## Release
 
 1. Merge the pull request that raises the version.
-2. `git tag v1.5.1 && git push origin v1.5.1` on `main`. The workflow makes the release and its package.
+2. `git tag v1.10.0 && git push origin v1.10.0` on `main`. The workflow makes the release and its package.
 3. npm: the owner of the package adds this repository and `release.yml` as a trusted publisher on npmjs.com, once, and sets the repository variable `NPM_PUBLISH` to `yes`. From then on a tag publishes there too.
    Before the first 1.x release, keep the old one easy to ask for: `npm dist-tag add novus-design-kit@0.10.0 old`.

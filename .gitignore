@@ -11,3 +11,6 @@ __pycache__/
 .DS_Store
 # Local working copies made by an assistant
 .claude/
+# What the screen reader tests heard
+test-results/
+recordings/

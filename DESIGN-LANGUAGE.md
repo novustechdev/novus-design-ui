@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.9, 23 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.10, 23 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -77,12 +77,12 @@ literal colour. Every role exists in light and in dark.
 Text is at least 4.5:1 on every ground it is set on. Colour never carries a meaning alone, so a state is
 a word in a tag. A stripe down one side of a row, a panel or a message is not used.
 
-**Field edges.** A field's soft edge is 1.6:1 against its section in light and 1.8:1 in dark, by choice: it reads as calm and
-modern, and the well, the lift, the label above and the blue focus carry the rest. The **Clearer edges**
-setting raises every field, filled field and secondary button edge to at least 3:1 (WCAG 1.4.11): 3.5:1 in light and
-3.9:1 in dark. It turns on by itself when the device asks for more contrast, and a person can turn it on
-in their menu. Checkboxes, radio buttons and switches keep a firm 3:1 edge always. A product sold to an
-organisation that audits against WCAG 2.2 AA tells it about the setting.
+**Field edges.** A field's edge is 3:1 against its section, 3.5:1 in light and 3.9:1 in dark, the same
+grey as the edge of a checkbox, a radio button and a switch (WCAG 1.4.11). It stays calm because it is
+one even 1 px line on a white well. A secondary button and a chip keep a softer edge, 1.6:1 and 1.8:1,
+because their words say what they are. The **Clearer edges** setting takes a field to 5.4:1 and 6.3:1
+and gives a secondary button, a chip and a filled field an edge of 3:1. It turns on by itself when the
+device asks for more contrast, and a person can turn it on in their menu.
 
 **Charts.** Four series stacked from the base: blue, teal, light blue, gold, then Other in grey. Fewer
 series drop the middle ones, so blue stays the base and gold the head (G4). Light blue and gold carry a
@@ -249,9 +249,9 @@ as a total or code. Nothing is drawn inside that.
 
 ## 6. Fields
 
-**F1. A field is a soft frame.** A white well, one even 1 px light edge the same on all four sides, and
-a 1 px lift under it. Never only a bottom line, and never a darker bottom edge. Clearer edges raises the
-edge to 3:1. A field without an edge, only a fill, is used for a search box and a toolbar filter only,
+**F1. A field is a soft frame.** A white well, one even 1 px edge of 3:1 the same on all four sides,
+and a 1 px lift under it. Never only a bottom line, and never a darker bottom edge. Clearer edges makes
+the edge firmer still. A field without an edge, only a fill, is used for a search box and a toolbar filter only,
 and always has a sign inside: the magnifier or the chevron.
 
 **F2. Every field shows its state the same way.** Pointed at: the edge darkens. Working in it: the well

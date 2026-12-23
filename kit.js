@@ -1,11 +1,11 @@
-/* Novus design system 1.9, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.10, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
    is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.9.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.10.0";
 
   /* ---- Every word kit.js shows (W15). English unless the product gives its own: NovusKit.words({ nextMonth: "..." }),
      or <script type="application/json" id="novus-words"> in the page. {count} is a number, written in the page's
@@ -29,7 +29,9 @@
     rangeTo: "to",
     chooseFirst: "Choose the first day",
     chooseLast: "Choose the last day",
-    yourZone: "Your time zone, {zone}"
+    yourZone: "Your time zone, {zone}",
+    found: { one: "{count} result", other: "{count} results" },
+    noneFound: "No results"
   }, wordsRead = false;
   function readWords() {
     var el = doc.getElementById("novus-words");
@@ -370,13 +372,31 @@
   }
 
   /* toast("Saved"), toast("Not saved. Try again", true), or toast("12 released", { undo: function () {} }): a way back stays for ten seconds (U3). */
+  /* What a screen reader says once (Y8). A status waits in the page, in the open dialog when there is one, since a
+     reader hears nothing outside it, and takes the words a moment later: a status put in with its words already in
+     it is not heard by every reader. A failure is an alert. */
+  // A status a reader hears is in the page before its words arrive: Safari's VoiceOver misses one made the moment it speaks (Y8).
+  function ears(home) {
+    return ["status", "alert"].map(function (kind) {
+      var live = home.querySelector(":scope>.s-said[role=" + kind + "]");
+      if (!live) { live = doc.createElement("div"); live.className = "s-sr s-said"; live.setAttribute("role", kind); live.made = Date.now(); home.appendChild(live); }
+      return live;
+    });
+  }
+  function announce(words, bad) {
+    var live = ears(doc.querySelector("dialog[open]") || doc.body)[bad ? 1 : 0];
+    live.textContent = "";
+    setTimeout(function () { live.textContent = words; }, Date.now() - live.made < 600 ? 700 : 150);
+    clearTimeout(live.ends);
+    live.ends = setTimeout(function () { live.textContent = ""; }, 7000);
+  }
   function toast(words, how) {
     var bad = how === true || (how && how.bad), undo = how && how.undo, left = undo ? 10000 : 5000, timer;
     all(".s-toast").forEach(function (t) { t.remove(); });
     var el = doc.createElement("div");
     el.className = "s-toast" + (bad ? " s-toast-bad" : "");
-    el.setAttribute("role", "status");
     el.textContent = words;
+    announce(words, bad);
     if (undo) {
       var back = doc.createElement("button");
       back.type = "button";
@@ -789,6 +809,64 @@
     }, Math.max(0, 2 * ms - gone));
   }
 
+  /* ---- A form or a dialog checks itself before it closes (F9). A button with data-check looks at every field in
+     it. One that is required and empty, too short, or not what its type asks for, is marked: aria-invalid, the
+     field's red edge, and its own sentence, the hidden s-field__error whose id is the field's and "-e". The first
+     of them takes the focus, so a screen reader says the field, that it is wrong, and why. A field is checked
+     again on every key while its mistake shows, and when it is left with something in it. A dialog that is left
+     without saving forgets what was typed in it. */
+  var marked = new WeakSet();
+  function wrong(f) { var v = f.value.trim(); return (f.required && !v) || (!!v && f.minLength > 0 && v.length < f.minLength) || (!!v && !f.checkValidity()); }
+  function mark(f, bad) {
+    var field = f.closest(".s-field"), note = f.id && doc.getElementById(f.id + "-e"), by = (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (bad) { f.setAttribute("aria-invalid", "true"); marked.add(f); } else { f.removeAttribute("aria-invalid"); marked.delete(f); }
+    if (field) field.classList.toggle("s-field--error", bad);
+    if (!note) return;
+    note.hidden = !bad;
+    by = by.filter(function (id) { return id !== note.id; });
+    if (bad) by.push(note.id);
+    if (by.length) f.setAttribute("aria-describedby", by.join(" ")); else f.removeAttribute("aria-describedby");
+  }
+  function sure(scope) {
+    var bad = all("input,select,textarea", scope).filter(function (f) {
+      if (f.disabled || f.type === "hidden" || f.type === "checkbox" || f.type === "radio") return false;
+      var b = wrong(f); mark(f, b); return b;
+    });
+    if (bad.length) (drawn.has(bad[0]) ? drawn.get(bad[0]).box : bad[0]).focus();
+    return !bad.length;
+  }
+  // What the page shows of a field that was saved: an element with data-from="<the field's id>" takes its new value.
+  function put(scope) { all("[data-from]").forEach(function (t) { var f = doc.getElementById(t.getAttribute("data-from")); if (f && scope.contains(f)) t.textContent = f.value.trim(); }); }
+  function checked(f) { var scope = f.closest && f.closest("dialog,form"); return scope && scope.querySelector("[data-check]") ? scope : null; }
+  doc.addEventListener("input", function (event) { if (marked.has(event.target) && !wrong(event.target)) mark(event.target, false); }, true);
+  doc.addEventListener("focusout", function (event) { var f = event.target; if (f.matches && f.matches("input,textarea") && f.value.trim() && checked(f)) mark(f, wrong(f)); }, true);
+  doc.addEventListener("close", function (event) {
+    if (event.target.tagName !== "DIALOG" || !checked(event.target.firstElementChild || event.target)) return;
+    all("input,textarea", event.target).forEach(function (f) { if (f.type !== "checkbox" && f.type !== "radio") f.value = f.defaultValue; if (marked.has(f)) mark(f, false); });
+  }, true);
+
+  /* ---- A filter bar with data-sift="<id>" narrows that part of the page, here and now. A chip with data-show keeps the
+     groups of that data-kind, "" keeps all; a chip with data-days keeps the rows whose data-age is that many days
+     or fewer. A group's s-count says how many of its rows are left and a group with none goes. [data-none] shows
+     when nothing is left, and [data-said], a status, says how many there are. ---- */
+  function sift(bar, quiet) {
+    var box = bar && doc.getElementById(bar.getAttribute("data-sift")), kind = "", days = Infinity, n = 0;
+    if (!box) return;
+    all(".s-chip[aria-pressed=true]", bar).forEach(function (c) {
+      if (c.hasAttribute("data-show")) kind = c.getAttribute("data-show");
+      if (c.hasAttribute("data-days")) days = Number(c.getAttribute("data-days")) || Infinity;
+    });
+    all("[data-kind]", box).forEach(function (g) {
+      var left = all("[data-age]", g).filter(function (r) { r.hidden = Number(r.getAttribute("data-age")) > days; return !r.hidden; }).length, count = g.querySelector(".s-count");
+      if (count) count.textContent = left;
+      g.hidden = !left || (!!kind && g.getAttribute("data-kind") !== kind);
+      if (!g.hidden) n += left;
+    });
+    all("[data-none]", box).forEach(function (e) { e.hidden = n > 0; });
+    // Said a moment later: the chip gives the focus back to its menu first, and what a reader says of the focus would cut it off.
+    if (!quiet) all("[data-said]", box).forEach(function (e) { var words = n ? say("found", { count: n }) : say("noneFound"); e.textContent = ""; setTimeout(function () { e.textContent = words; }, 300); });
+  }
+
   /* ---- One listener for each kind of act. ---- */
   doc.addEventListener("click", function (event) {
     var at = function (selector) { return event.target.closest ? event.target.closest(selector) : null; }, hit, panel;
@@ -872,6 +950,7 @@
       var value = menu.querySelector(".s-fsel-v");
       if (value) value.textContent = hit.textContent.trim();
       menu.setAttribute("data-set", String(hit !== chips[0]));
+      sift(menu.closest("[data-sift]"));
       menu.open = false;
       menu.querySelector("summary").focus();
       return;
@@ -890,8 +969,15 @@
       return;
     }
     if (at("[data-theme-switch]")) { theme(isDark() ? "light" : "dark"); return; }
-    if ((hit = at("[data-open]"))) { doc.getElementById(hit.getAttribute("data-open")).showModal(); return; }
-    if ((hit = at("[data-close]"))) { hit.closest("dialog").close(); return; }
+    if ((hit = at("[data-check]")) && !sure(hit.closest("dialog,form") || doc)) return;
+    if ((hit = at("[data-open]"))) { var box = doc.getElementById(hit.getAttribute("data-open")); box.showModal(); ears(box); return; }
+    if ((hit = at("[data-close]"))) {
+      var shut = hit.closest("dialog");
+      if (hit.hasAttribute("data-check")) { put(shut); all("input,textarea", shut).forEach(function (f) { f.defaultValue = f.type === "password" ? "" : f.value; }); }
+      shut.close();
+      if (hit.hasAttribute("data-toast")) toast(hit.getAttribute("data-toast"));
+      return;
+    }
     // A press beside a dialog closes it, unless something was typed into it or it says data-keep.
     if (event.target.matches && event.target.matches("dialog[open]") && !event.target.hasAttribute("data-keep")) {
       var box = event.target.getBoundingClientRect(), typed = all("input,textarea,select", event.target).some(function (f) { return f.value !== f.defaultValue && f.type !== "checkbox" && f.type !== "radio" && f.tagName !== "SELECT"; });
@@ -1021,6 +1107,7 @@
   });
 
   function start() {
+    ears(doc.body);
     if (app()) startMenu();
     else {
       // A framework draws the page after this script has run. The menu is set up the moment it is there, before it is painted.
@@ -1032,6 +1119,7 @@
     // Tabs and dropdowns drawn later by a framework, on a new page, are set up as they arrive: once a frame.
     startTabs();
     sweep();
+    all("[data-sift]").forEach(function (bar) { sift(bar, true); });
     var later = 0;
     new MutationObserver(function () {
       if (later) return;
@@ -1052,6 +1140,6 @@
     if (css.getPropertyValue("--doc-body") || /Carlito/.test(css.getPropertyValue("--font-sans"))) console.error("Novus kit: the 0.x design is on this page too. Remove its stylesheet.");
   }
 
-  global.NovusKit = { version: VERSION, face: face, theme: theme, edges: edges, rail: rail, toast: toast, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start,
+  global.NovusKit = { version: VERSION, face: face, theme: theme, edges: edges, rail: rail, toast: toast, announce: announce, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start,
     words: words, number: number, amount: amount, offer: offer };
 }(window));

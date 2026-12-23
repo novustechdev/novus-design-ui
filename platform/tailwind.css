@@ -1,4 +1,4 @@
-/* Novus design system 1.9.0. Made by tools/catalog.mjs from tokens.css. Do not edit. */
+/* Novus design system 1.10.0. Made by tools/catalog.mjs from tokens.css. Do not edit. */
 /* Tailwind 4. After @import "tailwindcss" and novus-design-kit/kit.css. Only these names give a value. */
 @theme {
   --color-*: initial;
@@ -21,6 +21,8 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-control-edge: var(--control-edge);
+  --color-button-edge: var(--button-edge);
+  --color-button-edge-hover: var(--button-edge-hover);
   --color-danger-hover: var(--danger-hover);
   --color-on-success: var(--on-success);
   --color-accent: var(--accent);

@@ -1,6 +1,6 @@
 # Components
 
-Version 1.9, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.10, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -302,7 +302,7 @@ Choose the control by the answer (F10).
 
 ### Field
 
-A field is a soft frame (F1): a white well, one even 1 px light edge the same all round, a 1 px lift
+A field is a soft frame (F1): a white well, one even 1 px edge of 3:1 the same all round, a 1 px lift
 under it, 40 px tall on a desktop and 44 px on touch. Its question stands above it: the label, and
 the hint between the label and the control, so it is read before typing and nothing covers it. The
 error stands under the control and says what to change (F4, F5).
@@ -351,9 +351,38 @@ these, on the control or on the whole `s-field`.
 - Never use the placeholder as the label or the instructions. It is an example and it disappears.
 - Mark the optional fields with "optional", not the required ones with a star (F8).
 - Check when the person leaves the field, then on every key while its error shows, and everything
-  again on save (F9).
+  again on save (F9). `kit.js` does it for a dialog or a form with a button that has `data-check`: see
+  Checking below.
 - A code a person copies or matches is in mono (`s-mono`). Everything else is in the body face.
 - At phone width the 20rem and 30rem fields fill the column.
+
+### Checking a form
+
+The save button of a dialog or a form says `data-check` (F9). Pressing it looks at every field inside:
+one that is `required` and empty, shorter than its `minlength`, or not what its `type` or `pattern`
+asks for, gets `aria-invalid`, the red edge and its own sentence, and the first of them takes the
+focus. The sentence is written ahead, hidden, with the field's id and `-e`. While a mistake shows,
+each key checks the field again; a field left with something in it is checked then.
+
+```html
+<dialog class="s-dialog" id="name" aria-labelledby="name-h">
+  <div class="s-dialog-head"><h2 id="name-h">Change your name</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-field">
+    <label for="nm">Name</label>
+    <input class="s-input" id="nm" value="Alex Morgan" autocomplete="name" required>
+    <p class="s-field__error" id="nm-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter your name.</span></p>
+  </div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="Name changed">Save</button></div>
+</dialog>
+<p>Name: <span data-from="nm">Alex Morgan</span></p>
+```
+
+- With nothing wrong, the dialog closes, and the toast in `data-toast` says what was done.
+- An element with `data-from` and a field's id shows the field's new value once it is saved.
+- A dialog left without saving, by Cancel, Escape or a press beside it, forgets what was typed.
+- Write each sentence for its field: what to type, not that it is wrong (W7). A field with no
+  sentence is still marked, but a screen reader then hears only that it is wrong.
+- The product checks again on its server, and shows what the server found the same way.
 
 ### Number with its unit
 
@@ -886,9 +915,10 @@ On or off, acting at once, with no Save. In a form that is saved, use a checkbox
 
 ### Clearer edges
 
-A person's setting, and on by itself when the device asks for more contrast. Every field,
-filled field and outlined button edge then meets 3:1 against its section (WCAG 1.4.11): 3.5:1 in
-light and 3.9:1 in dark. The soft edge is 1.6:1 in light and 1.8:1 in dark, which is why the setting exists.
+A person's setting, and on by itself when the device asks for more contrast. A field's edge is
+3:1 or more always (WCAG 1.4.11): 3.5:1 in light and 3.9:1 in dark. The setting takes it to 5.4:1 and
+6.3:1, and gives a secondary button, a chip and a filled field an edge of 3:1 too. Without it their
+edge is soft, 1.6:1 and 1.8:1: their words or their sign say what they are.
 
 Turn it on with `data-edges="clear"` on `<html>`. The button at the top of this page does the same.
 
@@ -935,6 +965,25 @@ question and its answer together, and turns blue when it is narrowing the list.
 - Keep the filters in the address, so a filtered list can be shared and the back button works.
 - A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.
 - Filled is only for a search and a toolbar filter. A field in a form is never filled.
+- What is already on the page, such as search results, can be narrowed at once: `data-sift` on the bar
+  names the part of the page, a chip says `data-show` (a kind, `""` for any) or `data-days`, a group
+  says `data-kind` and has an `s-count`, and a row says `data-age` in days. A group with nothing left
+  goes, `[data-none]` shows when nothing is left at all, and a status with `data-said` says how many
+  results there are. A long list is narrowed by the server instead, from the address.
+
+```html
+<div class="s-filterbar" data-sift="main">
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Kind</span><span class="s-fsel-v">Any</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true" data-show="">Any</button><button class="s-chip" type="button" aria-pressed="false" data-show="files">Files</button></div>
+  </details>
+</div>
+<p class="s-sr" role="status" data-said></p>
+<section class="s-card" aria-labelledby="g-file" data-kind="files">
+  <header><div class="s-card-head"><h2 id="g-file">Files</h2><div class="s-card-meta"><span class="s-count">1</span></div></div></header>
+  <ul class="s-rows"><li data-age="1"><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">quote-2231.pdf</span></span></a></li></ul>
+</section>
+```
 
 ### Chip
 
@@ -1698,13 +1747,17 @@ with `showModal()`, which holds the focus and closes on Escape. Its parts are 24
 
 One line that confirms what a person just did. It goes away by itself, back down the edge it came
 from (`s-out`), so it never carries an error somebody has to act on, or the only copy of anything.
-Give it `role="status"`. `s-toast-bad` says that the act just done did not
-happen and needs nothing more, such as "Not assigned: somebody else took it". A failure that needs a fix
-stays on the page as an error.
+Show it with `NovusKit.toast("Alert assigned to you")`, or `data-toast` on a button. `kit.js` has a
+screen reader say it once, by a status that waits in the page (Y8), so the toast itself is not a status.
+`s-toast-bad` says that the act just done did not happen and needs nothing more, such as "Not assigned:
+somebody else took it"; it is said as an alert. A failure that needs a fix stays on the page as an error.
 
 ```html frame
-<div class="s-toast" role="status">Alert assigned to you</div>
+<div class="s-toast">Alert assigned to you</div>
 ```
+
+- Anything else a person should hear without moving, such as how many results a filter left, is said
+  with `NovusKit.announce(words)`, or by a status written in the page before its words arrive.
 
 ### Selection bar
 

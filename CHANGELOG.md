@@ -3,6 +3,47 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.10.0, 23 December 2026
+
+The three gaps 1.9.0 left open. Real screen readers now hear the kit on every pull request. A field's edge and every focus mark are
+3:1. The account and search screens do what they show (F1, F9, C8, Y8, Y13).
+
+### Heard by screen readers
+
+- `tests/screen-readers` runs on every pull request with VoiceOver and Safari's engine on macOS, NVDA and Chrome on Windows, and Orca
+  and Firefox on Linux (Guidepup). Five tests act as a person does and hold what the reader said to what it must say: the headings
+  in the order they are read, a dialog and its field with the label, the hint and the mistake, the dropdown's name, role, value and
+  the answer the arrows reach, a result said once, and a part that says its state and the state it changes to. What each reader said
+  is kept with the run (Y13).
+- What the first runs found, now repaired: a toast was a status put in with its words already in it, which not every reader hears.
+  `kit.js` now puts a polite and an urgent status in the page when it starts, and in a dialog it opens, and gives them the words a
+  moment later: VoiceOver missed one made the moment it spoke. `NovusKit.announce(words)` does it for a product (Y8). A toast's own
+  markup has no `role` now, so it is not said twice.
+- `.s-view>:empty` hid an empty status as well, and a status that is not drawn is never heard: the count of search results was lost.
+  A live region now stays drawn while it waits. The count also waits until the focus is back on its menu, so it is not cut off.
+- VoiceOver and NVDA decide the run. Orca on a hosted Linux runner misses most focus moves, so what it hears is kept, not held.
+- The [Conformance report](guides/ACR.md) says who listened, with what and when, and what is still to do: JAWS, TalkBack, VoiceOver
+  on an iPhone, and people who use these tools every day.
+
+### Contrast
+
+- A field's edge is 3:1 by default: 3.5:1 in light and 3.9:1 in dark, the grey of a checkbox's edge (F1). Clearer edges takes it to
+  5.4:1 and 6.3:1. Secondary buttons and chips keep their soft edge, the new `--button-edge`, because their words say what they are.
+- Focus in the menu and on navy is the menu's light blue again (C8). A rule with a child selector in `:is()` outweighed it, and the
+  line was 2.8:1 on navy.
+- A browser test holds the focus mark at every Tab stop, and the edge of every field, to 3:1 on its ground, in both themes.
+- The report's "1.5 to 1 ring on a button" was the soft glow; the mark is the 2 px line, 5.4:1 and more. It now says so.
+
+### Screens that do what they show
+
+- Checking a form (F9), a new part: a save button with `data-check` checks the fields of its dialog or form. A wrong one gets
+  `aria-invalid`, the red edge and its own sentence, written ahead and hidden, and the first takes the focus. It is checked again on
+  every key while its mistake shows. `data-from` shows a saved value on the page. A dialog left without saving forgets what was typed.
+- A button with `data-close` now shows its `data-toast` too; before, the dialog closed and the toast was lost.
+- Your settings: the name, the email, the password and the phone each open a dialog that checks itself before it saves.
+- Search: the filters narrow the results at once and a status says how many are left. `data-sift` on a filter bar does it for what is
+  on the page, with `data-show` and `data-days` on its chips and `data-kind` and `data-age` on the results.
+
 ## 1.9.0, 23 December 2026
 
 Everything the kit was still missing. The screens most products need, the kit in other languages and right to left, tables a person

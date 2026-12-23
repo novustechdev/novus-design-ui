@@ -1,4 +1,4 @@
-/* Novus design system 1.9, colours. Optional. The colour picker of COMPONENTS.md, and the arithmetic behind
+/* Novus design system 1.10, colours. Optional. The colour picker of COMPONENTS.md, and the arithmetic behind
    npx novus-design-kit theme, in one file, so the field and the command always give the same answer:
 
      NovusColour.accent("#0F766E")   a product's main colour, made into its family for light and dark (T3); or refused,
@@ -33,7 +33,7 @@
     [["text-on-accent", "accent", 4.5], ["text-on-accent", "accent-hover", 4.5], ["text-on-accent", "accent-active", 4.5], ["text-on-accent", "danger", 4.5], ["text-on-accent", "danger-hover", 4.5],
       ["accent-text", "surface", 4.5], ["accent-text", "bg", 4.5], ["accent-text", "accent-subtle", 4.5], ["accent", "surface", 3], ["rail-text", "rail", 4.5], ["rail-ink", "rail", 4.5],
       ["rail-ink", "rail-on", 4.5], ["rail-text", "rail-hover", 4.5], ["rail-mark", "rail", 4.5], ["ai-badge-ink", "ai-badge-wash", 4.5], ["ai-ink", "ai-wash", 4.5], ["ai-ink", "surface", 4.5],
-      ["ai-edge", "surface", 3], ["control-edge", "surface", 3], ["control-edge", "bg", 3], ["control-edge", "field", 3], ["chip-ink", "chip", 4.5], ["chip-x", "chip", 3], ["chip-edge", "field", 2],
+      ["ai-edge", "surface", 3], ["control-edge", "surface", 3], ["control-edge", "bg", 3], ["control-edge", "field", 3], ["field-edge", "surface", 3], ["field-edge", "bg", 3], ["field-edge", "field", 3], ["field-edge", "surface-raised", 3], ["rail-mark", "rail", 3], ["rail-mark", "rail-hover", 3], ["rail-mark", "rail-on", 3], ["chip-ink", "chip", 4.5], ["chip-x", "chip", 3], ["chip-edge", "field", 2],
       ["chip-edge", "field-filled", 2], ["on-success", "success", 3], ["bg", "text", 4.5]],
     // A mark meets 3:1 by its edge; light blue and gold are light fills on purpose (G6). Gold stays apart from the warning (G14).
     [1, 2, 3, 4].map(function (n) { return ["chart-" + n + "-edge", "surface", 3]; }), [["chart-1", "surface", 3], ["chart-2", "surface", 3], ["chart-other", "surface", 3],

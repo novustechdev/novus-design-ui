@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces. From novus-design-kit: change the words and the rows, keep the order. -->
+<!-- Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each change opens a short dialog that checks itself before it saves (F9): a new password asks for the one it replaces, a new email is checked by a link, and a new phone by a code from it. From novus-design-kit: change the words and the rows, keep the order. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -99,15 +99,15 @@
 <section class="s-card">
   <header class="s-head2"><div class="s-head2-row"><h2>Name and email</h2></div></header>
   <div class="s-set">
-    <div class="s-set-i"><div class="s-set-q"><b>Name</b><span>Alex Morgan</span></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your name">Edit</button></div></div>
-    <div class="s-set-i"><div class="s-set-q"><b>Email</b><span>alex.morgan@example.com</span><p class="s-hint">Notices go here. A new address is checked by a link.</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your email">Edit</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Name</b><span data-from="nm">Alex Morgan</span></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" data-open="name" aria-label="Edit your name">Edit</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Email</b><span>alex.morgan@example.com</span><p class="s-hint">Notices go here. A new address is checked by a link.</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" data-open="email" aria-label="Edit your email">Edit</button></div></div>
   </div>
 </section>
 <section class="s-card">
   <header class="s-head2"><div class="s-head2-row"><h2>Sign-in</h2></div></header>
   <div class="s-set">
     <div class="s-set-i"><div class="s-set-q"><b>Password</b><p class="s-hint">Changed 4 Nov 2026</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" data-open="pw">Change password</button></div></div>
-    <div class="s-set-i"><div class="s-set-q"><b>Two-step sign-in</b><p class="s-hint">A code from the app on your phone, after the password.</p></div><div class="s-set-a"><span class="s-tag s-tag--good">On</span><button class="s-btn s-btn3" type="button">Change phone</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Two-step sign-in</b><p class="s-hint">A code from the app on your phone, after the password.</p></div><div class="s-set-a"><span class="s-tag s-tag--good">On</span><button class="s-btn s-btn3" type="button" data-open="phone">Change phone</button></div></div>
   </div>
 </section>
 <section class="s-card">
@@ -126,12 +126,31 @@
   </div>
 </section>
   </div></main>
+<dialog class="s-dialog" id="name" aria-labelledby="name-h">
+  <div class="s-dialog-head"><h2 id="name-h">Change your name</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-field"><div class="s-field-q"><label for="nm">Name</label><p class="s-hint" id="nm-h">As people at work know you. It shows on what you do.</p></div><input class="s-input" id="nm" value="Alex Morgan" autocomplete="name" required aria-describedby="nm-h" autofocus><p class="s-field__error" id="nm-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter your name.</span></p></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="Name changed">Save</button></div>
+</dialog>
+<dialog class="s-dialog" id="email" aria-labelledby="email-h">
+  <div class="s-dialog-head"><h2 id="email-h">Change your email</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <p>We send a link to the new address. Until it is opened, notices go to alex.morgan@example.com.</p>
+  <div class="s-field"><label for="em">New email</label><input class="s-input" id="em" type="email" autocomplete="email" required autofocus><p class="s-field__error" id="em-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter an email address, like name@example.com.</span></p></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="Link sent. Open it to finish the change">Send the link</button></div>
+</dialog>
 <dialog class="s-dialog" id="pw" aria-labelledby="pw-h">
   <div class="s-dialog-head"><h2 id="pw-h">Change your password</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
-  <div class="s-field"><label for="pw-now">Password now</label><input class="s-input" id="pw-now" type="password" autocomplete="current-password" autofocus></div>
-  <div class="s-field"><div class="s-field-q"><label for="pw-new">New password</label><p class="s-hint" id="pw-new-h">At least 12 characters. A short sentence is easy to remember.</p></div><input class="s-input" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-h"></div>
+  <div class="s-field"><label for="pw-now">Password now</label><input class="s-input" id="pw-now" type="password" autocomplete="current-password" required autofocus><p class="s-field__error" id="pw-now-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter the password you use now.</span></p></div>
+  <div class="s-field"><div class="s-field-q"><label for="pw-new">New password</label><p class="s-hint" id="pw-new-h">At least 12 characters. A short sentence is easy to remember.</p></div><input class="s-input" id="pw-new" type="password" autocomplete="new-password" required minlength="12" aria-describedby="pw-new-h"><p class="s-field__error" id="pw-new-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Use at least 12 characters.</span></p></div>
   <p>Your other devices are signed out.</p>
-  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-close data-toast="Password changed">Change password</button></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="Password changed">Change password</button></div>
+</dialog>
+<dialog class="s-dialog" id="phone" aria-labelledby="phone-h">
+  <div class="s-dialog-head"><h2 id="phone-h">Change the phone for sign-in</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <p>On the new phone, open the app, choose Add, and type this key.</p>
+  <div class="s-cluster"><code id="totp-key">K7QF M2XD 9RTB 4WNA</code><button class="s-btn s-btn3" type="button" data-copy="totp-key">Copy the key</button></div>
+  <div class="s-field"><div class="s-field-q"><label for="otp">Code from the new phone</label><p class="s-hint" id="otp-h">6 numbers. The app makes a new one every 30 seconds.</p></div><input class="s-input s-mono s-w-s" id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="otp-h"><p class="s-field__error" id="otp-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter the 6 numbers the app shows.</span></p></div>
+  <p>The old phone stops working for sign-in.</p>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="Two-step sign-in moved to the new phone">Move to this phone</button></div>
 </dialog>
 </div>
 <script src="/design/kit.min.js" defer></script>

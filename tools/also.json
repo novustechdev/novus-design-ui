@@ -58,5 +58,6 @@
  "Time zone": "timezone tz zone utc gmt offset city intl",
  "Workspace switcher": "workspace organisation organization org account tenant team switch change company",
  "Formatted text": "rich text richtext editor wysiwyg bold italic list link markdown tiptap lexical prosemirror quill",
- "Mention": "mentions at tag person people notify note comment"
+ "Mention": "mentions at tag person people notify note comment",
+ "Checking a form": "validation form validation error message error summary required inline error invalid"
 }
