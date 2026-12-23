@@ -8,7 +8,7 @@ The look, the parts and the rules of every Novus product, for people and for the
 ## Put it in a product
 
 ```bash
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.9.0/novus-design-kit-1.9.0.tgz
 npx novus-design-kit init --to public/design     # files, fonts, icons, and the rules for your assistants
 npx novus-design-kit add list public/list.html   # a finished page to start from
 npx novus-design-kit check public src            # what is not in the kit, and what to write instead

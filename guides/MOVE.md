@@ -109,6 +109,18 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.8
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`. A few things work differently by themselves.
+
+| New in 1.9 | Look for |
+|---|---|
+| `kit.js` writes its words, dates and numbers in the language of `<html lang>`, and works right to left with `dir="rtl"` (W15 to W17, Y12) | words of your own over the kit's: give them with `NovusKit.words({...})` |
+| The kit's sides are start and end, not left and right | a rule of your own that moved a kit part with `left` or `right`: use `inset-inline` |
+| A date field may hold a period, `s-cal--range` (F11) | two date fields for from and to: one field |
+| `tables.js`, `colour.js` and `fields.js` are new optional scripts (N3) | nothing, unless a page uses one of their parts: load it there |
+| A sheet drawer fills a phone, a split shell is one column under 1100 px, and a table foot stacks on a phone | a rule of your own that fixed one of these: remove it |
+
 ## From 1.7
 
 Nothing has to change. Copy the files again with `npx novus-design-kit init`. The charts and the documents look different by themselves.

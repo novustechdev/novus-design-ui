@@ -1,6 +1,6 @@
 # Components
 
-Version 1.8, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.9, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 

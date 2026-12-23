@@ -258,6 +258,7 @@ await it("a colour is chosen from swatches or typed, and refused in words when i
   const label = "#cp-label-code"; await p.fill(label, "#E8C34A"); await p.keyboard.press("Tab"); assert.match(await p.textContent("#cp-label-code-e"), /pale/);
   await p.fill(label, "#3A8A3F"); await p.keyboard.press("Tab"); assert.equal(await p.getAttribute(label, "aria-invalid"), null, "green was refused for a label");
   await p.click('[data-ex-theme=dark] >> nth=0'); assert.equal(await eye(() => NovusColour.accent("#0F766E").problems.length), 0);
+});
 await go("date-range.html");
 await it("a period takes two presses, or one for a ready period, and is typed in one field (F11)", async () => {
   const f = "#dr-1", cal = "#dr-1-cal", value = () => eye(() => { const i = document.querySelector("#dr-1"); return [i.value, i.dataset.from || "", i.dataset.to || ""]; });

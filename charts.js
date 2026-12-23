@@ -1,4 +1,4 @@
-/* Novus design system 1.8, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+/* Novus design system 1.9, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
    kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
 
      NovusChart(element, {

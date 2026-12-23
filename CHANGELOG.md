@@ -3,41 +3,55 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
-## Unreleased: fields and people
+## 1.9.0, 23 December 2026
 
-Five parts for fields and people: a period, a time zone, the workspace, a mention and formatted text (F11 to F13, M25).
+Everything the kit was still missing. The screens most products need, the kit in other languages and right to left, tables a person
+shapes, panes, a colour picker, a date range, time zones, a workspace switcher, mentions and formatted text. Pictures of every finished
+page are now held by a test, and the kit says what it was tested for (U19 to U24, F11 to F13, M25, W15 to W17, Y12, Y13, Q23).
+The heavier parts are in optional scripts a page loads only where it uses them (N3): `tables.js`, `colour.js` and `fields.js`.
 
-- Date range (`s-cal--range` on the Date's month): one field for a period, typed as "1 12 2026 to 31 12 2026" or picked on two months, one on a
-  phone, beside ready periods such as "Last 7 days" (`s-cal-q`, `data-period`). The days between are marked as they are chosen. It keeps the
-  Date's keys, the W3C's for a date picker dialog, and Page Up and Page Down now take Shift for a year. It writes `data-from` and `data-to` (F11).
-- Time zone (`data-zones` on `s-combo`): every zone the browser knows, by its city, its name and today's offset, the person's own first (F12).
-- Workspace switcher (`s-ws`): the organisation a person works in, under the product's name at the top of the menu, with their role in each.
-  Folded, it is the workspace's mark (M25). It is not the product switcher.
-- Mention (`data-mention`, `s-at`): @ in a note opens the people who may read it, with the combobox's keys, and puts in their name as one piece.
-  Notes on a record shows one.
-- Formatted text (`s-rich`, `s-rich-bar`, `s-rich-b`, `s-rich-link`, `s-rich-v`): bold, italic, a list, a numbered list and a link, on a toolbar
-  with the W3C's keys and Ctrl or Cmd with B, I and K. The text stays plain HTML and a paste keeps only those marks. A product may use its own
-  editor library in the same classes (F13).
-- `fields.js`, optional beside `kit.js`, gives formatted text, mentions and time zones their behaviour, so a page without them loads none of it
-  (N3). Its budget is 5 KB (N1). `NovusKit.offer` opens the kit's list at the caret of a product's own field.
-- Three icons: `bold`, `italic` and `list-numbered`.
-- Choosing a control, Date, Time and short formats, Long text, Product switcher and Notes on a record point to the new parts. Each has its
-  names in other kits and a row in the comparison.
+### Screens most products need
 
-## Unreleased: proof
+The screens most products need are drawn once, from the components there are, with four rules behind them (U21 to U24). Each is in
+[Example screens](guides/SCREENS.md#screens-most-products-need), in both themes and at both widths, and `novus add` copies it.
 
-- Pictures: `tests/browser/pictures.mjs` holds every finished page and the examples of 12 components, in light and dark at 1440 and 390 px, to the pictures in
-  `tests/pictures/`. A view fails when more than 0.1% of it changed, and a picture of the difference goes to `.novus-pictures/`. `--update` makes them again
-  on purpose; CONTRIBUTING.md says how. Chrome Headless Shell draws them with font hinting off, so builds 149 to 161 drew every view the same. A light
-  `--accent` of another blue failed 35 views, and a field gap 4 px smaller failed 67. CI runs it, with the build of Chrome that playwright-core names.
-- The tooltip test (V14) no longer fails on a busy machine. It opens the page in a tab of its own, since Chrome sometimes skips the first transition after a
-  page change in the same tab, and it stops the page's clock to read each step at its time. 60 of 60 runs held, against 46 of 60 before.
-- Conformance report, new: `guides/ACR.md` takes each WCAG 2.2 criterion of levels A and AA, says whether the kit meets it, and how that is known. 37
-  supported, 11 partly, 0 not, 7 not applicable. Nobody has heard the kit with a screen reader yet, and the report says so where it matters. Y13: a product
-  says what was tested and what was not, starting from it.
-- Q23, new: a public page's body links to each place once. The header, the foot and a nav may repeat a link. `check` finds the second way in.
+- Roles: `roles`. One table of what each role allows and who holds it, open to everybody, so a person without a right finds who has it (U21, U13).
+- Import a file: `import`, `import-columns`, `import-check`, `import-running`. File, columns, check and importing, in steps. Nothing is written
+  before the check; each row with a mistake says what to change; the import is long work that can be left (U22, U1).
+- Audit log: `audit`, `audit-entry`. Who did what and when, at the exact time, with filters and export. A row opens its entry, with What changed
+  (U5, W11).
+- Your settings: `account`, `notifications`. Name, email, password, two-step sign-in, signed-in devices and language and time; and for each kind
+  of event, in the product and by email, at once, in a daily summary or never. Work that waits for the person always reaches them (U23, M15).
+- Search results: `search`, `search-none`. Grouped by kind, the matched words marked, filters by kind and time, and what to do when nothing
+  matches (W7, U7).
+- Offline: `offline`, `offline-back`, two states. A banner over the page that is open, not a page of its own; on return, a toast says what was
+  sent (U24, U2).
+- U21 to U24 in [Everyday use](guides/ENTERPRISE.md): rights come with a role; an import checks before it writes; people choose how they are
+  told, not whether; a lost connection is said once and the page stays.
+- The example menu: Roles and Audit log open their screens, and the person menu has Your settings (M15).
+- A screen template may start with a banner, which stands before the app, and may end with a drawer or a dialog, which stands after the page.
+  A drawer there opens over the list as a sheet.
 
-## Unreleased: table and layout parts
+### Other languages and right to left
+
+The kit works in other languages and in scripts read right to left. Its own words are in one table a product translates, dates and numbers
+follow the page's language, and with `dir="rtl"` every page turns around (W15 to W17, Y12).
+
+- `kit.js` keeps every word it shows in one table at its top. A product replaces them with `NovusKit.words({...})` or with
+  `<script type="application/json" id="novus-words">` in the page. A word with a number takes the language's plural (W15).
+- Dates and numbers follow `<html lang>`, through `Intl`: the month and its days, the first day of the week, the date written in the field and read
+  back, a count, the number beside a slider. English, or no language, stays as W11 writes it: "18 Dec 2026", Monday first. `NovusKit.number()`
+  and `NovusKit.amount()` write the product's own figures the same way. W14 no longer asks for the English forms in every language (W16).
+- Right to left: every side in `components.css`, `patterns.css` and `public.css` is the start or the end of a line. The menu stands on the right and
+  slides in from there on a phone, a drawer comes from the left, a bar fills from the right, the chevrons and the icons that point turn, a
+  dropdown's list opens from its field's right edge, and code, identifiers and a number with its sign stay left to right. `s-flip` turns a
+  drawing of an icon that points (W17).
+- In right to left the arrows in a month go the way they point: the left arrow is the next day (Y12).
+- A new browser test, `tests/browser/languages.mjs`, opens every finished page and public page in Arabic, right to left, in both themes at 1440
+  and 390 px. It stops on anything wider than the screen or past its edge, a menu not on the right, a title that does not start on the right, an
+  icon that does not turn, a word not taken from the table, and a date or a number not written as the language writes it.
+
+### Tables, panes and colours
 
 A person can lay out a list for their own work, and change a value where it stands. An admin chooses a colour and is told at once
 whether it will work (U7, U19, U20, Y10).
@@ -60,46 +74,46 @@ whether it will work (U7, U19, U20, Y10).
   the widths and the edge among what a person may set. Keys for the new parts in ACCESS.md, and a table of what other systems do in COMPARE.md.
 - In the examples on the site, a menu on a section's title line opens toward its end, as in a product.
 
-## Unreleased: languages
+### Fields and people
 
-The kit works in other languages and in scripts read right to left. Its own words are in one table a product translates, dates and numbers
-follow the page's language, and with `dir="rtl"` every page turns around (W15 to W17, Y12).
+Five parts for fields and people: a period, a time zone, the workspace, a mention and formatted text (F11 to F13, M25).
 
-- `kit.js` keeps every word it shows in one table at its top. A product replaces them with `NovusKit.words({...})` or with
-  `<script type="application/json" id="novus-words">` in the page. A word with a number takes the language's plural (W15).
-- Dates and numbers follow `<html lang>`, through `Intl`: the month and its days, the first day of the week, the date written in the field and read
-  back, a count, the number beside a slider. English, or no language, stays as W11 writes it: "18 Dec 2026", Monday first. `NovusKit.number()`
-  and `NovusKit.amount()` write the product's own figures the same way. W14 no longer asks for the English forms in every language (W16).
-- Right to left: every side in `components.css`, `patterns.css` and `public.css` is the start or the end of a line. The menu stands on the right and
-  slides in from there on a phone, a drawer comes from the left, a bar fills from the right, the chevrons and the icons that point turn, a
-  dropdown's list opens from its field's right edge, and code, identifiers and a number with its sign stay left to right. `s-flip` turns a
-  drawing of an icon that points (W17).
-- In right to left the arrows in a month go the way they point: the left arrow is the next day (Y12).
-- A new browser test, `tests/browser/languages.mjs`, opens every finished page and public page in Arabic, right to left, in both themes at 1440
-  and 390 px. It stops on anything wider than the screen or past its edge, a menu not on the right, a title that does not start on the right, an
-  icon that does not turn, a word not taken from the table, and a date or a number not written as the language writes it.
+- Date range (`s-cal--range` on the Date's month): one field for a period, typed as "1 12 2026 to 31 12 2026" or picked on two months, one on a
+  phone, beside ready periods such as "Last 7 days" (`s-cal-q`, `data-period`). The days between are marked as they are chosen. It keeps the
+  Date's keys, the W3C's for a date picker dialog, and Page Up and Page Down now take Shift for a year. It writes `data-from` and `data-to` (F11).
+- Time zone (`data-zones` on `s-combo`): every zone the browser knows, by its city, its name and today's offset, the person's own first (F12).
+- Workspace switcher (`s-ws`): the organisation a person works in, under the product's name at the top of the menu, with their role in each.
+  Folded, it is the workspace's mark (M25). It is not the product switcher.
+- Mention (`data-mention`, `s-at`): @ in a note opens the people who may read it, with the combobox's keys, and puts in their name as one piece.
+  Notes on a record shows one.
+- Formatted text (`s-rich`, `s-rich-bar`, `s-rich-b`, `s-rich-link`, `s-rich-v`): bold, italic, a list, a numbered list and a link, on a toolbar
+  with the W3C's keys and Ctrl or Cmd with B, I and K. The text stays plain HTML and a paste keeps only those marks. A product may use its own
+  editor library in the same classes (F13).
+- `fields.js`, optional beside `kit.js`, gives formatted text, mentions and time zones their behaviour, so a page without them loads none of it
+  (N3). Its budget is 5 KB (N1). `NovusKit.offer` opens the kit's list at the caret of a product's own field.
+- Three icons: `bold`, `italic` and `list-numbered`.
+- Choosing a control, Date, Time and short formats, Long text, Product switcher and Notes on a record point to the new parts. Each has its
+  names in other kits and a row in the comparison.
 
-## Unreleased: screens
+### Proof
 
-The screens most products need are drawn once, from the components there are, with four rules behind them (U21 to U24). Each is in
-[Example screens](guides/SCREENS.md#screens-most-products-need), in both themes and at both widths, and `novus add` copies it.
+- Pictures: `tests/browser/pictures.mjs` holds every finished page and the examples of 12 components, in light and dark at 1440 and 390 px, to the pictures in
+  `tests/pictures/`. A view fails when more than 0.1% of it changed, and a picture of the difference goes to `.novus-pictures/`. `--update` makes them again
+  on purpose; CONTRIBUTING.md says how. Chrome Headless Shell draws them with font hinting off, so builds 149 to 161 drew every view the same. A light
+  `--accent` of another blue failed 35 views, and a field gap 4 px smaller failed 67. CI runs it, with the build of Chrome that playwright-core names.
+- The tooltip test (V14) no longer fails on a busy machine. It opens the page in a tab of its own, since Chrome sometimes skips the first transition after a
+  page change in the same tab, and it stops the page's clock to read each step at its time. 60 of 60 runs held, against 46 of 60 before.
+- Conformance report, new: `guides/ACR.md` takes each WCAG 2.2 criterion of levels A and AA, says whether the kit meets it, and how that is known. 37
+  supported, 11 partly, 0 not, 7 not applicable. Nobody has heard the kit with a screen reader yet, and the report says so where it matters. Y13: a product
+  says what was tested and what was not, starting from it.
+- Q23, new: a public page's body links to each place once. The header, the foot and a nav may repeat a link. `check` finds the second way in.
 
-- Roles: `roles`. One table of what each role allows and who holds it, open to everybody, so a person without a right finds who has it (U21, U13).
-- Import a file: `import`, `import-columns`, `import-check`, `import-running`. File, columns, check and importing, in steps. Nothing is written
-  before the check; each row with a mistake says what to change; the import is long work that can be left (U22, U1).
-- Audit log: `audit`, `audit-entry`. Who did what and when, at the exact time, with filters and export. A row opens its entry, with What changed
-  (U5, W11).
-- Your settings: `account`, `notifications`. Name, email, password, two-step sign-in, signed-in devices and language and time; and for each kind
-  of event, in the product and by email, at once, in a daily summary or never. Work that waits for the person always reaches them (U23, M15).
-- Search results: `search`, `search-none`. Grouped by kind, the matched words marked, filters by kind and time, and what to do when nothing
-  matches (W7, U7).
-- Offline: `offline`, `offline-back`, two states. A banner over the page that is open, not a page of its own; on return, a toast says what was
-  sent (U24, U2).
-- U21 to U24 in [Everyday use](guides/ENTERPRISE.md): rights come with a role; an import checks before it writes; people choose how they are
-  told, not whether; a lost connection is said once and the page stays.
-- The example menu: Roles and Audit log open their screens, and the person menu has Your settings (M15).
-- A screen template may start with a banner, which stands before the app, and may end with a drawer or a dialog, which stands after the page.
-  A drawer there opens over the list as a sheet.
+### Fixes and budget
+
+- A sheet drawer fills the screen below 760 px, `data-col="split"` drops to one column below 1100 px, and a table foot stacks like its body
+  on a phone. Each was found while drawing the new screens.
+- `kit.min.js` may be 14 KB, from 12, for the kit's words in every language, right to left and the period in the date field. Each optional
+  script may be 5 KB (N1).
 
 ## 1.8.0, 23 December 2026
 

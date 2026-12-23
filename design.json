@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.8.0",
+ "version": "1.9.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -4994,7 +4994,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.8.0\""
+   "value": "\"1.9.0\""
   },
   {
    "name": "--neutral-0",

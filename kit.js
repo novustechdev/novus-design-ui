@@ -1,11 +1,11 @@
-/* Novus design system 1.8, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.9, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
    is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.8.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.9.0";
 
   /* ---- Every word kit.js shows (W15). English unless the product gives its own: NovusKit.words({ nextMonth: "..." }),
      or <script type="application/json" id="novus-words"> in the page. {count} is a number, written in the page's
@@ -501,8 +501,8 @@
     var up = want > below && above > below;
     list.style.maxHeight = Math.min(want, Math.max(120, up ? above : below)) + "px";
     var tall = list.offsetHeight, w = list.offsetWidth;
-    // It starts where its field starts: on the right in right to left (W17).
-    var from = getComputedStyle(picked.box).direction === "rtl" ? box.right - w : box.left;
+    // It starts where its field starts: on the right in right to left (W17). At the caret the box is a place, so the field says.
+    var from = getComputedStyle(picked.box.nodeType === 1 ? picked.box : picked.key).direction === "rtl" ? box.right - w : box.left;
     list.style.left = Math.max(edge, Math.min(from, innerWidth - w - edge)) + "px";
     list.style.top = (up ? box.top - gap - tall : box.bottom + gap) + "px";
     list.classList.toggle("s-up", up);
@@ -957,7 +957,7 @@
     if (day_) {
       // The arrows go the way they point: in right to left, the left arrow is the next day (Y12).
       var ahead = getComputedStyle(day_).direction === "rtl" ? -1 : 1, now = parseDate(day_.getAttribute("data-day"));
-      var step = { ArrowLeft: -ahead, ArrowRight: ahead, ArrowUp: -7, ArrowDown: 7 }[key], to = step ? day(now, step) : null;
+      var by = { ArrowLeft: -ahead, ArrowRight: ahead, ArrowUp: -7, ArrowDown: 7 }[key], to = by ? day(now, by) : null;
       if (key === "Home") to = day(now, -intoWeek(now));
       if (key === "End") to = day(now, 6 - intoWeek(now));
       // Page Up and Page Down go a month, and a year with Shift.

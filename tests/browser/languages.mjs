@@ -61,7 +61,8 @@ for (const [width, colorScheme] of [[1440, "light"], [1440, "dark"], [390, "ligh
     await p.goto(site.host + file); await p.waitForTimeout(250);
     for (const w of await p.evaluate(LOOK)) add(w, where);
     // On a phone the menu comes in from the right, and goes back there.
-    if (width < 500 && await p.locator(".s-app [data-nav-toggle]").count()) {
+    // A drawer open on a phone covers the page, menu and all, so the menu is tried where none is open.
+    if (width < 500 && await p.locator(".s-app [data-nav-toggle]").count() && !await p.locator('.s-app[data-drawer="open"]').count()) {
       await p.locator(".s-hdr [data-nav-toggle]").first().click(); await p.waitForTimeout(400);
       const r = await p.evaluate(() => { const b = document.querySelector(".s-app>.s-nav").getBoundingClientRect(); return { left: b.left, right: b.right }; });
       if (Math.abs(r.right - width) > 1 || r.left < 1) add(`the open menu stands from ${Math.round(r.left)} to ${Math.round(r.right)}`, where);
