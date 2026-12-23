@@ -529,20 +529,44 @@ ROWS = [("REQ-1047", "Supplier is not approved yet", "18,400.00", "bad", "Late",
         ("REQ-1028", "Supplier is not approved yet", "3,180.00", "wait", "Waiting", "Mei Chen", "22 Dec, 12:00")]
 
 
-def rows(some, owner=True):
+# The three reasons a request waits, each in its colour from the stack: blue at the base, teal, gold at the head (G4, G13).
+REASON = {"Over the team's budget": "s-c1", "Supplier is not approved yet": "s-c2", "Cost centre is closed": "s-c4"}
+
+
+def initials(name):
+    return "".join(w[0] for w in name.split()[:2]).upper()
+
+
+def rows(some, owner=True, dash=False):
+    """dash: the dashboard's rows, with who owns each request and each reason in its colour."""
+    def owner_cell(who):
+        if who == "Nobody yet":
+            return f'<td data-label="Owner" class="s-muted">{who}</td>'
+        return f'<td data-label="Owner"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true" data-name="{who}">{initials(who)}</span><span><b>{who}</b></span></span></td>'
     return "\n".join(
-        f'        <tr tabindex="0"><td><a href="record.html">{p}</a></td><td data-label="Reason">{why}</td><td class="s-num" data-label="Cost">USD {amount}</td>'
+        f'        <tr tabindex="0"><td><a href="record.html">{p}</a></td>'
+        + (owner_cell(who) if dash else "")
+        + (f'<td data-label="Reason"><span class="s-cat {REASON[why]}">{why}</span></td>' if dash else f'<td data-label="Reason">{why}</td>')
+        + f'<td class="s-num" data-label="Cost">USD {amount}</td>'
         f'<td data-label="State"><span class="s-tag s-tag--{tone}">{state}</span></td>'
         + (f'<td class="s-col-low" data-label="Owner">{who}</td>' if owner else "") + f'<td data-label="Due">{due}</td></tr>'
         for p, why, amount, tone, state, who, due in some)
 
 
 def bars():
+    """Requests by hour, stacked by reason: blue at the base, teal, gold at the head, 2 px apart, the head rounded (G4, G6)."""
     counts = [40, 96, 210, 388, 412, 301, 260, 334, 290, 150]
     out = '<line x1="0" y1="130" x2="400" y2="130" style="stroke:var(--chart-axis)"/><line x1="0" y1="70" x2="400" y2="70" style="stroke:var(--chart-grid)"/>'
     for n, c in enumerate(counts):
-        tall = round(c / 412 * 115, 1)
-        out += f'<rect x="{8 + n * 39}" y="{130 - tall}" width="26" height="{tall}" rx="3" style="fill:var(--chart-1)"/>'
+        x, base = 8 + n * 39, 130.0
+        parts = [round(c * .55), round(c * .28)]
+        parts.append(c - sum(parts))
+        for k, (v, hue) in enumerate(zip(parts, (1, 2, 4))):
+            tall = v / 412 * 115 - (2 if k else 0)
+            top, r = base - tall, (3 if k == 2 else 0)
+            out += (f'<path d="M{x} {base:.1f}V{top + r:.1f}Q{x} {top:.1f} {x + r} {top:.1f}H{x + 26 - r}Q{x + 26} {top:.1f} {x + 26} {top + r:.1f}V{base:.1f}Z" '
+                    f'style="fill:var(--chart-{hue});stroke:var(--chart-{hue}-edge);stroke-width:1;paint-order:stroke"/>')
+            base = top - 2
         if n % 2 == 0:
             out += f'<text x="{21 + n * 39}" y="146" text-anchor="middle" style="fill:var(--text-secondary);font-size:11px">{n + 7:02d}:00</text>'
     return out
@@ -556,7 +580,7 @@ def read_screens():
             meta = dict(line.split(": ", 1) for line in head.strip().split("\n"))
             first_three = [("REQ-1047",), ("REQ-1051",), ("REQ-1049",)]
             by_id = {r[0]: r for r in ROWS}
-            body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False)).replace("{{bars}}", bars())
+            body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False, True)).replace("{{bars}}", bars())
             after = ""
             if "<dialog" in body:
                 body, _, rest = body.partition("<dialog")

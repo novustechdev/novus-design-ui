@@ -32,7 +32,7 @@ Office files are for people who go on working in them. Never send an Office file
 
 | | Paper | Slides | Word | PowerPoint | Excel | Email |
 |---|---|---|---|---|---|---|
-| Title of the whole | 34 px, 42 on a cover | 64 px | 26 pt | 48 pt | 16 pt | 22 px |
+| Title of the whole | 34 px, 42 on a cover | 76 px | 26 pt | 48 pt | 16 pt | 22 px |
 | Title of a part | 22 px | 42 px | 16.5 pt | 32 pt | | |
 | Title inside a part | 17 px | 26 px | 13 pt | 20 pt | | |
 | Text | 14 px | 24 px | 10.5 pt | 18 pt | 11 pt | 16 px |
@@ -47,17 +47,17 @@ the files in Arial when people outside will edit them: `python3 make_office.py -
 |---|---|---|
 | Text, quiet text | `--text`, `--text-muted` | Text 1, Accent 5 |
 | The cover, the first and last slide | `--rail` | Text 2 |
-| What is asked, what is new | `--accent-subtle` | Accent 1, lighter 90% |
+| What is asked, what is new, what a slide points to | `--accent-subtle` ground, `--accent` ink; `--rail-accent` on navy | Accent 1, lighter 90% |
 | A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |
-| The series of a chart, in order | `--chart-1` to `--chart-4` | Accent 1 to 4 |
+| The series of a chart, and the parts of a talk | `--chart-1` to `--chart-4`: blue, teal, light blue, gold; `--rail-chart-1` to `-4` on navy | Accent 1 to 4 |
 | Approved, waiting, sent back | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |
 | A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |
 
 **D5. The page is A4, with 22 mm around it.** The foot has the document's name and who may read it on the left, and the page on the right: "3 of 5". The cover
 has neither. A slide is 1280 by 720 px with 72 px at its sides, and its foot has the deck's name and its number.
 
-**D6. The mark stands once.** On the cover, at the top of a letter or a paper, on the first and the last slide. In colour on white, in white on navy, 34 mm wide on paper.
-It is the file in `documents/logos`, never drawn again, never in a foot. A product's own name is written in text.
+**D6. The logo is the file as it is drawn.** It is `novus-logo-colour.png` on white and `novus-logo-white.png` on navy, from `documents/logos`, with Technologies under the word. Never the word alone, never drawn again, never recoloured or stretched.
+On paper it stands once: on the cover, and at the top of a letter or a paper, 40 mm wide. On slides it stands on every slide: at the top left of the first and the last, 52 px high, and at the left of the foot of every other, 30 px high. A product's own name is written in text.
 
 **D7. A document says what it is.** For whom, who wrote it, the date, the version and who may read it. On the cover of a report, at the top of a paper, on
 the About sheet of a workbook. The same title goes into the file's own properties, because that is what a reader's window shows.
@@ -88,7 +88,7 @@ to another page repeats its head. The title stands above it, and the source unde
 **D11. A chart follows the rules of the product.** They are in [Charts](CHARTS.md). Paper has no table one press away (G9), so the number stands on the bar, or the table stands beside
 the chart. In PowerPoint and Excel it is a real chart and not a picture of one, so that a person can correct it.
 
-**D12. One kind of box, for what must not be missed.** Blue ground for what is asked, amber for what waits, red for what has gone wrong. At most one on a page.
+**D12. One kind of box, for what must not be missed.** Blue ground for what is asked, amber for what waits, red for what has gone wrong. At most one on a page. On a slide, what is asked stands on navy, the strongest ground a slide has.
 A state is a word with its colour, never a colour alone.
 
 **D13. A model's work is marked.** Text that a model drafted stands on violet ground, with a line that says who checked it: "A model's draft, checked by Mei
@@ -106,7 +106,7 @@ Chen". What it read is written under it. A file that a model made from start to 
 ## Each kind
 
 **D15. Slides: one idea to a slide.** If the title needs "and", it is usually two slides. At most 30 words under the title, or 50 when a decision is asked. Or one chart, or a table of six rows
-and five columns. Text is never made smaller to fit. Plan two minutes for a slide. Nothing moves, and nothing comes in line by line.
+and five columns. Text is never made smaller to fit. Plan two minutes for a slide. Movement follows D29: nothing comes in line by line.
 
 | Layout | Use it for | Not for |
 |---|---|---|
@@ -118,10 +118,18 @@ and five columns. Text is never made smaller to fit. Plan two minutes for a slid
 | Two columns | two things of the same weight, four short lines each | one list cut in half |
 | Table | exact values that are compared | anything over six rows |
 | Chart | a change, or the parts of a whole | two charts |
-| Process | three or four steps, the new one on blue | a list that has no order |
+| Process | three or four steps, the new one on light blue | a list that has no order |
 | Comparison | now and after, the same rows on both sides | three choices, which are a table |
 | Decision | what is asked, from when, and what happens if not | "Next steps" |
 | Closing | who to ask, and where the rest is | "Thank you" |
+
+**D26. Left aligned, held in the middle.** Words on a slide are never centred. On the title, a section, a statement and the closing, the block of words stands at the left, in the middle of the slide's height: never at its foot and never at its top. On the title and the closing the logo stands above it, and the cover's lines run behind it on the right.
+
+**D27. What a slide points to is light blue.** The number that matters in a statement, the figures, the side of two columns the title is about, the row of a table it is about, the new step and the new side of a comparison: `--accent` ink on `--accent-subtle` ground, and `--rail-accent` on navy. The rest stands on quiet grey. Orange is never a highlight, and neither is a part's colour. One thing to a slide is light blue.
+
+**D28. A deck in parts says where it is.** Three or four parts, each with a colour from the chart stack in its order: blue, teal, light blue, gold, and with three parts blue, teal and gold (G4). A content slide shows its part above the title, "Part 2. Why most budget flags are approved", with a dot in the part's colour, and a track across its foot with one piece for each part, the current one full. The agenda puts each part's number on a disc in its colour, and a section slide shows the track under its title. A deck of one part has neither.
+
+**D29. In a browser the cover moves once and the parts arrive once.** The lights on the title, section and closing slides run along the lines and rest by themselves, as a product's cover does (S rules). On a content slide its figures, steps, panels, rows or bars arrive once, one after another, as the slide comes into view: half a second, never on every slide twice, and never an effect between slides. Printing, a PDF, and a person who asks for less movement get the still slide. The deck's script adds `is-live`, so without it nothing is hidden.
 
 **D16. A letter says its news in the subject.** Then what the reader has to know, what it means for them, what they have to do and by when, and whom to call.
 One page, one name at the end. A paper of one page for a decision has the question first, the choices compared on the same rows, the risks, and
@@ -184,7 +192,7 @@ waiting 2026-11-23 to 2026-11-30.xlsx`. The name never holds a person's name or 
 ### PDF and slides from HTML
 
 ```bash
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.1/novus-design-kit-1.7.1.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz
 npx novus-design-kit add report docs/report.html
 npx novus-design-kit pdf docs/report.html
 ```

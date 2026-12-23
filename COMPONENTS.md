@@ -1,6 +1,6 @@
 # Components
 
-Version 1.7, 22 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.8, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -176,13 +176,14 @@ the number is compared with.
 
 ```html
 <div class="s-figures">
-  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">128</span><span class="s-figure-k">Open alerts</span><span class="s-figure-n">14 past their deadline</span></a></div>
-  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">36</span><span class="s-figure-k">Open cases</span><span class="s-figure-n">5 unassigned</span></a></div>
-  <div class="s-figure"><span class="s-figure-v">USD 42.3K</span><span class="s-figure-k">Value waiting</span><span class="s-figure-n">today</span></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">128</span><span class="s-figure-k"><span class="s-figure-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span>Open requests</span><span class="s-figure-n">14 past their deadline</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">36</span><span class="s-figure-k"><span class="s-figure-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#check"/></svg></span>Waiting for approval</span><span class="s-figure-n">5 with nobody yet</span></a></div>
+  <div class="s-figure"><span class="s-figure-v">USD 42.3K</span><span class="s-figure-k"><span class="s-figure-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#cash"/></svg></span>Value waiting</span><span class="s-figure-n">today</span></div>
 </div>
 ```
 
-- Do not show a figure nobody acts on, and do not colour one to decorate it.
+- Do not show a figure nobody acts on, and do not colour its number to decorate it.
+- `s-figure-i` puts what the figure counts as an icon on light blue before its name. Every figure in a row has one, or none has.
 
 ## 2. Actions
 
@@ -1070,11 +1071,15 @@ Who did it or whose it is: initials, the name and, if it helps, what they are. S
 ```html
 <div class="s-cluster">
   <span class="s-person"><span class="s-av" aria-hidden="true">AM</span><span><b>Alex Morgan</b><small>Approver</small></span></span>
+  <span class="s-person"><span class="s-av" aria-hidden="true">PS</span><span><b>Priya Shah</b><small>Requester</small></span></span>
   <span class="s-avs" role="img" aria-label="Alex Morgan, Mei Chen and 3 others"><span class="s-av s-av--sm">AM</span><span class="s-av s-av--sm">MC</span><span class="s-av s-av--sm">+3</span></span>
 </div>
 ```
 
 - Initials, not photographs and not a drawn face. In a table the name alone is enough.
+- `kit.js` gives initials blue, teal or light blue from the name, so a person has the same colour on every page.
+  `data-name` gives the full name when initials are shared; `s-c1`, `s-c2` or `s-c3` sets the colour. Never gold, which is near a warning (G14).
+  The colour helps to find a person again; the name always says who it is.
 
 ### Tree
 
@@ -1314,6 +1319,16 @@ two lines. The line under a section title and a field's hint are not notes (C3).
 ```
 
 - Do not use a note to explain how the page works.
+
+What needs someone now, at the top of a dashboard or a list, is a note with its state's icon, and it may open the thing it is about.
+Only when something has crossed a line: late, over a limit, stopped. At most two on a page.
+
+```html
+<div class="s-grid s-g2">
+  <a class="s-callout s-callout--danger" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#clock"/></svg></span><b class="s-callout-h">REQ-1047 is 40 minutes late</b><span class="s-callout-b">Supplier is not approved yet. USD 18,400.00.</span></a>
+  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#warning"/></svg></span><b class="s-callout-h">Field sales is over its budget by USD 1,250</b><span class="s-callout-b">Two requests wait on it.</span></a>
+</div>
+```
 
 ### Empty
 
@@ -1723,15 +1738,31 @@ pointed at.
 
 A share or a score as one bar, with the number in words beside it. `--f` on each fill is its share,
 0 to 100. One fill is a share; several are the parts of a whole, 2 px apart, in the chart colours.
-`data-tone` gives a fill a state only when the bar means one.
+`data-tone` gives a fill a state only when the bar means one. `s-c1` to `s-c4` on the bar give a single fill the colour of its category, the same as in the chart and the table (G13).
 
 ```html narrow
 <div class="s-stack s-stack--tight">
   <div class="s-cluster"><span>Reviewed</span><b>62%</b></div>
   <div class="s-meter s-meter--fill" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Reviewed"><i style="--f:62"></i></div>
   <div class="s-meter" role="img" aria-label="Purchases 48%, access 30%, travel 22%"><i style="--f:48"></i><i style="--f:30"></i><i style="--f:22"></i></div>
+  <div class="s-cluster"><span class="s-cat s-c2">Supplier not approved</span><b>3</b></div>
+  <div class="s-meter s-c2" role="img" aria-label="Supplier not approved, 3 of 12"><i style="--f:25"></i></div>
 </div>
 ```
+
+### Category
+
+A category's colour beside its name, where a page counts the same categories in a chart: in a table, a list or a meter's label. `s-c1` to `s-c4` are the stack's colours, and each category keeps one on the whole page (G13).
+
+```html narrow
+<div class="s-stack s-stack--tight">
+  <span class="s-cat s-c1">Over the team's budget</span>
+  <span class="s-cat s-c2">Supplier is not approved yet</span>
+  <span class="s-cat s-c4">Cost centre is closed</span>
+</div>
+```
+
+- It is not a tag: it is not a state and it is not clicked. A state is a tag in green, amber or red.
 
 ### Chart
 
@@ -1755,7 +1786,8 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 
 | Token | For |
 |---|---|
-| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, navy |
+| `--chart-1` to `--chart-4` | up to four series, the stack from its base: blue, teal, light blue, gold. Fewer series drop the middle ones (G4) |
+| `--chart-1-edge` to `--chart-4-edge` | the hairline round a mark that keeps it at 3:1, for light blue and gold on white (G6) |
 | `--chart-other` | everything past the fourth, folded into "Other" |
 | `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |
 | `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |
@@ -1767,9 +1799,9 @@ In a framework, call it in the place that runs after the page is drawn, and agai
     <svg viewBox="0 0 300 120" role="img" aria-label="Alerts by day, by what raised them">
       <line x1="0" y1="110" x2="300" y2="110" stroke="var(--chart-axis)"/>
       <line x1="0" y1="60" x2="300" y2="60" stroke="var(--chart-grid)"/>
-      <rect x="20" y="50" width="16" height="60" rx="3" fill="var(--chart-1)"/><rect x="38" y="80" width="16" height="30" rx="3" fill="var(--chart-2)"/><rect x="56" y="95" width="16" height="15" rx="3" fill="var(--chart-3)"/>
-      <rect x="120" y="30" width="16" height="80" rx="3" fill="var(--chart-1)"/><rect x="138" y="70" width="16" height="40" rx="3" fill="var(--chart-2)"/><rect x="156" y="88" width="16" height="22" rx="3" fill="var(--chart-3)"/>
-      <rect x="220" y="44" width="16" height="66" rx="3" fill="var(--chart-1)"/><rect x="238" y="76" width="16" height="34" rx="3" fill="var(--chart-2)"/><rect x="256" y="92" width="16" height="18" rx="3" fill="var(--chart-3)"/>
+      <rect x="20" y="50" width="16" height="60" rx="3" fill="var(--chart-1)"/><rect x="38" y="80" width="16" height="30" rx="3" fill="var(--chart-2)"/><rect x="56" y="95" width="16" height="15" rx="3" fill="var(--chart-4)" stroke="var(--chart-4-edge)"/>
+      <rect x="120" y="30" width="16" height="80" rx="3" fill="var(--chart-1)"/><rect x="138" y="70" width="16" height="40" rx="3" fill="var(--chart-2)"/><rect x="156" y="88" width="16" height="22" rx="3" fill="var(--chart-4)" stroke="var(--chart-4-edge)"/>
+      <rect x="220" y="44" width="16" height="66" rx="3" fill="var(--chart-1)"/><rect x="238" y="76" width="16" height="34" rx="3" fill="var(--chart-2)"/><rect x="256" y="92" width="16" height="18" rx="3" fill="var(--chart-4)" stroke="var(--chart-4-edge)"/>
     </svg>
   </div>
   <details class="s-det"><summary>Show as a table</summary><p class="s-muted">Each day, each series, with its number.</p></details>
@@ -1787,7 +1819,7 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 - Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen
   reader (`s-chart-sr`).
 - The four series were checked for colour blindness in both themes: neighbours stay apart for the
-  three common kinds, and every mark meets 3:1 on its section. Past three series, a scatter or a map
+  three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map
   cannot be told apart reliably: fold into Other or draw one small chart per series.
 
 ### Bars in rows

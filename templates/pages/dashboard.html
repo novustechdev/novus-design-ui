@@ -1,28 +1,32 @@
 title: Dashboard
 nav: dashboard.html
-says: A dashboard. At most four figures, then what is due, then the charts. Each figure opens the list behind it.
+says: A dashboard. At most four figures, what needs someone now, what is due, then the charts. Each figure opens the list behind it. Each reason keeps its colour in the table, the chart and the bars.
 ---
 <div class="s-pg-head">
   <div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Dashboard</h1></div><div class="s-subtitle">Updated 09:40</div></div>
   <div class="s-pg-actions"><div class="s-viewsw" role="group" aria-label="Period"><button class="s-viewsw-s s-viewsw-on" type="button" aria-pressed="true">Today</button><button class="s-viewsw-s" type="button" aria-pressed="false">7 days</button><button class="s-viewsw-s" type="button" aria-pressed="false">30 days</button></div></div>
 </div>
 <div class="s-figures">
-  <div class="s-figure"><a class="s-figure-a" href="list.html"><span class="s-figure-v">12</span><span class="s-figure-k">Requests waiting</span><span class="s-figure-n">3 due today</span></a></div>
-  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">3</span><span class="s-figure-k">Waiting for approval</span><span class="s-figure-n">1 is late</span></a></div>
-  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">2</span><span class="s-figure-k">Teams over budget</span><span class="s-figure-n">USD 18,400 in all</span></a></div>
-  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">USD 84.2K</span><span class="s-figure-k">Approved today</span><span class="s-figure-n">USD 79.6K by this time yesterday</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="list.html"><span class="s-figure-v">12</span><span class="s-figure-k"><span class="s-figure-i">{{i:inbox}}</span>Requests waiting</span><span class="s-figure-n">3 due today</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">3</span><span class="s-figure-k"><span class="s-figure-i">{{i:check}}</span>Waiting for approval</span><span class="s-figure-n">1 is late</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">2</span><span class="s-figure-k"><span class="s-figure-i">{{i:chart-bar}}</span>Teams over budget</span><span class="s-figure-n">USD 18,400 in all</span></a></div>
+  <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">USD 84.2K</span><span class="s-figure-k"><span class="s-figure-i">{{i:cash}}</span>Approved today</span><span class="s-figure-n">USD 79.6K by this time yesterday</span></a></div>
+</div>
+<div class="s-grid s-g2">
+  <a class="s-callout s-callout--danger" href="record.html"><span class="s-callout-i">{{i:clock}}</span><b class="s-callout-h">REQ-1047 is 40 minutes late</b><span class="s-callout-b">Supplier is not approved yet. Harbour Supplies Ltd, USD 18,400.00.</span></a>
+  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i">{{i:warning}}</span><b class="s-callout-h">Field sales is over its budget by USD 1,250</b><span class="s-callout-b">Two requests wait on it. The budget closes on 31 Dec.</span></a>
 </div>
 <section class="s-card">
   <header><div class="s-card-head"><h2>Due today</h2><div class="s-card-meta"><span class="s-count">3</span></div></div><div class="s-card-acts"><a class="s-btn s-btn3" href="list.html">See all waiting</a></div></header>
-  <div class="s-scroll"><table class="s-tbl"><thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th>Due</th></tr></thead><tbody>
+  <div class="s-scroll"><table class="s-tbl"><thead><tr><th>Request</th><th>Owner</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th>Due</th></tr></thead><tbody>
 {{rows3}}
   </tbody></table></div>
 </section>
 <div class="s-grid s-g2">
   <section class="s-card"><header><div class="s-card-head"><h2>Requests by hour</h2></div></header><div class="s-pad">
-    <figure class="s-chart"><div class="s-chart-plot"><svg viewBox="0 0 400 150" role="img" aria-label="Requests by hour. The busiest hour is 11:00 with 412.">{{bars}}</svg></div><details class="s-det"><summary>Show as a table</summary><p class="s-muted">Each hour with its number.</p></details></figure></div></section>
+    <figure class="s-chart"><ul class="s-legend"><li><i></i>Over budget</li><li><i></i>Supplier not approved</li><li><i></i>Cost centre closed</li></ul><div class="s-chart-plot"><svg viewBox="0 0 400 150" role="img" aria-label="Requests by hour, by reason. The busiest hour is 11:00 with 412, and over budget is the largest part every hour.">{{bars}}</svg></div><details class="s-det"><summary>Show as a table</summary><p class="s-muted">Each hour with its number.</p></details></figure></div></section>
   <section class="s-card"><header><div class="s-card-head"><h2>Why requests wait</h2></div></header><div class="s-pad"><div class="s-stack s-stack--peer">
-    <div class="s-stack s-stack--tight"><div class="s-cluster"><span>Over budget</span><b>7</b></div><div class="s-meter" role="img" aria-label="Over budget, 7 of 12"><i style="--f:58"></i></div></div>
-    <div class="s-stack s-stack--tight"><div class="s-cluster"><span>Supplier not approved</span><b>3</b></div><div class="s-meter" role="img" aria-label="Supplier not approved, 3 of 12"><i style="--f:25"></i></div></div>
-    <div class="s-stack s-stack--tight"><div class="s-cluster"><span>Cost centre closed</span><b>2</b></div><div class="s-meter" role="img" aria-label="Cost centre closed, 2 of 12"><i style="--f:17"></i></div></div></div></div></section>
+    <div class="s-stack s-stack--tight"><div class="s-cluster"><span class="s-cat s-c1">Over budget</span><b>7</b></div><div class="s-meter s-c1" role="img" aria-label="Over budget, 7 of 12"><i style="--f:58"></i></div></div>
+    <div class="s-stack s-stack--tight"><div class="s-cluster"><span class="s-cat s-c2">Supplier not approved</span><b>3</b></div><div class="s-meter s-c2" role="img" aria-label="Supplier not approved, 3 of 12"><i style="--f:25"></i></div></div>
+    <div class="s-stack s-stack--tight"><div class="s-cluster"><span class="s-cat s-c4">Cost centre closed</span><b>2</b></div><div class="s-meter s-c4" role="img" aria-label="Cost centre closed, 2 of 12"><i style="--f:17"></i></div></div></div></div></section>
 </div>

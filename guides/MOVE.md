@@ -109,6 +109,20 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.7
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`. The charts and the documents look different by themselves.
+
+| New in 1.8 | Look for |
+|---|---|
+| The chart stack is blue, teal, light blue and gold, from the base; fewer series drop the middle ones (G4) | a legend or a chart of your own coloured by position: use `var(--chart-n)` and let the kit choose, or follow the table in G4. Pictures kept by a test: take them again |
+| Light blue and gold marks have an edge, `--chart-3-edge` and `--chart-4-edge` (G6) | a chart library of your own: give its marks a 1 px stroke in the edge colour |
+| A category keeps its colour on the page: `s-cat`, `s-c1` to `s-c4` (G13) | reasons or kinds coloured by hand: use the classes |
+| Initials take blue, teal or light blue from the name (G14) | initials coloured by hand: remove it, or set `s-c1` to `s-c3` |
+| A figure may have an icon, `s-figure-i`; a note may have its state's icon, `s-callout-i`, and open what it is about | nothing, unless the page wants them |
+| Slides carry the full logo on every slide, words left in the middle, light blue highlights, parts in the stack's colours, and move once in a browser (D6, D26 to D29) | a deck of your own made from 1.7's `slides.html`: copy the new one and move its words in |
+| Paper uses the full logo, 40 mm wide (D6) | `novus-wordmark-*.png` in a document: use `novus-logo-*.png` |
+
 ## From 1.6
 
 Copy the files again with `npx novus-design-kit init`, then run `check`. Load `kit.css` and `kit.min.js` in place of the three stylesheets and `kit.js` (N2): the

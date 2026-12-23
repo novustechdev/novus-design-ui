@@ -1,4 +1,4 @@
-// Novus design system 1.7.1. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.8.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import SwiftUI
 import UIKit
 
@@ -36,11 +36,15 @@ enum NovusColor {
     static let dangerHover = pair(0xA1211A, 0xA8352D)
     static let onSuccess = pair(0xFFFFFF, 0x0A1420)
     static let aiEdge = pair(0x7C70DD, 0x7A72C9)
-    static let chart1 = pair(0x0B6BCB, 0x3A8BDA)
-    static let chart2 = pair(0x00A693, 0x16A893)
-    static let chart3 = pair(0xE2731E, 0xE0702A)
-    static let chart4 = pair(0x0E2336, 0xA6CCEC)
+    static let chart1 = pair(0x0B63B0, 0x2F7FD0)
+    static let chart2 = pair(0x0FA08C, 0x1FAE9A)
+    static let chart3 = pair(0x86BDED, 0x9CCBF2)
+    static let chart4 = pair(0xF3C010, 0xF5C842)
     static let chartOther = pair(0x7C8A9D, 0x5C6C81)
+    static let chart1Edge = pair(0x0B63B0, 0x2F7FD0)
+    static let chart2Edge = pair(0x0FA08C, 0x1FAE9A)
+    static let chart3Edge = pair(0x4A90D0, 0x9CCBF2)
+    static let chart4Edge = pair(0xB08600, 0xF5C842)
     static let chartGrid = pair(0xE3E9F0, 0x223447)
     static let chartAxis = pair(0xC6D0DC, 0x35495F)
     static let chartTrack = pair(0xEAEFF5, 0x1C2D40)
@@ -79,6 +83,11 @@ enum NovusColor {
     static let logo = pair(0x0A549F, 0x86BDF7)
     static let railLogo = pair(0x6DABE6, 0x86BDF7)
     static let coverLight = pair(0x6DABE6, 0x86BDF7)
+    static let railAccent = pair(0x6DABE6, 0x86BDF7)
+    static let railChart1 = pair(0x4F9BE6, 0x4F9BE6)
+    static let railChart2 = pair(0x2DC2AD, 0x2DC2AD)
+    static let railChart3 = pair(0xA9D2F5, 0xA9D2F5)
+    static let railChart4 = pair(0xF5C842, 0xF5C842)
     static let selection = pair(0xCDE3FA, 0x1F4466)
     static let scrollThumb = pair(0xA3AFBE, 0x4A5F77)
     static let scrollThumbHover = pair(0x7C8A9D, 0x7A8FA7)

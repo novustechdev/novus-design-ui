@@ -1,4 +1,4 @@
-/* Novus product design system 1.7, documents. For HTML that becomes a PDF: reports, letters, one-page papers and
+/* Novus product design system 1.8, documents. For HTML that becomes a PDF: reports, letters, one-page papers and
    slides. Load it after tokens.css, and leave components.css out. Set <html data-theme="light">: paper has no dark theme.
 
    A document is <section class="d-cover"> and then <main class="d-doc">. A paper that must fit one page is a
@@ -68,7 +68,7 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .d-cover{page:cover;display:grid;grid-template-rows:minmax(0,1fr) auto;height:297mm;break-after:page;overflow:hidden}
 .d-cover-top{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
   padding:22mm;background:var(--rail);color:var(--rail-ink)}
-.d-cover-mark{display:block;width:34mm;height:auto}
+.d-cover-mark{display:block;width:40mm;height:auto}
 .d-cover-words{display:grid;gap:var(--gap-peer);max-width:125mm}
 .d-cover-words h1{font-size:calc(var(--text-3xl) * 1.25);line-height:1.1}
 .d-cover-words p{font-size:var(--text-lg);line-height:var(--lh-lg);color:var(--rail-text)}
@@ -80,6 +80,21 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .d-art-l{fill:none;stroke:var(--rail-on);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .d-art-p{fill:none;stroke:var(--cover-light);stroke-width:1.75;stroke-linecap:round}
 .d-art-n{fill:var(--rail);stroke:var(--rail-text);stroke-width:1.25}
+/* The lights run along the lines in a browser and rest by themselves, as a product's cover does; on paper,
+   and for a person who asks for less movement, they stand still (D29). Each line: pathLength="100". */
+.d-art-m{fill:none;stroke:var(--cover-light);stroke-width:1.75;stroke-linecap:round;stroke-dasharray:6 94;stroke-dashoffset:-20}
+@media screen and (prefers-reduced-motion:no-preference){
+  .d-art-m{animation:d-art-run var(--t,10s) linear var(--d,0s) var(--loops,8)}
+  /* The parts of a content slide arrive once, one after another, as the slide comes into view. The deck's
+     script adds is-live, so without it nothing is hidden. Never an effect between slides. */
+  .d-deck.is-live .d-slide:not(.is-in) :is(.d-figures>div,.d-steps>li,.d-versus>*,.d-two>div,.d-agenda li,.d-tbl tbody tr){opacity:0}
+  .d-slide.is-in :is(.d-figures>div,.d-steps>li,.d-versus>*,.d-two>div,.d-agenda li){animation:d-up calc(var(--dur-slow) * 2) var(--ease-out) both;animation-delay:calc(var(--i,0) * 90ms)}
+  .d-slide.is-in .d-tbl tbody tr{animation:d-up calc(var(--dur-slow) * 1.5) var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+  .d-slide.is-in .d-fig :is(rect,path){transform-box:fill-box;transform-origin:bottom;animation:d-grow calc(var(--dur-slow) * 2.5) var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms)}
+}
+@keyframes d-art-run{to{stroke-dashoffset:-120}}
+@keyframes d-up{from{opacity:0;transform:translateY(var(--space-3))}}
+@keyframes d-grow{from{transform:scaleY(0)}}
 .d-name{display:inline-flex;align-items:center;gap:.4em;font-size:var(--text-lg);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight)}
 .d-name svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--logo)}
 .d-name b{color:var(--logo);font-weight:inherit}
@@ -129,13 +144,15 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .d-fig .is-strong{font-weight:var(--weight-bold);fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:4;stroke-linejoin:round}
 .d-axis{stroke:var(--chart-axis);stroke-width:1}
 .d-grid{stroke:var(--chart-grid);stroke-width:1}
-.d-c1{fill:var(--chart-1)}.d-c2{fill:var(--chart-2)}.d-c3{fill:var(--chart-3)}.d-c4{fill:var(--chart-4)}.d-co{fill:var(--chart-other)}
+.d-c1{fill:var(--chart-1)}.d-c2{fill:var(--chart-2)}.d-co{fill:var(--chart-other)}
+.d-c3{fill:var(--chart-3);stroke:var(--chart-3-edge);stroke-width:1;paint-order:stroke}
+.d-c4{fill:var(--chart-4);stroke:var(--chart-4-edge);stroke-width:1;paint-order:stroke}
 .d-legend{list-style:none;display:flex;flex-wrap:wrap;gap:var(--gap-join) var(--gap-field);font-size:var(--text-xs);color:var(--text-secondary)}
 .d-legend li{display:flex;align-items:center;gap:var(--gap-tight)}
-.d-legend i{width:.625rem;height:.625rem;border-radius:2px;background:var(--chart-1)}
-.d-legend li:nth-child(2) i{background:var(--chart-2)}
-.d-legend li:nth-child(3) i{background:var(--chart-3)}
-.d-legend li:nth-child(4) i{background:var(--chart-4)}
+.d-legend i{width:.625rem;height:.625rem;border-radius:2px;background:var(--c,var(--chart-1));box-shadow:inset 0 0 0 1px var(--ce,var(--chart-1-edge))}
+.d-legend li:where(:nth-child(2)){--c:var(--chart-2);--ce:var(--chart-2-edge)}
+.d-legend li:where(:nth-child(3)){--c:var(--chart-3);--ce:var(--chart-3-edge)}
+.d-legend li:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child){--c:var(--chart-4);--ce:var(--chart-4-edge)}
 /* A diagram: boxes that do something, pills that begin or end it, one colour of line */
 .d-box{fill:var(--surface);stroke:var(--border-strong);stroke-width:1.5}
 .d-box--main{fill:var(--accent-subtle);stroke:var(--accent)}
@@ -159,7 +176,7 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 /* ---- A paper of one page, and a letter ---- */
 .d-sheet{page:sheet;position:relative;display:flex;flex-direction:column;gap:var(--gap-field);width:210mm;height:297mm;padding:20mm 22mm 14mm;overflow:hidden;background:var(--surface)}
 .d-sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--gap-field)}
-.d-sheet-h img{display:block;width:34mm;height:auto}
+.d-sheet-h img{display:block;width:40mm;height:auto}
 .d-sheet-b{flex:1;min-height:0}
 .d-sheet-b h2{font-size:var(--text-lg);line-height:var(--lh-lg)}
 .d-sheet-f{display:flex;justify-content:space-between;gap:var(--gap-field);padding-top:var(--pad-cell);border-top:var(--line) solid var(--border);font-size:var(--text-xs);line-height:1.4;color:var(--text-muted)}
@@ -172,7 +189,7 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 
 /* ---- Slides ---- */
 .d-slide{page:slide;position:relative;isolation:isolate;counter-increment:d-slide;display:flex;flex-direction:column;gap:var(--gap-field);width:1280px;height:720px;
-  padding:56px 72px 36px;overflow:hidden;break-after:page;background:var(--surface);font-size:var(--text-base);line-height:1.45}
+  padding:48px 72px 32px;overflow:hidden;break-after:page;background:var(--surface);font-size:var(--text-base);line-height:1.45}
 .d-slide:last-child{break-after:auto}
 .d-slide :is(h1,h2){font-size:var(--text-2xl);line-height:var(--lh-2xl);max-width:26em}
 .d-slide h3{font-size:var(--text-md);line-height:var(--lh-md)}
@@ -181,30 +198,75 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .d-slide-b::before{content:"";flex:1}
 .d-slide-b::after{content:"";flex:2}
 :is(.d-slide--say,.d-slide--navy) .d-slide-b::before,:is(.d-slide--say,.d-slide--navy) .d-slide-b::after{content:none}
-.d-slide-f{display:flex;justify-content:space-between;font-size:var(--text-xs);line-height:1;color:var(--text-muted)}
-.d-slide-f::after{content:counter(d-slide)}
+.d-slide-f{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--gap-tight) var(--gap-field);
+  font-size:var(--text-xs);line-height:1;color:var(--text-muted)}
+.d-slide-f>span{grid-column:2}
+.d-slide-f::after{content:counter(d-slide);grid-column:3;justify-self:end}
+/* The logo as it is drawn, on every slide: in the foot here, and at the top of the first and the last (D6). */
+.d-slide-logo{grid-column:1;justify-self:start;display:block;height:30px;width:auto}
+.d-track{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:var(--gap-peer);align-items:center}
+.d-track i{height:var(--space-2);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--p) 30%,var(--surface))}
+.d-track i.is-on{height:calc(var(--space-2) + var(--space-1));background:var(--p)}
+/* The parts of a talk take the stack's colours, as a chart's series do: blue first and gold last (D28, G4). */
+.d-p1,.d-track i:nth-child(1){--p:var(--chart-1)}
+.d-p2,.d-track i:where(:nth-child(2)){--p:var(--chart-2)}
+.d-p3,.d-track i:where(:nth-child(3)){--p:var(--chart-3)}
+.d-p4,.d-track i:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child){--p:var(--chart-4)}
+.d-slide--navy :is(.d-p1,.d-track i:nth-child(1)){--p:var(--rail-chart-1)}
+.d-slide--navy :is(.d-p2,.d-track i:where(:nth-child(2))){--p:var(--rail-chart-2)}
+.d-slide--navy :is(.d-p3,.d-track i:where(:nth-child(3))){--p:var(--rail-chart-3)}
+.d-slide--navy :is(.d-p4,.d-track i:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child)){--p:var(--rail-chart-4)}
+.d-slide--navy .d-track i:not(.is-on){background:var(--rail-on)}
+/* The part stands close above the title it belongs to. */
+.d-slide>.d-part+:is(h1,h2){margin-top:calc(var(--gap-tight) - var(--gap-field))}
+.d-part{display:flex;align-items:center;gap:var(--gap-tight);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.d-part::before{content:"";flex:none;width:var(--space-3);height:var(--space-3);border-radius:var(--radius-pill);background:var(--p)}
 .d-slide .d-tbl{font-size:var(--text-sm)}
 .d-slide .d-tbl :is(th,td){padding-block:var(--pad-cell)}
 .d-slide .d-note{font-size:var(--text-sm)}
 .d-slide .d-figures{border:0;padding:0;gap:var(--gap-field)}
+.d-slide .d-figures>div{padding:var(--pad-section) var(--pad-panel);border-radius:var(--radius-lg);background:var(--accent-subtle)}
+/* A chart on a slide keeps its shape and leaves room for the foot. */
+.d-slide .d-fig>svg{width:auto;max-height:280px}
 .d-slide .d-figures b{font-size:calc(var(--text-3xl) * 1.25);line-height:1.15}
 .d-slide .d-figures small{font-size:var(--text-sm)}
 .d-slide .d-two{gap:var(--gap-group);font-size:var(--text-md)}
 .d-slide .d-two h3{font-size:var(--text-lg)}
-.d-slide .d-two>div{display:grid;gap:var(--gap-peer);align-content:start}
+.d-slide .d-two>div{display:grid;gap:var(--gap-peer);align-content:start;padding:var(--pad-section);border-radius:var(--radius-lg);background:var(--bg-subtle)}
+.d-slide .d-two>.is-new{background:var(--accent-subtle)}
+.d-slide .d-two li::marker{color:var(--accent)}
+.d-slide .d-tbl thead th{background:var(--bg-muted);border-bottom:0;padding-inline:var(--pad-cell)}
+.d-slide .d-tbl :is(td,tbody th){padding-inline:var(--pad-cell)}
+.d-slide .d-tbl :is(th,td){padding-block:var(--space-2)}
+.d-slide .d-versus>*{gap:var(--gap-tight);padding:var(--pad-panel) var(--pad-section)}
+.d-slide .d-versus p b{font-size:var(--text-xl)}
+.d-slide .d-tbl thead th:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.d-slide .d-tbl thead th:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.d-slide .d-tbl tr.is-new>*{background:var(--accent-subtle);font-weight:var(--weight-bold);color:var(--text)}
+/* What is asked stands on navy on a slide, the strongest ground there is (D12). */
+.d-slide .d-note:not(.d-note--wait,.d-note--bad,.d-note--ai){background:var(--rail);color:var(--rail-ink)}
+.d-slide .d-note:not(.d-note--wait,.d-note--bad,.d-note--ai) p{color:var(--rail-text)}
 /* The four slides that stand on navy or say one thing */
 .d-slide--navy{background:var(--rail);color:var(--rail-ink)}
 .d-slide--navy :is(p,.d-slide-f){color:var(--rail-text)}
 .d-slide--say .d-slide-b{justify-content:center}
-.d-slide--navy .d-slide-b{justify-content:flex-end;gap:var(--gap-peer)}
-.d-slide--navy h1{font-size:calc(var(--text-3xl) * 1.25);line-height:1.1;max-width:15em}
+.d-slide--navy .d-slide-b{justify-content:center;gap:var(--gap-peer)}
+.d-slide--navy .d-slide-b .d-track{width:min(520px,100%);margin-top:var(--gap-field)}
+/* What a slide points to is light blue: the accent on white, the rail's accent on navy, never orange (D27). */
+.d-kick{font-size:var(--text-md);font-weight:var(--weight-medium);color:var(--accent)}
+.d-slide--navy .d-kick{color:var(--rail-accent)}
+.d-slide--say em,.d-slide .d-figures b,.d-slide :is(.d-versus,.d-two)>.is-new :is(h3,p b){font-style:normal;color:var(--accent)}
+.d-slide--navy h1{font-size:calc(var(--text-3xl) * 1.5);line-height:1.04;letter-spacing:var(--tracking-tight);max-width:15em}
 .d-slide--navy h2{font-size:var(--text-3xl);line-height:var(--lh-3xl)}
-.d-slide-mark{display:block;width:190px;height:auto}
+.d-slide-mark{display:block;align-self:flex-start;height:52px;width:auto}
 .d-slide--say .d-slide-b>p:first-child{font-size:var(--text-3xl);line-height:1.2;font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);max-width:20em;text-wrap:balance}
 /* Cards in a row: steps, or two states side by side. The one that is new stands on blue. */
 .d-steps,.d-versus{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap-field)}
 :is(.d-steps,.d-versus)>*{display:grid;gap:var(--gap-join);align-content:start;padding:var(--pad-section);border-radius:var(--radius-lg);background:var(--bg)}
 :is(.d-steps,.d-versus)>.is-new{background:var(--accent-subtle)}
+.d-slide .d-steps>.is-new{box-shadow:inset 0 0 0 2px var(--accent)}
+.d-slide .d-steps li::before{display:grid;place-items:center;width:var(--space-6);aspect-ratio:1;border-radius:var(--radius-pill);background:var(--bg-muted);color:var(--text)}
+.d-slide .d-steps>.is-new::before{background:var(--accent);color:var(--text-on-accent)}
 .d-steps{list-style:none;counter-reset:d-step}
 .d-steps li{counter-increment:d-step}
 .d-steps li::before{content:counter(d-step);font-weight:var(--weight-bold);color:var(--accent-text)}
@@ -216,6 +278,16 @@ li::marker{color:var(--text-muted);font-variant-numeric:tabular-nums}
 .d-agenda li{display:grid;align-items:baseline;grid-template-columns:2em minmax(0,1fr) auto;gap:var(--gap-peer);padding:var(--pad-cell) 0;border-bottom:var(--line) solid var(--border);counter-increment:d-step}
 .d-agenda li::before{content:counter(d-step);color:var(--accent-text);font-weight:var(--weight-bold)}
 .d-agenda li:last-child{border-bottom:0}
+/* On a slide each part's number stands on a disc in its colour, and the rows are quiet grounds (D28). */
+.d-slide .d-agenda{gap:var(--gap-tight)}
+.d-slide .d-agenda li{align-items:center;grid-template-columns:var(--space-7) minmax(0,1fr) auto;padding:var(--pad-cell) var(--pad-section);border:0;border-radius:var(--radius-lg);background:var(--bg-subtle)}
+.d-slide .d-agenda li::before{display:grid;place-items:center;width:calc(var(--space-6) + var(--space-2));aspect-ratio:1;border-radius:var(--radius-pill);background:var(--p);color:var(--text-on-accent);font-size:var(--text-md)}
+.d-slide .d-agenda li:nth-child(1){--p:var(--chart-1)}
+.d-slide .d-agenda li:where(:nth-child(2)){--p:var(--chart-2)}
+.d-slide .d-agenda li:where(:nth-child(3)){--p:var(--chart-3)}
+.d-slide .d-agenda li:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child){--p:var(--chart-4)}
+/* Light blue and gold are light grounds, so their number is dark. */
+.d-slide .d-agenda li:where(:nth-child(3),:nth-child(4),:nth-child(2):last-child)::before{color:var(--text)}
 .d-agenda span{color:var(--text-secondary);font-size:var(--text-sm)}
 
 /* ---- On a screen it looks like the sheets it will become ---- */

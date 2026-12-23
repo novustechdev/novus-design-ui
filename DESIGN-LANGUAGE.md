@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.7, 22 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.8, 23 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -40,8 +40,10 @@ Whole screens to start from are in [guides/SCREENS.md](guides/SCREENS.md).
 5. **Space and ground separate, lines do not.** A section is a white sheet on a tinted page. It has no
    drawn frame, and nothing inside it is framed again. The space between things is set by what holds
    them, from five sizes only.
-6. **Colour means something.** Blue is an action, the place you are, or a value chosen into a field or
-   a filter. Green, amber and red are states. Violet is a model's work. Nothing is coloured to decorate.
+6. **Colour means something.** Blue is an action, the place you are, a value chosen into a field or
+   a filter, or what a slide points to. Green, amber and red are states. Violet is a model's work. The
+   chart stack, blue, teal, light blue and gold, marks what kind of thing something is, and keeps that
+   colour on the whole page (G4, G13). Nothing is coloured to decorate.
 7. **A control looks like a control.** It has a soft frame you can find, it is tall enough to hit, and
    its label is a word. Each kind of control has one look, everywhere.
 
@@ -69,7 +71,8 @@ literal colour. Every role exists in light and in dark.
 | `--rail-*` | the menu and tooltips: navy in both themes, or deep blue, white or pale blue (T10) |
 | `--logo`, `--rail-logo` | the first word of a product's name and its mark, on a light ground and on the menu; the same in every product (T2) |
 | `--cover-light` | the moving light of a cover and a slide: light blue, or a logo colour the product chooses (T11) |
-| `--chart-*` | the four series, Other, an amount's ramp, and a chart's quiet lines |
+| `--chart-*` | the stack of four series from the base, blue, teal, light blue and gold, their edges, Other, an amount's ramp, and a chart's quiet lines (G4); a category's colour (G13) |
+| `--rail-accent`, `--rail-chart-*` | on navy: what a slide points to, and the parts of a talk (D27, D28) |
 
 Text is at least 4.5:1 on every ground it is set on. Colour never carries a meaning alone, so a state is
 a word in a tag. A stripe down one side of a row, a panel or a message is not used.
@@ -81,9 +84,11 @@ setting raises every field, filled field and secondary button edge to at least 3
 in their menu. Checkboxes, radio buttons and switches keep a firm 3:1 edge always. A product sold to an
 organisation that audits against WCAG 2.2 AA tells it about the setting.
 
-**Charts.** Four series, always in the order blue, teal, orange, navy, then Other in grey. They were
-checked for the three common kinds of colour blindness in both themes. Green, amber, red and violet are
-never a series, because they already mean a state or a model.
+**Charts.** Four series stacked from the base: blue, teal, light blue, gold, then Other in grey. Fewer
+series drop the middle ones, so blue stays the base and gold the head (G4). Light blue and gold carry a
+hairline edge that meets 3:1 on white (G6). They were checked for the three common kinds of colour
+blindness in both themes. Green, amber, red and violet are never a series, because they already mean a
+state or a model, and gold never colours a tag, a text or a person (G14).
 
 The kit's own chevron and tick are drawn in data URIs, which cannot read a token: they are the only
 literal colours, and they exist once.

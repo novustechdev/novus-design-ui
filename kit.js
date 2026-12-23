@@ -1,10 +1,10 @@
-/* Novus design system 1.7, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.8, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.7.1";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.8.0";
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
@@ -536,7 +536,18 @@
   function now() { return Date.now(); }
   /* A select drawn by a framework after the page is there is drawn as it arrives; a field left behind by a
      select the framework took away goes with it. */
+  /* ---- A person's initials take blue, teal or light blue from their name, the same on every page (G14).
+     The name is data-name, or the initials. s-c1, s-c2 or s-c3 on the initials keeps the colour given. ---- */
+  var FACES = ["s-c1", "s-c2", "s-c3"];
+  function face(av) {
+    if (FACES.some(function (c) { return av.classList.contains(c); }) || /^\+/.test(av.textContent.trim())) return;
+    var name = av.getAttribute("data-name") || av.textContent.trim(), sum = 0;
+    if (!name) return;
+    for (var i = 0; i < name.length; i++) sum = (sum * 31 + name.charCodeAt(i)) % 9973;
+    av.classList.add(FACES[sum % FACES.length]);
+  }
   function sweep() {
+    all(".s-av").forEach(face);
     all(SELECT).forEach(drawSelect);
     all(COMBO).forEach(drawCombo);
     every = every.filter(function (select) {
@@ -850,5 +861,5 @@
     if (css.getPropertyValue("--doc-body") || /Carlito/.test(css.getPropertyValue("--font-sans"))) console.error("Novus kit: the 0.x design is on this page too. Remove its stylesheet.");
   }
 
-  global.NovusKit = { version: VERSION, theme: theme, edges: edges, rail: rail, toast: toast, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start };
+  global.NovusKit = { version: VERSION, face: face, theme: theme, edges: edges, rail: rail, toast: toast, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start };
 }(window));

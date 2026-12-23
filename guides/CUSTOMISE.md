@@ -50,7 +50,7 @@ The name keeps its colours too: "nova" and the mark are `--logo` on a light grou
 - A light menu, white or pale blue, is the menu alone. A line parts it from the page, which is nearly the same colour.
 - No other colour. Bright blue competes with the main button (5.0 apart from it), and grey or black drops the Novus navy.
 
-**T11. The cover's light is light blue, or one of the logo's colours.** The moving light of the sign-in cover, the public home page and a slide is light blue. A product may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.
+**T11. The cover's light is light blue, or one of the logo's colours.** The moving light of the sign-in cover, the public home page and a slide is light blue. A slide keeps light blue (D27). A product's own screens may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.
 
 ```text
 <html lang="en" data-light="orange">
