@@ -21,6 +21,8 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-control-edge: var(--control-edge);
+  --color-button-edge: var(--button-edge);
+  --color-button-edge-hover: var(--button-edge-hover);
   --color-danger-hover: var(--danger-hover);
   --color-on-success: var(--on-success);
   --color-accent: var(--accent);

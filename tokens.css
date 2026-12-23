@@ -111,8 +111,9 @@
   --bg:#F3F5F9;--surface:#FFFFFF;--surface-raised:#FFFFFF;--bg-subtle:#F7F9FC;--bg-muted:#EAEFF5;
   --text:#0C1A2B;--text-secondary:#44546A;--text-muted:#5C6C81;--text-on-accent:#FFFFFF;
   --border:#E3E9F0;--border-strong:#C6D0DC;--control-edge:#7C8A9D;
-  /* A field: a soft frame. A white well, one even light edge, a 1 px lift (F1). */
-  --field:#FFFFFF;--field-edge:#C6D0DC;--field-edge-hover:#9AA7B7;--field-split:#E3E9F0;
+  /* A field: a white well, one even edge of 3:1, a 1 px lift (F1). A button's edge is softer: its words say what it is. */
+  --field:#FFFFFF;--field-edge:#7C8A9D;--field-edge-hover:#5C6C81;--field-split:#E3E9F0;
+  --button-edge:#C6D0DC;--button-edge-hover:#9AA7B7;
   --field-off:#C6D0DC;--field-line:#D5DDE7;--field-lift:0 1px 2px rgba(12,26,43,.06);
   --field-filled:#EAEFF5;--field-filled-hover:#DFE5ED;
   /* A value chosen in a field: a blue tint inside a blue edge. */
@@ -153,7 +154,7 @@
   --bg-muted:#1C2D40;
   --text:#E8EEF5;--text-secondary:#AEBCCC;--text-muted:#8FA1B5;--text-on-accent:#FFFFFF;
   --border:#223447;--border-strong:#35495F;--control-edge:#667C94;
-  --field:#0F1B29;--field-edge:#35495F;--field-edge-hover:#667C94;--field-split:#223447;
+  --field:#0F1B29;--field-edge:#667C94;--field-edge-hover:#8FA1B5;--field-split:#223447;--button-edge:#35495F;--button-edge-hover:#667C94;
   --field-off:#35495F;--field-line:#2B3D52;--field-lift:0 1px 2px rgba(0,0,0,.35);
   --field-filled:#1C2D40;--field-filled-hover:#35495F;
   --chip:#16334A;--chip-edge:#4686BB;--chip-ink:#C4E2FE;--chip-x:#86BEEF;--chip-x-hover:#264560;
@@ -190,7 +191,7 @@
     --bg-muted:#1C2D40;
     --text:#E8EEF5;--text-secondary:#AEBCCC;--text-muted:#8FA1B5;--text-on-accent:#FFFFFF;
     --border:#223447;--border-strong:#35495F;--control-edge:#667C94;
-    --field:#0F1B29;--field-edge:#35495F;--field-edge-hover:#667C94;--field-split:#223447;
+    --field:#0F1B29;--field-edge:#667C94;--field-edge-hover:#8FA1B5;--field-split:#223447;--button-edge:#35495F;--button-edge-hover:#667C94;
     --field-off:#35495F;--field-line:#2B3D52;--field-lift:0 1px 2px rgba(0,0,0,.35);
     --field-filled:#1C2D40;--field-filled-hover:#35495F;
     --chip:#16334A;--chip-edge:#4686BB;--chip-ink:#C4E2FE;--chip-x:#86BEEF;--chip-x-hover:#264560;
@@ -241,19 +242,19 @@
 :root[data-light="white"]{--cover-light:#FFFFFF}
 
 /* Clearer edges (F1). A person's setting, data-edges="clear" on <html>, and on by itself when the
-   device asks for more contrast. Every field and secondary button edge then meets 3:1 against the
-   section it stands on (WCAG 1.4.11): 3.5:1 in light, 3.9:1 in dark. */
-:root[data-edges="clear"]{--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
-:root[data-edges="clear"][data-theme="dark"]{--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
+   device asks for more contrast. A field's edge, 3:1 already, goes to 5.4:1 in light and 6.3:1 in dark,
+   and a secondary button, a chip and a filled field get an edge of 3:1 too: 3.5:1 and 3.9:1. */
+:root[data-edges="clear"]{--field-edge:#5C6C81;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--button-edge:#7C8A9D;--button-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
+:root[data-edges="clear"][data-theme="dark"]{--field-edge:#8FA1B5;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--button-edge:#667C94;--button-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 @media (prefers-color-scheme:dark){
-  :root[data-edges="clear"]:not([data-theme]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
+  :root[data-edges="clear"]:not([data-theme]){--field-edge:#8FA1B5;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--button-edge:#667C94;--button-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 @media (prefers-contrast:more){
-  :root:not([data-edges="soft"]){--field-edge:#7C8A9D;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
-  :root[data-theme="dark"]:not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
+  :root:not([data-edges="soft"]){--field-edge:#5C6C81;--field-filled-edge:#7C8A9D;--field-edge-hover:#44546A;--button-edge:#7C8A9D;--button-edge-hover:#44546A;--field-split:#C6D0DC;--scroll-thumb:#7C8A9D;--scroll-thumb-hover:#44546A}
+  :root[data-theme="dark"]:not([data-edges="soft"]){--field-edge:#8FA1B5;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--button-edge:#667C94;--button-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 @media (prefers-contrast:more) and (prefers-color-scheme:dark){
-  :root:not([data-theme]):not([data-edges="soft"]){--field-edge:#667C94;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
+  :root:not([data-theme]):not([data-edges="soft"]){--field-edge:#8FA1B5;--field-filled-edge:#667C94;--field-edge-hover:#AEBCCC;--button-edge:#667C94;--button-edge-hover:#AEBCCC;--field-split:#35495F;--scroll-thumb:#7A8FA7;--scroll-thumb-hover:#AEBCCC}
 }
 
 @media (prefers-reduced-motion:reduce){

@@ -2,7 +2,7 @@
 import 'package:flutter/widgets.dart';
 
 class NovusColors {
-  const NovusColors({required this.bg, required this.surface, required this.surfaceRaised, required this.bgSubtle, required this.bgMuted, required this.text, required this.textSecondary, required this.textMuted, required this.textOnAccent, required this.border, required this.borderStrong, required this.controlEdge, required this.field, required this.fieldEdge, required this.fieldEdgeHover, required this.fieldSplit, required this.fieldOff, required this.fieldLine, required this.fieldFilled, required this.fieldFilledHover, required this.chip, required this.chipEdge, required this.chipInk, required this.chipX, required this.chipXHover, required this.dangerHover, required this.onSuccess, required this.aiEdge, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chartOther, required this.chart1Edge, required this.chart2Edge, required this.chart3Edge, required this.chart4Edge, required this.chartGrid, required this.chartAxis, required this.chartTrack, required this.chartSeqLo, required this.chartSeqHi, required this.accent, required this.accentHover, required this.accentActive, required this.accentSubtle, required this.accentText, required this.success, required this.successSubtle, required this.successText, required this.warning, required this.warningSubtle, required this.warningText, required this.danger, required this.dangerSubtle, required this.dangerText, required this.info, required this.infoSubtle, required this.infoText, required this.aiInk, required this.aiWash, required this.aiRing, required this.aiBadgeWash, required this.aiBadgeInk, required this.aiBadgeRing, required this.rail, required this.railHover, required this.railOn, required this.railText, required this.railHead, required this.railInk, required this.railMark, required this.logo, required this.railLogo, required this.coverLight, required this.railAccent, required this.railChart1, required this.railChart2, required this.railChart3, required this.railChart4, required this.selection, required this.scrollThumb, required this.scrollThumbHover});
+  const NovusColors({required this.bg, required this.surface, required this.surfaceRaised, required this.bgSubtle, required this.bgMuted, required this.text, required this.textSecondary, required this.textMuted, required this.textOnAccent, required this.border, required this.borderStrong, required this.controlEdge, required this.field, required this.fieldEdge, required this.fieldEdgeHover, required this.fieldSplit, required this.buttonEdge, required this.buttonEdgeHover, required this.fieldOff, required this.fieldLine, required this.fieldFilled, required this.fieldFilledHover, required this.chip, required this.chipEdge, required this.chipInk, required this.chipX, required this.chipXHover, required this.dangerHover, required this.onSuccess, required this.aiEdge, required this.chart1, required this.chart2, required this.chart3, required this.chart4, required this.chartOther, required this.chart1Edge, required this.chart2Edge, required this.chart3Edge, required this.chart4Edge, required this.chartGrid, required this.chartAxis, required this.chartTrack, required this.chartSeqLo, required this.chartSeqHi, required this.accent, required this.accentHover, required this.accentActive, required this.accentSubtle, required this.accentText, required this.success, required this.successSubtle, required this.successText, required this.warning, required this.warningSubtle, required this.warningText, required this.danger, required this.dangerSubtle, required this.dangerText, required this.info, required this.infoSubtle, required this.infoText, required this.aiInk, required this.aiWash, required this.aiRing, required this.aiBadgeWash, required this.aiBadgeInk, required this.aiBadgeRing, required this.rail, required this.railHover, required this.railOn, required this.railText, required this.railHead, required this.railInk, required this.railMark, required this.logo, required this.railLogo, required this.coverLight, required this.railAccent, required this.railChart1, required this.railChart2, required this.railChart3, required this.railChart4, required this.selection, required this.scrollThumb, required this.scrollThumbHover});
   final Color bg;
   final Color surface;
   final Color surfaceRaised;
@@ -19,6 +19,8 @@ class NovusColors {
   final Color fieldEdge;
   final Color fieldEdgeHover;
   final Color fieldSplit;
+  final Color buttonEdge;
+  final Color buttonEdgeHover;
   final Color fieldOff;
   final Color fieldLine;
   final Color fieldFilled;
@@ -101,9 +103,11 @@ class NovusColors {
     borderStrong: Color(0xFFC6D0DC),
     controlEdge: Color(0xFF7C8A9D),
     field: Color(0xFFFFFFFF),
-    fieldEdge: Color(0xFFC6D0DC),
-    fieldEdgeHover: Color(0xFF9AA7B7),
+    fieldEdge: Color(0xFF7C8A9D),
+    fieldEdgeHover: Color(0xFF5C6C81),
     fieldSplit: Color(0xFFE3E9F0),
+    buttonEdge: Color(0xFFC6D0DC),
+    buttonEdgeHover: Color(0xFF9AA7B7),
     fieldOff: Color(0xFFC6D0DC),
     fieldLine: Color(0xFFD5DDE7),
     fieldFilled: Color(0xFFEAEFF5),
@@ -186,9 +190,11 @@ class NovusColors {
     borderStrong: Color(0xFF35495F),
     controlEdge: Color(0xFF667C94),
     field: Color(0xFF0F1B29),
-    fieldEdge: Color(0xFF35495F),
-    fieldEdgeHover: Color(0xFF667C94),
+    fieldEdge: Color(0xFF667C94),
+    fieldEdgeHover: Color(0xFF8FA1B5),
     fieldSplit: Color(0xFF223447),
+    buttonEdge: Color(0xFF35495F),
+    buttonEdgeHover: Color(0xFF667C94),
     fieldOff: Color(0xFF35495F),
     fieldLine: Color(0xFF2B3D52),
     fieldFilled: Color(0xFF1C2D40),

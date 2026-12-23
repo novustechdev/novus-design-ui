@@ -9,7 +9,7 @@
 .doc-find{flex:0 0 auto;min-width:0;max-width:none;background:var(--rail-hover);color:var(--rail-text);box-shadow:none}
 .doc-find:hover{color:var(--rail-ink);box-shadow:0 0 0 var(--line) var(--rail-text)}
 .doc-find .s-key{background:var(--rail);color:var(--rail-text);box-shadow:none}
-.doc-find:focus-visible{outline:var(--line-focus) solid var(--rail-mark);outline-offset:2px}
+.doc-find.s-cmdbtn:focus-visible{outline:var(--line-focus) solid var(--rail-mark);outline-offset:2px}
 .doc-site .s-pub-hdr .s-menu-pop{color:var(--text)}
 .doc-wide-only{display:none}
 @media (max-width:899px){

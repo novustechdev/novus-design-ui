@@ -345,4 +345,80 @@ await it("the workspace's list opens from the top of the menu, by key, and besid
   await p.click(btn); const r = await eye(() => { const n = document.querySelector(".doc-ex .s-nav").getBoundingClientRect(), w = document.querySelector("#ws-1").getBoundingClientRect(); return [w.left - n.right, w.width]; });
   assert.ok(r[0] >= 0 && r[1] > 200, `the list is not beside the folded menu: ${r}`); await p.keyboard.press("Escape");
 });
+await go("screens/account.html");
+await it("each change of the account opens its dialog", async () => {
+  for (const [b, d] of [["Edit your name", "name"], ["Edit your email", "email"], ["Change password", "pw"], ["Change phone", "phone"]]) {
+    await p.getByRole("button", { name: b, exact: true }).click(); await p.waitForTimeout(80);
+    assert.ok(await p.evaluate(id => document.getElementById(id).open && document.getElementById(id).contains(document.activeElement), d), `${b} does not open ${d} with the focus in it`);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(80);
+  }
+});
+await it("a dialog checks itself before it saves, and says the mistake on the field (F9)", async () => {
+  await p.getByRole("button", { name: "Edit your name" }).click(); await p.fill("#nm", ""); await p.click("#name [data-check]");
+  assert.ok(await eye(() => document.getElementById("name").open), "it closed with the name empty");
+  assert.equal(await at(), "nm"); assert.equal(await p.getAttribute("#nm", "aria-invalid"), "true");
+  assert.ok(await p.isVisible("#nm-e")); assert.match(await p.getAttribute("#nm", "aria-describedby"), /\bnm-e\b/);
+  await p.keyboard.type("Alex Rivera"); assert.equal(await p.getAttribute("#nm", "aria-invalid"), null, "typing does not take the mistake away"); assert.ok(!await p.isVisible("#nm-e"));
+  await p.click("#name [data-check]"); await p.waitForTimeout(120);
+  assert.ok(!await eye(() => document.getElementById("name").open)); assert.equal(await p.textContent("[data-from=nm]"), "Alex Rivera");
+  assert.match(await eye(() => document.querySelector(".s-toast")?.textContent || ""), /Name changed/);
+  await p.getByRole("button", { name: "Edit your name" }).click(); await p.fill("#nm", "Someone else"); await p.keyboard.press("Escape"); await p.waitForTimeout(80);
+  await p.getByRole("button", { name: "Edit your name" }).click(); assert.equal(await p.inputValue("#nm"), "Alex Rivera", "Escape kept what was typed"); await p.keyboard.press("Escape");
+  await p.getByRole("button", { name: "Change password" }).click(); await p.fill("#pw-now", "the one I use"); await p.fill("#pw-new", "too short"); await p.click("#pw [data-check]");
+  assert.equal(await at(), "pw-new"); assert.ok(await p.isVisible("#pw-new-e")); await p.keyboard.press("Escape"); await p.waitForTimeout(80);
+  await p.getByRole("button", { name: "Change password" }).click(); assert.equal(await p.inputValue("#pw-now"), "", "a password stays in the dialog"); assert.ok(!await p.isVisible("#pw-new-e"), "a mistake stays after the dialog closed"); await p.keyboard.press("Escape");
+  await p.getByRole("button", { name: "Edit your email" }).click(); await p.fill("#em", "alex at work"); await p.keyboard.press("Tab"); assert.equal(await p.getAttribute("#em", "aria-invalid"), "true", "a wrong address is not said when the field is left"); await p.keyboard.press("Escape");
+  await p.getByRole("button", { name: "Change phone" }).click(); await p.fill("#otp", "12a456"); await p.click("#phone [data-check]"); assert.equal(await at(), "otp"); await p.fill("#otp", "123456"); await p.click("#phone [data-check]"); await p.waitForTimeout(80);
+  assert.ok(!await eye(() => document.getElementById("phone").open));
+});
+await go("screens/search.html");
+await it("the filters of search narrow the results at once, and say how many are left", async () => {
+  const shown = () => eye(() => [...document.querySelectorAll("[data-kind]")].filter(g => !g.hidden).map(g => g.dataset.kind + ":" + g.querySelector(".s-count").textContent).join(" "));
+  const pick = async (menu, chip) => { await p.locator(".s-fsel summary", { hasText: menu }).click(); await p.locator(".s-fsel[open] .s-chip", { hasText: chip }).click(); await p.waitForTimeout(60); };
+  assert.equal(await shown(), "requests:4 suppliers:2 files:1 people:1");
+  await pick("Kind", "Files"); assert.equal(await shown(), "files:1"); assert.equal(await p.textContent("[data-said]"), "1 result");
+  await pick("Kind", "Any"); await pick("Period", "Last 7 days"); assert.equal(await shown(), "requests:2 files:1"); assert.equal(await p.textContent("[data-said]"), "3 results");
+  assert.equal(await eye(() => [...document.querySelectorAll("[data-kind=requests] [data-age]")].filter(r => !r.hidden).length), 2);
+  await pick("Kind", "People"); assert.equal(await shown(), ""); assert.ok(await p.isVisible("[data-none]")); assert.equal(await p.textContent("[data-said]"), "No results");
+  await pick("Period", "Any time"); assert.equal(await shown(), "people:1"); assert.ok(!await p.isVisible("[data-none]"));
+});
+/* WCAG 1.4.11 and 2.4.7: what marks the focus, and the edge of a field at rest, are 3 to 1 on the ground they stand on (C8, F1). */
+await it("every Tab stop has a mark of 3 to 1, and every field an edge of 3 to 1, in both themes", async () => {
+  const low = [];
+  const look = () => {
+    const rgb = c => (c.match(/[\d.]+/g) || []).map(Number), solid = c => c.length && (c[3] === undefined || c[3] > .5);
+    const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const ground = n => { while (n) { const c = rgb(getComputedStyle(n).backgroundColor); if (solid(c)) return c; n = n.parentElement; } return [255, 255, 255]; };
+    const name = e => e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/)[0] : "") + (e.id ? "#" + e.id : "");
+    const edge = h => { const cs = getComputedStyle(h); return parseFloat(cs.borderTopWidth) > 0 ? ratio(rgb(cs.borderTopColor), ground(h.parentElement)) : 1; };
+    const out = [];
+    for (const f of document.querySelectorAll(".s-input,div.s-select,.s-ctl,.s-tok,.s-rich,.s-cb-box,.s-file,textarea")) {
+      if (!f.getClientRects().length || f.closest(".s-filterbar-search,.s-ctl,.s-tok,[hidden],.doc-ex-code") && !f.matches(".s-ctl,.s-tok") || f.matches(".s-filled,:disabled,[aria-disabled=true]")) continue;
+      const r = edge(f); if (r < 3) out.push(`rest ${name(f)} ${r.toFixed(2)}`);
+    }
+    return out;
+  };
+  const mark = () => {
+    const e = document.activeElement; if (!e || e === document.body) return null;
+    const rgb = c => (c.match(/[\d.]+/g) || []).map(Number), solid = c => c.length && (c[3] === undefined || c[3] > .5);
+    const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const ground = n => { while (n) { const c = rgb(getComputedStyle(n).backgroundColor); if (solid(c)) return c; n = n.parentElement; } return [255, 255, 255]; };
+    const cs = getComputedStyle(e), name = e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : "");
+    if (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2) return { name, r: ratio(rgb(cs.outlineColor), ground(parseFloat(cs.outlineOffset) < 0 ? e : e.parentElement)) };
+    const h = parseFloat(cs.borderTopWidth) > 0 ? e : e.closest(".s-ctl,.s-tok,.s-cb-box,.s-file,.s-filterbar-search .s-input") || e, hs = getComputedStyle(h);
+    return { name: name + " edge", r: parseFloat(hs.borderTopWidth) > 0 ? ratio(rgb(hs.borderTopColor), ground(h.parentElement)) : 1 };
+  };
+  for (const scheme of ["light", "dark"]) {
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" }), q = await c.newPage();
+    for (const u of ["screens/list.html", "screens/form.html", "screens/account.html", "screens/dashboard.html", "dropdown.html"]) {
+      await q.goto("file://" + join(SITE, u)); await q.waitForTimeout(150);
+      for (const x of await q.evaluate(look)) low.push(`${scheme} ${u} ${x}`);
+      for (let i = 0; i < 45; i++) { await q.keyboard.press("Tab"); await q.waitForTimeout(20); const r = await q.evaluate(mark); if (r && r.r < 3) low.push(`${scheme} ${u} focus ${r.name} ${r.r.toFixed(2)}`); }
+    }
+    await c.close();
+  }
+  assert.deepEqual([...new Set(low)], []);
+});
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

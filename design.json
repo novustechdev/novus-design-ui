@@ -1826,14 +1826,14 @@
   {
    "name": "Field",
    "section": "Fields",
-   "about": "A field is a soft frame (F1): a white well, one even 1 px light edge the same all round, a 1 px lift under it, 40 px tall on a desktop and 44 px on touch. Its question stands above it: the label, and the hint between the label and the control, so it is read before typing and nothing covers it. The error stands under the control and says what to change (F4, F5).",
+   "about": "A field is a soft frame (F1): a white well, one even 1 px edge of 3:1 the same all round, a 1 px lift under it, 40 px tall on a desktop and 44 px on touch. Its question stands above it: the label, and the hint between the label and the control, so it is read before typing and nothing covers it. The error stands under the control and says what to change (F4, F5).",
    "markup": [
     "<div class=\"s-form\">\n  <div class=\"s-field\">\n    <div class=\"s-field-q\"><label for=\"f-name\">Rule name</label><p class=\"s-hint\" id=\"f-name-h\">Reviewers see this on every request the rule flags.</p></div>\n    <input class=\"s-input s-w-l\" id=\"f-name\" placeholder=\"Large order from a new supplier\" aria-describedby=\"f-name-h\">\n  </div>\n  <div class=\"s-field s-field--error\">\n    <label for=\"f-limit\">Limit</label>\n    <div class=\"s-ctl s-w-s\"><span class=\"s-ctl-ad\" id=\"f-limit-u\">USD</span><input id=\"f-limit\" class=\"s-num\" value=\"-500\" aria-invalid=\"true\" aria-describedby=\"f-limit-u f-limit-e\"></div>\n    <p class=\"s-field__error\" id=\"f-limit-e\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Enter an amount above zero.</span></p>\n  </div>\n  <div class=\"s-field\">\n    <label for=\"f-code\">Reason code <span class=\"s-optional\">optional</span></label>\n    <input class=\"s-input s-mono s-w-s\" id=\"f-code\" placeholder=\"NEW_SUPPLIER_01\">\n  </div>\n</div>"
    ],
    "rules": [
     "Never use the placeholder as the label or the instructions. It is an example and it disappears.",
     "Mark the optional fields with \"optional\", not the required ones with a star (F8).",
-    "Check when the person leaves the field, then on every key while its error shows, and everything again on save (F9).",
+    "Check when the person leaves the field, then on every key while its error shows, and everything again on save (F9). `kit.js` does it for a dialog or a form with a button that has `data-check`: see Checking below.",
     "A code a person copies or matches is in mono (`s-mono`). Everything else is in the body face.",
     "At phone width the 20rem and 30rem fields fill the column."
    ],
@@ -1867,6 +1867,51 @@
    ],
    "also": [],
    "id": "field",
+   "called": []
+  },
+  {
+   "name": "Checking a form",
+   "section": "Fields",
+   "about": "The save button of a dialog or a form says `data-check` (F9). Pressing it looks at every field inside: one that is `required` and empty, shorter than its `minlength`, or not what its `type` or `pattern` asks for, gets `aria-invalid`, the red edge and its own sentence, and the first of them takes the focus. The sentence is written ahead, hidden, with the field's id and `-e`. While a mistake shows, each key checks the field again; a field left with something in it is checked then.",
+   "markup": [
+    "<dialog class=\"s-dialog\" id=\"name\" aria-labelledby=\"name-h\">\n  <div class=\"s-dialog-head\"><h2 id=\"name-h\">Change your name</h2><button class=\"s-icbtn\" type=\"button\" data-close aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <div class=\"s-field\">\n    <label for=\"nm\">Name</label>\n    <input class=\"s-input\" id=\"nm\" value=\"Alex Morgan\" autocomplete=\"name\" required>\n    <p class=\"s-field__error\" id=\"nm-e\" hidden><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Enter your name.</span></p>\n  </div>\n  <div class=\"s-dialog-foot\"><button class=\"s-btn s-btn3\" type=\"button\" data-close>Cancel</button><button class=\"s-btn\" type=\"button\" data-check data-close data-toast=\"Name changed\">Save</button></div>\n</dialog>\n<p>Name: <span data-from=\"nm\">Alex Morgan</span></p>"
+   ],
+   "rules": [
+    "With nothing wrong, the dialog closes, and the toast in `data-toast` says what was done.",
+    "An element with `data-from` and a field's id shows the field's new value once it is saved.",
+    "A dialog left without saving, by Cancel, Escape or a press beside it, forgets what was typed.",
+    "Write each sentence for its field: what to type, not that it is wrong (W7). A field with no sentence is still marked, but a screen reader then hears only that it is wrong.",
+    "The product checks again on its server, and shows what the server found the same way."
+   ],
+   "classes": [
+    "s-dialog",
+    "s-dialog-head",
+    "s-icbtn",
+    "s-field",
+    "s-input",
+    "s-field__error",
+    "s-dialog-foot",
+    "s-btn",
+    "s-btn3"
+   ],
+   "codes": [
+    "F9",
+    "W7"
+   ],
+   "also": [
+    "validation",
+    "form",
+    "validation",
+    "error",
+    "message",
+    "error",
+    "summary",
+    "required",
+    "inline",
+    "error",
+    "invalid"
+   ],
+   "id": "checking-a-form",
    "called": []
   },
   {
@@ -2588,7 +2633,7 @@
   {
    "name": "Clearer edges",
    "section": "Fields",
-   "about": "A person's setting, and on by itself when the device asks for more contrast. Every field, filled field and outlined button edge then meets 3:1 against its section (WCAG 1.4.11): 3.5:1 in light and 3.9:1 in dark. The soft edge is 1.6:1 in light and 1.8:1 in dark, which is why the setting exists.",
+   "about": "A person's setting, and on by itself when the device asks for more contrast. A field's edge is 3:1 or more always (WCAG 1.4.11): 3.5:1 in light and 3.9:1 in dark. The setting takes it to 5.4:1 and 6.3:1, and gives a secondary button, a chip and a filled field an edge of 3:1 too. Without it their edge is soft, 1.6:1 and 1.8:1: their words or their sign say what they are.",
    "markup": [],
    "rules": [
     "Set `data-edges=\"clear\"` on `<html>` before the first paint and remember the choice, like the theme.",
@@ -2605,7 +2650,8 @@
    "section": "Fields",
    "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list.",
    "markup": [
-    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>"
+    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>",
+    "<div class=\"s-filterbar\" data-sift=\"main\">\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Kind</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\" data-show=\"\">Any</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\" data-show=\"files\">Files</button></div>\n  </details>\n</div>\n<p class=\"s-sr\" role=\"status\" data-said></p>\n<section class=\"s-card\" aria-labelledby=\"g-file\" data-kind=\"files\">\n  <header><div class=\"s-card-head\"><h2 id=\"g-file\">Files</h2><div class=\"s-card-meta\"><span class=\"s-count\">1</span></div></div></header>\n  <ul class=\"s-rows\"><li data-age=\"1\"><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">quote-2231.pdf</span></span></a></li></ul>\n</section>"
    ],
    "rules": [
     "Set `data-set=\"true\"` while the menu is narrowing the list, and `\"false\"` on its \"Any\" answer.",
@@ -2613,7 +2659,8 @@
     "More than four questions: keep the four most used and put the rest behind \"More filters\" (`s-fmore`).",
     "Keep the filters in the address, so a filtered list can be shared and the back button works.",
     "A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.",
-    "Filled is only for a search and a toolbar filter. A field in a form is never filled."
+    "Filled is only for a search and a toolbar filter. A field in a form is never filled.",
+    "What is already on the page, such as search results, can be narrowed at once: `data-sift` on the bar names the part of the page, a chip says `data-show` (a kind, `\"\"` for any) or `data-days`, a group says `data-kind` and has an `s-count`, and a row says `data-age` in days. A group with nothing left goes, `[data-none]` shows when nothing is left at all, and a status with `data-said` says how many results there are. A long list is narrowed by the server instead, from the address."
    ],
    "classes": [
     "s-filterbar",
@@ -2625,7 +2672,15 @@
     "s-filterbar-l",
     "s-fsel-v",
     "s-filterbar-c",
-    "s-chip"
+    "s-chip",
+    "s-card",
+    "s-card-head",
+    "s-card-meta",
+    "s-count",
+    "s-rows",
+    "s-rows-i",
+    "s-rows-m",
+    "s-rows-t"
    ],
    "codes": [],
    "also": [],
@@ -5876,15 +5931,15 @@
   {
    "name": "--field-edge",
    "group": "colour",
-   "light": "#C6D0DC",
-   "dark": "#35495F",
+   "light": "#7C8A9D",
+   "dark": "#667C94",
    "use": "a field: its well, its soft edge, the edge when pointed at, the line inside a condition, the lift under it, the dashed edge of a field that cannot be used now"
   },
   {
    "name": "--field-edge-hover",
    "group": "colour",
-   "light": "#9AA7B7",
-   "dark": "#667C94",
+   "light": "#5C6C81",
+   "dark": "#8FA1B5",
    "use": "a field: its well, its soft edge, the edge when pointed at, the line inside a condition, the lift under it, the dashed edge of a field that cannot be used now"
   },
   {
@@ -5893,6 +5948,18 @@
    "light": "#E3E9F0",
    "dark": "#223447",
    "use": "a field: its well, its soft edge, the edge when pointed at, the line inside a condition, the lift under it, the dashed edge of a field that cannot be used now"
+  },
+  {
+   "name": "--button-edge",
+   "group": "colour",
+   "light": "#C6D0DC",
+   "dark": "#35495F"
+  },
+  {
+   "name": "--button-edge-hover",
+   "group": "colour",
+   "light": "#9AA7B7",
+   "dark": "#667C94"
   },
   {
    "name": "--field-off",
@@ -7540,7 +7607,7 @@
    "name": "account",
    "kind": "page",
    "file": "pages/account.html",
-   "about": "Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces."
+   "about": "Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each change opens a short dialog that checks itself before it saves (F9): a new password asks for the one it replaces, a new email is checked by a link, and a new phone by a code from it."
   },
   {
    "name": "approve",
@@ -7630,7 +7697,7 @@
    "name": "search",
    "kind": "page",
    "file": "pages/search.html",
-   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked, and each group opens its own list with the same words."
+   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked, and each group opens its own list with the same words. The filters narrow the results at once, and say how many are left."
   },
   {
    "name": "settings",
@@ -8492,10 +8559,12 @@
  ],
  "attributes": [
   "data-again",
+  "data-age",
   "data-at",
   "data-autofocus",
   "data-burn",
   "data-caps",
+  "data-check",
   "data-chosen",
   "data-close",
   "data-col",
@@ -8504,6 +8573,7 @@
   "data-copy",
   "data-cover-pause",
   "data-day",
+  "data-days",
   "data-done",
   "data-drawer",
   "data-drawer-folded",
@@ -8521,6 +8591,7 @@
   "data-index",
   "data-ink",
   "data-keep",
+  "data-kind",
   "data-label",
   "data-late",
   "data-light",
@@ -8549,7 +8620,10 @@
   "data-resize",
   "data-rested",
   "data-s",
+  "data-said",
   "data-set",
+  "data-show",
+  "data-sift",
   "data-sized",
   "data-span",
   "data-start",
@@ -8607,6 +8681,8 @@
   "--blue-900",
   "--border",
   "--border-strong",
+  "--button-edge",
+  "--button-edge-hover",
   "--c",
   "--cal-months",
   "--caps",

@@ -1,0 +1,86 @@
+name: Screen readers
+
+# The kit heard by real screen readers on every pull request: VoiceOver with Safari's engine on macOS, NVDA with
+# Chrome on Windows, Orca with Firefox on Linux. tests/screen-readers says what each must hear (Y13).
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screen-readers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
+          retention-days: 3
+
+  listen:
+    needs: site
+    name: ${{ matrix.reader }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - reader: VoiceOver
+            os: macos-15
+            browser: webkit
+            wrap: ""
+          - reader: NVDA
+            os: windows-2025
+            browser: chromium
+            wrap: ""
+          - reader: Orca
+            os: ubuntu-26.04
+            browser: firefox
+            wrap: xvfb-run dbus-run-session --
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Set the machine up for a screen reader
+        run: npx -y @guidepup/setup@0.30.0 setup --ci
+      - name: The test runner and the screen reader driver
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.66.1 @guidepup/playwright@0.22.0 @guidepup/guidepup@0.41.0
+      - name: The screen reader
+        run: npx -y @guidepup/setup@0.30.0 install
+      - name: The browser
+        run: npx playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} ${{ matrix.browser }}
+      - name: Listen
+        working-directory: tests/screen-readers
+        run: ${{ matrix.wrap }} npx playwright test -c playwright.config.mjs --project ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heard-${{ matrix.reader }}
+          path: |
+            test-results/screen-readers/
+            recordings/
+          retention-days: 30
