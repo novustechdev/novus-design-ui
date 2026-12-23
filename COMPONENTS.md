@@ -369,7 +369,7 @@ with `aria-describedby`, because a screen reader does not read it.
 ### Date
 
 A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think "next Friday" press.
-What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026".
+What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026", and in another language as that language writes it (W16).
 
 ```html
 <div class="s-field s-w-m">
@@ -381,8 +381,10 @@ What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026".
 </div>
 ```
 
-- `kit.js` draws the month. `data-min` and `data-max` close the days outside them. The week starts on Monday.
+- `kit.js` draws the month in the page's language. `data-min` and `data-max` close the days outside them. The week starts on the
+  language's first day: Monday in English (W16).
 - The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.
+  In right to left the left arrow is the next day (Y12).
 - A date of birth, or any date years away, has no month to press: leave the button out.
 - A period of time is a choice of periods in the filter bar, such as "Last 7 days". Two dates only for "Other dates".
 - The browser's own date control is not used, because its look cannot be made the kit's (C10).
@@ -2012,6 +2014,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Offcanvas, side sheet | [Drawer](#drawer) |
 | Pagination | [Pages of a list](#pages-of-a-list) |
 | Pill | [Tag](#tag), or [Chip](#chip) in a filter |
+| RTL, right to left, i18n, localisation, locale, translation | `lang` and `dir` on the page, and the table of the kit's own words: W15 to W17 |
 | Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
 | Progress bar | [Meter](#meter), [Long work](#long-work), [Loading bar](#loading-bar) |
 | Scrollbar, scroll area | [What the browser would draw](#what-the-browser-would-draw) |

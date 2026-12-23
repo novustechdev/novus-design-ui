@@ -47,6 +47,9 @@ whatever the size of the drawing.
 `icons.svg` is served by the product itself. The drawing takes the colour of the words around it. An icon beside words is hidden from a screen
 reader (`aria-hidden`), because the words say it.
 
+In a page read right to left, an icon that points turns by itself: the arrows, the chevrons, undo, redo, send, sign-in, sign-out and
+external. A drawing of one that is not a `<use>` of `icons.svg` carries `s-flip` (W17).
+
 ## Draw a new one
 
 **I5. The grid.** 24 by 24 units. The drawing stays between 2 and 22. So that different shapes look the same size, a circle is 18 across, a square 16,

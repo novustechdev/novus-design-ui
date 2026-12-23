@@ -98,8 +98,8 @@ html:has(.s-pub){height:auto;scroll-behavior:smooth;scroll-padding-top:calc(var(
 .s-pub-art-m{fill:none;stroke:var(--cover-light);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .s-pub-art-t{fill:var(--rail-ink);font-family:var(--font-sans);font-weight:var(--weight-bold);letter-spacing:-.01em}
 .s-pub-art-t>tspan{fill:var(--cover-light)}
-.s-pub-hero .s-hero-flow{inset:0 0 0 auto;width:64%;mask-image:linear-gradient(90deg,transparent 22%,var(--rail) 62%);mask-composite:add}
-.s-pub-hero .s-hero-pause{display:none;right:var(--pub-side);bottom:var(--space-4)}
+.s-pub-hero .s-hero-flow{inset-block:0;inset-inline:auto 0;width:64%;mask-image:linear-gradient(90deg,transparent 22%,var(--rail) 62%);mask-composite:add}
+.s-pub-hero .s-hero-pause{display:none;inset-inline-end:var(--pub-side);bottom:var(--space-4)}
 @media (min-width:860px){.s-pub-hero:has(>.s-hero-flow) .s-hero-pause{display:grid}}
 @media (min-width:1040px){
   .s-pub-hero:has(.s-pub-art)>.s-pub-in{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:var(--pub-cols)}

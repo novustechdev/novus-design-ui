@@ -80,7 +80,7 @@ body:not(:has(.s-app)){overflow:auto}
    the page wide. Highlight only what helps reading. */
 .s-code{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-subtle)}
 .s-code-h{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);min-height:var(--nt-ctl);
-  padding:0 var(--space-1) 0 var(--space-4);border-bottom:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:var(--text-sm)}
+  padding-block:0;padding-inline:var(--space-4) var(--space-1);border-bottom:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:var(--text-sm)}
 .s-code-l{font-weight:var(--weight-medium)}
 .s-code-h .s-btn{min-height:var(--nt-ctl-sm);box-shadow:none;border-color:transparent}
 .s-code-b{margin:0;padding:var(--space-4);color:var(--text);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.75;
@@ -128,21 +128,21 @@ body:not(:has(.s-app)){overflow:auto}
 .s-cb-box :is(.s-cb-field,.s-cb-op,.s-cb-val):is(:focus,:focus-within){background-color:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
 .s-cb-box>.s-cb-field{grid-column:1/-1;display:flex;align-items:center;gap:var(--gap-tight);
   border-bottom:var(--field-split-w) solid var(--field-split);border-radius:calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0}
-.s-cb-box .s-cb-op{border-right:var(--field-split-w) solid var(--field-split);border-radius:0 0 0 calc(var(--radius-md) - 1px)}
-.s-cb-box .s-cb-val{border-radius:0 0 calc(var(--radius-md) - 1px) 0}
+.s-cb-box .s-cb-op{border-inline-end:var(--field-split-w) solid var(--field-split);border-radius:0;border-end-start-radius:calc(var(--radius-md) - 1px)}
+.s-cb-box .s-cb-val{border-radius:0;border-end-end-radius:calc(var(--radius-md) - 1px)}
 .s-cb-box .s-cb-val:not(.s-tagin)>input{flex:0 1 auto;width:auto;min-width:1ch;field-sizing:content}
 .s-cb-glyph{flex:0 0 auto;color:var(--accent-text)}
 .s-cb-box.is-empty .s-cb-glyph{color:var(--text-muted)}
 .s-cb-name{min-width:0;font-weight:var(--weight-medium)}
 .s-cb-name.is-ph{color:var(--text-muted);font-weight:var(--weight-regular)}
-.s-cb-field>.s-ai-mark{margin-left:auto}
+.s-cb-field>.s-ai-mark{margin-inline-start:auto}
 .s-cb-wait{grid-column:1/-1;display:flex;align-items:center;min-height:calc(var(--nt-ctl) - 2px);padding:0 var(--space-3);color:var(--text-muted)}
-.s-cb-is{display:flex;align-items:center;min-height:var(--nt-ctl);padding:0 var(--space-3);border-right:var(--field-split-w) solid var(--field-split)}
+.s-cb-is{display:flex;align-items:center;min-height:var(--nt-ctl);padding:0 var(--space-3);border-inline-end:var(--field-split-w) solid var(--field-split)}
 .s-cb-yn{display:flex;align-items:center;min-height:var(--nt-ctl);padding:0 var(--space-2)}
 .s-cb-yn .s-viewsw{padding:2px}
 .s-cb-yn .s-viewsw-s{min-height:calc(var(--nt-ctl) - 14px);padding:0 var(--space-4)}
 @media (pointer:coarse){.s-cb-yn .s-viewsw-s{min-height:calc(var(--nt-target) - 6px)}}
-.s-cb>.s-add,.s-cb-view>.s-add{margin-left:calc(var(--cb-lead) + var(--gap-peer))}
+.s-cb>.s-add,.s-cb-view>.s-add{margin-inline-start:calc(var(--cb-lead) + var(--gap-peer))}
 
 /* The line under the list: how many conditions, and the last measured result. A change marks the
    result old; it is never estimated (B8). */
@@ -159,7 +159,7 @@ body:not(:has(.s-app)){overflow:auto}
 
 /* The field picker: what a condition checks, picked and never typed (B4). A search, the groups on
    the left, the fields on the right, each with its code in small type under its name. */
-.s-pick{position:absolute;z-index:var(--z-pop);left:calc(var(--cb-lead) + var(--gap-peer));right:calc(var(--nt-ctl) + var(--gap-peer));
+.s-pick{position:absolute;z-index:var(--z-pop);inset-inline:calc(var(--cb-lead) + var(--gap-peer)) calc(var(--nt-ctl) + var(--gap-peer));
   display:flex;flex-direction:column;border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-2);
   overflow:hidden;animation:s-pop var(--dur-fast) var(--ease-out) both}
 .s-pick[hidden]{display:none}
@@ -169,13 +169,13 @@ body:not(:has(.s-app)){overflow:auto}
 .s-pick-count{flex:0 0 auto;color:var(--text-muted);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
 .s-pick-count:empty{display:none}
 .s-pick-body{display:grid;grid-template-columns:12rem minmax(0,1fr);height:min(22rem,60vh)}
-.s-pick-nav{display:flex;flex-direction:column;gap:2px;padding:var(--space-2);border-right:1px solid var(--border);
+.s-pick-nav{display:flex;flex-direction:column;gap:2px;padding:var(--space-2);border-inline-end:1px solid var(--border);
   background:var(--bg-subtle);overflow:auto;transition:opacity var(--dur-fast) var(--ease-out)}
 .s-pick-nav.is-dim{opacity:.45}
 .s-pick-nh{margin:var(--space-3) var(--space-2) var(--space-1);color:var(--text-muted);font-size:var(--text-xs);
   line-height:var(--lh-xs);font-weight:var(--weight-bold)}
 .s-pick-cat{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);min-height:2rem;padding:0 var(--space-2);
-  border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;text-align:left;cursor:pointer}
+  border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);font:inherit;text-align:start;cursor:pointer}
 .s-pick-cat:hover{background:var(--bg-muted);color:var(--text)}
 .s-pick-cat.is-on{background:var(--accent-subtle);color:var(--accent-text);font-weight:var(--weight-medium)}
 .s-pick-n{color:var(--text-muted);font-size:var(--text-xs);font-variant-numeric:tabular-nums}
@@ -195,23 +195,23 @@ body:not(:has(.s-app)){overflow:auto}
 .s-pick-none{padding:var(--space-4);color:var(--text-muted)}
 .s-pick-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap-tight) var(--gap-peer);padding:var(--space-2) var(--space-3);
   border-top:1px solid var(--border);color:var(--text-muted);font-size:var(--text-xs);line-height:var(--lh-xs)}
-.s-pick-legend{display:inline-flex;flex-wrap:wrap;gap:var(--gap-peer);margin-left:auto}
+.s-pick-legend{display:inline-flex;flex-wrap:wrap;gap:var(--gap-peer);margin-inline-start:auto}
 .s-pick-legend>span{display:inline-flex;align-items:center;gap:var(--gap-join)}
 .s-pick-legend svg{color:var(--accent-text)}
 
 @container s-main (max-width:40rem){
   .s-cb{--cb-lead:1.75rem}
   .s-cb-row{column-gap:var(--gap-tight)}
-  .s-cb>.s-add,.s-cb-view>.s-add{margin-left:calc(var(--cb-lead) + var(--gap-tight))}
+  .s-cb>.s-add,.s-cb-view>.s-add{margin-inline-start:calc(var(--cb-lead) + var(--gap-tight))}
   .s-cb-box{grid-template-columns:minmax(0,1fr)}
-  .s-cb-box .s-cb-op{border-right:0;border-bottom:var(--field-split-w) solid var(--field-split);border-radius:0}
+  .s-cb-box .s-cb-op{border-inline-end:0;border-bottom:var(--field-split-w) solid var(--field-split);border-radius:0}
   .s-cb-box .s-cb-val{border-radius:0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px)}
   .s-cb-box.is-bool{grid-template-columns:auto minmax(0,1fr)}
   .s-cb-field>.s-ai-mark>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .s-cb-more{width:2rem;min-width:2rem}
-  .s-pick{left:0;right:0}
+  .s-pick{inset-inline:0}
   .s-pick-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(26rem,70vh)}
-  .s-pick-nav{flex-direction:row;gap:var(--gap-join);border-right:0;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden}
+  .s-pick-nav{flex-direction:row;gap:var(--gap-join);border-inline-end:0;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden}
   .s-pick-nh{display:none}
   .s-pick-cat{flex:0 0 auto;white-space:nowrap}
   .s-pick-foot{display:none}
@@ -252,7 +252,7 @@ body:not(:has(.s-app)){overflow:auto}
 .s-meter--fill>i{flex:1 1 auto;transform-origin:left;transform:scaleX(calc(var(--f,0) / 100));transition:transform var(--dur-slow) var(--ease-out)}
 /* How far is not known yet: a part goes across, and stops when the wait does (V6). */
 .s-meter--wait{position:relative}
-.s-meter--wait::before,.s-loadbar:not([aria-valuenow])::before{content:"";position:absolute;inset:0 auto 0 0;width:40%;border-radius:inherit;
+.s-meter--wait::before,.s-loadbar:not([aria-valuenow])::before{content:"";position:absolute;inset-block:0;inset-inline:0 auto;width:40%;border-radius:inherit;
   background:var(--chart-1);transform:translateX(-100%);animation:s-going 1.2s var(--ease-in-out) var(--wait) infinite}
 /* A page, or a list, on its way while the old one stays in sight (V11, V12). The first part of the region that is
    loading, s-main for a page. It shows after --wait, fills when the page is there, and fades. kit.js: NovusKit.wait(). */
@@ -288,9 +288,9 @@ body:not(:has(.s-app)){overflow:auto}
    who; the dot is neutral, blue for where it is now, and takes a state only when the entry was one. */
 .s-timeline{display:flex;flex-direction:column;gap:var(--gap-field);margin:0;padding:0;list-style:none;max-width:40rem}
 .s-timeline>li{position:relative;display:flex;flex-direction:column;gap:var(--gap-join);padding-inline-start:var(--space-5)}
-.s-timeline>li::before{content:"";position:absolute;left:0;top:.3125rem;z-index:1;width:.625rem;height:.625rem;
+.s-timeline>li::before{content:"";position:absolute;inset-inline-start:0;top:.3125rem;z-index:1;width:.625rem;height:.625rem;
   border-radius:var(--radius-pill);background:var(--text-muted);box-shadow:var(--nt-halo)}
-.s-timeline>li::after{content:"";position:absolute;left:calc(.3125rem - .5px);top:.3125rem;bottom:calc(-1 * var(--gap-field));
+.s-timeline>li::after{content:"";position:absolute;inset-inline-start:calc(.3125rem - .5px);top:.3125rem;bottom:calc(-1 * var(--gap-field));
   width:1px;background:var(--border-strong)}
 .s-timeline>li:last-child::after{display:none}
 .s-timeline>li[data-tone="now"]::before{background:var(--accent)}
@@ -346,19 +346,19 @@ body:not(:has(.s-app)){overflow:auto}
   color:var(--text);background:var(--surface-raised);border:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-3)}
 .s-cmd:not([open]){display:none}
 .s-cmd::backdrop{background:var(--scrim)}
-.s-cmd-q{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap-peer);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);border-bottom:1px solid var(--border);color:var(--text-muted)}
+.s-cmd-q{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap-peer);padding-block:var(--space-2);padding-inline:var(--space-4) var(--space-2);border-bottom:1px solid var(--border);color:var(--text-muted)}
 .s-cmd-in{flex:1 1 auto;min-width:0;min-height:var(--nt-ctl);border:0;background:transparent;color:var(--text);font:inherit;font-size:var(--text-md);outline:none}
 .s-cmd-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2)}
 .s-cmd-g{padding:var(--space-3) var(--space-2) var(--space-1);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--weight-bold);color:var(--text-secondary)}
 .s-cmd-i{display:flex;align-items:center;gap:var(--gap-peer);width:100%;min-height:var(--nt-ctl);
   padding:var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--text);font:inherit;font-size:var(--text-sm);line-height:var(--lh-sm);
-  text-align:left;text-decoration:none;cursor:pointer}
+  text-align:start;text-decoration:none;cursor:pointer}
 .s-cmd-i.on,.s-cmd-i:hover{background:var(--accent-subtle)}
 .s-cmd-ic{flex:0 0 auto;display:grid;place-items:center;width:var(--space-6);height:var(--space-6);border-radius:var(--radius-md);background:var(--bg-muted);color:var(--text-secondary)}
 .s-cmd-i.on .s-cmd-ic{background:var(--surface);color:var(--accent-text)}
 .s-cmd-l{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
 .s-cmd-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary)}
-.s-cmd-h{flex:0 0 auto;margin-left:auto;font-size:var(--text-xs);color:var(--text-muted)}
+.s-cmd-h{flex:0 0 auto;margin-inline-start:auto;font-size:var(--text-xs);color:var(--text-muted)}
 .s-cmd-i mark{background:none;color:var(--accent-text);font-weight:var(--weight-bold)}
 .s-cmd-none{margin:0;padding:var(--space-4);font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
 .s-cmd-foot{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:var(--gap-peer);padding:var(--space-2) var(--space-4);border-top:1px solid var(--border);font-size:var(--text-xs);color:var(--text-secondary)}
@@ -437,9 +437,9 @@ body:not(:has(.s-app)){overflow:auto}
     mask-image:radial-gradient(70% 26% at 14% 90%,transparent 45%,var(--rail) 100%),radial-gradient(34% 12% at 10% 6%,transparent 40%,var(--rail) 100%);
     mask-composite:intersect;
     animation:s-hero-draw 1.2s var(--ease-out) both}
-  .s-hero-art{display:block;position:absolute;z-index:-2;right:-14%;top:6%;width:min(44rem,96%);height:auto;pointer-events:none;
+  .s-hero-art{display:block;position:absolute;z-index:-2;inset-inline-end:-14%;top:6%;width:min(44rem,96%);height:auto;pointer-events:none;
     fill:none;stroke:var(--rail-hover);stroke-width:var(--art-w,1.1);stroke-linecap:round;stroke-linejoin:round}
-  .s-hero-pause{display:grid;position:absolute;right:var(--space-5);bottom:var(--space-5);color:var(--rail-text)}
+  .s-hero-pause{display:grid;position:absolute;inset-inline-end:var(--space-5);bottom:var(--space-5);color:var(--rail-text)}
   .s-hero-pause:hover{background:var(--rail-on);color:var(--rail-ink)}
 }
 .s-hero-pause:focus-visible{outline-color:var(--rail-mark)}
@@ -606,7 +606,7 @@ body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
 /* Amounts compared, as rows: the name, the bar, the number. No script is needed. */
 .s-hbars{display:grid;grid-template-columns:minmax(6rem,auto) minmax(0,1fr) auto;align-items:center;gap:var(--gap-tight) var(--gap-peer);margin:0;padding:0;list-style:none}
 .s-hbars>li{display:contents}
-.s-hbars i{display:block;height:.75rem;width:calc(var(--f) * 1%);min-width:2px;border-radius:0 3px 3px 0;background:var(--chart-1)}
+.s-hbars i{display:block;height:.75rem;width:calc(var(--f) * 1%);min-width:2px;border-radius:0;border-start-end-radius:3px;border-end-end-radius:3px;background:var(--chart-1)}
 .s-hbars i[data-tone="other"]{background:var(--chart-other)}
 .s-hbars b{font-weight:var(--weight-medium);font-variant-numeric:tabular-nums;text-align:end}
 /* The shape of the last weeks beside a number. */
@@ -657,6 +657,11 @@ body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
 /* A toast with a way back. */
 .s-toast:has(button){display:inline-flex;align-items:center;gap:var(--gap-peer)}
 .s-toast button{min-height:1.75rem;padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:none;color:inherit;font:inherit;font-weight:var(--weight-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Right to left (W17): a bar fills from the right and its part goes across to the left. The cover's lines and light turn; the mark in it
+   moves to the other side but keeps its shape, as a mark always does. */
+.s-meter--fill>i:dir(rtl),.s-loadbar[aria-valuenow]:dir(rtl)::before{transform-origin:right}
+.s-meter--wait:dir(rtl)::before,.s-loadbar:not([aria-valuenow]):dir(rtl)::before,.s-hero-flow:dir(rtl),.s-hero:dir(rtl)::before{scale:-1 1}
 
 @media (forced-colors:active){
   .s-err,.s-ai-draft,.s-readback,.s-code,.s-cb-box,.s-pick,.s-cb-result,.s-tray,.s-cmd,.s-tip,.s-drop,.s-meter{border:1px solid CanvasText}
