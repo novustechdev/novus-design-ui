@@ -25,8 +25,8 @@
       <div class="s-pub-hero-t">
         <h1 class="s-pub-h1">One look for every Novus product</h1> <!-- text-ok: Q2 -->
         <p class="s-pub-lede">The tokens, components, screens and rules that make a Novus product, its public pages and its documents. Made to be followed by people and by their assistants.</p>
-        <div class="s-pub-acts"><a class="s-btn" href="start.html">Get started</a><a class="s-btn s-btn3" href="components.html">Browse components</a></div>
-        <p class="doc-hero-v">Version {{version}}, {{date}}. <a href="changes.html">What changed</a></p>
+        <div class="s-pub-acts"><a class="s-btn" href="start.html">Get started</a><a class="s-btn s-btn3" href="screens.html">See example screens</a></div>
+        <p class="doc-hero-v">Version {{version}}, {{date}}</p>
       </div>
       <div class="doc-parts" aria-hidden="true" inert>
         <div class="doc-parts-c">
@@ -128,7 +128,7 @@
   <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-assist">
     <div class="s-pub-in doc-split">
       <div class="s-pub-head"><h2 class="s-pub-h2" id="h-assist">Made for assistants too</h2><p class="s-pub-lede">One contract, five commands and every page as text. An assistant looks a part up, copies it and is checked, so it builds what a person would.</p>
-        <div class="s-cluster"><a class="s-btn s-btn3" href="assistants.html">Build with an assistant</a><a class="s-btn s-btn3" href="llms.txt">llms.txt</a></div></div>
+        <a class="s-btn s-btn3" href="assistants.html">Build with an assistant</a></div>
       <figure class="doc-term"><pre><code><span class="doc-term-c">$ npx novus-design-kit check src</span>
 src/requests.html:4: s-button is not a class of the kit (C1): s-button
 <span class="doc-term-w">    write: s-btn</span>
@@ -143,27 +143,52 @@ src/requests.html:5: a second solid button on the page (C2): Send for approval
     <div class="s-pub-in">
       <div class="s-pub-head"><h2 class="s-pub-h2" id="h-start">Start where you are</h2><p class="s-pub-lede">Three ways in, by the work you do.</p></div>
       <div class="doc-roles">
-        <section class="doc-role" aria-labelledby="h-design"><span class="doc-role-ic">{{i:edit}}</span><h3 id="h-design">You design screens</h3><p>Where each thing stands, the space between things, and a finished screen for every kind of page.</p>
-          <ul><li><a href="placement.html">Order and placement</a></li><li><a href="screens.html">Example screens</a></li><li><a href="foundations.html">Foundations</a></li></ul></section>
+        <section class="doc-role" aria-labelledby="h-design"><span class="doc-role-ic">{{i:edit}}</span><h3 id="h-design">You design screens</h3><p>Where each thing stands, the space between things, and how people find their way.</p>
+          <ul><li><a href="placement.html">Order and placement</a></li><li><a href="space.html">Space and lines</a></li><li><a href="menu.html">Navigation</a></li></ul></section>
         <section class="doc-role" aria-labelledby="h-build"><span class="doc-role-ic">{{i:code}}</span><h3 id="h-build">You build screens</h3><p>Install the kit, copy a finished page, then let the checker say what is not in the kit.</p>
-          <ul><li><a href="start.html">Put it in a product</a></li><li><a href="frameworks.html">In your framework</a></li><li><a href="components.html">Components</a></li></ul></section>
-        <section class="doc-role" aria-labelledby="h-ai"><span class="doc-role-ic">{{i:spark}}</span><h3 id="h-ai">You work with an assistant</h3><p>One short contract, five commands, and every page as text, so an assistant builds what a person would.</p>
-          <ul><li><a href="assistants.html">Build with an assistant</a></li><li><a href="llms.txt">llms.txt</a></li><li><a href="design.json">design.json</a></li></ul></section>
+          <ul><li><a href="frameworks.html">In your framework</a></li><li><a href="customise.html">Make it a product's own</a></li><li><a href="checks.html">Checks</a></li></ul></section>
+        <section class="doc-role" aria-labelledby="h-ai"><span class="doc-role-ic">{{i:spark}}</span><h3 id="h-ai">You work with an assistant</h3><p>Every page as plain text and the whole kit as data, for an assistant to read first.</p>
+          <ul><li><a href="llms.txt">llms.txt</a></li><li><a href="llms-full.txt">llms-full.txt</a></li><li><a href="design.json">design.json</a></li></ul></section>
       </div>
       {{install}}
     </div>
   </section>
 
-  <section class="s-pub-band s-pub-band--side s-pub-band--tint" aria-labelledby="h-new">
+  <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.7: the kit's own controls</h2>
-        <div class="s-cluster"><a class="s-btn s-btn3" href="dropdown.html">Try the dropdown</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.7</a></div></div>
-      <ul class="s-pub-rows">
-        <li class="s-pub-row"><h3 class="s-pub-h3">Controls</h3><div><p>Dropdowns, combo boxes, file fields and scrollbars in the kit's look, the same in every browser.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Waiting</h3><div><p>A sign of waiting shows after 0.3 s. Loading shapes breathe, then stop, and a bar runs on top.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Movement</h3><div><p>Pages fade into each other in 180 ms, and every frame fits in 33 ms on a slow laptop.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Delivery</h3><div><p>One stylesheet and one script, 32 KB together, and rules for caching and search engines.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Examples</h3><div><p>Every example is of no particular trade or country: requests, teams and approvals.</p></div></li>
-      </ul>
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.7</h2><p class="s-pub-lede">The kit draws its own controls now, and waits, moves and loads by clear rules.</p>
+        <a class="s-btn s-btn3" href="changes.html">Everything in 1.7</a></div>
+      <div class="doc-bento">
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true" inert>
+            <div class="doc-art-pick">
+              <div class="s-select" role="combobox" aria-expanded="true"><span>Service desk</span></div>
+              <div class="s-listbox is-static" role="listbox">
+                <div class="s-opt" role="option" aria-selected="false"><span class="s-opt-t">Facilities</span></div>
+                <div class="s-opt" role="option" aria-selected="true"><span class="s-opt-t">Service desk</span>{{i:check}}</div>
+                <div class="s-opt is-active" role="option" aria-selected="false"><span class="s-opt-t">Finance approvals</span><span class="s-opt-d">Requests over the limit</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="dropdown.html">Controls in the kit's look</a></h3><p>Dropdowns, dates, files and scrollbars look the same in every browser.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true">
+            <div class="doc-art-panel doc-art-wait">
+              <div class="s-cluster"><div class="s-skel s-skel-av"></div><div class="s-skel s-skel-title"></div></div>
+              <div class="s-skel s-skel-line"></div>
+              <div class="s-skel s-skel-line" style="--w:86%"></div>
+              <div class="s-skel s-skel-line" style="--w:62%"></div>
+            </div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="motion.html">Waiting and movement</a></h3><p>A sign of waiting only when a wait is long enough to notice, and pages that change without a jump.</p></div>
+        </article>
+        <article class="doc-tile">
+          <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
+            <div class="doc-art-type"><span class="doc-art-aa">{{kb}} KB</span><span>The whole kit, one stylesheet and one script</span></div>
+          </div>
+          <div class="doc-tile-t"><h3><a href="delivery.html">Light to load</a></h3><p>Rules for caching, for metadata and for search engines, and a budget every build keeps.</p></div>
+        </article>
+      </div>
     </div>
   </section>

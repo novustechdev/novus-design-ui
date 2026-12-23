@@ -17,6 +17,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 
@@ -1020,10 +1021,16 @@ def main():
     for words in (f"New in {minor}", f"Everything in {minor}"):
         if words not in home:
             problems.append(f"site-src/home.html: it should say \"{words}\", the version this is")
+    # One way to each place: no page is linked twice on the home page, so no two buttons or links compete (Q3).
+    for link in {h for h in re.findall(r'href="([^"#][^"]*)"', home) if re.findall(r'href="([^"#][^"]*)"', home).count(h) > 1}:
+        problems.append(f"site-src/home.html: {link} is linked twice; give each place one way in")
+    # The weight of the kit, as a server sends it: Brotli, as N1 counts it.
+    kb = subprocess.run(["node", "-e", "const z=require('zlib'),f=require('fs');let n=0;for(const p of process.argv.slice(1))n+=z.brotliCompressSync(f.readFileSync(p)).length;console.log(n)",
+                         str(HERE / "kit.css"), str(HERE / "kit.min.js")], capture_output=True, text=True, check=True).stdout
     install = re.search(r"(?ms)^```bash\n(.*?)^```", part(RE, "Put it in a product")).group(1).rstrip()
     for key, value in {"components": str(len(PARTS)), "families": str(len(FAMILY_LIST)), "icons": str(len(ICONS)), "version": VERSION, "date": DATE,
                        "rules": str(len(CODES)), "screens": str(len(SCREENS)), "tokens": str(len(made_json["tokens"])),
-                       "install": code_block(install, "In a terminal"), "pause": ico("pause", "ico is-pause"), "play": ico("play", "ico is-play")}.items():
+                       "install": code_block(install, "In a terminal"), "pause": ico("pause", "ico is-pause"), "play": ico("play", "ico is-play"), "kb": str(round(int(kb) / 1024))}.items():
         home = home.replace("{{" + key + "}}", value)
     built["index.html"] = wrap("index", "Novus design system", fill_icons(home)).replace("<title>Novus design system - Novus design system<", "<title>Novus design system<")
     if left := re.findall(r"\{\{[^}]*\}\}", built["index.html"]):
