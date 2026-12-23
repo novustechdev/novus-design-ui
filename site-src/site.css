@@ -275,6 +275,10 @@
 .doc-art-icons{display:grid;grid-template-columns:repeat(4,var(--space-7));gap:var(--gap-field);color:var(--rail-text)}
 .doc-art-icons .ico{width:var(--space-6);height:var(--space-6);justify-self:center}
 .doc-art-icons .ico:nth-child(6){color:var(--cover-light)}
+.doc-art-pick{display:flex;flex-direction:column;gap:var(--space-1);width:min(17rem,100%)}
+.doc-art-pick .s-select{background-color:var(--surface)}
+.doc-art-wait{align-items:stretch;width:min(18rem,100%)}
+.doc-art-wait .s-skel{animation:none} /* a picture of a wait: on a public page only the cover moves (Q10) */
 .doc-art-rules{display:flex;flex-direction:column;gap:var(--gap-peer);width:min(19rem,100%);margin:0;padding:0;list-style:none}
 .doc-art-rules li{display:flex;align-items:center;gap:var(--gap-peer);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);
   background:var(--surface);color:var(--text);box-shadow:var(--shadow-1);font-size:var(--text-sm);line-height:var(--lh-sm)}
