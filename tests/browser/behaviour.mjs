@@ -167,6 +167,8 @@ await it("a person hides a column from the Columns menu, never the first, and it
   assert.ok(await hidden("owner"), "the choice was not kept"); assert.equal(await p.getAttribute("#cc-cols [data-col=owner]", "aria-checked"), "false");
   await eye(() => { const r = document.querySelector("#cc-requests tbody tr").cloneNode(true); document.querySelector("#cc-requests tbody").appendChild(r); }); await p.waitForTimeout(100);
   assert.ok(await hidden("owner"), "a row that came later shows the hidden column");
+  await p.setViewportSize({ width: 390, height: 800 }); await p.waitForTimeout(100);
+  assert.ok(!await p.locator('#cc-requests td[data-label="Owner"]').first().isVisible(), "a hidden column shows on a phone"); await p.setViewportSize({ width: 1440, height: 900 });
   await eye(() => localStorage.clear());
 });
 await go("column-widths.html"); await eye(() => localStorage.clear()); await go("column-widths.html");

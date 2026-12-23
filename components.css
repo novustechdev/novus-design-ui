@@ -957,7 +957,7 @@ table.s-tbl{width:100%;border-collapse:collapse;font-size:var(--text-sm);line-he
 
 /* What a person arranges in a table (U7): the columns shown and their widths, which tables.js keeps. A table with widths
    holds them, and its last column takes what is left. An edge is found by pointing at the head, and is blue while it moves. */
-.s-tbl :is(tr,th,td)[hidden]{display:none}
+.s-tbl :is(tr,th,td,td:first-child,td:last-child)[hidden]{display:none}
 .s-tbl[data-sized] :is(th,td).s-num{white-space:nowrap}
 .s-colsize{position:absolute;inset-block:0;inset-inline-end:0;width:var(--space-3);cursor:col-resize;touch-action:none}
 .s-colsize::after{content:"";position:absolute;inset-block:var(--space-2);inset-inline-end:0;border-inline-end:var(--line) solid transparent}
