@@ -235,15 +235,17 @@ def make_pptx(path, face):
         return (f'<p:grpSp><p:nvGrpSpPr><p:cNvPr id="{gid}" name="Line art"><a:extLst><a:ext uri="{{C183D7F6-B498-43B3-948B-1728B52AA6E4}}"><adec:decorative xmlns:adec="http://schemas.microsoft.com/office/drawing/2017/decorative" val="1"/></a:ext></a:extLst></p:cNvPr>'
                 f'<p:cNvGrpSpPr/><p:nvPr userDrawn="1"/></p:nvGrpSpPr><p:grpSpPr><a:xfrm>{full}{full.replace("a:off", "a:chOff").replace("a:ext ", "a:chExt ")}</a:xfrm></p:grpSpPr>{"".join(shapes)}</p:grpSp>')
 
-    mark = lambda rid: (f'<p:pic><p:nvPicPr><p:cNvPr id="{next(ids)}" name="Novus" descr="Novus"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr>'
-                        f'<p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>{xfrm(LEFT, 56, 190, 28.5)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
+    # D6: the logo as it is drawn, with Technologies under the word. 52 px high at the top of the title and the closing, 30 px in every foot.
+    mark = lambda rid, box=(LEFT, 48, 52 * 900 / 279, 52): (f'<p:pic><p:nvPicPr><p:cNvPr id="{next(ids)}" name="Novus Technologies" descr="Novus Technologies"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr>'
+                        f'<p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>{xfrm(*box)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
+    FOOT_LOGO = (LEFT, 643, 30 * 900 / 279, 30)
 
     title = lambda prompt="Say the finding in one sentence": hold("Title", "title", None, (LEFT, 56, WIDE, 104), prompt)
     tree = lambda shapes: ('<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'
                            + "".join(shapes) + "</p:spTree>")
     back = lambda fill: f"<p:bg><p:bgPr>{fill}<a:effectLst/></p:bgPr></p:bg>"
     navy_title = lambda size, box, prompt: hold("Title", "title", None, box, prompt, level(1, size, scheme("bg1"), True, line=100), "b")
-    navy_line = lambda prompt: hold("Line under the title", "body", 1, (LEFT, 632, 1000, 40), prompt, level(1, BODY, on_navy))
+    navy_line = lambda prompt: hold("Line under the title", "body", 1, (LEFT, 424, 1000, 64), prompt, level(1, BODY, on_navy))
 
     quarter = (WIDE - 3 * 24) / 4
     half = (WIDE - 48) / 2
@@ -254,9 +256,9 @@ def make_pptx(path, face):
     four = lambda: [(LEFT + i * (quarter + 24)) for i in range(4)]
 
     LAYOUTS = [
-        ("Title", True, lambda: [art(), "MARK", navy_title(HUGE, (LEFT, 400, 860, 216), "What the deck is about"), navy_line("What it is for. Who speaks, and the date")]),
+        ("Title", True, lambda: [art(), "MARK", navy_title(HUGE, (LEFT, 200, 860, 208), "What the deck is about"), navy_line("What it is for. Who speaks, and the date")]),
         ("Agenda", False, lambda: [title("What we cover today"), hold("Lines", "body", 1, (LEFT, 208, WIDE, 400), "At most five lines", level(1, 2000, tx, after=1800, bullet="number"))]),
-        ("Section", True, lambda: [navy_title(BIG, (LEFT, 440, 1000, 176), "The name of the part"), navy_line("Part 1 of 4")]),
+        ("Section", True, lambda: [navy_title(BIG, (LEFT, 232, 1000, 176), "The name of the part"), navy_line("Part 1 of 4"), "FOOTMARK"]),
         ("Statement", False, lambda: [hold("Title", "title", None, (LEFT, 200, 960, 216), "The one thing to remember, in at most 20 words", level(1, BIG, tx, True, line=105), "b"), hold("Where it comes from", "body", 1, (LEFT, 440, 960, 40), "Where it comes from", level(1, BODY, second))]),
         ("Figures", False, lambda: [title()] + [hold(f"Figure {i + 1}", "body", 11 + i, (x, 248, quarter, 200), ["0", "What it is", "What it is against"], figure) for i, x in enumerate(four())]),
         ("Two columns", False, lambda: [title()] + [piece for i in range(2) for piece in (
@@ -269,7 +271,7 @@ def make_pptx(path, face):
         ("Decision", False, lambda: [title("What we ask for today"), hold("What we ask", "body", 11, (LEFT, 184, WIDE, 124), ["The decision in one sentence", "From when, and what stays as it is"], level(1, 2000, tx, True, after=500) + level(2, BODY), "ctr", soft, 24)] + [piece for i in range(2) for piece in (
             hold(f"Heading {i + 1}", "body", 12 + 2 * i, (LEFT + i * (half + 48), 356, half, 36), ("If yes", "If not now")[i], heading),
             hold(f"Text {i + 1}", "body", 13 + 2 * i, (LEFT + i * (half + 48), 404, half, 200), "What happens next", level(1, BODY, after=800)))]),
-        ("Closing", True, lambda: [art(), "MARK", navy_title(BIG, (LEFT, 440, 1000, 176), "Who to ask"), navy_line("How to reach them, and where the rest is")]),
+        ("Closing", True, lambda: [art(), "MARK", navy_title(BIG, (LEFT, 232, 1000, 176), "Who to ask"), navy_line("How to reach them, and where the rest is")]),
     ]
 
     prs = Presentation()
@@ -281,10 +283,12 @@ def make_pptx(path, face):
 
     # -- The master: the foot of every white slide, and the text styles everything inherits.
     levels = level(1, BODY, tx, after=800, bullet="dot") + level(2, SMALL, second, after=600, bullet="dot") + "".join(level(n, SMALL, second, after=600) for n in range(3, 10))
+    foot_rid = master.part.get_or_add_image_part(str(HERE / "logos" / "novus-logo-colour.png"))[1]
     new = parse_xml(f'<p:sldMaster {NS}><p:cSld>{back(scheme("bg1"))}' + tree([
         hold("Title", "title", None, (LEFT, 56, WIDE, 104), "Say the finding in one sentence"),
         hold("Text", "body", 1, (LEFT, 208, WIDE, 400), ["At most four short lines", "A detail"]),
-        words("Deck name", (LEFT, 656, 900, 28), "<a:r>RPR<a:t>Fewer waits, same checks</a:t></a:r>", FOOT, quiet),
+        mark(foot_rid, FOOT_LOGO),
+        words("Deck name", (390, 644, 500, 28), "<a:r>RPR<a:t>Fewer waits, same checks</a:t></a:r>", FOOT, quiet, "ctr"),
         words("Slide number", (1108, 656, 100, 28), '<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum">RPR<a:t>1</a:t></a:fld>', FOOT, quiet, "r"),
     ]) + f'</p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
         f'<p:txStyles><p:titleStyle>{level(1, TITLE, tx, True, line=102)}</p:titleStyle><p:bodyStyle>{levels}</p:bodyStyle><p:otherStyle>{"".join(level(n, BODY) for n in range(1, 10))}</p:otherStyle></p:txStyles></p:sldMaster>')
@@ -305,8 +309,8 @@ def make_pptx(path, face):
         last = max(int(i.get("id")) for i in listing)
         listing.append(parse_xml(f'<p:sldLayoutId {NS} id="{last + 1}" r:id="{master.part.relate_to(part, RT.SLIDE_LAYOUT)}"/>'))
     for layout, (name, navy, shapes) in zip(prs.slide_layouts, LAYOUTS):
-        rid = layout.part.get_or_add_image_part(str(HERE / "logos" / "novus-wordmark-white.png"))[1] if name in ("Title", "Closing") else ""
-        drawn = [mark(rid) if piece == "MARK" else piece for piece in shapes()]
+        rid = layout.part.get_or_add_image_part(str(HERE / "logos" / "novus-logo-white.png"))[1] if navy else ""
+        drawn = [mark(rid) if piece == "MARK" else mark(rid, FOOT_LOGO) if piece == "FOOTMARK" else piece for piece in shapes()]
         made = parse_xml(f'<p:sldLayout {NS} preserve="1" userDrawn="1"{" showMasterSp=%s0%s" % (chr(34), chr(34)) if navy else ""}><p:cSld name="{name}">{back(scheme("tx2")) if navy else ""}{tree(drawn)}</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>')
         node = layout.part._element
         for key in list(node.attrib):
@@ -569,9 +573,9 @@ def make_docx(path, face):
     field = lambda code, shown: f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {code} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{shown}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
     say = lambda text: f'<w:r><w:t xml:space="preserve">{text}</w:t></w:r>'
     footer = f'{TOP}<w:ftr {W}><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr>{field("TITLE", "Requests waiting, November 2026")}{say(". For Example Ltd staff only")}<w:r><w:tab/></w:r>{field("PAGE", "1")}{say(" of ")}{field("NUMPAGES", "2")}</w:p></w:ftr>'
-    cx, cy = round(34 * 36000), round(34 * 36000 * 135 / 900)
+    cx, cy = round(40 * 36000), round(40 * 36000 * 279 / 900)
     logo = (f'<w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="1" name="Novus" descr="Novus Technologies"/>'
-            f'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="novus-wordmark-colour.png" descr="Novus Technologies"/><pic:cNvPicPr/></pic:nvPicPr>'
+            f'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="novus-logo-colour.png" descr="Novus Technologies"/><pic:cNvPicPr/></pic:nvPicPr>'
             f'<pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
     header = lambda inner: f'{TOP}<w:hdr {W}><w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr>{inner}</w:p></w:hdr>'
 
@@ -606,8 +610,8 @@ def make_docx(path, face):
         "word/_rels/document.xml.rels": rels([("rId1", "styles", "styles.xml"), ("rId2", "settings", "settings.xml"), ("rId3", "numbering", "numbering.xml"), ("rId4", "fontTable", "fontTable.xml"), ("rId5", "theme", "theme/theme1.xml"), ("rId6", "header", "header1.xml"), ("rId7", "header", "header2.xml"), ("rId8", "footer", "footer1.xml")]),
         "word/styles.xml": styles, "word/numbering.xml": numbering, "word/theme/theme1.xml": theme(face, "w"),
         "word/header1.xml": header(logo), "word/header2.xml": header(""), "word/footer1.xml": footer,
-        "word/_rels/header1.xml.rels": rels([("rId1", "image", "media/novus-wordmark-colour.png")]),
-        "word/media/novus-wordmark-colour.png": (HERE / "logos" / "novus-wordmark-colour.png").read_bytes(),
+        "word/_rels/header1.xml.rels": rels([("rId1", "image", "media/novus-logo-colour.png")]),
+        "word/media/novus-logo-colour.png": (HERE / "logos" / "novus-logo-colour.png").read_bytes(),
         "word/settings.xml": f'{TOP}<w:settings {W}><w:zoom w:percent="100"/>' + ("<w:embedTrueTypeFonts/>" if face.geist else "") + '<w:defaultTabStop w:val="720"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat><w:themeFontLang w:val="en-GB"/><w:clrSchemeMapping w:bg1="light1" w:t1="dark1" w:bg2="light2" w:t2="dark2" w:accent1="accent1" w:accent2="accent2" w:accent3="accent3" w:accent4="accent4" w:accent5="accent5" w:accent6="accent6" w:hyperlink="hyperlink" w:followedHyperlink="followedHyperlink"/></w:settings>',
         "word/fontTable.xml": f'{TOP}<w:fonts {W}>{fonts}</w:fonts>',
         "docProps/core.xml": f'{TOP}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Requests waiting, November 2026</dc:title><dc:creator>Novus Technologies</dc:creator><cp:lastModifiedBy>Novus Technologies</cp:lastModifiedBy><dcterms:created xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">{WHEN:%Y-%m-%dT%H:%M:%SZ}</dcterms:modified><dc:language>en-GB</dc:language></cp:coreProperties>',

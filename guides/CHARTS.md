@@ -28,13 +28,16 @@ A chart is for seeing a shape: more, less, earlier, later. If people need the ex
 **G3. The axis starts at zero for bars.** Cutting it makes a small difference look large. A line may start higher if the section says so. One axis, never two scales. Three to five round
 marks: 0, 20, 40, 60.
 
-**G4. Four series, in the kit's order.** `--chart-1` to `--chart-4`, always the same series in the same colour on every screen. The fifth and the rest are added up as Other. More than four lines that matter are small
-charts side by side with the same axis.
+**G4. The stack: blue at the base, gold on top.** The four colours are `--chart-1` blue, `--chart-2` teal, `--chart-3` light blue and `--chart-4` gold. Each is lighter than the one before, so a stacked bar is heavy where it stands and light at its head, and the first series, the one that matters most, is the base. With fewer series the middle ones drop out, so blue stays the base and gold the head: two series are blue and gold, three are blue, teal and gold. `charts.js`, the legend and the meter do this by themselves. The fifth and the rest are added up as Other, in grey, last. More than four lines that matter are small charts side by side with the same axis.
+
+| Series | One | Two | Three | Four |
+|---|---|---|---|---|
+| Colours, from the base | blue | blue, gold | blue, teal, gold | blue, teal, light blue, gold |
 
 **G5. State colours mean states.** Approved, waiting and refused may be green, amber and red, because that is what those colours mean. No other series is. Violet is a model's, so "found by the model" beside "found by a rule" is
 blue and teal, and the words say which.
 
-**G6. Quiet lines, thin marks.** A hair of a grid, no frame, no ground. Lines 2 px. Bars with 2 px between them and a 3 px corner at the free end only. No shadow, no gradient, no 3D, no pattern unless it is printed.
+**G6. Quiet lines, thin marks.** A hair of a grid, no frame, no ground. Lines 2 px. Bars with 2 px between them and a small corner at the free end only: in a stack, only the part at its head is rounded. Light blue and gold are under 3:1 on white, so their marks carry a hairline edge, `--chart-3-edge` and `--chart-4-edge`, that reaches it (WCAG 1.4.11), and a line in those colours is drawn in its edge colour. In the dark theme every colour passes and its edge is itself. No shadow, no gradient, no 3D, no pattern unless it is printed.
 
 **G7. The words are close.** A legend over the chart for two series or more, in the order of the lines. A limit is a dashed line with its name on it. A day with a reason has a short note. Labels are level,
 never turned: if they do not fit, show every second one.
@@ -86,6 +89,10 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
 | Chart.js | `Chart.defaults.color`, `.font.family`, `.font.size`, `.borderColor` |
 | Recharts, Visx, d3 | `stroke` and `fill` take `var(--chart-1)` as they are |
 | Power BI, Excel | the theme colours in [the documents guide](DOCUMENTS.md) |
+
+**G13. A category keeps its colour on the whole page.** When a page counts the same categories in a chart, in bars, in a meter and in a table, each category has one colour everywhere: its key in the legend, `s-cat` beside its name in a table, its part of a meter. `s-c1` to `s-c4` name the colour. One group of categories has one set of colours in the whole product. The word always stands beside the colour (G9).
+
+**G14. Gold is for charts and the parts of a talk.** Gold sits near the amber of a warning, so it never colours a tag, a text, a button or a person's initials, and a warning always has its icon and its word. People's initials take blue, teal or light blue (see Person).
 
 ## Figures
 

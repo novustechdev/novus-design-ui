@@ -1,4 +1,4 @@
-/* Novus design system 1.7, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+/* Novus design system 1.8, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
    kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
 
      NovusChart(element, {
@@ -23,7 +23,14 @@
     if (parent) parent.appendChild(el);
     return el;
   }
-  function ink(s, i) { return "var(" + (TONES[s.tone] || "--chart-" + (i + 1)) + ")"; }
+  /* Which of the four a series takes. Blue is always the base and gold the head, so two series are blue and gold,
+     three are blue, teal and gold (G4). A series with a tone takes that state instead (G5). */
+  var STACK = { 1: [1], 2: [1, 4], 3: [1, 2, 4], 4: [1, 2, 3, 4] };
+  function hue(o, s) { var plain = o.series.filter(function (x) { return !x.tone; }); return (STACK[Math.min(4, plain.length)] || STACK[4])[plain.indexOf(s)] || 4; }
+  function ink(o, s) { return "var(" + (TONES[s.tone] || "--chart-" + hue(o, s)) + ")"; }
+  function edge(o, s) { return s.tone ? ink(o, s) : "var(--chart-" + hue(o, s) + "-edge)"; }
+  /* A bar with its small corner at the free end only (G6). */
+  function bar(x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h)); return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "H" + (x + w - r) + "Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + r) + "V" + (y + h) + "Z"; }
   function say(v, unit) { return v === null || v === undefined ? "No data" : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + (unit ? " " + unit : ""); }
   function short(v) { return v >= 1e9 ? v / 1e9 + " bn" : v >= 1e6 ? v / 1e6 + " m" : v.toLocaleString("en-GB"); }
 
@@ -96,7 +103,7 @@
     var fig = make("figure", { "class": "s-chart" });
     if (o.series.length > 1) {
       var legend = make("ul", { "class": "s-legend" }, fig);
-      o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(s, i) }, li); li.appendChild(document.createTextNode(s.name)); });
+      o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(o, s) + ";box-shadow:inset 0 0 0 1px " + edge(o, s) }, li); li.appendChild(document.createTextNode(s.name)); });
     }
     var box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "group", "aria-label": o.title + ". Left and Right move through the values.", style: "position:relative;min-height:0" }, fig);
     var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", role: "img", "aria-label": sentence(o) }, box);
@@ -115,7 +122,9 @@
         o.series.forEach(function (s, n) {
           var v = s.values[i]; if (!v) return;
           var x = X(i) - group / 2 + (stacked ? 0 : n * (one + 2)), y = Y(base + v), h = Math.max(1, Y(base) - y - (stacked && base ? 2 : 0));
-          make("rect", { "class": "s-rise", x: x.toFixed(1), y: y.toFixed(1), width: Math.max(2, one).toFixed(1), height: h.toFixed(1), rx: Math.min(3, one / 2), style: "fill:" + ink(s, n) }, svg);
+          // In a stack only the part at the head is rounded; every part keeps a 2 px gap and its edge (G6).
+          var head1 = !stacked || o.series.slice(n + 1).every(function (t) { return !t.values[i]; });
+          make("path", { "class": "s-rise", d: bar(+x.toFixed(1), +y.toFixed(1), +Math.max(2, one).toFixed(1), +h.toFixed(1), head1 ? 4 : 0), style: "fill:" + ink(o, s) + ";stroke:" + edge(o, s) + ";stroke-width:1;paint-order:stroke" }, svg);
           if (stacked) base += v;
         });
       });
@@ -123,7 +132,7 @@
       o.series.forEach(function (s, n) {
         var d = "", pen = false;
         s.values.forEach(function (v, i) { if (v === null || v === undefined) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
-        make("path", { d: d, pathLength: 1, "class": s.values.indexOf(null) < 0 ? "s-draw" : "", style: "fill:none;stroke:" + ink(s, n) + ";stroke-width:2;stroke-linecap:round;stroke-linejoin:round" }, svg);
+        make("path", { d: d, pathLength: 1, "class": s.values.indexOf(null) < 0 ? "s-draw" : "", style: "fill:none;stroke:" + edge(o, s) + ";stroke-width:2;stroke-linecap:round;stroke-linejoin:round" }, svg);
       });
     }
     if (o.target) {

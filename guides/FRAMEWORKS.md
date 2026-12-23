@@ -3,7 +3,7 @@
 The kit is stylesheets, icons and markup. Any framework can show it. The package is `novus-design-kit`, and this design is version 1. Nothing is loaded from another host.
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.1/novus-design-kit-1.7.1.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz
 ```
 
 On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
@@ -130,5 +130,5 @@ The same roles, as files for the phone's own tools. The look of a control is the
 A product in Java, PHP, .NET or Python needs the files, not the package. This copies them, and is run again for a new version:
 
 ```text
-npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.7.1/novus-design-kit-1.7.1.tgz init --to public/design
+npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz init --to public/design
 ```

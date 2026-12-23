@@ -5,7 +5,7 @@ import { execFileSync, spawnSync, spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkText, contrast, design, ROOT } from "../tools/check.mjs";
+import { checkText, contrast, design, ROOT, ratio } from "../tools/check.mjs";
 import { find, show } from "../tools/lookup.mjs";
 import { theme } from "../tools/theme.mjs";
 import { minCss, minJs } from "../tools/bundle.mjs";
@@ -146,6 +146,26 @@ test("each menu colour and each cover light can be read, and nothing else can be
   assert.ok(codes('<html lang="en" data-menu="green"></html>').includes("T10"));
   assert.ok(codes('<html lang="en" data-light="red"></html>').includes("T11"));
   assert.deepEqual(codes('<html lang="en" data-menu="pale" data-light="orange"></html>').filter(c => /^T1[01]$/.test(c)), []);
+});
+test("the chart stack is blue at the base and gold at the head, and fewer series drop the middle (G4, G6, G14)", () => {
+  const css = readFileSync(join(ROOT, "tokens.css"), "utf8"), light = css.slice(0, css.indexOf("[data-theme=\"dark\"]"));
+  const get = n => (light.match(new RegExp(`--${n}:(#[0-9A-F]{6})`, "i")) || [])[1];
+  const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const stack = [1, 2, 3, 4].map(n => get("chart-" + n));
+  for (let i = 1; i < 4; i++) assert.ok(lum(stack[i]) > lum(stack[i - 1]), `chart-${i + 1} is lighter than chart-${i}`);
+  for (const n of [1, 2, 3, 4]) assert.ok(ratio(get(`chart-${n}-edge`), get("surface")) >= 3, `chart-${n}-edge on surface`);
+  assert.ok(ratio(get("chart-4"), get("warning")) >= 1.3, "gold stays apart from the warning amber");
+  const js = readFileSync(join(ROOT, "charts.js"), "utf8");
+  assert.match(js, /STACK = \{ 1: \[1\], 2: \[1, 4\], 3: \[1, 2, 4\], 4: \[1, 2, 3, 4\] \}/);
+  const kit = readFileSync(join(ROOT, "components.css"), "utf8");
+  assert.ok(!/\.s-av:is\([^)]*s-c4/.test(kit), "initials never take gold");
+});
+test("a document keeps the logo as it is drawn (D6)", () => {
+  assert.ok(codes('<section class="d-slide"><img src="logos/novus-wordmark-white.png" alt="Novus"></section>', "slides.html").includes("D6"));
+  assert.ok(!codes('<section class="d-slide"><img src="logos/novus-logo-white.png" alt="Novus Technologies"></section>', "slides.html").includes("D6"));
+  for (const f of ["slides.html", "report.html", "letter.html", "one-page.html"]) assert.ok(!readFileSync(join(ROOT, "documents", f), "utf8").includes("wordmark"), f);
+  const deck = readFileSync(join(ROOT, "documents/slides.html"), "utf8"), slides = deck.split("<section").length - 1;
+  assert.equal((deck.match(/novus-logo-(colour|white)\.png/g) || []).length, slides, "the logo on every slide");
 });
 test("the kit is two light files, within the budget of N1", () => {
   const br = f => brotliCompressSync(readFileSync(join(ROOT, f))).length / 1024;

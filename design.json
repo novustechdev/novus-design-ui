@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.7.1",
+ "version": "1.8.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -351,8 +351,8 @@
    "file": "guides/CHARTS.md"
   },
   "G4": {
-   "title": "Four series, in the kit's order",
-   "text": "`--chart-1` to `--chart-4`, always the same series in the same colour on every screen. The fifth and the rest are added up as Other. More than four lines that matter are small\ncharts side by side with the same axis.",
+   "title": "The stack: blue at the base, gold on top",
+   "text": "The four colours are `--chart-1` blue, `--chart-2` teal, `--chart-3` light blue and `--chart-4` gold. Each is lighter than the one before, so a stacked bar is heavy where it stands and light at its head, and the first series, the one that matters most, is the base. With fewer series the middle ones drop out, so blue stays the base and gold the head: two series are blue and gold, three are blue, teal and gold. `charts.js`, the legend and the meter do this by themselves. The fifth and the rest are added up as Other, in grey, last. More than four lines that matter are small charts side by side with the same axis.\n\n| Series | One | Two | Three | Four |\n|---|---|---|---|---|\n| Colours, from the base | blue | blue, gold | blue, teal, gold | blue, teal, light blue, gold |",
    "file": "guides/CHARTS.md"
   },
   "G5": {
@@ -362,7 +362,7 @@
   },
   "G6": {
    "title": "Quiet lines, thin marks",
-   "text": "A hair of a grid, no frame, no ground. Lines 2 px. Bars with 2 px between them and a 3 px corner at the free end only. No shadow, no gradient, no 3D, no pattern unless it is printed.",
+   "text": "A hair of a grid, no frame, no ground. Lines 2 px. Bars with 2 px between them and a small corner at the free end only: in a stack, only the part at its head is rounded. Light blue and gold are under 3:1 on white, so their marks carry a hairline edge, `--chart-3-edge` and `--chart-4-edge`, that reaches it (WCAG 1.4.11), and a line in those colours is drawn in its edge colour. In the dark theme every colour passes and its edge is itself. No shadow, no gradient, no 3D, no pattern unless it is printed.",
    "file": "guides/CHARTS.md"
   },
   "G7": {
@@ -383,6 +383,16 @@
   "G10": {
    "title": "It says where the numbers are from",
    "text": "The period, the time they are from, and what is counted, in one line under the title if it is not plain. A figure and a chart on one page add up to the same total.",
+   "file": "guides/CHARTS.md"
+  },
+  "G13": {
+   "title": "A category keeps its colour on the whole page",
+   "text": "When a page counts the same categories in a chart, in bars, in a meter and in a table, each category has one colour everywhere: its key in the legend, `s-cat` beside its name in a table, its part of a meter. `s-c1` to `s-c4` name the colour. One group of categories has one set of colours in the whole product. The word always stands beside the colour (G9).",
+   "file": "guides/CHARTS.md"
+  },
+  "G14": {
+   "title": "Gold is for charts and the parts of a talk",
+   "text": "Gold sits near the amber of a warning, so it never colours a tag, a text, a button or a person's initials, and a warning always has its icon and its word. People's initials take blue, teal or light blue (see Person).",
    "file": "guides/CHARTS.md"
   },
   "G11": {
@@ -422,7 +432,7 @@
   },
   "T11": {
    "title": "The cover's light is light blue, or one of the logo's colours",
-   "text": "The moving light of the sign-in cover, the public home page and a slide is light blue. A product may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.",
+   "text": "The moving light of the sign-in cover, the public home page and a slide is light blue. A slide keeps light blue (D27). A product's own screens may choose orange, gold, green or white instead, with `data-light` on `<html>`. These are seen on navy and deep blue (3.4 to 1 or more), and are never used on a light ground, where they cannot be seen and where green and amber mean a state.",
    "file": "guides/CUSTOMISE.md"
   },
   "T5": {
@@ -522,12 +532,12 @@
   },
   "D3": {
    "title": "One typeface, and few sizes",
-   "text": "Geist: regular for text, medium for a name or a value that is looked up, semibold for titles. Nothing under 13 px, which is 9.75 pt on paper.\n\n| | Paper | Slides | Word | PowerPoint | Excel | Email |\n|---|---|---|---|---|---|---|\n| Title of the whole | 34 px, 42 on a cover | 64 px | 26 pt | 48 pt | 16 pt | 22 px |\n| Title of a part | 22 px | 42 px | 16.5 pt | 32 pt | | |\n| Title inside a part | 17 px | 26 px | 13 pt | 20 pt | | |\n| Text | 14 px | 24 px | 10.5 pt | 18 pt | 11 pt | 16 px |\n| Table, note, source | 13 px | 20 px | 10 pt | 14 to 16 pt | 11 pt | 13 to 14 px |\n\nGeist is not on other people's computers. A PDF and the Word file carry it with them. PowerPoint and Excel do not, so install the files in `fonts/ttf`, or make\nthe files in Arial when people outside will edit them: `python3 make_office.py --font Arial`.",
+   "text": "Geist: regular for text, medium for a name or a value that is looked up, semibold for titles. Nothing under 13 px, which is 9.75 pt on paper.\n\n| | Paper | Slides | Word | PowerPoint | Excel | Email |\n|---|---|---|---|---|---|---|\n| Title of the whole | 34 px, 42 on a cover | 76 px | 26 pt | 48 pt | 16 pt | 22 px |\n| Title of a part | 22 px | 42 px | 16.5 pt | 32 pt | | |\n| Title inside a part | 17 px | 26 px | 13 pt | 20 pt | | |\n| Text | 14 px | 24 px | 10.5 pt | 18 pt | 11 pt | 16 px |\n| Table, note, source | 13 px | 20 px | 10 pt | 14 to 16 pt | 11 pt | 13 to 14 px |\n\nGeist is not on other people's computers. A PDF and the Word file carry it with them. PowerPoint and Excel do not, so install the files in `fonts/ttf`, or make\nthe files in Arial when people outside will edit them: `python3 make_office.py --font Arial`.",
    "file": "guides/DOCUMENTS.md"
   },
   "D4": {
    "title": "A colour means what it means on a screen",
-   "text": "Paper is white and has no dark theme.\n\n| For | Token | In the Office theme |\n|---|---|---|\n| Text, quiet text | `--text`, `--text-muted` | Text 1, Accent 5 |\n| The cover, the first and last slide | `--rail` | Text 2 |\n| What is asked, what is new | `--accent-subtle` | Accent 1, lighter 90% |\n| A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |\n| The series of a chart, in order | `--chart-1` to `--chart-4` | Accent 1 to 4 |\n| Approved, waiting, sent back | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |\n| A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |",
+   "text": "Paper is white and has no dark theme.\n\n| For | Token | In the Office theme |\n|---|---|---|\n| Text, quiet text | `--text`, `--text-muted` | Text 1, Accent 5 |\n| The cover, the first and last slide | `--rail` | Text 2 |\n| What is asked, what is new, what a slide points to | `--accent-subtle` ground, `--accent` ink; `--rail-accent` on navy | Accent 1, lighter 90% |\n| A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |\n| The series of a chart, and the parts of a talk | `--chart-1` to `--chart-4`: blue, teal, light blue, gold; `--rail-chart-1` to `-4` on navy | Accent 1 to 4 |\n| Approved, waiting, sent back | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |\n| A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |",
    "file": "guides/DOCUMENTS.md"
   },
   "D5": {
@@ -536,8 +546,8 @@
    "file": "guides/DOCUMENTS.md"
   },
   "D6": {
-   "title": "The mark stands once",
-   "text": "On the cover, at the top of a letter or a paper, on the first and the last slide. In colour on white, in white on navy, 34 mm wide on paper.\nIt is the file in `documents/logos`, never drawn again, never in a foot. A product's own name is written in text.",
+   "title": "The logo is the file as it is drawn",
+   "text": "It is `novus-logo-colour.png` on white and `novus-logo-white.png` on navy, from `documents/logos`, with Technologies under the word. Never the word alone, never drawn again, never recoloured or stretched.\nOn paper it stands once: on the cover, and at the top of a letter or a paper, 40 mm wide. On slides it stands on every slide: at the top left of the first and the last, 52 px high, and at the left of the foot of every other, 30 px high. A product's own name is written in text.",
    "file": "guides/DOCUMENTS.md"
   },
   "D7": {
@@ -567,7 +577,7 @@
   },
   "D12": {
    "title": "One kind of box, for what must not be missed",
-   "text": "Blue ground for what is asked, amber for what waits, red for what has gone wrong. At most one on a page.\nA state is a word with its colour, never a colour alone.",
+   "text": "Blue ground for what is asked, amber for what waits, red for what has gone wrong. At most one on a page. On a slide, what is asked stands on navy, the strongest ground a slide has.\nA state is a word with its colour, never a colour alone.",
    "file": "guides/DOCUMENTS.md"
   },
   "D13": {
@@ -582,7 +592,27 @@
   },
   "D15": {
    "title": "Slides: one idea to a slide",
-   "text": "If the title needs \"and\", it is usually two slides. At most 30 words under the title, or 50 when a decision is asked. Or one chart, or a table of six rows\nand five columns. Text is never made smaller to fit. Plan two minutes for a slide. Nothing moves, and nothing comes in line by line.\n\n| Layout | Use it for | Not for |\n|---|---|---|\n| Title | what it is about, who speaks, when | a list of names |\n| Agenda | a talk over 20 minutes | a deck of eight slides |\n| Section | a deck over 15 slides | a slide that only says \"Background\" |\n| Statement | the one thing to remember, at most 20 words | a quotation to fill a gap |\n| Figures | two to four numbers, each with what it is against | a number on its own |\n| Two columns | two things of the same weight, four short lines each | one list cut in half |\n| Table | exact values that are compared | anything over six rows |\n| Chart | a change, or the parts of a whole | two charts |\n| Process | three or four steps, the new one on blue | a list that has no order |\n| Comparison | now and after, the same rows on both sides | three choices, which are a table |\n| Decision | what is asked, from when, and what happens if not | \"Next steps\" |\n| Closing | who to ask, and where the rest is | \"Thank you\" |",
+   "text": "If the title needs \"and\", it is usually two slides. At most 30 words under the title, or 50 when a decision is asked. Or one chart, or a table of six rows\nand five columns. Text is never made smaller to fit. Plan two minutes for a slide. Movement follows D29: nothing comes in line by line.\n\n| Layout | Use it for | Not for |\n|---|---|---|\n| Title | what it is about, who speaks, when | a list of names |\n| Agenda | a talk over 20 minutes | a deck of eight slides |\n| Section | a deck over 15 slides | a slide that only says \"Background\" |\n| Statement | the one thing to remember, at most 20 words | a quotation to fill a gap |\n| Figures | two to four numbers, each with what it is against | a number on its own |\n| Two columns | two things of the same weight, four short lines each | one list cut in half |\n| Table | exact values that are compared | anything over six rows |\n| Chart | a change, or the parts of a whole | two charts |\n| Process | three or four steps, the new one on light blue | a list that has no order |\n| Comparison | now and after, the same rows on both sides | three choices, which are a table |\n| Decision | what is asked, from when, and what happens if not | \"Next steps\" |\n| Closing | who to ask, and where the rest is | \"Thank you\" |",
+   "file": "guides/DOCUMENTS.md"
+  },
+  "D26": {
+   "title": "Left aligned, held in the middle",
+   "text": "Words on a slide are never centred. On the title, a section, a statement and the closing, the block of words stands at the left, in the middle of the slide's height: never at its foot and never at its top. On the title and the closing the logo stands above it, and the cover's lines run behind it on the right.",
+   "file": "guides/DOCUMENTS.md"
+  },
+  "D27": {
+   "title": "What a slide points to is light blue",
+   "text": "The number that matters in a statement, the figures, the side of two columns the title is about, the row of a table it is about, the new step and the new side of a comparison: `--accent` ink on `--accent-subtle` ground, and `--rail-accent` on navy. The rest stands on quiet grey. Orange is never a highlight, and neither is a part's colour. One thing to a slide is light blue.",
+   "file": "guides/DOCUMENTS.md"
+  },
+  "D28": {
+   "title": "A deck in parts says where it is",
+   "text": "Three or four parts, each with a colour from the chart stack in its order: blue, teal, light blue, gold, and with three parts blue, teal and gold (G4). A content slide shows its part above the title, \"Part 2. Why most budget flags are approved\", with a dot in the part's colour, and a track across its foot with one piece for each part, the current one full. The agenda puts each part's number on a disc in its colour, and a section slide shows the track under its title. A deck of one part has neither.",
+   "file": "guides/DOCUMENTS.md"
+  },
+  "D29": {
+   "title": "In a browser the cover moves once and the parts arrive once",
+   "text": "The lights on the title, section and closing slides run along the lines and rest by themselves, as a product's cover does (S rules). On a content slide its figures, steps, panels, rows or bars arrive once, one after another, as the slide comes into view: half a second, never on every slide twice, and never an effect between slides. Printing, a PDF, and a person who asks for less movement get the still slide. The deck's script adds `is-live`, so without it nothing is hidden.",
    "file": "guides/DOCUMENTS.md"
   },
   "D16": {
@@ -1560,10 +1590,11 @@
    "section": "Page",
    "about": "At most four, each a number somebody acts on, with a way to the list behind it. The note says what the number is compared with.",
    "markup": [
-    "<div class=\"s-figures\">\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">128</span><span class=\"s-figure-k\">Open alerts</span><span class=\"s-figure-n\">14 past their deadline</span></a></div>\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">36</span><span class=\"s-figure-k\">Open cases</span><span class=\"s-figure-n\">5 unassigned</span></a></div>\n  <div class=\"s-figure\"><span class=\"s-figure-v\">USD 42.3K</span><span class=\"s-figure-k\">Value waiting</span><span class=\"s-figure-n\">today</span></div>\n</div>"
+    "<div class=\"s-figures\">\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">128</span><span class=\"s-figure-k\"><span class=\"s-figure-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#inbox\"/></svg></span>Open requests</span><span class=\"s-figure-n\">14 past their deadline</span></a></div>\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">36</span><span class=\"s-figure-k\"><span class=\"s-figure-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#check\"/></svg></span>Waiting for approval</span><span class=\"s-figure-n\">5 with nobody yet</span></a></div>\n  <div class=\"s-figure\"><span class=\"s-figure-v\">USD 42.3K</span><span class=\"s-figure-k\"><span class=\"s-figure-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#cash\"/></svg></span>Value waiting</span><span class=\"s-figure-n\">today</span></div>\n</div>"
    ],
    "rules": [
-    "Do not show a figure nobody acts on, and do not colour one to decorate it."
+    "Do not show a figure nobody acts on, and do not colour its number to decorate it.",
+    "`s-figure-i` puts what the figure counts as an icon on light blue before its name. Every figure in a row has one, or none has."
    ],
    "classes": [
     "s-figures",
@@ -1571,6 +1602,7 @@
     "s-figure-a",
     "s-figure-v",
     "s-figure-k",
+    "s-figure-i",
     "s-figure-n"
    ],
    "codes": [],
@@ -2804,10 +2836,11 @@
    "section": "Data",
    "about": "Who did it or whose it is: initials, the name and, if it helps, what they are. Several people overlap, and the rest are counted.",
    "markup": [
-    "<div class=\"s-cluster\">\n  <span class=\"s-person\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span><b>Alex Morgan</b><small>Approver</small></span></span>\n  <span class=\"s-avs\" role=\"img\" aria-label=\"Alex Morgan, Mei Chen and 3 others\"><span class=\"s-av s-av--sm\">AM</span><span class=\"s-av s-av--sm\">MC</span><span class=\"s-av s-av--sm\">+3</span></span>\n</div>"
+    "<div class=\"s-cluster\">\n  <span class=\"s-person\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span><b>Alex Morgan</b><small>Approver</small></span></span>\n  <span class=\"s-person\"><span class=\"s-av\" aria-hidden=\"true\">PS</span><span><b>Priya Shah</b><small>Requester</small></span></span>\n  <span class=\"s-avs\" role=\"img\" aria-label=\"Alex Morgan, Mei Chen and 3 others\"><span class=\"s-av s-av--sm\">AM</span><span class=\"s-av s-av--sm\">MC</span><span class=\"s-av s-av--sm\">+3</span></span>\n</div>"
    ],
    "rules": [
-    "Initials, not photographs and not a drawn face. In a table the name alone is enough."
+    "Initials, not photographs and not a drawn face. In a table the name alone is enough.",
+    "`kit.js` gives initials blue, teal or light blue from the name, so a person has the same colour on every page. `data-name` gives the full name when initials are shared; `s-c1`, `s-c2` or `s-c3` sets the colour. Never gold, which is near a warning (G14). The colour helps to find a person again; the name always says who it is."
    ],
    "classes": [
     "s-cluster",
@@ -2816,7 +2849,9 @@
     "s-avs",
     "s-av--sm"
    ],
-   "codes": [],
+   "codes": [
+    "G14"
+   ],
    "also": [],
    "id": "person",
    "called": [
@@ -3204,7 +3239,8 @@
    "section": "Messages and states",
    "about": "Something true about this page that changes what the reader does: a consequence or a warning. One or two lines. The line under a section title and a field's hint are not notes (C3).",
    "markup": [
-    "<div class=\"s-stack s-stack--peer\">\n  <div class=\"s-callout\"><b class=\"s-callout-h\">Figures run until midnight</b><div class=\"s-callout-b\">Today's requests appear tomorrow.</div></div>\n  <div class=\"s-callout s-callout--attention\"><b class=\"s-callout-h\">Two rules overlap</b><div class=\"s-callout-b\">Both flag requests above USD 5,000.</div></div>\n  <div class=\"s-callout s-callout--danger\"><b class=\"s-callout-h\">The feed stopped at 06:40</b><div class=\"s-callout-b\">Requests since then have not been checked.</div></div>\n</div>"
+    "<div class=\"s-stack s-stack--peer\">\n  <div class=\"s-callout\"><b class=\"s-callout-h\">Figures run until midnight</b><div class=\"s-callout-b\">Today's requests appear tomorrow.</div></div>\n  <div class=\"s-callout s-callout--attention\"><b class=\"s-callout-h\">Two rules overlap</b><div class=\"s-callout-b\">Both flag requests above USD 5,000.</div></div>\n  <div class=\"s-callout s-callout--danger\"><b class=\"s-callout-h\">The feed stopped at 06:40</b><div class=\"s-callout-b\">Requests since then have not been checked.</div></div>\n</div>",
+    "<div class=\"s-grid s-g2\">\n  <a class=\"s-callout s-callout--danger\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#clock\"/></svg></span><b class=\"s-callout-h\">REQ-1047 is 40 minutes late</b><span class=\"s-callout-b\">Supplier is not approved yet. USD 18,400.00.</span></a>\n  <a class=\"s-callout s-callout--attention\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#warning\"/></svg></span><b class=\"s-callout-h\">Field sales is over its budget by USD 1,250</b><span class=\"s-callout-b\">Two requests wait on it.</span></a>\n</div>"
    ],
    "rules": [
     "Do not use a note to explain how the page works."
@@ -3216,7 +3252,10 @@
     "s-callout-h",
     "s-callout-b",
     "s-callout--attention",
-    "s-callout--danger"
+    "s-callout--danger",
+    "s-grid",
+    "s-g2",
+    "s-callout-i"
    ],
    "codes": [
     "C3"
@@ -3857,9 +3896,9 @@
   {
    "name": "Meter",
    "section": "Shared parts of a product",
-   "about": "A share or a score as one bar, with the number in words beside it. `--f` on each fill is its share, 0 to 100. One fill is a share; several are the parts of a whole, 2 px apart, in the chart colours. `data-tone` gives a fill a state only when the bar means one.",
+   "about": "A share or a score as one bar, with the number in words beside it. `--f` on each fill is its share, 0 to 100. One fill is a share; several are the parts of a whole, 2 px apart, in the chart colours. `data-tone` gives a fill a state only when the bar means one. `s-c1` to `s-c4` on the bar give a single fill the colour of its category, the same as in the chart and the table (G13).",
    "markup": [
-    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-cluster\"><span>Reviewed</span><b>62%</b></div>\n  <div class=\"s-meter s-meter--fill\" role=\"progressbar\" aria-valuenow=\"62\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reviewed\"><i style=\"--f:62\"></i></div>\n  <div class=\"s-meter\" role=\"img\" aria-label=\"Purchases 48%, access 30%, travel 22%\"><i style=\"--f:48\"></i><i style=\"--f:30\"></i><i style=\"--f:22\"></i></div>\n</div>"
+    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-cluster\"><span>Reviewed</span><b>62%</b></div>\n  <div class=\"s-meter s-meter--fill\" role=\"progressbar\" aria-valuenow=\"62\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reviewed\"><i style=\"--f:62\"></i></div>\n  <div class=\"s-meter\" role=\"img\" aria-label=\"Purchases 48%, access 30%, travel 22%\"><i style=\"--f:48\"></i><i style=\"--f:30\"></i><i style=\"--f:22\"></i></div>\n  <div class=\"s-cluster\"><span class=\"s-cat s-c2\">Supplier not approved</span><b>3</b></div>\n  <div class=\"s-meter s-c2\" role=\"img\" aria-label=\"Supplier not approved, 3 of 12\"><i style=\"--f:25\"></i></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -3867,9 +3906,13 @@
     "s-stack--tight",
     "s-cluster",
     "s-meter",
-    "s-meter--fill"
+    "s-meter--fill",
+    "s-cat",
+    "s-c2"
    ],
-   "codes": [],
+   "codes": [
+    "G13"
+   ],
    "also": [],
    "id": "meter",
    "called": [
@@ -3877,11 +3920,36 @@
    ]
   },
   {
+   "name": "Category",
+   "section": "Shared parts of a product",
+   "about": "A category's colour beside its name, where a page counts the same categories in a chart: in a table, a list or a meter's label. `s-c1` to `s-c4` are the stack's colours, and each category keeps one on the whole page (G13).",
+   "markup": [
+    "<div class=\"s-stack s-stack--tight\">\n  <span class=\"s-cat s-c1\">Over the team's budget</span>\n  <span class=\"s-cat s-c2\">Supplier is not approved yet</span>\n  <span class=\"s-cat s-c4\">Cost centre is closed</span>\n</div>"
+   ],
+   "rules": [
+    "It is not a tag: it is not a state and it is not clicked. A state is a tag in green, amber or red."
+   ],
+   "classes": [
+    "s-stack",
+    "s-stack--tight",
+    "s-cat",
+    "s-c1",
+    "s-c2",
+    "s-c4"
+   ],
+   "codes": [
+    "G13"
+   ],
+   "also": [],
+   "id": "category",
+   "called": []
+  },
+  {
    "name": "Chart",
    "section": "Shared parts of a product",
    "about": "`charts.js` draws it from numbers, with the legend, the tooltip, the arrow keys and the table. Which chart, and when none, is in [Charts and figures](guides/CHARTS.md).",
    "markup": [
-    "<figure class=\"s-chart\">\n  <ul class=\"s-legend\"><li><i></i>Rules</li><li><i></i>Model</li><li><i></i>Both</li></ul>\n  <div class=\"s-chart-plot\">\n    <svg viewBox=\"0 0 300 120\" role=\"img\" aria-label=\"Alerts by day, by what raised them\">\n      <line x1=\"0\" y1=\"110\" x2=\"300\" y2=\"110\" stroke=\"var(--chart-axis)\"/>\n      <line x1=\"0\" y1=\"60\" x2=\"300\" y2=\"60\" stroke=\"var(--chart-grid)\"/>\n      <rect x=\"20\" y=\"50\" width=\"16\" height=\"60\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"38\" y=\"80\" width=\"16\" height=\"30\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"56\" y=\"95\" width=\"16\" height=\"15\" rx=\"3\" fill=\"var(--chart-3)\"/>\n      <rect x=\"120\" y=\"30\" width=\"16\" height=\"80\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"138\" y=\"70\" width=\"16\" height=\"40\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"156\" y=\"88\" width=\"16\" height=\"22\" rx=\"3\" fill=\"var(--chart-3)\"/>\n      <rect x=\"220\" y=\"44\" width=\"16\" height=\"66\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"238\" y=\"76\" width=\"16\" height=\"34\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"256\" y=\"92\" width=\"16\" height=\"18\" rx=\"3\" fill=\"var(--chart-3)\"/>\n    </svg>\n  </div>\n  <details class=\"s-det\"><summary>Show as a table</summary><p class=\"s-muted\">Each day, each series, with its number.</p></details>\n</figure>"
+    "<figure class=\"s-chart\">\n  <ul class=\"s-legend\"><li><i></i>Rules</li><li><i></i>Model</li><li><i></i>Both</li></ul>\n  <div class=\"s-chart-plot\">\n    <svg viewBox=\"0 0 300 120\" role=\"img\" aria-label=\"Alerts by day, by what raised them\">\n      <line x1=\"0\" y1=\"110\" x2=\"300\" y2=\"110\" stroke=\"var(--chart-axis)\"/>\n      <line x1=\"0\" y1=\"60\" x2=\"300\" y2=\"60\" stroke=\"var(--chart-grid)\"/>\n      <rect x=\"20\" y=\"50\" width=\"16\" height=\"60\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"38\" y=\"80\" width=\"16\" height=\"30\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"56\" y=\"95\" width=\"16\" height=\"15\" rx=\"3\" fill=\"var(--chart-4)\" stroke=\"var(--chart-4-edge)\"/>\n      <rect x=\"120\" y=\"30\" width=\"16\" height=\"80\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"138\" y=\"70\" width=\"16\" height=\"40\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"156\" y=\"88\" width=\"16\" height=\"22\" rx=\"3\" fill=\"var(--chart-4)\" stroke=\"var(--chart-4-edge)\"/>\n      <rect x=\"220\" y=\"44\" width=\"16\" height=\"66\" rx=\"3\" fill=\"var(--chart-1)\"/><rect x=\"238\" y=\"76\" width=\"16\" height=\"34\" rx=\"3\" fill=\"var(--chart-2)\"/><rect x=\"256\" y=\"92\" width=\"16\" height=\"18\" rx=\"3\" fill=\"var(--chart-4)\" stroke=\"var(--chart-4-edge)\"/>\n    </svg>\n  </div>\n  <details class=\"s-det\"><summary>Show as a table</summary><p class=\"s-muted\">Each day, each series, with its number.</p></details>\n</figure>"
    ],
    "rules": [
     "Green, amber and red mean states and violet means a model, so none of them is a series. A chart of outcomes uses the state colours with their words, not the series.",
@@ -3889,9 +3957,9 @@
     "Two or more series need a legend. Up to four may be named at the end of their marks instead. The colour is never the only way to tell them apart: every chart has its table view.",
     "Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where a person needs it, never on every one.",
     "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader (`s-chart-sr`).",
-    "The four series were checked for colour blindness in both themes: neighbours stay apart for the three common kinds, and every mark meets 3:1 on its section. Past three series, a scatter or a map cannot be told apart reliably: fold into Other or draw one small chart per series."
+    "The four series were checked for colour blindness in both themes: neighbours stay apart for the three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map cannot be told apart reliably: fold into Other or draw one small chart per series."
    ],
-   "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, always in this order: blue, teal, orange, navy |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
+   "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, the stack from its base: blue, teal, light blue, gold. Fewer series drop the middle ones (G4) |\n| `--chart-1-edge` to `--chart-4-edge` | the hairline round a mark that keeps it at 3:1, for light blue and gold on white (G6) |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
    "classes": [
     "s-chart",
     "s-legend",
@@ -3899,7 +3967,10 @@
     "s-det",
     "s-muted"
    ],
-   "codes": [],
+   "codes": [
+    "G4",
+    "G6"
+   ],
    "also": [],
    "id": "chart",
    "called": [
@@ -4273,7 +4344,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.7.1\""
+   "value": "\"1.8.0\""
   },
   {
    "name": "--neutral-0",
@@ -5268,32 +5339,56 @@
   {
    "name": "--chart-1",
    "group": "colour",
-   "light": "#0B6BCB",
-   "dark": "#3A8BDA"
+   "light": "#0B63B0",
+   "dark": "#2F7FD0"
   },
   {
    "name": "--chart-2",
    "group": "colour",
-   "light": "#00A693",
-   "dark": "#16A893"
+   "light": "#0FA08C",
+   "dark": "#1FAE9A"
   },
   {
    "name": "--chart-3",
    "group": "colour",
-   "light": "#E2731E",
-   "dark": "#E0702A"
+   "light": "#86BDED",
+   "dark": "#9CCBF2"
   },
   {
    "name": "--chart-4",
    "group": "colour",
-   "light": "#0E2336",
-   "dark": "#A6CCEC"
+   "light": "#F3C010",
+   "dark": "#F5C842"
   },
   {
    "name": "--chart-other",
    "group": "colour",
    "light": "#7C8A9D",
    "dark": "#5C6C81"
+  },
+  {
+   "name": "--chart-1-edge",
+   "group": "colour",
+   "light": "#0B63B0",
+   "dark": "#2F7FD0"
+  },
+  {
+   "name": "--chart-2-edge",
+   "group": "colour",
+   "light": "#0FA08C",
+   "dark": "#1FAE9A"
+  },
+  {
+   "name": "--chart-3-edge",
+   "group": "colour",
+   "light": "#4A90D0",
+   "dark": "#9CCBF2"
+  },
+  {
+   "name": "--chart-4-edge",
+   "group": "colour",
+   "light": "#B08600",
+   "dark": "#F5C842"
   },
   {
    "name": "--chart-grid",
@@ -5533,6 +5628,37 @@
    "light": "#6DABE6",
    "dark": "#86BDF7",
    "use": "the moving light of a cover and a slide: light blue, or a logo colour the product chooses (T11)"
+  },
+  {
+   "name": "--rail-accent",
+   "group": "colour",
+   "light": "#6DABE6",
+   "dark": "#86BDF7",
+   "use": "on navy: what a slide points to, and the parts of a talk (D27, D28)"
+  },
+  {
+   "name": "--rail-chart-1",
+   "group": "colour",
+   "light": "#4F9BE6",
+   "dark": "#4F9BE6"
+  },
+  {
+   "name": "--rail-chart-2",
+   "group": "colour",
+   "light": "#2DC2AD",
+   "dark": "#2DC2AD"
+  },
+  {
+   "name": "--rail-chart-3",
+   "group": "colour",
+   "light": "#A9D2F5",
+   "dark": "#A9D2F5"
+  },
+  {
+   "name": "--rail-chart-4",
+   "group": "colour",
+   "light": "#F5C842",
+   "dark": "#F5C842"
   },
   {
    "name": "--scrim",
@@ -6737,7 +6863,7 @@
    "name": "dashboard",
    "kind": "page",
    "file": "pages/dashboard.html",
-   "about": "A dashboard. At most four figures, then what is due, then the charts. Each figure opens the list behind it."
+   "about": "A dashboard. At most four figures, what needs someone now, what is due, then the charts. Each figure opens the list behind it. Each reason keeps its colour in the table, the chart and the bars."
   },
   {
    "name": "form",
@@ -6895,6 +7021,7 @@
   "d-agenda",
   "d-art",
   "d-art-l",
+  "d-art-m",
   "d-art-n",
   "d-art-p",
   "d-axis",
@@ -6921,6 +7048,7 @@
   "d-from",
   "d-grid",
   "d-keep",
+  "d-kick",
   "d-lead",
   "d-legend",
   "d-line",
@@ -6931,6 +7059,11 @@
   "d-note--wait",
   "d-nowrap",
   "d-num",
+  "d-p1",
+  "d-p2",
+  "d-p3",
+  "d-p4",
+  "d-part",
   "d-plain",
   "d-quiet",
   "d-sheet",
@@ -6944,6 +7077,7 @@
   "d-slide--say",
   "d-slide-b",
   "d-slide-f",
+  "d-slide-logo",
   "d-slide-mark",
   "d-small",
   "d-steps",
@@ -6955,6 +7089,7 @@
   "d-tbl",
   "d-tip",
   "d-toc",
+  "d-track",
   "d-two",
   "d-versus",
   "s-AI",
@@ -7008,6 +7143,10 @@
   "s-btn--danger",
   "s-btn3",
   "s-btns",
+  "s-c1",
+  "s-c2",
+  "s-c3",
+  "s-c4",
   "s-cal",
   "s-cal-d",
   "s-cal-h",
@@ -7017,6 +7156,7 @@
   "s-callout--danger",
   "s-callout-b",
   "s-callout-h",
+  "s-callout-i",
   "s-card",
   "s-card-acts",
   "s-card-body",
@@ -7025,6 +7165,7 @@
   "s-card-head",
   "s-card-meta",
   "s-caret",
+  "s-cat",
   "s-cb",
   "s-cb-bar",
   "s-cb-box",
@@ -7136,6 +7277,7 @@
   "s-fieldset",
   "s-figure",
   "s-figure-a",
+  "s-figure-i",
   "s-figure-k",
   "s-figure-n",
   "s-figure-v",
@@ -7539,8 +7681,10 @@
   "is-fly",
   "is-focus",
   "is-hover",
+  "is-in",
   "is-invalid",
   "is-light",
+  "is-live",
   "is-new",
   "is-on",
   "is-other",
@@ -7652,12 +7796,18 @@
   "--blue-900",
   "--border",
   "--border-strong",
+  "--c",
   "--caps",
   "--cb-lead",
+  "--ce",
   "--chart-1",
+  "--chart-1-edge",
   "--chart-2",
+  "--chart-2-edge",
   "--chart-3",
+  "--chart-3-edge",
   "--chart-4",
+  "--chart-4-edge",
   "--chart-axis",
   "--chart-grid",
   "--chart-other",
@@ -7720,6 +7870,7 @@
   "--green-700",
   "--group",
   "--h",
+  "--i",
   "--indigo-200",
   "--indigo-300",
   "--indigo-50",
@@ -7807,6 +7958,7 @@
   "--opacity-disabled",
   "--orange-300",
   "--orange-500",
+  "--p",
   "--pad-cell",
   "--pad-dialog",
   "--pad-list",
@@ -7829,6 +7981,11 @@
   "--radius-pill",
   "--radius-sm",
   "--rail",
+  "--rail-accent",
+  "--rail-chart-1",
+  "--rail-chart-2",
+  "--rail-chart-3",
+  "--rail-chart-4",
   "--rail-head",
   "--rail-hover",
   "--rail-ink",

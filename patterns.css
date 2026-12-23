@@ -1,4 +1,4 @@
-/* Novus product design system 1.7, patterns. Compositions of the components for one job each:
+/* Novus product design system 1.8, patterns. Compositions of the components for one job each:
    waiting, failure, reasons, steps, a model's work, the reading of a form, the condition builder and
    its field picker, and code. Load order: tokens.css, components.css, patterns.css, then the
    product's own. */
@@ -245,10 +245,11 @@ body:not(:has(.s-app)){overflow:auto}
    2 px apart. --f is the share, 0 to 100. The fill is the first chart colour unless data-tone gives
    it a state; the words beside it carry the number, so colour is never the only signal. */
 .s-meter{display:flex;gap:2px;height:.375rem;border-radius:var(--radius-pill);background:var(--chart-track);overflow:hidden}
-.s-meter>i{display:block;height:100%;flex:0 0 calc(var(--f,0) * 1%);background:var(--chart-1)}
-.s-meter>i:nth-child(2){background:var(--chart-2)}
-.s-meter>i:nth-child(3){background:var(--chart-3)}
-.s-meter>i:nth-child(4){background:var(--chart-4)}
+.s-meter>i{display:block;height:100%;flex:0 0 calc(var(--f,0) * 1%);background:var(--c,var(--chart-1));box-shadow:inset 0 0 0 1px var(--ce,var(--chart-1-edge))}
+/* The parts of a whole take the stack's colours: blue first and gold last, the middle ones only when there are four (G4). */
+.s-meter>i:where(:nth-child(2)){--c:var(--chart-2);--ce:var(--chart-2-edge)}
+.s-meter>i:where(:nth-child(3)){--c:var(--chart-3);--ce:var(--chart-3-edge)}
+.s-meter>i:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child){--c:var(--chart-4);--ce:var(--chart-4-edge)}
 .s-meter--fill>i{flex:1 1 auto;transform-origin:left;transform:scaleX(calc(var(--f,0) / 100));transition:transform var(--dur-slow) var(--ease-out)}
 /* How far is not known yet: a part goes across, and stops when the wait does (V6). */
 .s-meter--wait{position:relative}
@@ -264,6 +265,7 @@ body:not(:has(.s-app)){overflow:auto}
 .s-loadbar:not([aria-valuenow])::before{background:var(--accent);border-radius:0}
 .s-loadbar[data-done]{opacity:0}
 .s-loadbar[data-done]::before{width:100%;transform:none;animation:none}
+.s-meter>i[data-tone]{box-shadow:none}
 .s-meter>i[data-tone="good"]{background:var(--success)}
 .s-meter>i[data-tone="warn"]{background:var(--warning)}
 .s-meter>i[data-tone="bad"]{background:var(--danger)}
@@ -277,11 +279,21 @@ body:not(:has(.s-app)){overflow:auto}
 .s-legend{display:flex;flex-wrap:wrap;gap:var(--gap-tight) var(--gap-peer);margin:0;padding:0;list-style:none;
   font-size:var(--text-xs);color:var(--text-secondary)}
 .s-legend>li{display:inline-flex;align-items:center;gap:var(--gap-join)}
-.s-legend i{width:.625rem;height:.625rem;border-radius:2px;background:var(--chart-1)}
-.s-legend>li:nth-child(2) i{background:var(--chart-2)}
-.s-legend>li:nth-child(3) i{background:var(--chart-3)}
-.s-legend>li:nth-child(4) i{background:var(--chart-4)}
-.s-legend>li.is-other i{background:var(--chart-other)}
+.s-legend i,.s-cat::before{flex:none;width:.625rem;height:.625rem;border-radius:2px;background:var(--c,var(--chart-1));box-shadow:inset 0 0 0 1px var(--ce,var(--chart-1-edge))}
+.s-legend>li:where(:nth-child(2)){--c:var(--chart-2);--ce:var(--chart-2-edge)}
+.s-legend>li:where(:nth-child(3)){--c:var(--chart-3);--ce:var(--chart-3-edge)}
+.s-legend>li:where(:nth-child(4),:nth-child(2):last-child,:nth-child(3):last-child){--c:var(--chart-4);--ce:var(--chart-4-edge)}
+.s-legend>.is-other{--c:var(--chart-other);--ce:var(--chart-other)}
+/* A category keeps its colour wherever it is named on a page: its key in a legend, its dot in a table, its
+   part of a meter (G13). s-c1 to s-c4 name the colour; the word beside it always says which. */
+.s-c1,:is(.s-legend,.s-meter)>.s-c1{--c:var(--chart-1);--ce:var(--chart-1-edge)}
+.s-c2,:is(.s-legend,.s-meter)>.s-c2{--c:var(--chart-2);--ce:var(--chart-2-edge)}
+.s-c3,:is(.s-legend,.s-meter)>.s-c3{--c:var(--chart-3);--ce:var(--chart-3-edge)}
+.s-c4,:is(.s-legend,.s-meter)>.s-c4{--c:var(--chart-4);--ce:var(--chart-4-edge)}
+/* A meter of one category takes its colour: <div class="s-meter s-c2"> */
+.s-meter:is(.s-c1,.s-c2,.s-c3,.s-c4)>i{--c:inherit;--ce:inherit}
+.s-cat{display:inline-flex;align-items:center;gap:var(--gap-join)}
+.s-cat::before{content:""}
 .s-chart-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* History: what happened to one record, newest first. Each entry has its time, what happened, and

@@ -3,6 +3,32 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.8.0, 23 December 2026
+
+The best of the old Novus design and the new one. Charts, slides and dashboards take more colour, in a fixed stack, and the documents keep
+the logo as it is drawn (G4, G6, G13, G14, D6, D26 to D29).
+
+- The chart stack is blue, teal, light blue and gold, from the base. Each is lighter than the one before, so a stacked bar is heavy where
+  it stands and light at its head, as in the old charts. Fewer series drop the middle ones: two are blue and gold, three are blue, teal and
+  gold. `charts.js`, the legend and the meter do it by themselves. Gold is clearly apart from the warning amber, and teal takes the place
+  of green, which means success. The closest pair of three series is 1.4 times further apart than the old charts' for the most common
+  colour blindness, and 2.7 times for weak red (G4).
+- Light blue and gold marks carry a hairline edge, `--chart-3-edge` and `--chart-4-edge`, that meets 3:1 on white. The check now tests
+  the edges, and keeps gold apart from the warning (G6).
+- A category keeps its colour on the page: `s-cat` beside its name, `s-c1` to `s-c4` on a meter, a legend or a mark (G13).
+- Initials take blue, teal or light blue from the name, the same on every page, never gold (G14). `NovusKit.face` does it for markup
+  drawn later.
+- A figure may have an icon on light blue, `s-figure-i`. A note may carry its state's icon, `s-callout-i`, and open what it is about,
+  for what needs someone now.
+- The dashboard has two such notes, figure icons, who owns each request, reasons in their colours, and requests by hour stacked by reason.
+- Slides: the full Novus Technologies logo on every slide, at the top of the first and the last and in the foot of the others (D6). The
+  words of the title, a section and the closing stand at the left, in the middle of the slide (D26). What a slide points to is light
+  blue, never orange (D27). A deck in parts shows its part above the title and a track in its foot, in the stack's colours (D28). In a
+  browser the cover's lights run and rest, and a slide's parts arrive once; a PDF and less movement get the still slide (D29).
+- The report, the letter, the page of one sheet and the Word file use the full logo, 40 mm wide. The PowerPoint layouts carry it on
+  every slide, and their title words stand in the middle. The check finds the word alone used as a document's logo (D6).
+- The home page says what is new in 1.8.
+
 ## 1.7.1, 23 December 2026
 
 Every example is of no particular trade or country. They were a bank's payments in one country's money; now they are a company's requests, teams

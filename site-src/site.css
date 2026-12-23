@@ -279,6 +279,23 @@
 .doc-art-pick .s-select{background-color:var(--surface)}
 .doc-art-wait{align-items:stretch;width:min(18rem,100%)}
 .doc-art-wait .s-skel{animation:none} /* a picture of a wait: on a public page only the cover moves (Q10) */
+/* New in 1.8: a stacked chart, a slide, and colour by kind. */
+.doc-art-stack{align-items:stretch;width:min(18rem,100%)}
+.doc-art-bars{display:flex;align-items:flex-end;justify-content:space-around;height:7rem;border-bottom:var(--line) solid var(--chart-axis)}
+.doc-art-bars>span{display:flex;flex-direction:column-reverse;gap:2px;width:2.25rem;height:100%}
+.doc-art-bars i{display:block;height:calc(var(--h) * 1%);background:var(--c);box-shadow:inset 0 0 0 1px var(--ce)}
+.doc-art-bars i:last-child{border-radius:var(--radius-sm) var(--radius-sm) 0 0}
+.doc-art-slide{display:flex;flex-direction:column;justify-content:space-between;width:min(19rem,100%);aspect-ratio:16/9;padding:var(--space-4) var(--space-5);
+  border-radius:var(--radius-md);background:var(--rail);color:var(--rail-ink);box-shadow:var(--shadow-2)}
+.doc-art-slide img{display:block;align-self:flex-start;height:var(--space-6);width:auto}
+.doc-art-slide-b{display:flex;flex-direction:column;gap:var(--space-1);margin-bottom:auto;padding-top:var(--space-4)}
+.doc-art-slide-b b{font-size:var(--text-lg);line-height:var(--lh-lg)}
+.doc-art-kick{color:var(--rail-accent);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--weight-medium)}
+.doc-art-track{display:flex;gap:var(--space-1);margin-top:var(--space-2)}
+.doc-art-track i{width:var(--space-7);height:var(--space-1);border-radius:var(--radius-pill);background:var(--rail-on)}
+.doc-art-track i.is-on{background:var(--rail-accent)}
+.doc-art-kinds{display:grid;grid-template-columns:auto auto;align-items:center;gap:var(--gap-field) var(--gap-group);font-size:var(--text-sm)}
+.doc-art-kinds .s-person{gap:var(--gap-tight)}
 .doc-art-rules{display:flex;flex-direction:column;gap:var(--gap-peer);width:min(19rem,100%);margin:0;padding:0;list-style:none}
 .doc-art-rules li{display:flex;align-items:center;gap:var(--gap-peer);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);
   background:var(--surface);color:var(--text);box-shadow:var(--shadow-1);font-size:var(--text-sm);line-height:var(--lh-sm)}

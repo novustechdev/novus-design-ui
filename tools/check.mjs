@@ -158,6 +158,8 @@ function checkMarkup(text, path, known) {
     if (a["data-menu"] !== undefined && !["navy", "deep", "white", "pale"].includes(a["data-menu"])) add(t.at, "T10", `a menu colour the kit does not have: ${a["data-menu"]}`, 'data-menu="deep", "white" or "pale" on <html>, or nothing for navy', "data-menu");
     if (a["data-light"] !== undefined && !["blue", "orange", "gold", "green", "white"].includes(a["data-light"])) add(t.at, "T11", `a cover light the kit does not have: ${a["data-light"]}`, 'data-light="orange", "gold", "green" or "white" on <html>, or nothing for light blue', "data-light");
     if (["div", "span", "li", "td", "p", "section", "article", "img"].includes(t.tag) && Object.keys(a).some(k => /^(onclick|onClick|@click|v-on:click)$/.test(k)) && a.role === undefined && a.tabindex === undefined && a.tabIndex === undefined) add(t.at, "M21", `a press on a ${t.tag} that neither the keyboard nor a new tab can reach`, "a link if it goes somewhere, a button if it does something", "<" + t.tag + ">");
+    // The logo is the file as it is drawn, with Technologies under the word (D6).
+    if (t.tag === "img" && /novus-wordmark-(colour|white)\.png/.test(a.src || "") && /class="d-|d-slide|d-cover|d-sheet/.test(text)) add(t.at, "D6", "the word alone as the logo of a document", "novus-logo-colour.png on white, novus-logo-white.png on navy", a.src);
     if (t.tag === "img" && a.alt === undefined && a[":alt"] === undefined) add(t.at, "Y5", "a picture without alt", 'alt="what it shows", or alt="" if it only decorates', a.src);
     if (t.tag === "iframe" && a.title === undefined) add(t.at, "Y2", "a frame without a title", "title", a.src);
     if (page) {
@@ -286,7 +288,8 @@ export const PAIRS = [
   ["text-on-accent", "accent", 4.5], ["text-on-accent", "accent-hover", 4.5], ["text-on-accent", "accent-active", 4.5], ["text-on-accent", "danger", 4.5], ["text-on-accent", "danger-hover", 4.5], ["accent-text", "surface", 4.5], ["accent-text", "bg", 4.5], ["accent-text", "accent-subtle", 4.5],
   ["accent", "surface", 3], ["rail-text", "rail", 4.5], ["rail-ink", "rail", 4.5], ["rail-ink", "rail-on", 4.5], ["rail-text", "rail-hover", 4.5], ["rail-mark", "rail", 4.5], ["ai-badge-ink", "ai-badge-wash", 4.5], ["ai-ink", "ai-wash", 4.5], ["ai-ink", "surface", 4.5], ["ai-edge", "surface", 3],
   ["control-edge", "surface", 3], ["control-edge", "bg", 3], ["control-edge", "field", 3], ["chip-ink", "chip", 4.5], ["chip-x", "chip", 3], ["chip-edge", "field", 2], ["chip-edge", "field-filled", 2], ["on-success", "success", 3], ["bg", "text", 4.5],
-  ...[1, 2, 3, 4].map(n => ["chart-" + n, "surface", 3]), ["chart-other", "surface", 3]];
+  ...[1, 2, 3, 4].map(n => ["chart-" + n + "-edge", "surface", 3]), ["chart-1", "surface", 3], ["chart-2", "surface", 3], ["chart-other", "surface", 3],
+  ["warning", "chart-4", 1.3], ["rail-accent", "rail", 4.5], ...[1, 2, 3, 4].map(n => ["rail-chart-" + n, "rail", 3])];
 export function contrast(over = {}) {
   const low = [], get = (t, theme) => over[theme]?.["--" + t] ?? (x => x && (x[theme] ?? x.value))(design.tokens.find(x => x.name === "--" + t));
   let n = 0;

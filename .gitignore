@@ -9,3 +9,5 @@ __pycache__/
 *.tgz
 *.log
 .DS_Store
+# Local working copies made by an assistant
+.claude/

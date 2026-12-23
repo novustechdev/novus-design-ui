@@ -9,7 +9,7 @@ Flags a request when a check finds something, and lets an approver approve it or
 | Who uses it | Approvers and supervisors in a company |
 | State | In use since 12 Mar 2026, version 2.3.0 |
 | Looked after by | Operations, Alex Morgan |
-| Design | Novus design system 1.7 |
+| Design | Novus design system 1.8 |
 
 ## Start it
 
