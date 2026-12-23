@@ -141,12 +141,21 @@ await it("the shapes of a wait show after 0.3 s, then breathe together (V11, V12
     await new Promise(x => setTimeout(x, 100)); const early = at().slice(0, 2); await new Promise(x => setTimeout(x, 1200)); const later = at().slice(0, 2); box.remove(); return { early, later }; });
   assert.deepEqual(r.early, [0, 0], "they flashed"); assert.ok(r.later[0] > 0.55 && Math.abs(r.later[0] - r.later[1]) < 0.02, `not in step: ${r.later}`);
 });
-await go("tooltip.html");
 await it("a tooltip waits for the pointer and not for the keys (V14)", async () => {
-  const tip = () => eye(() => +getComputedStyle(document.querySelector(".s-info-tip")).opacity);
-  await p.hover(".s-info"); await p.waitForTimeout(120); assert.equal(await tip(), 0, "it flashed under a passing pointer"); await p.waitForTimeout(450); assert.equal(await tip(), 1);
-  await p.mouse.move(5, 5); await p.waitForTimeout(250); assert.equal(await tip(), 0);
-  await p.locator(".s-info").first().focus(); await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Tab"); await p.waitForTimeout(150); assert.ok(await tip() > 0.95, "the keys waited");
+  // In a tab of its own: after a page change in the same tab, Chrome sometimes skips the first transition under the pointer.
+  // The page's clock stands still, and each step sets the time it is read at, so a busy machine cannot make it late.
+  const q = await context.newPage(), cdp = await context.newCDPSession(q);
+  try {
+    await q.goto("file://" + join(SITE, "tooltip.html")); await q.waitForTimeout(250);
+    await cdp.send("Animation.enable"); await cdp.send("Animation.setPlaybackRate", { playbackRate: 0 });
+    const at = ms => q.evaluate(ms => { const tip = document.querySelector(".s-info-tip"), fade = tip.getAnimations().find(a => a.transitionProperty === "opacity"); if (fade) fade.currentTime = ms; return { opacity: +getComputedStyle(tip).opacity, delay: fade ? fade.effect.getComputedTiming().delay : null }; }, ms);
+    const wait = await q.evaluate(() => { const v = getComputedStyle(document.documentElement).getPropertyValue("--wait").trim(); return parseFloat(v) * (v.endsWith("ms") ? 1 : 1000); });
+    await q.hover(".s-info"); let r = await at(120); assert.equal(r.opacity, 0, "it flashed under a passing pointer"); assert.equal(r.delay, wait, `it waits ${r.delay} ms, not --wait`);
+    assert.equal((await at(wait - 1)).opacity, 0, "it showed before --wait"); assert.equal((await at(wait + 1000)).opacity, 1);
+    await q.mouse.move(5, 5); assert.equal((await at(1000)).opacity, 0);
+    await q.locator(".s-info").first().focus(); await q.keyboard.press("Shift+Tab"); await at(1000);
+    await q.keyboard.press("Tab"); r = await at(150); assert.equal(r.delay, 0, "the keys waited"); assert.ok(r.opacity > 0.95, "the keys waited");
+  } finally { await q.close(); }
 });
 await go("what-the-browser-would-draw.html");
 await it("scrollbars, selected text and found words are in the kit's colours (C10)", async () => {
