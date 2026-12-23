@@ -231,7 +231,7 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
   padding:var(--pad-list);border-radius:var(--radius-md);background:var(--surface-raised);box-shadow:var(--shadow-2);
   animation:s-pop var(--dur-fast) var(--ease-out) both}
 .s-apps-panel[hidden]{display:none}
-.s-apps-h{padding:var(--space-2);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--weight-bold);color:var(--text-secondary)}
+.s-apps-h,.s-ws-h{padding:var(--space-2);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--weight-bold);color:var(--text-secondary)}
 .s-apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-join);margin:0;padding:0;list-style:none}
 .s-apps-tile{display:flex;flex-direction:column;align-items:center;gap:var(--gap-tight);min-height:5.5rem;padding:var(--space-3) var(--space-1);
   border-radius:var(--radius-sm);color:var(--text);font-size:var(--text-xs);line-height:var(--lh-xs);text-align:center;text-decoration:none}
@@ -241,6 +241,41 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
   background:var(--rail);color:var(--rail-mark)}
 .s-apps-mark svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .s-nav-by{padding:var(--space-4) var(--space-3) 0}
+
+/* The workspace a person works in (M25): its name under the product's, at the top of the menu, and in sight while the
+   menu scrolls. Its button lists the others, each a link with the person's role there. Folded, it is its mark. */
+.s-ws{position:sticky;top:var(--nt-hdr);z-index:var(--z-head);display:flex;flex-direction:column;padding-bottom:var(--space-2);background:var(--rail)}
+.s-ws-btn{display:flex;align-items:center;gap:var(--gap-peer);width:100%;min-height:var(--nt-ctl);padding:0 var(--space-3) 0 var(--space-2);
+  border:0;border-radius:var(--radius-md);background:transparent;color:var(--rail-ink);font:inherit;font-weight:var(--weight-bold);text-align:start;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out)}
+.s-ws-btn:hover,.s-ws-btn[aria-expanded="true"]{background:var(--rail-hover)}
+.s-ws-m{display:grid;place-items:center;flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:var(--radius-sm);
+  background:var(--rail-on);color:var(--rail-ink);font-size:var(--text-xs);line-height:var(--lh-xs);font-weight:var(--weight-bold)}
+.s-ws-n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-ws-ch{flex:0 0 auto;width:1rem;height:1rem;color:var(--rail-head);transition:transform var(--dur-fast) var(--ease-out)}
+.s-ws-btn[aria-expanded="true"] .s-ws-ch{transform:rotate(180deg)}
+.s-ws-pop{position:absolute;top:calc(100% - var(--space-1));inset-inline:0;z-index:var(--z-pop);display:flex;flex-direction:column;gap:2px;
+  max-height:min(28rem,calc(100dvh - var(--nt-hdr) - var(--space-7)));overflow:auto;padding:var(--pad-list);border-radius:var(--radius-md);
+  background:var(--surface-raised);color:var(--text);box-shadow:var(--shadow-2);animation:s-pop var(--dur-fast) var(--ease-out) both}
+.s-ws-pop[hidden]{display:none}
+.s-ws-pop :focus-visible{outline-color:var(--accent-text)}
+.s-ws-i{display:flex;align-items:center;gap:var(--gap-tight);min-height:var(--nt-ctl);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);
+  color:var(--text);text-decoration:none}
+.s-ws-i:hover{background:var(--bg-muted);text-decoration:none}
+.s-ws-i .s-ws-m{background:var(--accent-subtle);color:var(--accent-text)}
+.s-ws-t{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.s-ws-t b{font-weight:var(--weight-medium)}
+.s-ws-t small{color:var(--text-secondary);font-size:var(--text-xs);line-height:var(--lh-xs)}
+.s-ws-i[aria-current="true"]{background:var(--accent-subtle)}
+.s-ws-i[aria-current="true"] b{font-weight:var(--weight-bold)}
+.s-ws-i[aria-current="true"]::after{content:"";flex:0 0 auto;width:.375rem;height:.6875rem;margin:-2px .3125rem 0;border:solid var(--accent-text);
+  border-width:0 var(--line-focus) var(--line-focus) 0;transform:rotate(45deg)}
+@media (min-width:1101px){
+  .s-app[data-rail="closed"]>.s-nav .s-ws-btn{justify-content:center;padding:0}
+  .s-app[data-rail="closed"]>.s-nav .s-ws-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .s-app[data-rail="closed"]>.s-nav .s-ws-ch{display:none}
+  .s-app[data-rail="closed"]>.s-nav .s-ws-pop{position:fixed;inset-inline:calc(var(--nt-rail-folded) + var(--space-1)) auto;top:var(--nt-hdr);width:17rem}
+}
 .s-app[data-rail="closed"]>.s-nav .s-nav-by{display:none}
 
 /* A product's lockup: its mark, then its name. "nova" is in the accent and the product's own word in
@@ -443,6 +478,40 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-field--error .s-file,.s-file:has(>input[aria-invalid="true"]){border-color:var(--danger);box-shadow:var(--field-lift),var(--error-ring)}
 .s-file:has(>input:disabled){color:var(--text-muted);background:transparent;border:1px dashed var(--field-off);box-shadow:none}
 .s-file:has(>input:disabled)>input{cursor:not-allowed}
+/* Formatted text (F13): a field with a bar of five marks over its text. The text stays plain HTML (p, b, i, ul, ol, li,
+   a), so a product may draw it with its own editor in the same classes. Pointed at, worked in, a mistake and not now
+   look as on every field (F2, F3). */
+.s-rich{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--field);border:1px solid var(--field-edge);
+  border-radius:var(--radius-md);box-shadow:var(--field-lift);
+  transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.s-rich:hover{border-color:var(--field-edge-hover)}
+.s-rich:focus-within{background-color:var(--surface);border-color:var(--accent);box-shadow:var(--focus-ring)}
+.s-field--error .s-rich,.s-rich:has(>.s-rich-b[aria-invalid="true"]){border-color:var(--danger);box-shadow:var(--field-lift),var(--error-ring)}
+.s-field--error .s-rich:focus-within,.s-rich:has(>.s-rich-b[aria-invalid="true"]):focus-within{box-shadow:var(--error-ring-focus)}
+.s-rich:has(>.s-rich-b[aria-disabled="true"]){color:var(--text-muted);background:transparent;border:1px dashed var(--field-off);box-shadow:none}
+.s-rich:has(>.s-rich-b[aria-disabled="true"]) .s-rich-b{cursor:not-allowed}
+.s-rich-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:var(--space-1);border-bottom:var(--line) solid var(--field-split)}
+.s-rich-bar .s-icbtn{width:var(--nt-ctl-sm);height:var(--nt-ctl-sm);min-width:var(--nt-ctl-sm)}
+.s-rich-bar .s-icbtn[aria-pressed="true"]{background:var(--accent-subtle);color:var(--accent-text)}
+.s-rich-b{min-height:5.75rem;max-height:18rem;overflow-y:auto;padding:var(--space-3);line-height:1.5;overflow-wrap:anywhere;outline:none;cursor:text}
+.s-rich-b:empty::before{content:attr(aria-placeholder);color:var(--text-muted);pointer-events:none}
+/* The same text once saved, shown as text (s-rich-v), keeps its marks. */
+.s-rich-v{max-width:var(--nt-measure);line-height:1.5;overflow-wrap:anywhere}
+:is(.s-rich-b,.s-rich-v)>*+*{margin-top:var(--gap-tight)}
+:is(.s-rich-b,.s-rich-v) :is(p,ul,ol){margin-block:0}
+:is(.s-rich-b,.s-rich-v) :is(ul,ol){padding-inline-start:var(--pad-section)}
+:is(.s-rich-b,.s-rich-v) a{text-decoration:underline}
+:is(.s-rich-b,.s-rich-v) :is(b,strong){font-weight:var(--weight-bold)}
+:is(.s-rich-b,.s-rich-v) :is(i,em){font-style:italic}
+.s-rich-link{position:absolute;top:calc(var(--nt-ctl-sm) + var(--space-3));inset-inline-start:var(--space-1);z-index:var(--z-pop);display:flex;flex-direction:column;
+  gap:var(--gap-tight);width:min(24rem,calc(100% - var(--space-2)));padding:var(--pad-panel);border-radius:var(--radius-md);background:var(--surface-raised);
+  box-shadow:var(--shadow-2);animation:s-pop var(--dur-fast) var(--ease-out) both}
+.s-rich-link[hidden]{display:none}
+.s-rich-link.s-up{top:auto;bottom:calc(100% + var(--space-1))}
+.s-rich-link>label{font-weight:var(--weight-medium)}
+.s-rich-link .s-input{flex:1 1 12rem;min-width:0}
+/* A mention (F13): a person named in a note, read as their name, in the tint of a value chosen into a field. */
+.s-at{padding:0 2px;border-radius:var(--radius-sm);background:var(--accent-subtle);color:var(--accent-text);font-weight:var(--weight-medium);white-space:nowrap}
 .s-ctl>svg{flex:0 0 auto;color:var(--text-muted)}
 
 /* The field: the question (its label, and the hint under it), then the control, then the error.
@@ -583,7 +652,13 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-cal.is-static{position:static;animation:none}
 .s-cal.s-up{top:auto;bottom:calc(100% + var(--space-1))}
 .s-cal.s-in{inset-inline:auto 0}
-.s-cal-h{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight)}
+.s-cal-b{display:flex;align-items:flex-start;gap:var(--gap-field)}
+.s-cal-m{display:flex;flex-direction:column;gap:var(--gap-tight)}
+.s-cal-h{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-tight);min-height:var(--nt-ctl-sm)}
+/* Beside two months, each month's name stands over its middle, and the buttons at the outer ends. */
+.s-cal-m:not(:only-child) .s-cal-h{justify-content:center;position:relative}
+.s-cal-m:not(:only-child) .s-cal-h>.s-icbtn{position:absolute;inset-inline-start:0}
+.s-cal-m:not(:only-child) .s-cal-h>.s-icbtn[data-month="1"]{inset-inline:auto 0}
 .s-cal-t{font-weight:var(--weight-bold)}
 .s-cal .s-icbtn{width:var(--nt-ctl-sm);height:var(--nt-ctl-sm);min-width:var(--nt-ctl-sm)}
 .s-cal table{border-collapse:collapse}
@@ -596,6 +671,18 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-cal-d[aria-current="date"]{box-shadow:inset 0 0 0 1px var(--border-strong);font-weight:var(--weight-bold)}
 .s-cal-d[aria-selected="true"]{background:var(--accent);color:var(--text-on-accent);font-weight:var(--weight-bold)}
 .s-cal-d:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
+/* A period (F11): its ready periods beside two months, and one month under them on a phone. Its first and last days are
+   filled; the days between are a band of the chosen tint. --cal-months tells kit.js how many months to draw. */
+.s-cal--range{--cal-months:2;display:grid;grid-template-areas:"b" "s";gap:var(--gap-tight) var(--gap-field);align-items:start}
+.s-cal--range:has(.s-cal-q){grid-template-columns:auto auto;grid-template-areas:"q b" "q s"}
+.s-cal-q{grid-area:q;display:flex;flex-direction:column;gap:2px;min-width:9rem}
+.s-cal--range .s-cal-b{grid-area:b}
+.s-cal-s{grid-area:s;font-size:var(--text-xs);line-height:var(--lh-xs);color:var(--text-secondary)}
+.s-cal-d.is-in{border-radius:0;background:var(--accent-subtle);color:var(--accent-text)}
+@container s-main (max-width:40rem){
+  .s-cal--range,.s-cal--range:has(.s-cal-q){--cal-months:1;grid-template-columns:auto;grid-template-areas:"q" "b" "s"}
+  .s-cal-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+}
 
 /* Settings: one row per setting, its name and what it does on the left, its control on the right. */
 .s-set{display:flex;flex-direction:column}
@@ -871,7 +958,7 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-card-body{display:flex;flex-direction:column;gap:var(--gap-field);padding:var(--gap-field) var(--nt-inset) var(--nt-inset)}
 .s-card-body>*{margin:0}
 /* A section that holds a popover lets it out: a list must never be cut by the sheet it opened in. */
-.s-card:has(:is(.s-listbox,.s-pick,.s-more-menu,.s-menu-pop,.s-tray,.s-cal):not([hidden]),.s-fsel[open],.s-info,.s-tip,.s-scroll--page){overflow:visible}
+.s-card:has(:is(.s-listbox,.s-pick,.s-more-menu,.s-menu-pop,.s-tray,.s-cal,.s-rich-link):not([hidden]),.s-fsel[open],.s-info,.s-tip,.s-scroll--page){overflow:visible}
 @container s-main (max-width:40rem){
   .s-card>header.s-head2{grid-template-columns:minmax(0,1fr)}
   .s-head2-row>:not(h2){grid-column:1;grid-row:3;justify-self:start;margin-top:var(--gap-peer)}
@@ -1345,7 +1432,8 @@ dialog.s-dialog>*{margin:0}
 @media (forced-colors:active){
   .s-card,.s-figure,.s-callout,.s-tag,.s-chip,.s-btn,.s-btn3,.s-fsel>summary,.s-filterbar-search .s-input,
   .s-menu-pop,.s-more-menu,.s-apps-panel,.s-cal,.s-navsub,.s-tray,.s-fsel-m,.s-viewsw,.s-record-props,.s-input,.s-select,.s-ctl,.s-tok,
-  .s-choice,.s-listbox,.s-savebar,.s-drawer,.s-toast,.s-slot{border:1px solid CanvasText}
+  .s-choice,.s-listbox,.s-savebar,.s-drawer,.s-toast,.s-slot,.s-rich,.s-rich-link,.s-ws-pop,.s-at{border:1px solid CanvasText}
+  .s-cal-d.is-in{outline:1px solid Highlight;outline-offset:-1px}
   .s-choice:has(input:checked),.s-viewsw-s:has(input:checked){outline:2px solid Highlight;outline-offset:-2px}
   .s-tab-on::after{background:Highlight}
   .s-navlink[aria-current="page"],.s-viewsw-on{outline:2px solid Highlight;outline-offset:-2px}

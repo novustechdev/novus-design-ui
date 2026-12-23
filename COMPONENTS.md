@@ -14,7 +14,8 @@ product serves the kit from. The names are in `icons/names.tsv`. It is 18 px on 
 token, and no icon where the word is enough (I3).
 
 `kit.js` gives the components their behaviour in a product without a framework: an attribute that begins with `data-` in an example is one it
-reads. A product in React, Vue or Svelte does the same in its own code and leaves the file out.
+reads. A product in React, Vue or Svelte does the same in its own code and leaves the file out. `fields.js` does the same for formatted text,
+mentions and time zones, and is loaded after `kit.js` only on a page that has one of them.
 
 ## 1. Page
 
@@ -282,6 +283,7 @@ Choose the control by the answer (F10).
 |---|---|
 | One line of text | Text field |
 | Several lines | Long text, which grows as it is written |
+| Several lines with bold, lists or links | Formatted text |
 | A number, an amount or a duration | Number field, with its unit inside |
 | One of two to four short answers | Radio buttons |
 | One of two to four, each needing a sentence | Choice cards |
@@ -295,7 +297,8 @@ Choose the control by the answer (F10).
 | On or off, acting at once | Switch |
 | A view or a mode, switched at once | Segmented control |
 | A date | Date, which can be typed or picked |
-| A period of time | A choice of periods, such as "Last 7 days" |
+| A period of time | Date range: a ready period, such as "Last 7 days", or two dates in one field |
+| A time zone | Time zone: a combobox of cities, the person's own first |
 
 ### Field
 
@@ -388,8 +391,45 @@ What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026", and
 - The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.
   In right to left the left arrow is the next day (Y12).
 - A date of birth, or any date years away, has no month to press: leave the button out.
-- A period of time is a choice of periods in the filter bar, such as "Last 7 days". Two dates only for "Other dates".
+- A period of time is a [date range](#date-range), never two date fields (F11). In the filter bar it is a choice of periods, such as "Last 7 days", and "Other dates" opens a date range.
 - The browser's own date control is not used, because its look cannot be made the kit's (C10).
+
+### Date range
+
+A period is one field (F11). Most periods people want have a name, so the ready periods come first, beside the months. Other
+periods are typed, "1 12 2026 to 31 12 2026", or picked on two months, one on a phone: the first press picks the first day, the
+second the last. What is typed is written back as "1 Dec 2026 to 31 Dec 2026", as W11 writes a range.
+
+```html
+<div class="s-field s-w-m">
+  <div class="s-field-q"><label for="dr-1">Period</label><p class="s-hint" id="dr-1-h">Day, month, year: 1 12 2026 to 31 12 2026</p></div>
+  <div class="s-date">
+    <div class="s-ctl"><input id="dr-1" autocomplete="off" aria-describedby="dr-1-h" value="1 Dec 2026 to 31 Dec 2026" data-from="2026-12-01" data-to="2026-12-31"><button class="s-ctl-btn" type="button" data-pop="dr-1-cal" aria-expanded="false" aria-label="Choose the dates"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#calendar"/></svg></button></div>
+    <div class="s-cal s-cal--range" id="dr-1-cal" role="dialog" aria-label="Period" hidden>
+      <div class="s-cal-q" role="group" aria-label="Ready periods">
+        <button class="s-more-i" type="button" data-period="1">Today</button>
+        <button class="s-more-i" type="button" data-period="7">Last 7 days</button>
+        <button class="s-more-i" type="button" data-period="30">Last 30 days</button>
+        <button class="s-more-i" type="button" data-period="month">This month</button>
+        <button class="s-more-i" type="button" data-period="last-month">Last month</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- It is the [Date](#date) with `s-cal--range` on its month. `kit.js` draws the months beside the ready periods, and one month under them
+  where the page is narrower than 40rem.
+- `data-period` is a number of days up to today (`1` is today), `month` for this month so far, or `last-month`. A product may leave the
+  ready periods out, or write its own words for them.
+- The keys are the W3C's for a date picker dialog: the arrows move by a day and a week, Home and End to the ends of the week, Page Up and
+  Page Down by a month and with Shift by a year, Enter or Space picks, Escape closes and keeps the old period. Tab goes from the ready
+  periods to the months.
+- Between the two presses, the days up to the one in focus or under the pointer show as a band, and a line under the months says
+  which day to choose.
+- The field holds the two days in `data-from` and `data-to`, as `2026-12-01`, and sends `input` and `change`. A typed period the kit cannot
+  read leaves them out: say so under the field (F9). `data-min` and `data-max` close the days outside them, as on a date.
+- A period that runs into the future, such as leave, has ready periods of its own words, or none.
 
 ### Amount
 
@@ -414,13 +454,15 @@ A short format is one field with an example in its hint. It is not split into bo
   <div class="s-field s-w-s"><div class="s-field-q"><label for="tm-1">Cut-off time</label><p class="s-hint" id="tm-1h">24 hours: 16:30</p></div><input class="s-input" id="tm-1" inputmode="numeric" value="16:30" aria-describedby="tm-1h"></div>
   <div class="s-field s-w-m"><div class="s-field-q"><label for="ph-1">Mobile number</label><p class="s-hint" id="ph-1h">With or without the country code</p></div><div class="s-ctl"><span class="s-ctl-ad">+44</span><input id="ph-1" type="tel" autocomplete="tel-national" value="20 7946 0134" aria-describedby="ph-1h"></div></div>
   <div class="s-pair">
-    <div class="s-field"><label for="fr-1">From</label><input class="s-input" id="fr-1" value="1 Dec 2026"></div>
-    <div class="s-field"><label for="to-1">To</label><input class="s-input" id="to-1" value="31 Dec 2026"></div>
+    <div class="s-field"><label for="fr-1">Opens at</label><input class="s-input" id="fr-1" inputmode="numeric" value="08:00"></div>
+    <div class="s-field"><label for="to-1">Closes at</label><input class="s-input" id="to-1" inputmode="numeric" value="17:30"></div>
   </div>
 </div>
 ```
 
 - A code sent by message is one field of the length of the code (`s-otp`), never six boxes.
+- Two dates that make a period are one [date range](#date-range), not a pair of fields (F11). A time whose zone matters says it, and the zone
+  is chosen in a [time zone](#time-zone) field.
 
 ### Slider
 
@@ -555,6 +597,36 @@ second is a working one.
 - Write the list with `hidden`, so it never shows before the script. `is-static` is for this page only.
 - `data-own` on `s-combo` leaves the field to the product's own script.
 
+### Time zone
+
+A combobox of time zones, each by a city people know, its name and today's offset, with the person's own first (F12). Type a city, a
+zone's name or an offset such as "+5:30" to narrow it. The offset of the zone picked stands inside the field.
+
+```html
+<div class="s-field s-w-l">
+  <div class="s-field-q"><label for="tz-1">Time zone</label><p class="s-hint" id="tz-1-h">Times in the product are shown in this zone.</p></div>
+  <div class="s-combo" data-zones>
+    <div class="s-ctl"><input id="tz-1" role="combobox" aria-expanded="false" aria-controls="tz-1-l" aria-autocomplete="list" aria-describedby="tz-1-h tz-1-u" value="UTC" data-value="UTC"><span class="s-ctl-ad" id="tz-1-u">UTC+0</span></div>
+    <ul class="s-listbox" id="tz-1-l" role="listbox" hidden>
+      <li class="s-opt" role="option" aria-selected="true" data-value="UTC" data-offset="UTC+0"><span class="s-opt-t">UTC</span><span class="s-opt-d">Coordinated Universal Time</span><span class="s-opt-k">UTC+0</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="America/New_York" data-offset="UTC-5"><span class="s-opt-t">New York</span><span class="s-opt-d">Eastern Time</span><span class="s-opt-k">UTC-5</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="Europe/Paris" data-offset="UTC+1"><span class="s-opt-t">Paris</span><span class="s-opt-d">Central European Time</span><span class="s-opt-k">UTC+1</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="Asia/Singapore" data-offset="UTC+8"><span class="s-opt-t">Singapore</span><span class="s-opt-d">Singapore Standard Time</span><span class="s-opt-k">UTC+8</span></li>
+      <li class="s-opt" role="option" aria-selected="false" data-value="Australia/Sydney" data-offset="UTC+11"><span class="s-opt-t">Sydney</span><span class="s-opt-d">Eastern Australia Time</span><span class="s-opt-k">UTC+11</span></li>
+    </ul>
+  </div>
+</div>
+```
+
+- It is the [Combobox](#combobox), with its keys, and `data-zones` on `s-combo`. `fields.js` fills the list the first time the field is used,
+  with every zone the browser knows (`Intl.supportedValuesOf`): the person's own first, then from west to east. A browser without it keeps
+  the rows the product wrote, so write the zones its people use most.
+- The field's `data-value` is the zone's code, such as `Europe/Paris`, which is what the product keeps. The field shows the city, and
+  its `s-ctl-ad` the offset.
+- The offset is today's, in the form of W11: UTC+1, UTC+5:30, UTC-3. A zone that changes its clocks shows the other offset in the other
+  half of the year.
+- Load `fields.js` after `kit.js` on a page that has one.
+
 ### Values in a field
 
 Several values from a list, each a token: a blue tint inside a blue edge, so it stands off a soft
@@ -585,6 +657,98 @@ It grows as it is written, up to about twelve lines, and has no resize handle.
   <textarea class="s-input" id="f-note" aria-describedby="f-note-h"></textarea>
 </div>
 ```
+
+- Bold, a list or a link in it is [formatted text](#formatted-text). A note that names a person is a [mention](#mention).
+
+### Formatted text
+
+A longer text with five marks: bold, italic, a list, a numbered list and a link (F13). A bar of real buttons stands over the text, and the
+text stays plain HTML. Nothing else is offered: no colour, size, heading or underline.
+
+```html
+<div class="s-field">
+  <div class="s-field-q"><span class="s-field-l" id="rt-1-l">What the team needs</span><p class="s-hint" id="rt-1-h">Approvers read this first.</p></div>
+  <div class="s-rich">
+    <div class="s-rich-bar" role="toolbar" aria-label="Marks" aria-controls="rt-1">
+      <button class="s-icbtn" type="button" data-mark="b" aria-pressed="false" aria-label="Bold" aria-keyshortcuts="Control+B Meta+B"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bold"/></svg></button>
+      <button class="s-icbtn" type="button" data-mark="i" aria-pressed="false" aria-label="Italic" aria-keyshortcuts="Control+I Meta+I" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#italic"/></svg></button>
+      <button class="s-icbtn" type="button" data-mark="ul" aria-pressed="false" aria-label="List" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#list"/></svg></button>
+      <button class="s-icbtn" type="button" data-mark="ol" aria-pressed="false" aria-label="Numbered list" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#list-numbered"/></svg></button>
+      <button class="s-icbtn" type="button" data-mark="a" data-pop="rt-1-a" aria-haspopup="dialog" aria-expanded="false" aria-controls="rt-1-a" aria-label="Link" aria-keyshortcuts="Control+K Meta+K" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#link"/></svg></button>
+    </div>
+    <div class="s-rich-link" id="rt-1-a" role="dialog" aria-label="Link" hidden>
+      <label for="rt-1-u">Address</label>
+      <div class="s-cluster s-cluster--tight"><input class="s-input" id="rt-1-u" type="url" placeholder="https://example.com/rules" data-autofocus><button class="s-btn s-btn3" type="button">Add link</button></div>
+    </div>
+    <div class="s-rich-b" id="rt-1" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="rt-1-l" aria-describedby="rt-1-h" aria-placeholder="Two laptops for the new starters in Field sales"><p>Two laptops for the <b>new starters</b> in Field sales, who start on 4 January.</p><ul><li>One for Mei Chen</li><li>One for Daniel Ruiz</li></ul><p>The cost is inside the <a href="#">team's budget</a>.</p></div>
+    <input type="hidden" name="need">
+  </div>
+</div>
+```
+
+- The buttons are a toolbar, as the W3C's: Tab reaches the one last used, the arrows, Home and End move along it, Enter or Space presses.
+  Each mark shows it is on with `aria-pressed`. In the text, Ctrl or Cmd with B, I and K give bold, italic and a link: there Ctrl K
+  makes a link and does not open the [command menu](#command-menu).
+- Write `tabindex="-1"` on every button but the first. The link's button opens its panel as any panel of the kit (`data-pop`), with
+  `data-autofocus` on the address. Enter adds the link and Escape closes the panel, and both give the focus back to the text. The
+  address takes a web or an email address; an empty one takes the link away. A link in the text is underlined (M24).
+- The marks a field offers are the `data-mark` buttons of its bar. What is pasted keeps its words, its lines and only those marks,
+  and Ctrl with U makes nothing. A field without the bar takes plain text, as a [note with mentions](#mention) does.
+- The text is `p`, `b`, `i`, `ul`, `ol`, `li` and `a`, and nothing else. A hidden field inside `s-rich` keeps it for the form; a product
+  in a framework reads the `innerHTML` of `s-rich-b`. Clean it again on the server, as any text a person sends.
+- Shown once saved, the same HTML stands in `s-rich-v`, as text (F3).
+- A mistake puts `aria-invalid="true"` on `s-rich-b`, with the reason under the field. Not now is `contenteditable="false"` and
+  `aria-disabled="true"` on it, and `disabled` on the buttons.
+- `fields.js` gives it its behaviour. A product may use its own editor library instead, such as Tiptap, Lexical or ProseMirror, in the
+  same look: the frame is `s-rich`, the bar `s-rich-bar` with `s-icbtn` buttons and `aria-pressed`, the text `s-rich-b`, the panel of a
+  link `s-rich-link`, and the saved text `s-rich-v`. It offers the same five marks and no more.
+
+### Mention
+
+In a note, @ and the first letters of a name open the list of the people who may read it, with the keys of a combobox. Choosing one puts
+the person's name in the note, in the chosen tint, as one piece. The first example shows the list open, as a picture; the second is a
+working one.
+
+```html
+<div class="s-field s-w-l">
+  <span class="s-field-l" id="mn-0-l">Add a note</span>
+  <div class="s-combo">
+    <div class="s-rich"><div class="s-rich-b" role="textbox" aria-multiline="true" aria-labelledby="mn-0-l" aria-autocomplete="list" aria-controls="mn-0-p" aria-activedescendant="mn-0-p1"><p>Quote received. @da</p></div></div>
+    <ul class="s-listbox is-static" id="mn-0-p" role="listbox" aria-label="People">
+      <li class="s-opt is-active" id="mn-0-p1" role="option" aria-selected="false"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">DR</span><span><b class="s-opt-t">Daniel Ruiz</b><small>Finance approver</small></span></span></li>
+      <li class="s-opt" role="option" aria-selected="false"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">DA</span><span><b class="s-opt-t">Dana Adams</b><small>Service desk</small></span></span></li>
+    </ul>
+  </div>
+</div>
+```
+
+```html
+<div class="s-field s-w-l">
+  <div class="s-field-q"><span class="s-field-l" id="mn-1-l">Add a note</span><p class="s-hint" id="mn-1-h">Type @ to name a person, who then sees the note.</p></div>
+  <div class="s-rich">
+    <div class="s-rich-b" id="mn-1" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="mn-1-l" aria-describedby="mn-1-h" aria-autocomplete="list" aria-controls="mn-1-p" data-mention="mn-1-p"></div>
+    <input type="hidden" name="note">
+  </div>
+  <ul class="s-listbox" id="mn-1-p" role="listbox" aria-label="People" hidden>
+    <li class="s-opt" role="option" aria-selected="false" data-value="p-101"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">AM</span><span><b class="s-opt-t">Alex Morgan</b><small>Requester</small></span></span></li>
+    <li class="s-opt" role="option" aria-selected="false" data-value="p-102"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">MC</span><span><b class="s-opt-t">Mei Chen</b><small>Team lead</small></span></span></li>
+    <li class="s-opt" role="option" aria-selected="false" data-value="p-103"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">DR</span><span><b class="s-opt-t">Daniel Ruiz</b><small>Finance approver</small></span></span></li>
+    <li class="s-opt" role="option" aria-selected="false" data-value="p-104"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true">PS</span><span><b class="s-opt-t">Priya Shah</b><small>Service desk</small></span></span></li>
+  </ul>
+</div>
+```
+
+- The note field is [formatted text](#formatted-text) without its bar, so it takes plain text, and `data-mention` names the list of people.
+  The list holds only the people who may open the record: a note never names somebody who cannot read it.
+- The keys are the W3C's for a combobox whose first answer is marked as it narrows: Down and Up move, Enter or Tab takes the person,
+  Escape closes the list and keeps what was typed. A space after two words, or a name that matches nobody, closes it too.
+- The list stands under the caret, or over it where there is no room, and narrows to the people with a word of their name that begins
+  with what follows @: "da" finds Daniel Ruiz and Dana Adams. A product that asks its server fills the list as the words change.
+- The mention is `<span class="s-at" contenteditable="false" data-value="p-103">Daniel Ruiz</span>`: the person's whole name (W12),
+  never a handle, and their code for the product. Backspace takes it away whole.
+- A saved note shows the same `s-at`, as in [Notes on a record](#notes-on-a-record). The product tells the person named, in their
+  [work tray](#work-tray).
+- A product with its own editor opens the same list at the caret with `NovusKit.offer(field, list, words, pick, caret)`.
 
 ### File field
 
@@ -862,6 +1026,7 @@ scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](gu
 - On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.
 - `data-col="split"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.
 - A new screen is a tab of the row that owns its job. A new row needs a decision (M14).
+- A person who works in more than one organisation sees it at the top of the menu, in the [workspace switcher](#workspace-switcher) (M25).
 
 ### Menu with children
 
@@ -901,6 +1066,45 @@ The other Novus products this person may open, behind a button at the left of th
 ```
 
 - In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.
+- It changes the product, never the organisation the person works in: that is the [workspace switcher](#workspace-switcher).
+
+### Workspace switcher
+
+The organisation, or the workspace, a person works in, under the product's name at the top of the menu (M25). Its button lists the
+others this person belongs to, with their role in each. Only for people with more than one.
+
+```html frame
+<div class="s-app" data-rail="open"><nav class="s-nav" aria-label="Main">
+  <div class="s-nav-head"><a class="s-logo" href="#" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a></div>
+  <div class="s-ws">
+    <button class="s-ws-btn" type="button" data-pop="ws-1" aria-expanded="false" aria-controls="ws-1" aria-label="Workspace: Example Ltd. Change"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-n">Example Ltd</span><svg class="ico s-ws-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+    <div class="s-ws-pop" id="ws-1" hidden>
+      <div class="s-ws-h">Your workspaces</div>
+      <a class="s-ws-i" href="#" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver</small></span></a>
+      <a class="s-ws-i" href="#"><span class="s-ws-m" aria-hidden="true">ET</span><span class="s-ws-t"><b>Example Ltd training</b><small>Admin</small></span></a>
+      <a class="s-ws-i" href="#"><span class="s-ws-m" aria-hidden="true">SG</span><span class="s-ws-t"><b>Sample Group</b><small>Reviewer</small></span></a>
+    </div>
+  </div>
+  <div class="s-nav-list">
+    <div class="s-nav-landmarks"><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#home"/></svg></span><span class="s-navlink-t">Dashboard</span></a></div>
+    <div class="s-navgroup"><span class="s-navhead">Requests</span>
+      <a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">To approve</span><span class="s-badge-n">4</span></a>
+      <a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#list"/></svg></span><span class="s-navlink-t">All requests</span></a>
+    </div>
+  </div>
+</nav></div>
+```
+
+- It stands in `s-nav`, after `s-nav-head` and before `s-nav-list`, and stays in sight while the menu scrolls. Folded, it is the
+  workspace's mark, and its list opens beside the menu.
+- `s-ws-m` is the workspace's two letters, or its own small logo as an `img` with `alt=""`. Write the name in full: a long one is cut
+  with an ellipsis on the button and wraps in the list.
+- Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and
+  closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.
+- Changing the workspace reloads the page, and the browser's tab title names it: "To approve - Example Ltd training - novasample".
+  The work of one workspace never shows in another.
+- A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.
+- Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25).
 
 ### Pages of a list
 
@@ -1310,11 +1514,12 @@ What people wrote about a record, oldest first, and one field to add to it. What
 ```html
 <ul class="s-remarks">
   <li><span class="s-av" aria-hidden="true">MC</span><div class="s-remarks-h"><b>Mei Chen</b><time datetime="2026-12-18T10:05">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>
-  <li><span class="s-av" aria-hidden="true">AM</span><div class="s-remarks-h"><b>Alex Morgan</b><time datetime="2026-12-18T11:20">18 Dec, 11:20</time></div><p>Quote received. It matches the cost.</p></li>
+  <li><span class="s-av" aria-hidden="true">AM</span><div class="s-remarks-h"><b>Alex Morgan</b><time datetime="2026-12-18T11:20">18 Dec, 11:20</time></div><p>Quote received. It matches the cost. <span class="s-at" data-value="p-103">Daniel Ruiz</span>, it is yours to approve.</p></li>
 </ul>
 ```
 
 - A note cannot be changed after it is saved. A correction is a new note.
+- The field to add one is a [note with mentions](#mention). A person named in a note shows as their name, in `s-at`.
 
 ### Files
 
@@ -2234,12 +2439,14 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Card, tile, panel | [Section](#section) |
 | Chat, copilot | [Conversation](#conversation) |
 | Comments | [Notes on a record](#notes-on-a-record) |
+| Account switcher, organisation switcher, team switcher, tenant switcher | [Workspace switcher](#workspace-switcher) |
 | Chart.js, graph, histogram | [Chart](#chart), drawn by `charts.js` |
 | Color picker, color input, swatch picker | [Colour picker](#colour-picker) |
 | Column chooser, column picker, column visibility, column management | [Columns a person chooses](#columns-a-person-chooses) |
 | Column resizing, resizable columns | [Column widths](#column-widths) |
 | Data grid | [Table](#table) |
 | Date picker, calendar | [Date](#date) |
+| Date range picker, period picker | [Date range](#date-range) |
 | Description list, property list, key value, details list | [Facts](#facts) |
 | Divider | nothing: sections are separated by space (E2) |
 | Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
@@ -2248,6 +2455,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | File input, file picker, file trigger | [File field](#file-field) |
 | Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
 | KPI, metric, stat | [Figures](#figures) |
+| Mentions, @mention, tag a person | [Mention](#mention) |
 | Loader | [Loading](#loading), [Spinner](#spinner), [Long work](#long-work) |
 | Loading bar, top progress, linear progress | [Loading bar](#loading-bar) |
 | Modal, popup, lightbox | [Dialog](#dialog) |
@@ -2258,6 +2466,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Pagination | [Pages of a list](#pages-of-a-list) |
 | Pill | [Tag](#tag), or [Chip](#chip) in a filter |
 | RTL, right to left, i18n, localisation, locale, translation | `lang` and `dir` on the page, and the table of the kit's own words: W15 to W17 |
+| Rich text editor, WYSIWYG, text editor | [Formatted text](#formatted-text) |
 | Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
 | Progress bar | [Meter](#meter), [Long work](#long-work), [Loading bar](#loading-bar) |
 | Scrollbar, scroll area | [What the browser would draw](#what-the-browser-would-draw) |
@@ -2268,6 +2477,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Split view, splitter, resizable panes, split panel | [List beside the record](#list-beside-the-record) |
 | Stepper, wizard | [Steps](#steps) for something done once, [Form page](#form-page) for daily work |
 | Textarea, multiline | [Long text](#long-text) |
+| Time zone picker, time zone select | [Time zone](#time-zone) |
 | Timeline, activity log | [History](#history) |
 | Toggle | [Switch](#switch) |
 

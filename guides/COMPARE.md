@@ -110,6 +110,16 @@ Read in December 2026. Where a system publishes no keys, the cell says so.
 | Panes that can be resized | the W3C's window splitter: arrows, Enter folds and restores, Home and End. Cloudscape's split panel, Atlassian's side menu | the list beside the record, with the W3C's keys, kept on the device, and no edge on a phone |
 | Colour picker | swatches and a field for the code: Lightning, Spectrum. A drawn square of hue and shade: Polaris, Lightning, Spectrum. None in Carbon. None of them refuses a colour that cannot be read | a few swatches and the code, and a colour near a state, a model's violet or one that cannot be read is refused, in words (U20, T4) |
 
+### Fields and people
+
+| Part | What they do | Ours |
+|---|---|---|
+| Date range | one field, ready periods such as "Last 7 days" and two months: Cloudscape. Two months: Polaris. One field with a start and an end: Spectrum. Two fields over one month: Carbon. Two date fields: GOV.UK, Lightning | one field, the ready periods first, two months on a wide screen and one on a phone ([Date range](../COMPONENTS.md#date-range), F11) |
+| Time zone | a select of zones beside the time: Carbon. None in most systems | a combobox of cities with today's offset, the person's own first ([Time zone](../COMPONENTS.md#time-zone), F12) |
+| Workspace | seldom a part. In the header: Polaris, in the person's menu; Carbon's header panel is for products, not workspaces | at the top of the menu, under the product's name, with the person's role in each ([Workspace switcher](../COMPONENTS.md#workspace-switcher), M25) |
+| Mention | a list at the caret after @: Atlassian, Primer | the same, with the combobox's keys, and the whole name as one piece ([Mention](../COMPONENTS.md#mention)) |
+| Formatted text | a full editor: Atlassian, Lightning. Markdown with a bar: Primer. Plain text only: GOV.UK, Carbon, Polaris | five marks on a bar of real buttons, plain HTML, and a product's own editor in the same classes ([Formatted text](../COMPONENTS.md#formatted-text), F13) |
+
 ### Movement
 
 | System | Lengths | Easing | Under reduce motion |

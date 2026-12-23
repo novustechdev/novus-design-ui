@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ROOT, design, near } from "./check.mjs";
 import { jsx } from "./jsx.mjs";
 const low = t => String(t || "").toLowerCase(), col = t => t.padEnd(26) + (t.length > 24 ? "  " : "");
-const GUIDES = [...["DESIGN-LANGUAGE.md", "COMPONENTS.md"], ...readdirSync(join(ROOT, "guides")).filter(f => f.endsWith(".md")).map(f => "guides/" + f)], SCRIPTS = ["kit.js", "charts.js", "tables.js", "colour.js"];
+const GUIDES = [...["DESIGN-LANGUAGE.md", "COMPONENTS.md"], ...readdirSync(join(ROOT, "guides")).filter(f => f.endsWith(".md")).map(f => "guides/" + f)], SCRIPTS = ["kit.js", "charts.js", "tables.js", "colour.js", "fields.js"];
 const guide = q => GUIDES.find(f => [low(f), low(f).replace(/^guides\//, ""), low(f).replace(/^guides\/|\.md$/g, "")].includes(q));
 /* A class that is only part of a component: where it is used, and its style. */
 function ofClass(q) {
@@ -43,7 +43,7 @@ export function show(name, { jsx: asJsx = false, whole = false } = {}) {
   const rule = design.rules[q.toUpperCase()]; if (rule) return `${q.toUpperCase()}. ${rule.title}\n\n${rule.text}\n\nFrom ${rule.file}`;
   if (/^guides\/|\.md$/.test(q) && guide(q)) return readFileSync(join(ROOT, guide(q)), "utf8");
   const MARKUP = { "charts.js": "show Chart, show guides/CHARTS.md", "tables.js": "show Columns a person chooses, show Column widths, show Value edited in place, show List beside the record",
-    "colour.js": "show Colour picker, show guides/CUSTOMISE.md" };
+    "colour.js": "show Colour picker, show guides/CUSTOMISE.md", "fields.js": "show Formatted text, show Mention, show Time zone" };
   if (SCRIPTS.includes(q)) return `${q}, at /design/${q}. Load it once, at the end of the body: <script src="/design/${q}"></script>\n\n${readFileSync(join(ROOT, q), "utf8").match(/\/\*([\s\S]*?)\*\//)[1].trim().replace(/^ {2,3}/gm, "")}${MARKUP[q] ? "\n\nIts markup and rules: " + MARKUP[q] : ""}`;
   const named = design.components.some(x => low(x.name) === q), token = design.tokens.find(t => t.name === q || !named && t.name === "--" + q); if (token) return `${token.name}  (${token.group})\n${token.light ? `light ${token.light}, dark ${token.dark}` : token.value}${token.use ? "\n" + token.use : ""}`;
   const t = design.templates.find(x => x.name === q);

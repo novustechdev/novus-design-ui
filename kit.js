@@ -25,7 +25,11 @@
     copied: "Copied",
     notCopied: "Not copied. Select the text and copy it",
     loading: "Loading",
-    filesChosen: "{count} files chosen"
+    filesChosen: "{count} files chosen",
+    rangeTo: "to",
+    chooseFirst: "Choose the first day",
+    chooseLast: "Choose the last day",
+    yourZone: "Your time zone, {zone}"
   }, wordsRead = false;
   function readWords() {
     var el = doc.getElementById("novus-words");
@@ -169,8 +173,12 @@
   doc.addEventListener("focusout", function (event) {
     if (picked && event.target === picked.key && !(event.relatedTarget && picked.list.contains(event.relatedTarget))) closeSelect();
   });
+  // A press on a list keeps the focus on its field, so the field stays the one place the keys go.
+  doc.addEventListener("mousedown", function (event) { if (event.target.closest && event.target.closest(".s-listbox")) event.preventDefault(); });
   // The pointer marks an answer only when it moves: a list that opens under a still pointer keeps the chosen one.
   doc.addEventListener("pointermove", function (event) {
+    var cal = event.target.closest && event.target.closest(".s-cal-d"), panel = cal && cal.closest(".s-cal");
+    if (panel && panel.dataset.start) markRange(panel, order(parseDate(panel.dataset.start), parseDate(cal.getAttribute("data-day"))));
     var row = picked && event.target.closest && event.target.closest(".s-opt");
     if (row && !picked.list.contains(row)) return;
     if (row && row.classList.contains("is-active")) return;
@@ -269,36 +277,78 @@
   function same(a, b) { return !!a && !!b && a.toDateString() === b.toDateString(); }
   function day(date, by) { return new Date(date.getFullYear(), date.getMonth(), date.getDate() + by); }
   function intoWeek(date) { return (date.getDay() - firstDay() + 7) % 7; }
+  // The same day some months on, or the last day of a shorter month.
+  function months(date, by) { var last = new Date(date.getFullYear(), date.getMonth() + by + 1, 0); return day(last, Math.min(date.getDate() - last.getDate(), 0)); }
+  /* ---- A period (F11). Its words are in WORDS, so they can be said in another language. Formatted text,
+     mentions and time zones are in fields.js. A period is one field: "1 Dec 2026 to 31 Dec 2026", typed as
+     "1 12 26 - 31 12 26" or picked. Its field holds the two days in data-from and data-to, as 2026-12-01. ---- */
+  function order(a, b) { return a > b ? [b, a] : [a, b]; }
+  function parseRange(text) {
+    var p = String(text || "").split(RegExp("\\s+(?:" + say("rangeTo").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|-)\\s+", "i")), a = parseDate(p[0]), b = parseDate(p[1]);
+    return p.length === 2 && a && b ? order(a, b) : null;
+  }
+  function writeRange(r) { return writeDate(r[0]) + " " + say("rangeTo") + " " + writeDate(r[1]); }
+  function iso(d) { return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function giveRange(field, r) { field.dataset.from = iso(r[0]); field.dataset.to = iso(r[1]); if (field.value !== writeRange(r)) give(field, writeRange(r)); }
+  /* A ready period: a number of days up to today, this month so far, or the whole of last month. */
+  function period(name) {
+    var t = new Date(), y = t.getFullYear(), m = t.getMonth(), today = new Date(y, m, t.getDate());
+    return name === "month" ? [new Date(y, m, 1), today] : name === "last-month" ? [new Date(y, m - 1, 1), new Date(y, m, 0)] : [day(today, 1 - name), today];
+  }
+  function markRange(panel, r) {
+    all(".s-cal-d", panel).forEach(function (b) {
+      var d = parseDate(b.getAttribute("data-day")), on = !!r && !b.classList.contains("is-out") && d >= r[0] && d <= r[1];
+      b.setAttribute("aria-selected", String(on));
+      b.classList.toggle("is-in", on && !same(d, r[0]) && !same(d, r[1]));
+    });
+  }
+  /* One month, or two for a period: --cal-months says how many fit, and a phone has one. The week starts on the
+     language's first day, and the names are the language's (W16). */
   function drawCalendar(panel, at) {
-    var input = panel.parentElement.querySelector("input"), chosen = parseDate(input.value), today = new Date();
-    var first = new Date(at.getFullYear(), at.getMonth(), 1), start = day(first, -intoWeek(first)), rows = "", heads = [];
+    var input = panel.parentElement.querySelector("input"), range = panel.classList.contains("s-cal--range"), today = new Date(), html = "";
+    var n = range ? +getComputedStyle(panel).getPropertyValue("--cal-months") || 1 : 1, view = parseDate(panel.dataset.view);
     var min = parseDate(panel.getAttribute("data-min")), max = parseDate(panel.getAttribute("data-max"));
-    for (var w = 0; w < 6; w++) {
-      rows += "<tr>";
-      for (var d = 0; d < 7; d++) {
-        var date = day(start, w * 7 + d), off = (min && date < min) || (max && date > max);
-        rows += '<td><button type="button" class="s-cal-d' + (date.getMonth() === at.getMonth() ? "" : " is-out") + '" data-day="' + writeDate(date) +
-          '" tabindex="' + (same(date, at) ? "0" : "-1") + '"' + (same(date, today) ? ' aria-current="date"' : "") + (off ? " disabled" : "") +
-          ' aria-selected="' + same(date, chosen) + '" aria-label="' + dateIn(LONG, date) + '">' + dateIn({ day: "numeric" }, date) + "</button></td>";
-      }
-      rows += "</tr>";
-    }
-    // The days' heads: two letters in English, the language's short names, or one letter where those are long.
-    for (d = 0; d < 7; d++) heads.push(day(start, d));
-    var head = english() ? "long" : heads.some(function (h) { return dateIn({ weekday: "short" }, h).replace(/\.$/, "").length > 3; }) ? "narrow" : "short";
     var button = function (by, d) {
       return '<button class="s-icbtn" type="button" data-month="' + by + '" aria-label="' + say(by < 0 ? "previousMonth" : "nextMonth").replace(/"/g, "&quot;") +
         '"><svg class="ico s-flip" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
     };
-    panel.innerHTML = '<div class="s-cal-h">' + button(-1, "m15 6-6 6 6 6") + '<span class="s-cal-t" aria-live="polite">' + dateIn({ month: "long", year: "numeric" }, at) +
-      "</span>" + button(1, "m9 6 6 6-6 6") + '</div><table role="grid"><thead><tr>' + heads.map(function (h) {
-        return '<th scope="col" abbr="' + dateIn({ weekday: "long" }, h) + '">' + dateIn({ weekday: head }, h).slice(0, english() ? 2 : undefined) + "</th>";
-      }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table>";
+    if (!view || at < view || at >= months(view, n)) view = months(day(at, 1 - at.getDate()), view && at > view ? 1 - n : 0);
+    for (var k = 0; k < n; k++) {
+      var month = new Date(view.getFullYear(), view.getMonth() + k, 1), start = day(month, -intoWeek(month)), rows = "", heads = [], id = panel.id + "-t" + k;
+      for (var w = 0; w < 6; w++) {
+        rows += "<tr>";
+        for (var d = 0; d < 7; d++) {
+          var date = day(start, w * 7 + d), out = date.getMonth() !== month.getMonth(), off = (min && date < min) || (max && date > max);
+          rows += "<td>" + (out && range ? "" : '<button type="button" class="s-cal-d' + (out ? " is-out" : "") + '" data-day="' + writeDate(date) +
+            '" tabindex="' + (same(date, at) ? "0" : "-1") + '"' + (same(date, today) ? ' aria-current="date"' : "") + (off ? " disabled" : "") +
+            ' aria-label="' + dateIn(LONG, date) + '">' + dateIn({ day: "numeric" }, date) + "</button>") + "</td>";
+        }
+        rows += "</tr>";
+      }
+      // The days' heads: two letters in English, the language's short names, or one letter where those are long.
+      for (d = 0; d < 7; d++) heads.push(day(start, d));
+      var head = english() ? "long" : heads.some(function (h) { return dateIn({ weekday: "short" }, h).replace(/\.$/, "").length > 3; }) ? "narrow" : "short";
+      html += '<div class="s-cal-m"><div class="s-cal-h">' + (k ? "" : button(-1, "m15 6-6 6 6 6")) +
+        '<span class="s-cal-t" id="' + id + '"' + (k ? "" : ' aria-live="polite"') + ">" + dateIn({ month: "long", year: "numeric" }, month) + "</span>" +
+        (k < n - 1 ? "" : button(1, "m9 6 6 6-6 6")) + '</div><table role="grid" aria-labelledby="' + id + '"><thead><tr>' + heads.map(function (h) {
+          return '<th scope="col" abbr="' + dateIn({ weekday: "long" }, h) + '">' + dateIn({ weekday: head }, h).slice(0, english() ? 2 : undefined) + "</th>";
+        }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }
+    var box = panel.querySelector(".s-cal-b"), first = parseDate(panel.dataset.start), one = parseDate(input.value), chosen = range ? parseRange(input.value) : one && [one, one];
+    if (!box) { box = doc.createElement("div"); box.className = "s-cal-b"; panel.appendChild(box); }
+    box.innerHTML = html;
     panel.dataset.at = writeDate(at);
+    panel.dataset.view = writeDate(view);
+    // Once the first day is picked, the period so far runs from it to the day in focus.
+    markRange(panel, first ? order(first, at) : chosen);
+    if (!range) return;
+    if (!panel.querySelector(".s-cal-s")) panel.insertAdjacentHTML("beforeend", '<p class="s-cal-s" aria-live="polite"></p>');
+    var says = panel.querySelector(".s-cal-s"), text = say(first ? "chooseLast" : "chooseFirst");
+    if (says.textContent !== text) says.textContent = text;
   }
   function focusDay(panel, date) {
     drawCalendar(panel, date);
-    var button = panel.querySelector('[data-day="' + writeDate(date) + '"]');
+    var button = panel.querySelector('.s-cal-d:not(.is-out)[data-day="' + writeDate(date) + '"]');
     if (button) button.focus();
   }
 
@@ -366,8 +416,6 @@
     list.setAttribute("role", "listbox");
     list.tabIndex = -1;
     if (list.showPopover) list.setAttribute("popover", "manual"); else list.hidden = true;
-    // A press on the list keeps the focus on the field, so the field stays the one place the keys go.
-    list.addEventListener("mousedown", function (event) { event.preventDefault(); });
     drawn.set(select, { box: box, list: list });
     owner.set(box, select);
     every.push(select);
@@ -477,9 +525,9 @@
     var was = picked;
     picked = null;
     if (was.list.hidePopover) { if (was.list.matches(":popover-open")) was.list.hidePopover(); } else was.list.hidden = true;
-    was.key.setAttribute("aria-expanded", "false");
+    if (!was.pick) was.key.setAttribute("aria-expanded", "false");
     was.key.removeAttribute("aria-activedescendant");
-    if (!was.select) { all(".s-opt.is-active", was.list).forEach(function (r) { r.classList.remove("is-active"); }); if (choose > -1) pickCombo(was, choose); return; }
+    if (!was.select) { all(".s-opt.is-active", was.list).forEach(function (r) { r.classList.remove("is-active"); }); if (choose > -1) (was.pick || pickCombo)(was, choose); return; }
     if (choose > -1 && choose !== was.select.selectedIndex) {
       realIndex.set.call(was.select, choose);
       showSelect(was.select);
@@ -563,20 +611,20 @@
     if (combos.has(input) || !list || list.classList.contains("is-static") || !list.showPopover) return;
     list.setAttribute("popover", "manual");
     list.hidden = false;
-    list.addEventListener("mousedown", function (event) { event.preventDefault(); });
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("autocomplete", "off");
     combos.set(input, { select: null, box: input.closest(".s-ctl") || input, list: list, key: input });
   }
   function narrow(parts) {
-    var input = parts.key, words = input.value.trim().toLowerCase(), holder = parts.list.closest(".s-combo"), every_ = holder && holder.getAttribute("data-filter") === "none";
+    var input = parts.key, words = (parts.words || input.value || "").trim().toLowerCase(), holder = parts.list.closest(".s-combo"), every_ = holder && holder.getAttribute("data-filter") === "none";
     var shown = 0, exact = false;
     all('[role="option"]', parts.list).forEach(function (row, i) {
       if (!row.id) row.id = parts.list.id + "-" + i;
       row.dataset.index = i;
       if (row.classList.contains("s-opt-new")) return;
       var name = (row.querySelector(".s-opt-t") || row).textContent.trim().toLowerCase();
-      row.hidden = !(every_ || !words || row.textContent.toLowerCase().indexOf(words) > -1);
+      // A list offered at the caret, such as people after @, matches the start of a word of the name.
+      row.hidden = !(every_ || !words || (parts.pick ? " " + name : row.textContent.toLowerCase()).indexOf(parts.pick ? " " + words : words) > -1);
       if (!row.hidden) shown++;
       if (name === words) exact = true;
     });
@@ -632,6 +680,21 @@
     else if (key === "Tab") closeSelect();
   }
   function now() { return Date.now(); }
+  /* NovusKit.offer(field, list, words, pick, box): a field that is not a combobox, such as a text with mentions, opens the
+     kit's list too. The rows of list that hold words show, the first is marked, the list stands under box (the field when
+     left out, or anything with getBoundingClientRect, such as the caret), and the combobox's keys move it while the field has
+     the focus. pick(row) is told the row picked. Words that match nothing, or none at all, close it. */
+  function offer(field, list, words, pick, box) {
+    var mine = !!picked && picked.key === field, parts = { key: field, list: list, words: words, box: box || field, pick: function (p, i) { pick(all('[role="option"]', list)[i]); } };
+    if (!list.hasAttribute("popover") && list.showPopover) { list.setAttribute("popover", "manual"); list.hidden = false; }
+    if (words == null || !list.showPopover || !narrow(parts)) { if (mine) closeSelect(); return false; }
+    if (!mine) { closeSelect(); hide(); list.showPopover(); }
+    picked = parts;
+    placeSelect();
+    if (picked) activate(+choices()[0].dataset.index);
+    return !!picked;
+  }
+
   /* A select drawn by a framework after the page is there is drawn as it arrives; a field left behind by a
      select the framework took away goes with it. */
   /* ---- A person's initials take blue, teal or light blue from their name, the same on every page (G14).
@@ -771,8 +834,9 @@
       panel = doc.getElementById(hit.getAttribute("data-pop"));
       if (open && open.panel === panel) { hide(true); return; }
       if (panel.classList.contains("s-cal")) {
-        var input = panel.parentElement.querySelector("input");
-        drawCalendar(panel, parseDate(input.value) || new Date());
+        var input = panel.parentElement.querySelector("input"), r = parseRange(input.value);
+        delete panel.dataset.start;
+        drawCalendar(panel, (r && r[0]) || parseDate(input.value) || new Date());
         show(hit, panel);
         panel.querySelector('.s-cal-d[tabindex="0"]').focus();
       } else show(hit, panel);
@@ -780,14 +844,20 @@
     }
     if ((hit = at(".s-cal [data-month]"))) {
       panel = hit.closest(".s-cal");
-      var by = +hit.getAttribute("data-month"), now = parseDate(panel.dataset.at), to = new Date(now.getFullYear(), now.getMonth() + by + 1, 0);
-      drawCalendar(panel, new Date(to.getFullYear(), to.getMonth(), Math.min(now.getDate(), to.getDate())));
+      var by = +hit.getAttribute("data-month");
+      panel.dataset.view = writeDate(months(parseDate(panel.dataset.view), by));
+      drawCalendar(panel, months(parseDate(panel.dataset.at), by));
       panel.querySelector('[data-month="' + by + '"]').focus();
       return;
     }
-    if ((hit = at(".s-cal-d"))) {
-      var field = hit.closest(".s-cal").parentElement.querySelector("input");
-      give(field, hit.getAttribute("data-day"));
+    if ((hit = at(".s-cal-d,.s-cal [data-period]"))) {
+      panel = hit.closest(".s-cal");
+      var field = panel.parentElement.querySelector("input"), on = parseDate(hit.getAttribute("data-day")), first = parseDate(panel.dataset.start);
+      // A period takes two presses: the first day, then the last (F11). A ready period takes one.
+      if (!on) giveRange(field, period(hit.getAttribute("data-period")));
+      else if (!panel.classList.contains("s-cal--range")) give(field, writeDate(on));
+      else if (!first) { panel.dataset.start = writeDate(on); focusDay(panel, on); return; }
+      else { delete panel.dataset.start; giveRange(field, order(first, on)); }
       hide();
       field.focus();
       return;
@@ -855,7 +925,12 @@
     var el = event.target;
     if (el.matches("[data-theme-set]")) theme(el.getAttribute("data-theme-set"));
     if (el.matches("[data-edges-set]")) edges(el.checked ? "clear" : "soft");
-    if (el.matches(".s-date input")) { var date = parseDate(el.value); if (date && el.value !== writeDate(date)) give(el, writeDate(date)); }
+    if (el.matches(".s-date input")) {
+      var date = parseDate(el.value), r = el.closest(".s-date").querySelector(".s-cal--range") && parseRange(el.value);
+      if (r) giveRange(el, r);
+      else if (date && el.value !== writeDate(date)) give(el, writeDate(date));
+      else if (!date) { delete el.dataset.from; delete el.dataset.to; }
+    }
     if (el.matches('.s-drop input[type="file"],.s-file input[type="file"]')) filesSay(el);
   });
 
@@ -863,6 +938,13 @@
     var key = event.key, active = doc.activeElement, day_ = active && active.closest && active.closest(".s-cal-d");
     if (active && owner.has(active)) { keySelect(event, active); return; }
     if (active && combos.has(active)) { keyCombo(event, active); return; }
+    // A list a product's own field offered (NovusKit.offer) moves with the combobox's keys while that field has the focus.
+    if (picked && picked.pick && picked.key === active && /^(Arrow(Down|Up)|Escape|Enter|Tab)$/.test(key) && (key.length > 5 || activeIndex() > -1)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (key.length > 6) step(key === "ArrowDown" ? 1 : -1); else closeSelect(key === "Escape" ? -1 : activeIndex());
+      return;
+    }
     if (key === "Escape") {
       var fly = doc.querySelector(".s-navp.is-fly");
       if (fly) { closeFly(fly); fly.firstElementChild.focus(); return; }
@@ -878,7 +960,8 @@
       var step = { ArrowLeft: -ahead, ArrowRight: ahead, ArrowUp: -7, ArrowDown: 7 }[key], to = step ? day(now, step) : null;
       if (key === "Home") to = day(now, -intoWeek(now));
       if (key === "End") to = day(now, 6 - intoWeek(now));
-      if (key === "PageUp" || key === "PageDown") to = new Date(now.getFullYear(), now.getMonth() + (key === "PageUp" ? -1 : 1), Math.min(now.getDate(), 28));
+      // Page Up and Page Down go a month, and a year with Shift.
+      if (key === "PageUp" || key === "PageDown") to = months(now, (key === "PageUp" ? -1 : 1) * (event.shiftKey ? 12 : 1));
       if (to) { event.preventDefault(); focusDay(day_.closest(".s-cal"), to); }
       return;
     }
@@ -970,5 +1053,5 @@
   }
 
   global.NovusKit = { version: VERSION, face: face, theme: theme, edges: edges, rail: rail, toast: toast, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start,
-    words: words, number: number, amount: amount };
+    words: words, number: number, amount: amount, offer: offer };
 }(window));

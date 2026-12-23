@@ -140,6 +140,21 @@
    "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.",
    "file": "DESIGN-LANGUAGE.md"
   },
+  "F11": {
+   "title": "A period is one field",
+   "text": "Its two days are typed or picked in one place, never in two date fields\nthat can disagree. The periods most people want, such as \"Last 7 days\", are offered first and take one\npress. The calendar shows two months on a wide screen and one on a phone, and the days between are marked.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
+  "F12": {
+   "title": "A time zone is chosen by a city",
+   "text": "People know where they are, not their offset. Each zone shows a\ncity, its name and today's offset, and the person's own comes first. Never a list of offsets alone, and\nnever a time without its zone when people work in more than one.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
+  "F13": {
+   "title": "Formatted text takes five marks",
+   "text": "Bold, italic, a list, a numbered list and a link, with a mention\nin a note. Nothing that changes the product's look: no colour, size, font, heading or underline. What is\npasted keeps its words and only the marks the field offers, and the text stays plain HTML.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
   "C1": {
    "title": "One value, one control",
    "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set.",
@@ -472,7 +487,7 @@
   },
   "N1": {
    "title": "A budget for every file, checked on every build",
-   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.7.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 22 KB |\n| `kit.min.js`, the behaviour | 12 KB | 10.5 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css` or `kit.min.js` is over its budget. A part that would push the kit over is taken out of it, or\nwritten smaller, before it is added. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
+   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.9.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 23.3 KB |\n| `kit.min.js`, the behaviour, in every language | 14 KB | 12.9 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| `charts.js`, `tables.js`, `colour.js`, `fields.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or an optional script is over its budget. A part that would push the kit over is taken out of it, into\nan optional script, or written smaller, before it is added. In 1.9 the budget of `kit.min.js` grew from 12 to 14 KB, once, for the kit's words in every language,\nright to left and the period in the date field, which every screen with a date uses. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
    "file": "guides/DELIVERY.md"
   },
   "N2": {
@@ -482,7 +497,7 @@
   },
   "N3": {
    "title": "Only what the screen uses",
-   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `public.css` only on a public page, `documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
+   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
    "file": "guides/DELIVERY.md"
   },
   "N4": {
@@ -942,12 +957,17 @@
   },
   "M15": {
    "title": "What is not in the menu",
-   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher. Links to other sites are on the page that needs them.",
+   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to\nother sites are on the page that needs them.",
    "file": "guides/MENU.md"
   },
   "M16": {
    "title": "A role changes what is shown, not where it stands",
    "text": "A row a person may not open is left out, and a family with no child left goes too.\nThe rows that stay keep their order. Somebody who follows an old link to a closed page gets \"Not allowed\" with who may open it, not a\nblank page. An address never changes when a screen moves in the menu.",
+   "file": "guides/MENU.md"
+  },
+  "M25": {
+   "title": "The workspace stands at the top of the menu",
+   "text": "A person who works in more than one organisation, or workspace, sees its name under\nthe product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The\nheader keeps the product switcher on its left and the person on its right, so a workspace is never there, and never a row of the menu.\nEach workspace is a link with the person's role in it, and the page that opens is the same screen in that workspace. The\n[workspace switcher](../COMPONENTS.md#workspace-switcher) draws it.",
    "file": "guides/MENU.md"
   },
   "M17": {
@@ -1794,7 +1814,7 @@
    "about": "Choose the control by the answer (F10).",
    "markup": [],
    "rules": [],
-   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One file, or a few, as part of a form | File field |\n| Many files, or files as the page's main act | File drop |\n| A colour others will see, chosen by an admin | Colour picker: a few swatches, and its code |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | A choice of periods, such as \"Last 7 days\" |",
+   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| Several lines with bold, lists or links | Formatted text |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One file, or a few, as part of a form | File field |\n| Many files, or files as the page's main act | File drop |\n| A colour others will see, chosen by an admin | Colour picker: a few swatches, and its code |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | Date range: a ready period, such as \"Last 7 days\", or two dates in one field |\n| A time zone | Time zone: a combobox of cities, the person's own first |",
    "classes": [],
    "codes": [
     "F10"
@@ -1886,7 +1906,7 @@
     "`kit.js` draws the month in the page's language. `data-min` and `data-max` close the days outside them. The week starts on the language's first day: Monday in English (W16).",
     "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes. In right to left the left arrow is the next day (Y12).",
     "A date of birth, or any date years away, has no month to press: leave the button out.",
-    "A period of time is a choice of periods in the filter bar, such as \"Last 7 days\". Two dates only for \"Other dates\".",
+    "A period of time is a [date range](#date-range), never two date fields (F11). In the filter bar it is a choice of periods, such as \"Last 7 days\", and \"Other dates\" opens a date range.",
     "The browser's own date control is not used, because its look cannot be made the kit's (C10)."
    ],
    "classes": [
@@ -1902,6 +1922,7 @@
    "codes": [
     "W16",
     "Y12",
+    "F11",
     "C10"
    ],
    "also": [
@@ -1913,6 +1934,60 @@
    "called": [
     "date picker",
     "calendar"
+   ]
+  },
+  {
+   "name": "Date range",
+   "section": "Fields",
+   "about": "A period is one field (F11). Most periods people want have a name, so the ready periods come first, beside the months. Other periods are typed, \"1 12 2026 to 31 12 2026\", or picked on two months, one on a phone: the first press picks the first day, the second the last. What is typed is written back as \"1 Dec 2026 to 31 Dec 2026\", as W11 writes a range.",
+   "markup": [
+    "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"dr-1\">Period</label><p class=\"s-hint\" id=\"dr-1-h\">Day, month, year: 1 12 2026 to 31 12 2026</p></div>\n  <div class=\"s-date\">\n    <div class=\"s-ctl\"><input id=\"dr-1\" autocomplete=\"off\" aria-describedby=\"dr-1-h\" value=\"1 Dec 2026 to 31 Dec 2026\" data-from=\"2026-12-01\" data-to=\"2026-12-31\"><button class=\"s-ctl-btn\" type=\"button\" data-pop=\"dr-1-cal\" aria-expanded=\"false\" aria-label=\"Choose the dates\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#calendar\"/></svg></button></div>\n    <div class=\"s-cal s-cal--range\" id=\"dr-1-cal\" role=\"dialog\" aria-label=\"Period\" hidden>\n      <div class=\"s-cal-q\" role=\"group\" aria-label=\"Ready periods\">\n        <button class=\"s-more-i\" type=\"button\" data-period=\"1\">Today</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"7\">Last 7 days</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"30\">Last 30 days</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"month\">This month</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"last-month\">Last month</button>\n      </div>\n    </div>\n  </div>\n</div>"
+   ],
+   "rules": [
+    "It is the [Date](#date) with `s-cal--range` on its month. `kit.js` draws the months beside the ready periods, and one month under them where the page is narrower than 40rem.",
+    "`data-period` is a number of days up to today (`1` is today), `month` for this month so far, or `last-month`. A product may leave the ready periods out, or write its own words for them.",
+    "The keys are the W3C's for a date picker dialog: the arrows move by a day and a week, Home and End to the ends of the week, Page Up and Page Down by a month and with Shift by a year, Enter or Space picks, Escape closes and keeps the old period. Tab goes from the ready periods to the months.",
+    "Between the two presses, the days up to the one in focus or under the pointer show as a band, and a line under the months says which day to choose.",
+    "The field holds the two days in `data-from` and `data-to`, as `2026-12-01`, and sends `input` and `change`. A typed period the kit cannot read leaves them out: say so under the field (F9). `data-min` and `data-max` close the days outside them, as on a date.",
+    "A period that runs into the future, such as leave, has ready periods of its own words, or none."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-m",
+    "s-field-q",
+    "s-hint",
+    "s-date",
+    "s-ctl",
+    "s-ctl-btn",
+    "s-cal",
+    "s-cal--range",
+    "s-cal-q",
+    "s-more-i"
+   ],
+   "codes": [
+    "F11",
+    "W11",
+    "F9"
+   ],
+   "also": [
+    "daterange",
+    "range",
+    "period",
+    "from",
+    "to",
+    "start",
+    "end",
+    "between",
+    "datepicker",
+    "calendar",
+    "last",
+    "7",
+    "days"
+   ],
+   "id": "date-range",
+   "called": [
+    "date range picker",
+    "period picker"
    ]
   },
   {
@@ -1947,10 +2022,11 @@
    "section": "Fields",
    "about": "A short format is one field with an example in its hint. It is not split into boxes, and the product puts in the spaces.",
    "markup": [
-    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+44</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"20 7946 0134\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">From</label><input class=\"s-input\" id=\"fr-1\" value=\"1 Dec 2026\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">To</label><input class=\"s-input\" id=\"to-1\" value=\"31 Dec 2026\"></div>\n  </div>\n</div>"
+    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+44</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"20 7946 0134\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">Opens at</label><input class=\"s-input\" id=\"fr-1\" inputmode=\"numeric\" value=\"08:00\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">Closes at</label><input class=\"s-input\" id=\"to-1\" inputmode=\"numeric\" value=\"17:30\"></div>\n  </div>\n</div>"
    ],
    "rules": [
-    "A code sent by message is one field of the length of the code (`s-otp`), never six boxes."
+    "A code sent by message is one field of the length of the code (`s-otp`), never six boxes.",
+    "Two dates that make a period are one [date range](#date-range), not a pair of fields (F11). A time whose zone matters says it, and the zone is chosen in a [time zone](#time-zone) field."
    ],
    "classes": [
     "s-form",
@@ -1964,7 +2040,9 @@
     "s-ctl-ad",
     "s-pair"
    ],
-   "codes": [],
+   "codes": [
+    "F11"
+   ],
    "also": [],
    "id": "time-phone-and-other-short-formats",
    "called": []
@@ -2117,6 +2195,53 @@
    ]
   },
   {
+   "name": "Time zone",
+   "section": "Fields",
+   "about": "A combobox of time zones, each by a city people know, its name and today's offset, with the person's own first (F12). Type a city, a zone's name or an offset such as \"+5:30\" to narrow it. The offset of the zone picked stands inside the field.",
+   "markup": [
+    "<div class=\"s-field s-w-l\">\n  <div class=\"s-field-q\"><label for=\"tz-1\">Time zone</label><p class=\"s-hint\" id=\"tz-1-h\">Times in the product are shown in this zone.</p></div>\n  <div class=\"s-combo\" data-zones>\n    <div class=\"s-ctl\"><input id=\"tz-1\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"tz-1-l\" aria-autocomplete=\"list\" aria-describedby=\"tz-1-h tz-1-u\" value=\"UTC\" data-value=\"UTC\"><span class=\"s-ctl-ad\" id=\"tz-1-u\">UTC+0</span></div>\n    <ul class=\"s-listbox\" id=\"tz-1-l\" role=\"listbox\" hidden>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"true\" data-value=\"UTC\" data-offset=\"UTC+0\"><span class=\"s-opt-t\">UTC</span><span class=\"s-opt-d\">Coordinated Universal Time</span><span class=\"s-opt-k\">UTC+0</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"America/New_York\" data-offset=\"UTC-5\"><span class=\"s-opt-t\">New York</span><span class=\"s-opt-d\">Eastern Time</span><span class=\"s-opt-k\">UTC-5</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Europe/Paris\" data-offset=\"UTC+1\"><span class=\"s-opt-t\">Paris</span><span class=\"s-opt-d\">Central European Time</span><span class=\"s-opt-k\">UTC+1</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Asia/Singapore\" data-offset=\"UTC+8\"><span class=\"s-opt-t\">Singapore</span><span class=\"s-opt-d\">Singapore Standard Time</span><span class=\"s-opt-k\">UTC+8</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Australia/Sydney\" data-offset=\"UTC+11\"><span class=\"s-opt-t\">Sydney</span><span class=\"s-opt-d\">Eastern Australia Time</span><span class=\"s-opt-k\">UTC+11</span></li>\n    </ul>\n  </div>\n</div>"
+   ],
+   "rules": [
+    "It is the [Combobox](#combobox), with its keys, and `data-zones` on `s-combo`. `fields.js` fills the list the first time the field is used, with every zone the browser knows (`Intl.supportedValuesOf`): the person's own first, then from west to east. A browser without it keeps the rows the product wrote, so write the zones its people use most.",
+    "The field's `data-value` is the zone's code, such as `Europe/Paris`, which is what the product keeps. The field shows the city, and its `s-ctl-ad` the offset.",
+    "The offset is today's, in the form of W11: UTC+1, UTC+5:30, UTC-3. A zone that changes its clocks shows the other offset in the other half of the year.",
+    "Load `fields.js` after `kit.js` on a page that has one."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-l",
+    "s-field-q",
+    "s-hint",
+    "s-combo",
+    "s-ctl",
+    "s-ctl-ad",
+    "s-listbox",
+    "s-opt",
+    "s-opt-t",
+    "s-opt-d",
+    "s-opt-k"
+   ],
+   "codes": [
+    "F12",
+    "W11"
+   ],
+   "also": [
+    "timezone",
+    "tz",
+    "zone",
+    "utc",
+    "gmt",
+    "offset",
+    "city",
+    "intl"
+   ],
+   "id": "time-zone",
+   "called": [
+    "time zone picker",
+    "time zone select"
+   ]
+  },
+  {
    "name": "Values in a field",
    "section": "Fields",
    "about": "Several values from a list, each a token: a blue tint inside a blue edge, so it stands off a soft or clear field in both themes (on a filled field the tint and its words carry it). Each token has its own remove button. The field still takes a new value where its list allows one.",
@@ -2150,7 +2275,9 @@
    "markup": [
     "<div class=\"s-field\">\n  <div class=\"s-field-q\"><label for=\"f-note\">Reason</label><p class=\"s-hint\" id=\"f-note-h\">What you checked and what you found.</p></div>\n  <textarea class=\"s-input\" id=\"f-note\" aria-describedby=\"f-note-h\"></textarea>\n</div>"
    ],
-   "rules": [],
+   "rules": [
+    "Bold, a list or a link in it is [formatted text](#formatted-text). A note that names a person is a [mention](#mention)."
+   ],
    "classes": [
     "s-field",
     "s-field-q",
@@ -2163,6 +2290,118 @@
    "called": [
     "textarea",
     "multiline"
+   ]
+  },
+  {
+   "name": "Formatted text",
+   "section": "Fields",
+   "about": "A longer text with five marks: bold, italic, a list, a numbered list and a link (F13). A bar of real buttons stands over the text, and the text stays plain HTML. Nothing else is offered: no colour, size, heading or underline.",
+   "markup": [
+    "<div class=\"s-field\">\n  <div class=\"s-field-q\"><span class=\"s-field-l\" id=\"rt-1-l\">What the team needs</span><p class=\"s-hint\" id=\"rt-1-h\">Approvers read this first.</p></div>\n  <div class=\"s-rich\">\n    <div class=\"s-rich-bar\" role=\"toolbar\" aria-label=\"Marks\" aria-controls=\"rt-1\">\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"b\" aria-pressed=\"false\" aria-label=\"Bold\" aria-keyshortcuts=\"Control+B Meta+B\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#bold\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"i\" aria-pressed=\"false\" aria-label=\"Italic\" aria-keyshortcuts=\"Control+I Meta+I\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#italic\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"ul\" aria-pressed=\"false\" aria-label=\"List\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"ol\" aria-pressed=\"false\" aria-label=\"Numbered list\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list-numbered\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"a\" data-pop=\"rt-1-a\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"rt-1-a\" aria-label=\"Link\" aria-keyshortcuts=\"Control+K Meta+K\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#link\"/></svg></button>\n    </div>\n    <div class=\"s-rich-link\" id=\"rt-1-a\" role=\"dialog\" aria-label=\"Link\" hidden>\n      <label for=\"rt-1-u\">Address</label>\n      <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input\" id=\"rt-1-u\" type=\"url\" placeholder=\"https://example.com/rules\" data-autofocus><button class=\"s-btn s-btn3\" type=\"button\">Add link</button></div>\n    </div>\n    <div class=\"s-rich-b\" id=\"rt-1\" contenteditable=\"true\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"rt-1-l\" aria-describedby=\"rt-1-h\" aria-placeholder=\"Two laptops for the new starters in Field sales\"><p>Two laptops for the <b>new starters</b> in Field sales, who start on 4 January.</p><ul><li>One for Mei Chen</li><li>One for Daniel Ruiz</li></ul><p>The cost is inside the <a href=\"#\">team's budget</a>.</p></div>\n    <input type=\"hidden\" name=\"need\">\n  </div>\n</div>"
+   ],
+   "rules": [
+    "The buttons are a toolbar, as the W3C's: Tab reaches the one last used, the arrows, Home and End move along it, Enter or Space presses. Each mark shows it is on with `aria-pressed`. In the text, Ctrl or Cmd with B, I and K give bold, italic and a link: there Ctrl K makes a link and does not open the [command menu](#command-menu).",
+    "Write `tabindex=\"-1\"` on every button but the first. The link's button opens its panel as any panel of the kit (`data-pop`), with `data-autofocus` on the address. Enter adds the link and Escape closes the panel, and both give the focus back to the text. The address takes a web or an email address; an empty one takes the link away. A link in the text is underlined (M24).",
+    "The marks a field offers are the `data-mark` buttons of its bar. What is pasted keeps its words, its lines and only those marks, and Ctrl with U makes nothing. A field without the bar takes plain text, as a [note with mentions](#mention) does.",
+    "The text is `p`, `b`, `i`, `ul`, `ol`, `li` and `a`, and nothing else. A hidden field inside `s-rich` keeps it for the form; a product in a framework reads the `innerHTML` of `s-rich-b`. Clean it again on the server, as any text a person sends.",
+    "Shown once saved, the same HTML stands in `s-rich-v`, as text (F3).",
+    "A mistake puts `aria-invalid=\"true\"` on `s-rich-b`, with the reason under the field. Not now is `contenteditable=\"false\"` and `aria-disabled=\"true\"` on it, and `disabled` on the buttons.",
+    "`fields.js` gives it its behaviour. A product may use its own editor library instead, such as Tiptap, Lexical or ProseMirror, in the same look: the frame is `s-rich`, the bar `s-rich-bar` with `s-icbtn` buttons and `aria-pressed`, the text `s-rich-b`, the panel of a link `s-rich-link`, and the saved text `s-rich-v`. It offers the same five marks and no more."
+   ],
+   "classes": [
+    "s-field",
+    "s-field-q",
+    "s-field-l",
+    "s-hint",
+    "s-rich",
+    "s-rich-bar",
+    "s-icbtn",
+    "s-rich-link",
+    "s-cluster",
+    "s-cluster--tight",
+    "s-input",
+    "s-btn",
+    "s-btn3",
+    "s-rich-b"
+   ],
+   "codes": [
+    "F13",
+    "M24",
+    "F3"
+   ],
+   "also": [
+    "rich",
+    "text",
+    "richtext",
+    "editor",
+    "wysiwyg",
+    "bold",
+    "italic",
+    "list",
+    "link",
+    "markdown",
+    "tiptap",
+    "lexical",
+    "prosemirror",
+    "quill"
+   ],
+   "id": "formatted-text",
+   "called": [
+    "rich text editor",
+    "WYSIWYG",
+    "text editor"
+   ]
+  },
+  {
+   "name": "Mention",
+   "section": "Fields",
+   "about": "In a note, @ and the first letters of a name open the list of the people who may read it, with the keys of a combobox. Choosing one puts the person's name in the note, in the chosen tint, as one piece. The first example shows the list open, as a picture; the second is a working one.",
+   "markup": [
+    "<div class=\"s-field s-w-l\">\n  <span class=\"s-field-l\" id=\"mn-0-l\">Add a note</span>\n  <div class=\"s-combo\">\n    <div class=\"s-rich\"><div class=\"s-rich-b\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"mn-0-l\" aria-autocomplete=\"list\" aria-controls=\"mn-0-p\" aria-activedescendant=\"mn-0-p1\"><p>Quote received. @da</p></div></div>\n    <ul class=\"s-listbox is-static\" id=\"mn-0-p\" role=\"listbox\" aria-label=\"People\">\n      <li class=\"s-opt is-active\" id=\"mn-0-p1\" role=\"option\" aria-selected=\"false\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DR</span><span><b class=\"s-opt-t\">Daniel Ruiz</b><small>Finance approver</small></span></span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DA</span><span><b class=\"s-opt-t\">Dana Adams</b><small>Service desk</small></span></span></li>\n    </ul>\n  </div>\n</div>",
+    "<div class=\"s-field s-w-l\">\n  <div class=\"s-field-q\"><span class=\"s-field-l\" id=\"mn-1-l\">Add a note</span><p class=\"s-hint\" id=\"mn-1-h\">Type @ to name a person, who then sees the note.</p></div>\n  <div class=\"s-rich\">\n    <div class=\"s-rich-b\" id=\"mn-1\" contenteditable=\"true\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"mn-1-l\" aria-describedby=\"mn-1-h\" aria-autocomplete=\"list\" aria-controls=\"mn-1-p\" data-mention=\"mn-1-p\"></div>\n    <input type=\"hidden\" name=\"note\">\n  </div>\n  <ul class=\"s-listbox\" id=\"mn-1-p\" role=\"listbox\" aria-label=\"People\" hidden>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-101\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">AM</span><span><b class=\"s-opt-t\">Alex Morgan</b><small>Requester</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-102\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">MC</span><span><b class=\"s-opt-t\">Mei Chen</b><small>Team lead</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-103\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DR</span><span><b class=\"s-opt-t\">Daniel Ruiz</b><small>Finance approver</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-104\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">PS</span><span><b class=\"s-opt-t\">Priya Shah</b><small>Service desk</small></span></span></li>\n  </ul>\n</div>"
+   ],
+   "rules": [
+    "The note field is [formatted text](#formatted-text) without its bar, so it takes plain text, and `data-mention` names the list of people. The list holds only the people who may open the record: a note never names somebody who cannot read it.",
+    "The keys are the W3C's for a combobox whose first answer is marked as it narrows: Down and Up move, Enter or Tab takes the person, Escape closes the list and keeps what was typed. A space after two words, or a name that matches nobody, closes it too.",
+    "The list stands under the caret, or over it where there is no room, and narrows to the people with a word of their name that begins with what follows @: \"da\" finds Daniel Ruiz and Dana Adams. A product that asks its server fills the list as the words change.",
+    "The mention is `<span class=\"s-at\" contenteditable=\"false\" data-value=\"p-103\">Daniel Ruiz</span>`: the person's whole name (W12), never a handle, and their code for the product. Backspace takes it away whole.",
+    "A saved note shows the same `s-at`, as in [Notes on a record](#notes-on-a-record). The product tells the person named, in their [work tray](#work-tray).",
+    "A product with its own editor opens the same list at the caret with `NovusKit.offer(field, list, words, pick, caret)`."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-l",
+    "s-field-l",
+    "s-combo",
+    "s-rich",
+    "s-rich-b",
+    "s-listbox",
+    "s-opt",
+    "s-person",
+    "s-av",
+    "s-av--sm",
+    "s-opt-t",
+    "s-field-q",
+    "s-hint"
+   ],
+   "codes": [
+    "W12"
+   ],
+   "also": [
+    "mentions",
+    "at",
+    "tag",
+    "person",
+    "people",
+    "notify",
+    "note",
+    "comment"
+   ],
+   "id": "mention",
+   "called": [
+    "mentions",
+    "@mention",
+    "tag a person"
    ]
   },
   {
@@ -2492,7 +2731,8 @@
     "`s-main` has `tabindex=\"0\"`: it is the part that scrolls, so the arrows and Page Down must reach it without a mouse.",
     "On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.",
     "`data-col=\"split\"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.",
-    "A new screen is a tab of the row that owns its job. A new row needs a decision (M14)."
+    "A new screen is a tab of the row that owns its job. A new row needs a decision (M14).",
+    "A person who works in more than one organisation sees it at the top of the menu, in the [workspace switcher](#workspace-switcher) (M25)."
    ],
    "classes": [
     "s-app",
@@ -2523,7 +2763,8 @@
    ],
    "codes": [
     "T10",
-    "M14"
+    "M14",
+    "M25"
    ],
    "also": [],
    "id": "shell",
@@ -2584,7 +2825,8 @@
     "<div class=\"s-apps-panel\">\n  <div class=\"s-apps-h\">Novus products</div>\n  <ul class=\"s-apps-grid\">\n    <li><a class=\"s-apps-tile\" href=\"#\" aria-current=\"true\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg></span><span>novasample</span></a></li>\n    <li><a class=\"s-apps-tile\" href=\"#\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#package\"/></svg></span><span>novaother</span></a></li>\n  </ul>\n</div>"
    ],
    "rules": [
-    "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown."
+    "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.",
+    "It changes the product, never the organisation the person works in: that is the [workspace switcher](#workspace-switcher)."
    ],
    "classes": [
     "s-apps-panel",
@@ -2600,6 +2842,69 @@
    ],
    "id": "product-switcher",
    "called": []
+  },
+  {
+   "name": "Workspace switcher",
+   "section": "Moving around",
+   "about": "The organisation, or the workspace, a person works in, under the product's name at the top of the menu (M25). Its button lists the others this person belongs to, with their role in each. Only for people with more than one.",
+   "markup": [
+    "<div class=\"s-app\" data-rail=\"open\"><nav class=\"s-nav\" aria-label=\"Main\">\n  <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n  <div class=\"s-ws\">\n    <button class=\"s-ws-btn\" type=\"button\" data-pop=\"ws-1\" aria-expanded=\"false\" aria-controls=\"ws-1\" aria-label=\"Workspace: Example Ltd. Change\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-n\">Example Ltd</span><svg class=\"ico s-ws-ch\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></button>\n    <div class=\"s-ws-pop\" id=\"ws-1\" hidden>\n      <div class=\"s-ws-h\">Your workspaces</div>\n      <a class=\"s-ws-i\" href=\"#\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">ET</span><span class=\"s-ws-t\"><b>Example Ltd training</b><small>Admin</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">SG</span><span class=\"s-ws-t\"><b>Sample Group</b><small>Reviewer</small></span></a>\n    </div>\n  </div>\n  <div class=\"s-nav-list\">\n    <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#home\"/></svg></span><span class=\"s-navlink-t\">Dashboard</span></a></div>\n    <div class=\"s-navgroup\"><span class=\"s-navhead\">Requests</span>\n      <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#inbox\"/></svg></span><span class=\"s-navlink-t\">To approve</span><span class=\"s-badge-n\">4</span></a>\n      <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list\"/></svg></span><span class=\"s-navlink-t\">All requests</span></a>\n    </div>\n  </div>\n</nav></div>"
+   ],
+   "rules": [
+    "It stands in `s-nav`, after `s-nav-head` and before `s-nav-list`, and stays in sight while the menu scrolls. Folded, it is the workspace's mark, and its list opens beside the menu.",
+    "`s-ws-m` is the workspace's two letters, or its own small logo as an `img` with `alt=\"\"`. Write the name in full: a long one is cut with an ellipsis on the button and wraps in the list.",
+    "Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.",
+    "Changing the workspace reloads the page, and the browser's tab title names it: \"To approve - Example Ltd training - novasample\". The work of one workspace never shows in another.",
+    "A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.",
+    "Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25)."
+   ],
+   "classes": [
+    "s-app",
+    "s-nav",
+    "s-nav-head",
+    "s-logo",
+    "s-logo-m",
+    "s-logo-n",
+    "s-ws",
+    "s-ws-btn",
+    "s-ws-m",
+    "s-ws-n",
+    "s-ws-ch",
+    "s-ws-pop",
+    "s-ws-h",
+    "s-ws-i",
+    "s-ws-t",
+    "s-nav-list",
+    "s-nav-landmarks",
+    "s-navlink",
+    "s-navlink-ic",
+    "s-navlink-t",
+    "s-navgroup",
+    "s-navhead",
+    "s-badge-n"
+   ],
+   "codes": [
+    "M25"
+   ],
+   "also": [
+    "workspace",
+    "organisation",
+    "organization",
+    "org",
+    "account",
+    "tenant",
+    "team",
+    "switch",
+    "change",
+    "company"
+   ],
+   "id": "workspace-switcher",
+   "called": [
+    "account switcher",
+    "organisation switcher",
+    "team switcher",
+    "tenant switcher"
+   ]
   },
   {
    "name": "Pages of a list",
@@ -3189,15 +3494,17 @@
    "section": "Data",
    "about": "What people wrote about a record, oldest first, and one field to add to it. What the product did by itself is in the [history](#history), not here.",
    "markup": [
-    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">MC</span><div class=\"s-remarks-h\"><b>Mei Chen</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">AM</span><div class=\"s-remarks-h\"><b>Alex Morgan</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Quote received. It matches the cost.</p></li>\n</ul>"
+    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">MC</span><div class=\"s-remarks-h\"><b>Mei Chen</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">AM</span><div class=\"s-remarks-h\"><b>Alex Morgan</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Quote received. It matches the cost. <span class=\"s-at\" data-value=\"p-103\">Daniel Ruiz</span>, it is yours to approve.</p></li>\n</ul>"
    ],
    "rules": [
-    "A note cannot be changed after it is saved. A correction is a new note."
+    "A note cannot be changed after it is saved. A correction is a new note.",
+    "The field to add one is a [note with mentions](#mention). A person named in a note shows as their name, in `s-at`."
    ],
    "classes": [
     "s-remarks",
     "s-av",
-    "s-remarks-h"
+    "s-remarks-h",
+    "s-at"
    ],
    "codes": [],
    "also": [],
@@ -4583,6 +4890,10 @@
   "chat": "Conversation",
   "copilot": "Conversation",
   "comments": "Notes on a record",
+  "account switcher": "Workspace switcher",
+  "organisation switcher": "Workspace switcher",
+  "team switcher": "Workspace switcher",
+  "tenant switcher": "Workspace switcher",
   "chart.js": "Chart, drawn by charts.js",
   "graph": "Chart, drawn by charts.js",
   "histogram": "Chart, drawn by charts.js",
@@ -4598,6 +4909,8 @@
   "data grid": "Table",
   "date picker": "Date",
   "calendar": "Date",
+  "date range picker": "Date range",
+  "period picker": "Date range",
   "description list": "Facts",
   "property list": "Facts",
   "key value": "Facts",
@@ -4621,6 +4934,9 @@
   "kpi": "Figures",
   "metric": "Figures",
   "stat": "Figures",
+  "mentions": "Mention",
+  "@mention": "Mention",
+  "tag a person": "Mention",
   "loader": "Loading, Spinner, Long work",
   "loading bar": "Loading bar",
   "top progress": "Loading bar",
@@ -4644,6 +4960,9 @@
   "localisation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
   "locale": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
   "translation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "rich text editor": "Formatted text",
+  "wysiwyg": "Formatted text",
+  "text editor": "Formatted text",
   "popover": "s-menu-pop, as in Person menu",
   "progress bar": "Meter, Long work, Loading bar",
   "scrollbar": "What the browser would draw",
@@ -4665,6 +4984,8 @@
   "wizard": "Steps for something done once, Form page for daily work",
   "textarea": "Long text",
   "multiline": "Long text",
+  "time zone picker": "Time zone",
+  "time zone select": "Time zone",
   "timeline": "History",
   "activity log": "History",
   "toggle": "Switch"
@@ -6344,6 +6665,28 @@
    ]
   },
   {
+   "name": "bold",
+   "group": "Acts",
+   "means": "Bold, a mark in formatted text",
+   "words": [
+    "strong",
+    "format",
+    "editor",
+    "text"
+   ]
+  },
+  {
+   "name": "italic",
+   "group": "Acts",
+   "means": "Italic, a mark in formatted text",
+   "words": [
+    "emphasis",
+    "format",
+    "editor",
+    "text"
+   ]
+  },
+  {
    "name": "link",
    "group": "Acts",
    "means": "A link, linked records",
@@ -6826,6 +7169,17 @@
    "words": [
     "rows",
     "items"
+   ]
+  },
+  {
+   "name": "list-numbered",
+   "group": "Data",
+   "means": "A numbered list",
+   "words": [
+    "ordered",
+    "numbers",
+    "steps",
+    "format"
    ]
   },
   {
@@ -7532,6 +7886,7 @@
   "s-apps-panel",
   "s-apps-tile",
   "s-aside-h",
+  "s-at",
   "s-av",
   "s-av--sm",
   "s-avs",
@@ -7556,8 +7911,13 @@
   "s-c3",
   "s-c4",
   "s-cal",
+  "s-cal--range",
+  "s-cal-b",
   "s-cal-d",
   "s-cal-h",
+  "s-cal-m",
+  "s-cal-q",
+  "s-cal-s",
   "s-cal-t",
   "s-callout",
   "s-callout--attention",
@@ -7968,6 +8328,11 @@
   "s-ref",
   "s-remarks",
   "s-remarks-h",
+  "s-rich",
+  "s-rich-b",
+  "s-rich-bar",
+  "s-rich-link",
+  "s-rich-v",
   "s-rise",
   "s-rows",
   "s-rows-e",
@@ -8082,7 +8447,16 @@
   "s-w-xs",
   "s-who",
   "s-who-ch",
-  "s-who-n"
+  "s-who-n",
+  "s-ws",
+  "s-ws-btn",
+  "s-ws-ch",
+  "s-ws-h",
+  "s-ws-i",
+  "s-ws-m",
+  "s-ws-n",
+  "s-ws-pop",
+  "s-ws-t"
  ],
  "states": [
   "is-act",
@@ -8141,6 +8515,7 @@
   "data-error",
   "data-eye",
   "data-filter",
+  "data-from",
   "data-hint",
   "data-icons",
   "data-index",
@@ -8149,7 +8524,9 @@
   "data-label",
   "data-late",
   "data-light",
+  "data-mark",
   "data-max",
+  "data-mention",
   "data-menu",
   "data-min",
   "data-mine",
@@ -8161,9 +8538,11 @@
   "data-nav-toggle",
   "data-new",
   "data-none",
+  "data-offset",
   "data-open",
   "data-own",
   "data-paused",
+  "data-period",
   "data-pop",
   "data-rail",
   "data-required",
@@ -8173,16 +8552,20 @@
   "data-set",
   "data-sized",
   "data-span",
+  "data-start",
   "data-state",
   "data-theme",
   "data-theme-set",
   "data-theme-switch",
+  "data-to",
   "data-toast",
   "data-tone",
   "data-typed",
   "data-unit",
   "data-value",
-  "data-was"
+  "data-view",
+  "data-was",
+  "data-zones"
  ],
  "variables": [
   "--accent",
@@ -8225,6 +8608,7 @@
   "--border",
   "--border-strong",
   "--c",
+  "--cal-months",
   "--caps",
   "--cb-lead",
   "--ce",
@@ -8421,6 +8805,7 @@
   "--rail-mark",
   "--rail-on",
   "--rail-text",
+  "--range",
   "--red-300",
   "--red-400",
   "--red-50",
@@ -8516,6 +8901,7 @@
    "s-pub-reach",
    "s-pub-row",
    "s-pub-toc",
+   "s-rich-b",
    "s-signin-foot",
    "s-signin-row",
    "s-srcs",
@@ -8526,6 +8912,7 @@
    "s-field",
    "s-field--error",
    "s-field-q",
+   "s-rich-link",
    "s-set-q",
    "s-w-l"
   ],
@@ -8536,6 +8923,7 @@
    "s-filled",
    "s-menu-row",
    "s-range",
+   "s-rich",
    "s-swatch",
    "s-switch",
    "s-tagin",

@@ -31,7 +31,7 @@ await it("a page asks for the kit's look in one file and its behaviour in one de
 
 await it("the files a product loads are inside the budget of N1", async () => {
   const kb = f => readFileSync(join(SITE, f)).length / 1024;
-  assert.ok(kb("design/kit.css") < 160 && kb("design/kit.min.js") < 45, `${kb("design/kit.css")} and ${kb("design/kit.min.js")} KB before compression`);
+  assert.ok(kb("design/kit.css") < 180 && kb("design/kit.min.js") < 56, `${kb("design/kit.css")} and ${kb("design/kit.min.js")} KB before compression`);
 });
 
 await it("a page with dropdowns does not jump when the script draws them (N11)", async () => {

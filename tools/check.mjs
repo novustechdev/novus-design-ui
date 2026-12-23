@@ -9,7 +9,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
 const CLASSES = new Set([...design.classes]), ICONS = new Set(design.icons.map(i => i.name)), ATTRS = new Set(design.attributes);
 const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables]);
-const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js"]);
+const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js", "fields.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };

@@ -42,8 +42,8 @@ On npm the name `novus-design-kit` still gives 0.x, the old design, until versio
 | `guides/` | placement, screens, the menu, sign-in, words, icons, everyday use, movement, charts, access, customising, documents, public pages, frameworks, assistants, moving, versions |
 | `tokens.css`, `components.css`, `patterns.css` | the look, to read and change. `kit.css` is the three in one file, made, without comments |
 | `public.css`, `documents.css` | public pages, and paper |
-| `kit.js`, `charts.js`, `tables.js`, `colour.js` | what the components do, a small drawer of charts, what a person does to a table, and the colour picker's check. All optional. `kit.min.js` is `kit.js` without comments, made |
-| `fonts/`, `icons/`, `covers/` | Geist, 114 icons with a maker of favicons, four moving covers |
+| `kit.js`, `charts.js`, `tables.js`, `colour.js`, `fields.js` | what the components do, a small drawer of charts, what a person does to a table, the colour picker's check, and three fields few screens have. All optional. `kit.min.js` is `kit.js` without comments, made |
+| `fonts/`, `icons/`, `covers/` | Geist, 117 icons with a maker of favicons, four moving covers |
 | `pages/`, `documents/` | finished pages, and files for PDF, PowerPoint, Word, Excel and email |
 | `design.json`, `tokens.json`, `platform/`, `llms.txt` | the same for programs: assistants, design tools, Android, iOS, Flutter. Made, never edited |
 | `bin/`, `tools/` | the command: `init`, `add`, `find`, `show`, `check`, `look`, `pdf`, `theme`, `doctor`, `mcp` |

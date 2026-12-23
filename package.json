@@ -32,6 +32,7 @@
     "charts.js",
     "tables.js",
     "colour.js",
+    "fields.js",
     "design.json",
     "tokens.json",
     "llms.txt",

@@ -11,7 +11,7 @@ for (const f of ["README.md", "CONTRIBUTING.md", ...readdirSync(at("guides")).fi
 // The heads of the source files and of the two long guides name the version too, as its first two numbers. A new
 // minor version also takes today's date there; the build stops if the home page does not say what is new in it.
 const minor = v => v.split(".").slice(0, 2).join("."), today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js"])
+for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"])
   swap(f, /^(\/\* Novus (?:product )?design system )\d+\.\d+,/m, `$1${minor(to)},`);
 swap("documents/README-template.md", /(\| Design \| Novus design system )\d+\.\d+/, `$1${minor(to)}`);
 if (minor(to) !== minor(from)) for (const f of ["COMPONENTS.md", "DESIGN-LANGUAGE.md"]) swap(f, /^Version \d+\.\d+, \d{1,2} \w+ \d{4}\./m, `Version ${minor(to)}, ${today}.`);

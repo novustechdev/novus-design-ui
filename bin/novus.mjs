@@ -41,7 +41,7 @@ const HELP = `novus-design-kit ${design.version}
   https://ui-kit.novustech.dev/   Version 0.x, the previous design: https://ui-kit.novustech.dev/v0/`;
 
 /* ---- init */
-const COPY = ["kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "kit.js", "charts.js", "tables.js", "colour.js"], MORE = { public: "public.css", documents: "documents.css" };
+const COPY = ["kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"], MORE = { public: "public.css", documents: "documents.css" };
 const START = "<!-- novus-design-kit: start. Written by npx novus-design-kit init. Change the kit, not these lines. -->", END = "<!-- novus-design-kit: end -->";
 const contract = to => readFileSync(join(ROOT, "agents/contract.md"), "utf8").replaceAll("{{to}}", to).replaceAll("{{version}}", design.version).replaceAll("{{address}}", ADDRESS).trim();
 function between(path, text, head = "") {
@@ -63,7 +63,7 @@ function init() {
   const guess = ["public", "static", "wwwroot"].find(d => existsSync(d)) || (bundled ? "public" : null), to = String(flags.to || (guess ? guess + "/design" : "design")).replace(/\/$/, "");
   const old = leftovers(); if (old.length && !flags.force) stop(`This product still uses the 0.x design:\n${old.slice(0, 6).map(x => "  " + x).join("\n")}\n\nTwo designs on one screen are worse than either. Read ${design.site}move.html, then run init --force.`);
   mkdirSync(to, { recursive: true });
-  const files = bundled ? ["kit.min.js", "kit.js", "charts.js", "tables.js", "colour.js"] : COPY; for (const f of files) cpSync(join(ROOT, f), join(to, f));
+  const files = bundled ? ["kit.min.js", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"] : COPY; for (const f of files) cpSync(join(ROOT, f), join(to, f));
   for (const [k, f] of Object.entries(MORE)) if (flags[k] && existsSync(join(ROOT, f))) { cpSync(join(ROOT, f), join(to, f)); if (k === "documents") cpSync(join(ROOT, "fonts/ttf"), join(to, "fonts/ttf"), { recursive: true }); }
   if (!bundled) { mkdirSync(join(to, "fonts"), { recursive: true }); for (const f of readdirSync(join(ROOT, "fonts"))) if (/\.(woff2|txt)$/.test(f)) cpSync(join(ROOT, "fonts", f), join(to, "fonts", f)); }
   cpSync(join(ROOT, "icons/icons.svg"), join(to, "icons.svg"));
@@ -142,7 +142,7 @@ function doctor() {
 const ONLY = () => (flags.chars ? "chars" : flags.words ? "words" : flags.look ? "look" : null);
 const line = h => `${here(resolve(h.file))}:${h.line}: ${h.what} (${h.code}): ${h.sample}\n    write: ${h.fix}`;
 function check() {
-  if (flags.kit) { const c = contrast(); c.low.forEach(say); const r = checkPaths(["pages", "templates", "covers", "kit.js", "charts.js", "tables.js", "colour.js"].map(f => join(ROOT, f)).filter(existsSync)); r.found.forEach(h => say(line(h))); say(`${c.pairs} pairs of colours, ${r.files} files, ${c.low.length + r.found.length} found`); process.exit(c.low.length + r.found.length ? 1 : 0); }
+  if (flags.kit) { const c = contrast(); c.low.forEach(say); const r = checkPaths(["pages", "templates", "covers", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"].map(f => join(ROOT, f)).filter(existsSync)); r.found.forEach(h => say(line(h))); say(`${c.pairs} pairs of colours, ${r.files} files, ${c.low.length + r.found.length} found`); process.exit(c.low.length + r.found.length ? 1 : 0); }
   if (!words.length) stop("Name the files or folders to check: npx novus-design-kit check src");
   let r; try { r = checkPaths(words, { only: ONLY() }); } catch (e) { stop(e.message); }
   if (flags.json) say(JSON.stringify({ version: design.version, files: r.files, found: r.found }, null, 1));
