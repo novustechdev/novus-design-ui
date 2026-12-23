@@ -80,6 +80,9 @@ attributes. `kit.js` is short and shows what each one does; `kit.min.js` is the 
   `data-filter="none"` on `s-combo` and renders the rows; one that wants to do all of it itself puts `data-own`.
 - `NovusKit.wait("Loading the requests")` and `NovusKit.wait(false)` show and take away the loading bar, at the times of V11, so a component does not
   need its own timer.
+- In another language, give `kit.js` its words once with `NovusKit.words({...})`, from the same file as the product's own (W15). It writes dates and
+  numbers in the language of `<html lang>`, and reads it again each time, so a product that changes the language changes `lang` (W16).
+  `NovusKit.number()` and `NovusKit.amount()` write the product's own figures the same way.
 - It sets up the menu when the page appears. If your own code holds the menu instead, begin with `data-rail="closed"` under 1100 px, or a phone starts with the menu open.
 
 ## Tailwind 4

@@ -3,6 +3,25 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## Unreleased: languages
+
+The kit works in other languages and in scripts read right to left. Its own words are in one table a product translates, dates and numbers
+follow the page's language, and with `dir="rtl"` every page turns around (W15 to W17, Y12).
+
+- `kit.js` keeps every word it shows in one table at its top. A product replaces them with `NovusKit.words({...})` or with
+  `<script type="application/json" id="novus-words">` in the page. A word with a number takes the language's plural (W15).
+- Dates and numbers follow `<html lang>`, through `Intl`: the month and its days, the first day of the week, the date written in the field and read
+  back, a count, the number beside a slider. English, or no language, stays as W11 writes it: "18 Dec 2026", Monday first. `NovusKit.number()`
+  and `NovusKit.amount()` write the product's own figures the same way. W14 no longer asks for the English forms in every language (W16).
+- Right to left: every side in `components.css`, `patterns.css` and `public.css` is the start or the end of a line. The menu stands on the right and
+  slides in from there on a phone, a drawer comes from the left, a bar fills from the right, the chevrons and the icons that point turn, a
+  dropdown's list opens from its field's right edge, and code, identifiers and a number with its sign stay left to right. `s-flip` turns a
+  drawing of an icon that points (W17).
+- In right to left the arrows in a month go the way they point: the left arrow is the next day (Y12).
+- A new browser test, `tests/browser/languages.mjs`, opens every finished page and public page in Arabic, right to left, in both themes at 1440
+  and 390 px. It stops on anything wider than the screen or past its edge, a menu not on the right, a title that does not start on the right, an
+  icon that does not turn, a word not taken from the table, and a date or a number not written as the language writes it.
+
 ## Unreleased: screens
 
 The screens most products need are drawn once, from the components there are, with four rules behind them (U21 to U24). Each is in

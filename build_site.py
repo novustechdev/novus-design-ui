@@ -156,17 +156,27 @@ def all_pages():
                 yield key, group, s, t, sources, a, "rules" if s == "rules" else "guide"
 
 
+# Icons that point, and turn in right to left (W17). components.css knows them by name in a <use>, and by s-flip once drawn.
+FLIP = {"arrow-left", "arrow-right", "chevron-left", "chevron-right", "undo", "redo", "send", "sign-in", "sign-out", "external"}
+
+
 def ico(name, cls="ico"):
     if name not in ICONS:
         problems.append(f"no icon named {name}")
         return ""
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    return f'<svg class="{cls}{" s-flip" if name in FLIP else ""}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 def fill_icons(code):
     """{{i:name}} in a template, and <use href="/design/icons.svg#name"/> in an example, become the drawing."""
     code = re.sub(r"\{\{i:([\w-]+)\}\}", lambda m: ico(m.group(1)), code)
-    return re.sub(r'<use href="/design/icons\.svg#([\w-]+)"\s*/>', lambda m: ICONS.get(m.group(1)) or ico(m.group(1)), code)
+
+    def drawn(m):
+        svg, name = m.group(1) or "", m.group(2)
+        if svg and name in FLIP:
+            svg = re.sub(r'class="([^"]*)"', r'class="\1 s-flip"', svg, count=1)
+        return svg + (ICONS.get(name) or ico(name))
+    return re.sub(r'(<svg\b[^>]*>)?<use href="/design/icons\.svg#([\w-]+)"\s*/>', drawn, code)
 
 
 # ---- Markdown, only what these files use.

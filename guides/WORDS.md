@@ -167,9 +167,59 @@ plain text, mark it (C9), and say what it was made from: "From 6 requests and 2 
 - Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve
   the Noto Sans of that script from the product when it offers the language.
 - Keep whole sentences in the language file, with named gaps: "{count} of {total} shown". Never build one from pieces.
-- Numbers, dates and money keep the forms in W11 in every language.
+- Numbers, dates and money keep the parts W11 asks for in every language, in the order that language writes them (W16).
 - Put the language on the page (`lang`), and write each choice of language in its own letters.
 - Word for word is not a translation. A person who does the work in that language reads it first.
+
+**W15. The kit's own words are in one table, and the product translates them.** `kit.js` says a few things itself: the names of
+the buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word
+left out stays English.
+
+```html
+<script type="application/json" id="novus-words">
+{ "previousMonth": "Mois précédent", "nextMonth": "Mois suivant", "undo": "Annuler" }
+</script>
+```
+
+```js
+NovusKit.words({ undo: "Annuler" });  // changes these, and says them again where they are shown
+NovusKit.words();                     // the whole table, to give to a translator
+```
+
+| Key | English |
+|---|---|
+| `lightTheme`, `darkTheme` | Use the light theme, Use the dark theme |
+| `previousMonth`, `nextMonth` | Previous month, Next month |
+| `showPassword`, `hidePassword` | Show the password, Hide the password |
+| `pauseCover`, `playCover`, `playCoverAgain` | Pause the moving background, Play the moving background, Play the moving background again |
+| `undo`, `copied`, `notCopied` | Undo, Copied, Not copied. Select the text and copy it |
+| `loading` | Loading |
+| `filesChosen` | {count} files chosen |
+
+`{count}` is a number, written as the language writes it. A text that changes with the number has one form for each the language
+has: `{ "one": "{count} fichier choisi", "other": "{count} fichiers choisis" }`, and `few` and `many` where the language uses them.
+The names of months and days are not in the table: they come from the language (W16).
+
+**W16. Dates and numbers follow the page's language.** `kit.js` reads `<html lang>` and writes with the browser's own `Intl`: the
+months and days of a date field, the first day of the week, a count, the number beside a slider. English, or no language, is the
+kit's English: "18 Dec 2026", "1,250", and Monday first, as W11 writes them. In another language a date is written, and read back,
+as that language writes it: "18 déc. 2026", "18. Dez. 2026", "18 ديسمبر 2026".
+
+- The product's own numbers and money take the same forms: `NovusKit.number(1250.5)` and `NovusKit.amount(6250, "USD")`.
+- The tag says the digits too: `lang="ar-u-nu-latn"` keeps 0 to 9 in Arabic, and `lang="ar-u-nu-arab"` takes the Arabic ones.
+- The month drawn is always in the Gregorian calendar. A date typed as numbers is read in the language's order: day first in
+  English, year first in Japanese.
+
+**W17. Right to left turns the page around.** Put the direction on the page with the language: `<html lang="ar" dir="rtl">`, and the
+same for Hebrew, Persian or Urdu. The kit's sides are the start and the end of a line, never left and right, so the menu stands on the
+right, words start on the right, a drawer comes in from the left, and a bar fills from the right.
+
+- What points turns with the page: the icons `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right`, `undo`, `redo`, `send`,
+  `sign-in`, `sign-out` and `external`, by their names in `icons.svg`. A drawing of one in the product's own markup carries `s-flip`.
+  A clock, a tick, a play button and a product's mark do not turn.
+- Code and identifiers stay left to right, and so does a number with its sign: `code`, `s-mono`, `s-num` in a table, a figure.
+- The product's own style says `margin-inline-start`, `inset-inline-end` and `text-align: start`, never left or right.
+- A part in the other direction carries its own `dir`: an English quote in an Arabic page is `<p dir="ltr" lang="en">`.
 
 ## Cut it down: an example
 

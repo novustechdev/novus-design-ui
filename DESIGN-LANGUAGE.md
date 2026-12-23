@@ -14,7 +14,7 @@ review, a test or a commit can point to it.
 | M | the menu and its children, the way back, tabs, links | [guides/MENU.md](guides/MENU.md) |
 | S | the sign-in pages and their cover | [guides/SIGN-IN.md](guides/SIGN-IN.md) |
 | I | icons, the product's mark, the favicon | [guides/ICONS.md](guides/ICONS.md) |
-| W | words: length, characters, numbers, dates | [guides/WORDS.md](guides/WORDS.md) |
+| W | words: length, characters, numbers, dates, other languages and right to left | [guides/WORDS.md](guides/WORDS.md) |
 | U | everyday use: waiting, undo, approval, queues, failures | [guides/ENTERPRISE.md](guides/ENTERPRISE.md) |
 | V | movement | [guides/MOTION.md](guides/MOTION.md) |
 | G | charts and figures | [guides/CHARTS.md](guides/CHARTS.md) |

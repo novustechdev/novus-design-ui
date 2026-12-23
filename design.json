@@ -257,7 +257,7 @@
   },
   "Y6": {
    "title": "The page says its language and its title",
-   "text": "`<html lang=\"en\">`, and `lang=\"fr\"` or `lang=\"de\"` on a part in another one. The title is the page first and the product after it: \"REQ-1051 - novasample\". One `h1`, and headings that do not skip a level.",
+   "text": "`<html lang=\"en\">`, with `dir=\"rtl\"` for a language read right to left (W17), and `lang=\"fr\"` or `lang=\"de\"` on a part in another one. The title is the page first and the product after it: \"REQ-1051 - novasample\". One `h1`, and headings that do not skip a level.",
    "file": "guides/ACCESS.md"
   },
   "Y7": {
@@ -283,6 +283,11 @@
   "Y11": {
    "title": "Signing in asks for no puzzle",
    "text": "A password can be pasted. A code can be filled in by the phone. No picture puzzle and no sum.",
+   "file": "guides/ACCESS.md"
+  },
+  "Y12": {
+   "title": "The arrows go the way they point",
+   "text": "In a page that reads right to left (W17), the left arrow goes to what stands on the left: in a\nmonth, the next day, and the right arrow the day before. Up and down do not change, and Tab follows the order the page is read, from the right.\nA part with keys of the product's own does the same.",
    "file": "guides/ACCESS.md"
   },
   "K1": {
@@ -1377,7 +1382,22 @@
   },
   "W14": {
    "title": "Every text can grow and turn around",
-   "text": "Words in most languages are longer than in English, and some scripts are taller.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve\n  the Noto Sans of that script from the product when it offers the language.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the forms in W11 in every language.\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who does the work in that language reads it first.",
+   "text": "Words in most languages are longer than in English, and some scripts are taller.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve\n  the Noto Sans of that script from the product when it offers the language.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the parts W11 asks for in every language, in the order that language writes them (W16).\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who does the work in that language reads it first.",
+   "file": "guides/WORDS.md"
+  },
+  "W15": {
+   "title": "The kit's own words are in one table, and the product translates them",
+   "text": "`kit.js` says a few things itself: the names of\nthe buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word\nleft out stays English.",
+   "file": "guides/WORDS.md"
+  },
+  "W16": {
+   "title": "Dates and numbers follow the page's language",
+   "text": "`kit.js` reads `<html lang>` and writes with the browser's own `Intl`: the\nmonths and days of a date field, the first day of the week, a count, the number beside a slider. English, or no language, is the\nkit's English: \"18 Dec 2026\", \"1,250\", and Monday first, as W11 writes them. In another language a date is written, and read back,\nas that language writes it: \"18 déc. 2026\", \"18. Dez. 2026\", \"18 ديسمبر 2026\".\n\n- The product's own numbers and money take the same forms: `NovusKit.number(1250.5)` and `NovusKit.amount(6250, \"USD\")`.\n- The tag says the digits too: `lang=\"ar-u-nu-latn\"` keeps 0 to 9 in Arabic, and `lang=\"ar-u-nu-arab\"` takes the Arabic ones.\n- The month drawn is always in the Gregorian calendar. A date typed as numbers is read in the language's order: day first in\n  English, year first in Japanese.",
+   "file": "guides/WORDS.md"
+  },
+  "W17": {
+   "title": "Right to left turns the page around",
+   "text": "Put the direction on the page with the language: `<html lang=\"ar\" dir=\"rtl\">`, and the\nsame for Hebrew, Persian or Urdu. The kit's sides are the start and the end of a line, never left and right, so the menu stands on the\nright, words start on the right, a drawer comes in from the left, and a bar fills from the right.\n\n- What points turns with the page: the icons `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right`, `undo`, `redo`, `send`,\n  `sign-in`, `sign-out` and `external`, by their names in `icons.svg`. A drawing of one in the product's own markup carries `s-flip`.\n  A clock, a tick, a play button and a product's mark do not turn.\n- Code and identifiers stay left to right, and so does a number with its sign: `code`, `s-mono`, `s-num` in a table, a figure.\n- The product's own style says `margin-inline-start`, `inset-inline-end` and `text-align: start`, never left or right.\n- A part in the other direction carries its own `dir`: an English quote in an Arabic page is `<p dir=\"ltr\" lang=\"en\">`.",
    "file": "guides/WORDS.md"
   }
  },
@@ -1838,13 +1858,13 @@
   {
    "name": "Date",
    "section": "Fields",
-   "about": "A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think \"next Friday\" press. What is typed as \"14 3 2026\" or \"14/03/26\" is written back as \"14 Mar 2026\".",
+   "about": "A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think \"next Friday\" press. What is typed as \"14 3 2026\" or \"14/03/26\" is written back as \"14 Mar 2026\", and in another language as that language writes it (W16).",
    "markup": [
     "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"f-from\">From</label><p class=\"s-hint\" id=\"f-from-h\">Day, month, year: 14 03 2026</p></div>\n  <div class=\"s-date\">\n    <div class=\"s-ctl\"><input id=\"f-from\" autocomplete=\"off\" aria-describedby=\"f-from-h\"><button class=\"s-ctl-btn\" type=\"button\" data-pop=\"f-from-cal\" aria-expanded=\"false\" aria-label=\"Choose the date\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#calendar\"/></svg></button></div>\n    <div class=\"s-cal\" id=\"f-from-cal\" role=\"dialog\" aria-label=\"From\" data-min=\"1 Jan 2026\" hidden></div>\n  </div>\n</div>"
    ],
    "rules": [
-    "`kit.js` draws the month. `data-min` and `data-max` close the days outside them. The week starts on Monday.",
-    "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.",
+    "`kit.js` draws the month in the page's language. `data-min` and `data-max` close the days outside them. The week starts on the language's first day: Monday in English (W16).",
+    "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes. In right to left the left arrow is the next day (Y12).",
     "A date of birth, or any date years away, has no month to press: leave the button out.",
     "A period of time is a choice of periods in the filter bar, such as \"Last 7 days\". Two dates only for \"Other dates\".",
     "The browser's own date control is not used, because its look cannot be made the kit's (C10)."
@@ -1860,6 +1880,8 @@
     "s-cal"
    ],
    "codes": [
+    "W16",
+    "Y12",
     "C10"
    ],
    "also": [
@@ -4339,6 +4361,12 @@
   "side sheet": "Drawer",
   "pagination": "Pages of a list",
   "pill": "Tag, or Chip in a filter",
+  "rtl": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "right to left": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "i18n": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "localisation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "locale": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "translation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
   "popover": "s-menu-pop, as in Person menu",
   "progress bar": "Meter, Long work, Loading bar",
   "scrollbar": "What the browser would draw",
@@ -7395,6 +7423,7 @@
   "s-filterbar-search",
   "s-filterbar-x",
   "s-flash",
+  "s-flip",
   "s-fmore",
   "s-fmore-b",
   "s-fold",

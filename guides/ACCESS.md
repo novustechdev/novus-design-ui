@@ -26,7 +26,7 @@ there for everyone who needs more (F1).
 
 **Y5. A picture says what it shows, or says nothing.** `alt="Front of the ID card, name and number covered"` when it carries something. `alt=""` when it only decorates. An icon beside its word is `aria-hidden`.
 
-**Y6. The page says its language and its title.** `<html lang="en">`, and `lang="fr"` or `lang="de"` on a part in another one. The title is the page first and the product after it: "REQ-1051 - novasample". One `h1`, and headings that do not skip a level.
+**Y6. The page says its language and its title.** `<html lang="en">`, with `dir="rtl"` for a language read right to left (W17), and `lang="fr"` or `lang="de"` on a part in another one. The title is the page first and the product after it: "REQ-1051 - novasample". One `h1`, and headings that do not skip a level.
 
 **Y7. It holds together when it is made big or narrow.** At 320 px wide, and with the text doubled, nothing is lost and nothing scrolls sideways. A table becomes cards, and each cell brings its head along in `data-label`.
 
@@ -37,6 +37,10 @@ there for everyone who needs more (F1).
 **Y10. Touch has room.** 44 px in each direction on a touch screen, and never under 24 px anywhere. What can be dragged can also be done with buttons. Nothing needs two fingers, a long press or a shake.
 
 **Y11. Signing in asks for no puzzle.** A password can be pasted. A code can be filled in by the phone. No picture puzzle and no sum.
+
+**Y12. The arrows go the way they point.** In a page that reads right to left (W17), the left arrow goes to what stands on the left: in a
+month, the next day, and the right arrow the day before. Up and down do not change, and Tab follows the order the page is read, from the right.
+A part with keys of the product's own does the same.
 
 ## Test it
 
