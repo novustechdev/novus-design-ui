@@ -1095,6 +1095,11 @@
    "text": "The page has one solid button, in the first screenful. It says what happens: \"Ask for a demo\", \"Open the design kit\".\nBeside it stands one quiet button for people who are not ready. The same act comes back at the end as plain contact details. A page for developers may\nadd one line to copy, `s-pub-line`.",
    "file": "guides/PUBLIC.md"
   },
+  "Q23": {
+   "title": "One way to each place",
+   "text": "The body of a public page links to each place once, so no two buttons or links compete for the same click. The header, the foot\nand a `nav`, such as the pages of a document, may repeat a link: people look for it there (Q13, Q14). So the act at the top leads to the contact band, and\nthe band holds the address (Q3). A link to a part of the same page is not counted. `check` finds the second way in.",
+   "file": "guides/PUBLIC.md"
+  },
   "Q4": {
    "title": "A band is ground and space",
    "text": "White and tinted ground take turns, over the full width. No line between them, no frame around them.\nIn `s-pub-band--side` the head stands on the left and stays there while its rows pass on the right. Use it when there are three rows or more, and the full\nwidth when there is a picture.",

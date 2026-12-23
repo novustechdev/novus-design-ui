@@ -169,6 +169,19 @@ test("the checker finds what the kit cannot draw, and a page without its head (C
   const head = codes('<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><main><h1>A</h1></main></body></html>');
   assert.equal(head.filter(c => c === "N9").length, 2);
 });
+test("a public page's body has one way to each place, and the header, the foot and a nav may repeat it (Q23)", () => {
+  const page = body => `<!doctype html><html lang="en"><head><title>Requests - novasample</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body class="s-pub">
+<header class="s-pub-hdr"><nav class="s-pub-nav" aria-label="Main"><a href="docs.html">Documentation</a><a href="#talk">Contact</a></nav></header>
+<main id="main"><h1>Every request, in one place</h1>${body}</main><footer class="s-pub-foot"><a href="docs.html">Documentation</a><a href="mailto:hello@novasample.example">hello@novasample.example</a></footer></body></html>`;
+  const twice = page('<a class="s-btn" href="#talk">Ask for a demo</a><a class="s-btn s-btn3" href="docs.html">Open the documentation</a><p><a href="./docs.html">Read how it works</a></p>');
+  assert.ok(codes(twice).includes("Q23"), "a second way to the documentation in the body");
+  assert.match(checkText(twice, "a.html").find(h => h.code === "Q23").fix, /header, the foot and a nav may repeat it/);
+  assert.ok(codes(page('<a href="mailto:hello@novasample.example">Write to us</a><a href="mailto:hello@novasample.example">hello@novasample.example</a>')).includes("Q23"), "the same address twice");
+  assert.deepEqual(codes(page('<a class="s-btn" href="#talk">Ask for a demo</a><a class="s-btn s-btn3" href="docs.html">Open the documentation</a><section id="talk"><a href="mailto:hello@novasample.example">hello@novasample.example</a></section>')).filter(c => c === "Q23"), []);
+  assert.deepEqual(codes(page('<nav aria-label="Pages beside this one"><a href="docs.html">Before you start</a></nav><a href="docs.html">Documentation</a><a href="#need">What you need</a><a href="#need">What you need</a>')).filter(c => c === "Q23"), [], "a nav and a part of the page are not counted");
+  assert.deepEqual(codes('<main class="s-main"><a href="/requests/REQ-1051">REQ-1051</a><a class="s-btn s-btn3" href="/requests/REQ-1051">Open</a></main>').filter(c => c === "Q23"), [], "a product's screen is not a public page");
+  for (const f of readdirSync(join(ROOT, "templates/public")).filter(f => f.endsWith(".html"))) assert.deepEqual(codes(readFileSync(join(ROOT, "templates/public", f), "utf8"), f).filter(c => c === "Q23"), [], f);
+});
 test("the examples are of no particular trade or country", () => {
   const made = /^(pages|site|platform)\/|^(design\.json|tokens\.json|kit\.css|kit\.min\.js|llms\.txt|CHANGELOG\.md)$|^tests\//;
   const words = /\bLKR\b|\brupees?\b|Sri Lanka|\bLanka\b|\bKandy\b|\bColombo\b|\bPerera\b|\bNuwan\b|\bAnusha\b|\bIshara\b|\bPAY-\d|\bpayees?\b|\bpayments?\b|cbsl\.gov|\+94\b/i;

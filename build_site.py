@@ -1021,7 +1021,7 @@ def main():
     for words in (f"New in {minor}", f"Everything in {minor}"):
         if words not in home:
             problems.append(f"site-src/home.html: it should say \"{words}\", the version this is")
-    # One way to each place: no page is linked twice on the home page, so no two buttons or links compete (Q3).
+    # One way to each place: no page is linked twice in the home page's body, so no two buttons or links compete (Q23).
     for link in {h for h in re.findall(r'href="([^"#][^"]*)"', home) if re.findall(r'href="([^"#][^"]*)"', home).count(h) > 1}:
         problems.append(f"site-src/home.html: {link} is linked twice; give each place one way in")
     # The weight of the kit, as a server sends it: Brotli, as N1 counts it.
