@@ -285,6 +285,11 @@
    "text": "A password can be pasted. A code can be filled in by the phone. No picture puzzle and no sum.",
    "file": "guides/ACCESS.md"
   },
+  "Y13": {
+   "title": "Say what was tested, and what was not",
+   "text": "A product sold to a large company is asked for a conformance report. It gives each criterion of WCAG 2.2,\nwhether it is met, and how that is known. Start from the kit's own [Conformance report](ACR.md): a product keeps what its parts were tested for, and answers for\nits own words, pictures and flows. A criterion nobody has checked with a screen reader says so. Write who checked, with what, and when.",
+   "file": "guides/ACCESS.md"
+  },
   "K1": {
    "title": "The page comes first",
    "text": "It says which kind of page it is and starts from the finished one. An empty file is where the average website begins.",

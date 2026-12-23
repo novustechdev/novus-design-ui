@@ -378,8 +378,8 @@ Every page also has its other states, designed and not left over: loading, empty
 **Motion.** It confirms what a person did: a menu opens, a drawer arrives, a toast leaves the way it came. It takes 120, 180 or 260 ms, eases out, and moves opacity and transform only. Four things may
 repeat, and each stops with its reason. With "reduce motion" on there is none. The rules are V1 to V10 in [Movement](guides/MOTION.md).
 
-**Access.** The target is WCAG 2.2, level AA. Every act has a key, everything has a name, the focus can be seen, colour is never alone, and nothing is lost at 320 px or with the text doubled. The rules are Y1 to Y11 in
-[For everyone](guides/ACCESS.md).
+**Access.** The target is WCAG 2.2, level AA. Every act has a key, everything has a name, the focus can be seen, colour is never alone, and nothing is lost at 320 px or with the text doubled. The rules are in
+[For everyone](guides/ACCESS.md), and the [Conformance report](guides/ACR.md) says how far the kit meets the target, criterion by criterion.
 
 ## 11. Checks
 

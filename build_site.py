@@ -50,7 +50,8 @@ SECTIONS = [
         ("Basics", [
             ("principles", "Principles", [(DL, "Principles")], "Seven, and the order they are weighed in"),
             ("consistency", "Consistency", [(DL, "Consistency")], "One name, one look, one place"),
-            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test")]),
+            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test"),
+            ("conformance", "Conformance report", [("guides/ACR.md", None)], "WCAG 2.2 A and AA, each criterion and how it is known")]),
         ("Style", [
             ("colour", "Colour", [(DL, "Colour")], "Roles, states, the menu, both themes"),
             ("type", "Type", [(DL, "Type")], "Geist, eight sizes"),
