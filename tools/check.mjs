@@ -3,12 +3,13 @@
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { dirname, join, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import "../colour.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
 const CLASSES = new Set([...design.classes]), ICONS = new Set(design.icons.map(i => i.name)), ATTRS = new Set(design.attributes);
 const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables]);
-const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js"]);
+const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js", "fields.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };
@@ -126,7 +127,7 @@ function checkMarkup(text, path, known) {
     if (known.has("." + word) || CLASSES.has(word)) return;
     const m = meant(word), n = !m && near(word, CLASSES); add(at, "C1", `${word} is not a class of the kit`, m || (n ? `did you mean ${n}?` : `there is none. Run find "${word.replace(/^s-/, "").replace(/-/g, " ")}"`), word);
   };
-  const stack = [], ids = new Map(), labels = new Set(), need = []; let h1 = 0, solid = [], tabs = [], whole = false;
+  const stack = [], ids = new Map(), labels = new Set(), need = [], places = new Set(), pub = /\bs-pub\b/.test(text); let h1 = 0, solid = [], tabs = [], whole = false;
   for (const t of tags(text)) {
     if (t.close) { const i = stack.map(x => x.tag).lastIndexOf(t.tag); if (i > -1) stack.length = i; continue; }
     const a = t.attrs, cls = listOf(a.class ?? a.className ?? a[":class"]), has = c => cls.includes(c), inside = c => stack.some(x => x.cls.includes(c)), named = a["aria-label"] !== undefined || a["aria-labelledby"] !== undefined || a[":aria-label"] !== undefined;
@@ -154,6 +155,11 @@ function checkMarkup(text, path, known) {
     else if (t.tag === "a" && /^https?:\/\/\S+$/.test(words)) add(t.at, "M23", "a bare address as a link's words", "the name of the site or the page", words.slice(0, 60));
     if (t.tag === "a" && a.target === "_blank" && a.href !== undefined && !/^(https?:|mailto:|tel:|\{|\$)/.test(a.href) && !/\.(pdf|csv|xlsx?|docx?|pptx?|png|jpe?g|svg|txt|zip)([?#]|$)/i.test(a.href)) add(t.at, "M22", "a link inside the product that opens a new tab", "leave target out: people open a new tab themselves", a.href);
     else if (t.tag === "a" && a.target === "_blank" && !/external/.test(body)) add(t.at, "M22", "a link that opens a new tab without saying so", 'the external icon after its words, and "(opens a new tab)" in s-sr', a.href || words.slice(0, 40));
+    // A public page's body links to each place once; the header, the foot and a nav may repeat it (Q23). A part of the same page is not a place.
+    if (pub && t.tag === "a" && a.href && !/^#|[{$]/.test(a.href) && !stack.some(x => ["header", "footer", "nav"].includes(x.tag)) && !inside("s-pub-hdr") && !inside("s-pub-foot")) {
+      const place = a.href.trim().replace(/^\.\//, "").replace(/(^|\/)index\.html?(?=$|[?#])/, "$1");
+      if (places.has(place)) add(t.at, "Q23", `a second way to ${a.href} in the body of a public page`, "one link or button to each place: take this one out, or send it somewhere else. The header, the foot and a nav may repeat it", a.href.slice(0, 60)); else places.add(place);
+    }
     // The menu's colour and the cover's light are chosen from short lists (T10, T11).
     if (a["data-menu"] !== undefined && !["navy", "deep", "white", "pale"].includes(a["data-menu"])) add(t.at, "T10", `a menu colour the kit does not have: ${a["data-menu"]}`, 'data-menu="deep", "white" or "pale" on <html>, or nothing for navy', "data-menu");
     if (a["data-light"] !== undefined && !["blue", "orange", "gold", "green", "white"].includes(a["data-light"])) add(t.at, "T11", `a cover light the kit does not have: ${a["data-light"]}`, 'data-light="orange", "gold", "green" or "white" on <html>, or nothing for light blue', "data-light");
@@ -278,21 +284,8 @@ export function checkPaths(paths, options = {}) {
 const squeeze = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
 
 /* ---- Contrast. */
-export function ratio(a, b) {
-  const l = hex => { const p = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * p[0] + .7152 * p[1] + .0722 * p[2]; };
-  const [x, y] = [l(a), l(b)]; return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
-}
-export const PAIRS = [
-  ...["text", "text-secondary", "text-muted"].flatMap(i => ["bg", "surface", "bg-subtle", "bg-muted", "field"].map(g => [i, g, 4.5])),
-  ...["success", "warning", "danger", "info"].flatMap(r => [[r + "-text", r + "-subtle", 4.5], [r + "-text", "surface", 4.5]]),
-  ["text-on-accent", "accent", 4.5], ["text-on-accent", "accent-hover", 4.5], ["text-on-accent", "accent-active", 4.5], ["text-on-accent", "danger", 4.5], ["text-on-accent", "danger-hover", 4.5], ["accent-text", "surface", 4.5], ["accent-text", "bg", 4.5], ["accent-text", "accent-subtle", 4.5],
-  ["accent", "surface", 3], ["rail-text", "rail", 4.5], ["rail-ink", "rail", 4.5], ["rail-ink", "rail-on", 4.5], ["rail-text", "rail-hover", 4.5], ["rail-mark", "rail", 4.5], ["ai-badge-ink", "ai-badge-wash", 4.5], ["ai-ink", "ai-wash", 4.5], ["ai-ink", "surface", 4.5], ["ai-edge", "surface", 3],
-  ["control-edge", "surface", 3], ["control-edge", "bg", 3], ["control-edge", "field", 3], ["chip-ink", "chip", 4.5], ["chip-x", "chip", 3], ["chip-edge", "field", 2], ["chip-edge", "field-filled", 2], ["on-success", "success", 3], ["bg", "text", 4.5],
-  ...[1, 2, 3, 4].map(n => ["chart-" + n + "-edge", "surface", 3]), ["chart-1", "surface", 3], ["chart-2", "surface", 3], ["chart-other", "surface", 3],
-  ["warning", "chart-4", 1.3], ["rail-accent", "rail", 4.5], ...[1, 2, 3, 4].map(n => ["rail-chart-" + n, "rail", 3])];
-export function contrast(over = {}) {
-  const low = [], get = (t, theme) => over[theme]?.["--" + t] ?? (x => x && (x[theme] ?? x.value))(design.tokens.find(x => x.name === "--" + t));
-  let n = 0;
-  for (const theme of ["light", "dark"]) for (const [ink, ground, floor] of PAIRS) { const a = get(ink, theme), b = get(ground, theme); if (!/^#[0-9a-f]{6}$/i.test(a || "") || !/^#[0-9a-f]{6}$/i.test(b || "")) { low.push(`${theme}: --${ink} or --${ground} is not a plain colour`); continue; } n++; const r = ratio(a, b); if (r < floor) low.push(`${theme}: --${ink} on --${ground} is ${r.toFixed(2)}, needs ${floor}`); }
-  return { pairs: n, low };
-}
+/* The pairs and the arithmetic are in colour.js, which the Colour field on a page runs too. */
+const COLOUR = globalThis.NovusColour;
+export const ratio = COLOUR.ratio, PAIRS = COLOUR.PAIRS;
+export const token = (t, theme) => (x => x && (x[theme] ?? x.value))(design.tokens.find(x => x.name === "--" + t));
+export function contrast(over = {}) { return COLOUR.contrast((t, theme) => over[theme]?.["--" + t] ?? token(t, theme)); }

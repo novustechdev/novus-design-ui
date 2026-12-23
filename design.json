@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.8.0",
+ "version": "1.9.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -140,6 +140,21 @@
    "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.",
    "file": "DESIGN-LANGUAGE.md"
   },
+  "F11": {
+   "title": "A period is one field",
+   "text": "Its two days are typed or picked in one place, never in two date fields\nthat can disagree. The periods most people want, such as \"Last 7 days\", are offered first and take one\npress. The calendar shows two months on a wide screen and one on a phone, and the days between are marked.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
+  "F12": {
+   "title": "A time zone is chosen by a city",
+   "text": "People know where they are, not their offset. Each zone shows a\ncity, its name and today's offset, and the person's own comes first. Never a list of offsets alone, and\nnever a time without its zone when people work in more than one.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
+  "F13": {
+   "title": "Formatted text takes five marks",
+   "text": "Bold, italic, a list, a numbered list and a link, with a mention\nin a note. Nothing that changes the product's look: no colour, size, font, heading or underline. What is\npasted keeps its words and only the marks the field offers, and the text stays plain HTML.",
+   "file": "DESIGN-LANGUAGE.md"
+  },
   "C1": {
    "title": "One value, one control",
    "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set.",
@@ -232,7 +247,7 @@
   },
   "Y1": {
    "title": "Every act has a key",
-   "text": "Tab goes through the page in the order it is read. Enter presses. Space ticks. Escape closes what is over the page. Arrows move inside a part: the rows of a menu, the tabs, a list of answers, the days of a month.\n\n| Part | Tab | Arrows | Enter or Space | Escape |\n|---|---|---|---|---|\n| Button, link | goes to it | | presses | |\n| Tabs, segmented control | goes to the chosen one | move | | |\n| Menu, popover | goes into it when open | move | does it | closes, and goes back to its button |\n| Dropdown, combobox, date | goes to the field | move in the list | takes it | closes, and keeps the old value |\n| Table row | goes to the row | | opens the record | |\n| Dialog, drawer | stays inside | | | closes, unless something was typed |\n| Slider | goes to it | one step | | |\n| Chart | goes to it | the next point | | |",
+   "text": "Tab goes through the page in the order it is read. Enter presses. Space ticks. Escape closes what is over the page. Arrows move inside a part: the rows of a menu, the tabs, a list of answers, the days of a month.\n\n| Part | Tab | Arrows | Enter or Space | Escape |\n|---|---|---|---|---|\n| Button, link | goes to it | | presses | |\n| Tabs, segmented control | goes to the chosen one | move | | |\n| Menu, popover | goes into it when open | move | does it | closes, and goes back to its button |\n| Dropdown, combobox, date | goes to the field | move in the list | takes it | closes, and keeps the old value |\n| Table row | goes to the row | | opens the record | |\n| A row's details | goes to its button | | opens or closes them | |\n| A value edited in a cell | goes to the value; while open, saves and opens the next | | Enter or F2 opens it, Enter saves | puts the old value back |\n| The edge of a column or a pane | goes to the edge | moves it; Home and End to its ends | a pane's: makes the list narrow, and puts it back | puts back an edge picked up by a press |\n| Swatches of a colour | goes to the chosen one | move and choose | | |\n| Dialog, drawer | stays inside | | | closes, unless something was typed |\n| Slider | goes to it | one step | | |\n| Chart | goes to it | the next point | | |",
    "file": "guides/ACCESS.md"
   },
   "Y2": {
@@ -257,7 +272,7 @@
   },
   "Y6": {
    "title": "The page says its language and its title",
-   "text": "`<html lang=\"en\">`, and `lang=\"fr\"` or `lang=\"de\"` on a part in another one. The title is the page first and the product after it: \"REQ-1051 - novasample\". One `h1`, and headings that do not skip a level.",
+   "text": "`<html lang=\"en\">`, with `dir=\"rtl\"` for a language read right to left (W17), and `lang=\"fr\"` or `lang=\"de\"` on a part in another one. The title is the page first and the product after it: \"REQ-1051 - novasample\". One `h1`, and headings that do not skip a level.",
    "file": "guides/ACCESS.md"
   },
   "Y7": {
@@ -283,6 +298,16 @@
   "Y11": {
    "title": "Signing in asks for no puzzle",
    "text": "A password can be pasted. A code can be filled in by the phone. No picture puzzle and no sum.",
+   "file": "guides/ACCESS.md"
+  },
+  "Y12": {
+   "title": "The arrows go the way they point",
+   "text": "In a page that reads right to left (W17), the left arrow goes to what stands on the left: in a\nmonth, the next day, and the right arrow the day before. Up and down do not change, and Tab follows the order the page is read, from the right.\nA part with keys of the product's own does the same.",
+   "file": "guides/ACCESS.md"
+  },
+  "Y13": {
+   "title": "Say what was tested, and what was not",
+   "text": "A product sold to a large company is asked for a conformance report. It gives each criterion of WCAG 2.2,\nwhether it is met, and how that is known. Start from the kit's own [Conformance report](ACR.md): a product keeps what its parts were tested for, and answers for\nits own words, pictures and flows. A criterion nobody has checked with a screen reader says so. Write who checked, with what, and when.",
    "file": "guides/ACCESS.md"
   },
   "K1": {
@@ -457,12 +482,12 @@
   },
   "T9": {
    "title": "Four settings, kept on the device",
-   "text": "The theme: light, dark or as the device. Clearer edges. The menu folded or open. The columns of a table. Nothing else: no font size, because the browser has it, and no colours.",
+   "text": "The theme: light, dark or as the device. Clearer edges. The menu folded or open. How a list is laid out: the columns of a table, their widths, and the width of a list beside its record. Nothing else: no font size, because the browser has it, and no colours.",
    "file": "guides/CUSTOMISE.md"
   },
   "N1": {
    "title": "A budget for every file, checked on every build",
-   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.7.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 22 KB |\n| `kit.min.js`, the behaviour | 12 KB | 10.5 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css` or `kit.min.js` is over its budget. A part that would push the kit over is taken out of it, or\nwritten smaller, before it is added. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
+   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.9.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 23.3 KB |\n| `kit.min.js`, the behaviour, in every language | 14 KB | 12.9 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| `charts.js`, `tables.js`, `colour.js`, `fields.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or an optional script is over its budget. A part that would push the kit over is taken out of it, into\nan optional script, or written smaller, before it is added. In 1.9 the budget of `kit.min.js` grew from 12 to 14 KB, once, for the kit's words in every language,\nright to left and the period in the date field, which every screen with a date uses. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
    "file": "guides/DELIVERY.md"
   },
   "N2": {
@@ -472,7 +497,7 @@
   },
   "N3": {
    "title": "Only what the screen uses",
-   "text": "`charts.js` only on a page with a chart, `public.css` only on a public page, `documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
+   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
    "file": "guides/DELIVERY.md"
   },
   "N4": {
@@ -755,6 +780,36 @@
    "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.",
    "file": "guides/ENTERPRISE.md"
   },
+  "U19": {
+   "title": "A value changed where it stands says what became of it",
+   "text": "Under the value itself: Saving while it goes, Saved once it is kept, or what did not\nhappen and what to do. Not only in a toast at the far side of the screen, and never a Save button for the whole list. A value that was refused opens\nagain with what was typed (U2). A value a second person approves is never changed in place (U4). [Value edited in place](../COMPONENTS.md#value-edited-in-place) does it in a table.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U20": {
+   "title": "A colour people choose is checked where they choose it",
+   "text": "An admin who sets the main colour or a label's colour sees at once whether it will\nwork, and why not, in words. A main colour near a state or a model's violet is refused (T4), and so is one that cannot be read. A label's colour\nmust stand 3 to 1 on a section in both themes, and its name still says what it is. The [colour picker](../COMPONENTS.md#colour-picker) and\n`npx novus-design-kit theme` share one check, so they always agree.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U21": {
+   "title": "Rights come with a role, and anyone can see who holds them",
+   "text": "A person gets a right by holding a role, never one by one. Each role says in words\nwhat it allows and who holds it. Everybody may read that page, so a person without a right finds who has it (U13). A change to what a role allows goes\nto a second person (U4). Who gave which role, and when, is in the audit log (U5).",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U22": {
+   "title": "An import checks the whole file before it writes anything",
+   "text": "It says what it will do, in numbers: how many it creates, changes and leaves out.\nA row with a mistake names its row, its column and what to write instead, and those rows can be exported, fixed and imported again. Nothing is written\nuntil a person presses Import, and the rows that are right can go in without the others. A large file is long work (U1): people may leave, and the\ntray says when it is done.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U23": {
+   "title": "People choose how they are told, not whether their work reaches them",
+   "text": "For each kind of event: in the product or not, and email at once, in a\ndaily summary, or never. Work that waits for this person is always in the product, so the page shows that as a fact, not as a switch that cannot move.\nA notice says what happened and opens it. It holds nothing sensitive (U14), and an email says no more than the product would show.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U24": {
+   "title": "A lost connection is said once, and the page stays",
+   "text": "One banner across the top says since when, and what happens to what is typed (U2).\nNothing empties: lists and figures stay, with the time they are from (U11). An act that needs the server says so when it is pressed. A decision is\nnever sent later without being read again (U4). When the connection returns, the banner goes, a toast says what was sent, and new rows wait behind\ntheir count (U1).",
+   "file": "guides/ENTERPRISE.md"
+  },
   "I1": {
    "title": "One set",
    "text": "Every icon on a Novus screen comes from this set. Not one from another library, not an emoji, not a picture. If one is missing,\ndraw it (below) and add it here, so the next product has it.",
@@ -902,12 +957,17 @@
   },
   "M15": {
    "title": "What is not in the menu",
-   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher. Links to other sites are on the page that needs them.",
+   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to\nother sites are on the page that needs them.",
    "file": "guides/MENU.md"
   },
   "M16": {
    "title": "A role changes what is shown, not where it stands",
    "text": "A row a person may not open is left out, and a family with no child left goes too.\nThe rows that stay keep their order. Somebody who follows an old link to a closed page gets \"Not allowed\" with who may open it, not a\nblank page. An address never changes when a screen moves in the menu.",
+   "file": "guides/MENU.md"
+  },
+  "M25": {
+   "title": "The workspace stands at the top of the menu",
+   "text": "A person who works in more than one organisation, or workspace, sees its name under\nthe product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The\nheader keeps the product switcher on its left and the person on its right, so a workspace is never there, and never a row of the menu.\nEach workspace is a link with the person's role in it, and the page that opens is the same screen in that workspace. The\n[workspace switcher](../COMPONENTS.md#workspace-switcher) draws it.",
    "file": "guides/MENU.md"
   },
   "M17": {
@@ -1123,6 +1183,11 @@
   "Q3": {
    "title": "One act",
    "text": "The page has one solid button, in the first screenful. It says what happens: \"Ask for a demo\", \"Open the design kit\".\nBeside it stands one quiet button for people who are not ready. The same act comes back at the end as plain contact details. A page for developers may\nadd one line to copy, `s-pub-line`.",
+   "file": "guides/PUBLIC.md"
+  },
+  "Q23": {
+   "title": "One way to each place",
+   "text": "The body of a public page links to each place once, so no two buttons or links compete for the same click. The header, the foot\nand a `nav`, such as the pages of a document, may repeat a link: people look for it there (Q13, Q14). So the act at the top leads to the contact band, and\nthe band holds the address (Q3). A link to a part of the same page is not counted. `check` finds the second way in.",
    "file": "guides/PUBLIC.md"
   },
   "Q4": {
@@ -1357,7 +1422,22 @@
   },
   "W14": {
    "title": "Every text can grow and turn around",
-   "text": "Words in most languages are longer than in English, and some scripts are taller.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve\n  the Noto Sans of that script from the product when it offers the language.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the forms in W11 in every language.\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who does the work in that language reads it first.",
+   "text": "Words in most languages are longer than in English, and some scripts are taller.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve\n  the Noto Sans of that script from the product when it offers the language.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the parts W11 asks for in every language, in the order that language writes them (W16).\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who does the work in that language reads it first.",
+   "file": "guides/WORDS.md"
+  },
+  "W15": {
+   "title": "The kit's own words are in one table, and the product translates them",
+   "text": "`kit.js` says a few things itself: the names of\nthe buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word\nleft out stays English.",
+   "file": "guides/WORDS.md"
+  },
+  "W16": {
+   "title": "Dates and numbers follow the page's language",
+   "text": "`kit.js` reads `<html lang>` and writes with the browser's own `Intl`: the\nmonths and days of a date field, the first day of the week, a count, the number beside a slider. English, or no language, is the\nkit's English: \"18 Dec 2026\", \"1,250\", and Monday first, as W11 writes them. In another language a date is written, and read back,\nas that language writes it: \"18 déc. 2026\", \"18. Dez. 2026\", \"18 ديسمبر 2026\".\n\n- The product's own numbers and money take the same forms: `NovusKit.number(1250.5)` and `NovusKit.amount(6250, \"USD\")`.\n- The tag says the digits too: `lang=\"ar-u-nu-latn\"` keeps 0 to 9 in Arabic, and `lang=\"ar-u-nu-arab\"` takes the Arabic ones.\n- The month drawn is always in the Gregorian calendar. A date typed as numbers is read in the language's order: day first in\n  English, year first in Japanese.",
+   "file": "guides/WORDS.md"
+  },
+  "W17": {
+   "title": "Right to left turns the page around",
+   "text": "Put the direction on the page with the language: `<html lang=\"ar\" dir=\"rtl\">`, and the\nsame for Hebrew, Persian or Urdu. The kit's sides are the start and the end of a line, never left and right, so the menu stands on the\nright, words start on the right, a drawer comes in from the left, and a bar fills from the right.\n\n- What points turns with the page: the icons `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right`, `undo`, `redo`, `send`,\n  `sign-in`, `sign-out` and `external`, by their names in `icons.svg`. A drawing of one in the product's own markup carries `s-flip`.\n  A clock, a tick, a play button and a product's mark do not turn.\n- Code and identifiers stay left to right, and so does a number with its sign: `code`, `s-mono`, `s-num` in a table, a figure.\n- The product's own style says `margin-inline-start`, `inset-inline-end` and `text-align: start`, never left or right.\n- A part in the other direction carries its own `dir`: an English quote in an Arabic page is `<p dir=\"ltr\" lang=\"en\">`.",
    "file": "guides/WORDS.md"
   }
  },
@@ -1734,7 +1814,7 @@
    "about": "Choose the control by the answer (F10).",
    "markup": [],
    "rules": [],
-   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One file, or a few, as part of a form | File field |\n| Many files, or files as the page's main act | File drop |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | A choice of periods, such as \"Last 7 days\" |",
+   "table": "| The answer | The control |\n|---|---|\n| One line of text | Text field |\n| Several lines | Long text, which grows as it is written |\n| Several lines with bold, lists or links | Formatted text |\n| A number, an amount or a duration | Number field, with its unit inside |\n| One of two to four short answers | Radio buttons |\n| One of two to four, each needing a sentence | Choice cards |\n| One of five or more, or a list the organisation defines | Dropdown |\n| One file, or a few, as part of a form | File field |\n| Many files, or files as the page's main act | File drop |\n| A colour others will see, chosen by an admin | Colour picker: a few swatches, and its code |\n| One of many, or one that can be new | Combobox: type to narrow, a description on each |\n| Several from a list | Checkboxes up to about six; values in a field beyond that |\n| On or off, saved with the form | Checkbox |\n| On or off, acting at once | Switch |\n| A view or a mode, switched at once | Segmented control |\n| A date | Date, which can be typed or picked |\n| A period of time | Date range: a ready period, such as \"Last 7 days\", or two dates in one field |\n| A time zone | Time zone: a combobox of cities, the person's own first |",
    "classes": [],
    "codes": [
     "F10"
@@ -1818,15 +1898,15 @@
   {
    "name": "Date",
    "section": "Fields",
-   "about": "A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think \"next Friday\" press. What is typed as \"14 3 2026\" or \"14/03/26\" is written back as \"14 Mar 2026\".",
+   "about": "A date can always be typed, and a button at the end of the field opens the month. People who know the date type it. People who think \"next Friday\" press. What is typed as \"14 3 2026\" or \"14/03/26\" is written back as \"14 Mar 2026\", and in another language as that language writes it (W16).",
    "markup": [
     "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"f-from\">From</label><p class=\"s-hint\" id=\"f-from-h\">Day, month, year: 14 03 2026</p></div>\n  <div class=\"s-date\">\n    <div class=\"s-ctl\"><input id=\"f-from\" autocomplete=\"off\" aria-describedby=\"f-from-h\"><button class=\"s-ctl-btn\" type=\"button\" data-pop=\"f-from-cal\" aria-expanded=\"false\" aria-label=\"Choose the date\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#calendar\"/></svg></button></div>\n    <div class=\"s-cal\" id=\"f-from-cal\" role=\"dialog\" aria-label=\"From\" data-min=\"1 Jan 2026\" hidden></div>\n  </div>\n</div>"
    ],
    "rules": [
-    "`kit.js` draws the month. `data-min` and `data-max` close the days outside them. The week starts on Monday.",
-    "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.",
+    "`kit.js` draws the month in the page's language. `data-min` and `data-max` close the days outside them. The week starts on the language's first day: Monday in English (W16).",
+    "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes. In right to left the left arrow is the next day (Y12).",
     "A date of birth, or any date years away, has no month to press: leave the button out.",
-    "A period of time is a choice of periods in the filter bar, such as \"Last 7 days\". Two dates only for \"Other dates\".",
+    "A period of time is a [date range](#date-range), never two date fields (F11). In the filter bar it is a choice of periods, such as \"Last 7 days\", and \"Other dates\" opens a date range.",
     "The browser's own date control is not used, because its look cannot be made the kit's (C10)."
    ],
    "classes": [
@@ -1840,6 +1920,9 @@
     "s-cal"
    ],
    "codes": [
+    "W16",
+    "Y12",
+    "F11",
     "C10"
    ],
    "also": [
@@ -1851,6 +1934,60 @@
    "called": [
     "date picker",
     "calendar"
+   ]
+  },
+  {
+   "name": "Date range",
+   "section": "Fields",
+   "about": "A period is one field (F11). Most periods people want have a name, so the ready periods come first, beside the months. Other periods are typed, \"1 12 2026 to 31 12 2026\", or picked on two months, one on a phone: the first press picks the first day, the second the last. What is typed is written back as \"1 Dec 2026 to 31 Dec 2026\", as W11 writes a range.",
+   "markup": [
+    "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"dr-1\">Period</label><p class=\"s-hint\" id=\"dr-1-h\">Day, month, year: 1 12 2026 to 31 12 2026</p></div>\n  <div class=\"s-date\">\n    <div class=\"s-ctl\"><input id=\"dr-1\" autocomplete=\"off\" aria-describedby=\"dr-1-h\" value=\"1 Dec 2026 to 31 Dec 2026\" data-from=\"2026-12-01\" data-to=\"2026-12-31\"><button class=\"s-ctl-btn\" type=\"button\" data-pop=\"dr-1-cal\" aria-expanded=\"false\" aria-label=\"Choose the dates\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#calendar\"/></svg></button></div>\n    <div class=\"s-cal s-cal--range\" id=\"dr-1-cal\" role=\"dialog\" aria-label=\"Period\" hidden>\n      <div class=\"s-cal-q\" role=\"group\" aria-label=\"Ready periods\">\n        <button class=\"s-more-i\" type=\"button\" data-period=\"1\">Today</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"7\">Last 7 days</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"30\">Last 30 days</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"month\">This month</button>\n        <button class=\"s-more-i\" type=\"button\" data-period=\"last-month\">Last month</button>\n      </div>\n    </div>\n  </div>\n</div>"
+   ],
+   "rules": [
+    "It is the [Date](#date) with `s-cal--range` on its month. `kit.js` draws the months beside the ready periods, and one month under them where the page is narrower than 40rem.",
+    "`data-period` is a number of days up to today (`1` is today), `month` for this month so far, or `last-month`. A product may leave the ready periods out, or write its own words for them.",
+    "The keys are the W3C's for a date picker dialog: the arrows move by a day and a week, Home and End to the ends of the week, Page Up and Page Down by a month and with Shift by a year, Enter or Space picks, Escape closes and keeps the old period. Tab goes from the ready periods to the months.",
+    "Between the two presses, the days up to the one in focus or under the pointer show as a band, and a line under the months says which day to choose.",
+    "The field holds the two days in `data-from` and `data-to`, as `2026-12-01`, and sends `input` and `change`. A typed period the kit cannot read leaves them out: say so under the field (F9). `data-min` and `data-max` close the days outside them, as on a date.",
+    "A period that runs into the future, such as leave, has ready periods of its own words, or none."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-m",
+    "s-field-q",
+    "s-hint",
+    "s-date",
+    "s-ctl",
+    "s-ctl-btn",
+    "s-cal",
+    "s-cal--range",
+    "s-cal-q",
+    "s-more-i"
+   ],
+   "codes": [
+    "F11",
+    "W11",
+    "F9"
+   ],
+   "also": [
+    "daterange",
+    "range",
+    "period",
+    "from",
+    "to",
+    "start",
+    "end",
+    "between",
+    "datepicker",
+    "calendar",
+    "last",
+    "7",
+    "days"
+   ],
+   "id": "date-range",
+   "called": [
+    "date range picker",
+    "period picker"
    ]
   },
   {
@@ -1885,10 +2022,11 @@
    "section": "Fields",
    "about": "A short format is one field with an example in its hint. It is not split into boxes, and the product puts in the spaces.",
    "markup": [
-    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+44</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"20 7946 0134\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">From</label><input class=\"s-input\" id=\"fr-1\" value=\"1 Dec 2026\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">To</label><input class=\"s-input\" id=\"to-1\" value=\"31 Dec 2026\"></div>\n  </div>\n</div>"
+    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+44</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"20 7946 0134\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">Opens at</label><input class=\"s-input\" id=\"fr-1\" inputmode=\"numeric\" value=\"08:00\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">Closes at</label><input class=\"s-input\" id=\"to-1\" inputmode=\"numeric\" value=\"17:30\"></div>\n  </div>\n</div>"
    ],
    "rules": [
-    "A code sent by message is one field of the length of the code (`s-otp`), never six boxes."
+    "A code sent by message is one field of the length of the code (`s-otp`), never six boxes.",
+    "Two dates that make a period are one [date range](#date-range), not a pair of fields (F11). A time whose zone matters says it, and the zone is chosen in a [time zone](#time-zone) field."
    ],
    "classes": [
     "s-form",
@@ -1902,7 +2040,9 @@
     "s-ctl-ad",
     "s-pair"
    ],
-   "codes": [],
+   "codes": [
+    "F11"
+   ],
    "also": [],
    "id": "time-phone-and-other-short-formats",
    "called": []
@@ -1931,10 +2071,16 @@
    "section": "Fields",
    "about": "One value on a record that people change often. Pressing it turns it into its field, with Save and Cancel beside it. Enter saves, Escape puts the old value back.",
    "markup": [
-    "<div class=\"s-cluster\">\n  <button class=\"s-edit\" type=\"button\" aria-label=\"Change the owner, Alex Morgan\">Alex Morgan<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button>\n  <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input s-w-m\" aria-label=\"Owner\" value=\"Alex Morgan\"><button class=\"s-btn s-btn3\" type=\"button\">Save</button><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button></div>\n</div>"
+    "<div class=\"s-cluster\">\n  <button class=\"s-edit\" type=\"button\" aria-label=\"Change the owner, Alex Morgan\">Alex Morgan<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button>\n  <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input s-w-m\" aria-label=\"Owner\" value=\"Alex Morgan\"><button class=\"s-btn s-btn3\" type=\"button\">Save</button><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button></div>\n</div>",
+    "<section class=\"s-card\"><div class=\"s-scroll\"><table class=\"s-tbl\" id=\"ve-requests\">\n  <thead><tr><th>Request</th><th>Owner</th><th class=\"s-num\">Limit, USD</th></tr></thead>\n  <tbody>\n    <tr><td><a href=\"#\">REQ-1061</a></td><td data-label=\"Owner\"><button class=\"s-edit\" type=\"button\" data-edit=\"Owner of REQ-1061\" aria-label=\"Change the owner of REQ-1061, Priya Shah\">Priya Shah<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td><td class=\"s-num\" data-label=\"Limit, USD\"><button class=\"s-edit\" type=\"button\" data-edit=\"Limit in USD of REQ-1061\" data-required data-error=\"Enter a limit in USD.\" aria-label=\"Change the limit of REQ-1061, 5,000.00\">5,000.00<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td></tr>\n    <tr><td><a href=\"#\">REQ-1062</a></td><td data-label=\"Owner\"><button class=\"s-edit\" type=\"button\" data-edit=\"Owner of REQ-1062\" aria-label=\"Change the owner of REQ-1062, Daniel Ruiz\">Daniel Ruiz<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td><td class=\"s-num\" data-label=\"Limit, USD\"><button class=\"s-edit\" type=\"button\" data-edit=\"Limit in USD of REQ-1062\" data-required data-error=\"Enter a limit in USD.\" aria-label=\"Change the limit of REQ-1062, 2,500.00\">2,500.00<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td></tr>\n    <tr><td><a href=\"#\">REQ-1063</a></td><td data-label=\"Owner\"><button class=\"s-edit\" type=\"button\" data-edit=\"Owner of REQ-1063\" aria-label=\"Change the owner of REQ-1063, Mei Chen\">Mei Chen<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td><td class=\"s-num\" data-label=\"Limit, USD\"><button class=\"s-edit\" type=\"button\" data-edit=\"Limit in USD of REQ-1063\" data-required data-error=\"Enter a limit in USD.\" aria-label=\"Change the limit of REQ-1063, 750.00\">750.00<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button></td></tr>\n  </tbody>\n</table></div></section>"
    ],
    "rules": [
-    "For one value at a time. Three or more on one record are an Edit page, and anything a second person must approve is never edited in place (U4)."
+    "For one value at a time. Three or more on one record are an Edit page, and anything a second person must approve is never edited in place (U4).",
+    "`data-edit` names the field for a screen reader: \"Owner of REQ-1061\". The button's `aria-label` ends with the value, after a comma, and `tables.js` keeps it true.",
+    "`data-required` refuses an empty value with the words in `data-error`, under the field, which keeps its red edge until it is right. A listener may set `detail.value` to the way the product writes it, such as 4,200.00 for 4200.",
+    "The product hears `novus:edit` on the button, with `detail.value` and `detail.before`. `detail.wait(promise)` says Saving while it runs, then Saved. A promise refused with words shows them under the value, and the next press opens the field with what was typed (U2).",
+    "Saved goes after 4 seconds. Saving, Saved and a refusal are said to a screen reader as they come (Y8).",
+    "Only for a value one person decides. On a phone the row is a card, and the value is edited where it stands in it."
    ],
    "classes": [
     "s-cluster",
@@ -1943,14 +2089,35 @@
     "s-input",
     "s-w-m",
     "s-btn",
-    "s-btn3"
+    "s-btn3",
+    "s-card",
+    "s-scroll",
+    "s-tbl",
+    "s-num"
    ],
    "codes": [
-    "U4"
+    "U4",
+    "F2",
+    "U19",
+    "U2",
+    "Y8"
    ],
-   "also": [],
+   "also": [
+    "inline",
+    "edit",
+    "editable",
+    "cell",
+    "spreadsheet",
+    "edit",
+    "in",
+    "place"
+   ],
    "id": "value-edited-in-place",
-   "called": []
+   "called": [
+    "editable cell",
+    "inline edit",
+    "cell editing"
+   ]
   },
   {
    "name": "Dropdown",
@@ -2028,6 +2195,53 @@
    ]
   },
   {
+   "name": "Time zone",
+   "section": "Fields",
+   "about": "A combobox of time zones, each by a city people know, its name and today's offset, with the person's own first (F12). Type a city, a zone's name or an offset such as \"+5:30\" to narrow it. The offset of the zone picked stands inside the field.",
+   "markup": [
+    "<div class=\"s-field s-w-l\">\n  <div class=\"s-field-q\"><label for=\"tz-1\">Time zone</label><p class=\"s-hint\" id=\"tz-1-h\">Times in the product are shown in this zone.</p></div>\n  <div class=\"s-combo\" data-zones>\n    <div class=\"s-ctl\"><input id=\"tz-1\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"tz-1-l\" aria-autocomplete=\"list\" aria-describedby=\"tz-1-h tz-1-u\" value=\"UTC\" data-value=\"UTC\"><span class=\"s-ctl-ad\" id=\"tz-1-u\">UTC+0</span></div>\n    <ul class=\"s-listbox\" id=\"tz-1-l\" role=\"listbox\" hidden>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"true\" data-value=\"UTC\" data-offset=\"UTC+0\"><span class=\"s-opt-t\">UTC</span><span class=\"s-opt-d\">Coordinated Universal Time</span><span class=\"s-opt-k\">UTC+0</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"America/New_York\" data-offset=\"UTC-5\"><span class=\"s-opt-t\">New York</span><span class=\"s-opt-d\">Eastern Time</span><span class=\"s-opt-k\">UTC-5</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Europe/Paris\" data-offset=\"UTC+1\"><span class=\"s-opt-t\">Paris</span><span class=\"s-opt-d\">Central European Time</span><span class=\"s-opt-k\">UTC+1</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Asia/Singapore\" data-offset=\"UTC+8\"><span class=\"s-opt-t\">Singapore</span><span class=\"s-opt-d\">Singapore Standard Time</span><span class=\"s-opt-k\">UTC+8</span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"Australia/Sydney\" data-offset=\"UTC+11\"><span class=\"s-opt-t\">Sydney</span><span class=\"s-opt-d\">Eastern Australia Time</span><span class=\"s-opt-k\">UTC+11</span></li>\n    </ul>\n  </div>\n</div>"
+   ],
+   "rules": [
+    "It is the [Combobox](#combobox), with its keys, and `data-zones` on `s-combo`. `fields.js` fills the list the first time the field is used, with every zone the browser knows (`Intl.supportedValuesOf`): the person's own first, then from west to east. A browser without it keeps the rows the product wrote, so write the zones its people use most.",
+    "The field's `data-value` is the zone's code, such as `Europe/Paris`, which is what the product keeps. The field shows the city, and its `s-ctl-ad` the offset.",
+    "The offset is today's, in the form of W11: UTC+1, UTC+5:30, UTC-3. A zone that changes its clocks shows the other offset in the other half of the year.",
+    "Load `fields.js` after `kit.js` on a page that has one."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-l",
+    "s-field-q",
+    "s-hint",
+    "s-combo",
+    "s-ctl",
+    "s-ctl-ad",
+    "s-listbox",
+    "s-opt",
+    "s-opt-t",
+    "s-opt-d",
+    "s-opt-k"
+   ],
+   "codes": [
+    "F12",
+    "W11"
+   ],
+   "also": [
+    "timezone",
+    "tz",
+    "zone",
+    "utc",
+    "gmt",
+    "offset",
+    "city",
+    "intl"
+   ],
+   "id": "time-zone",
+   "called": [
+    "time zone picker",
+    "time zone select"
+   ]
+  },
+  {
    "name": "Values in a field",
    "section": "Fields",
    "about": "Several values from a list, each a token: a blue tint inside a blue edge, so it stands off a soft or clear field in both themes (on a filled field the tint and its words carry it). Each token has its own remove button. The field still takes a new value where its list allows one.",
@@ -2061,7 +2275,9 @@
    "markup": [
     "<div class=\"s-field\">\n  <div class=\"s-field-q\"><label for=\"f-note\">Reason</label><p class=\"s-hint\" id=\"f-note-h\">What you checked and what you found.</p></div>\n  <textarea class=\"s-input\" id=\"f-note\" aria-describedby=\"f-note-h\"></textarea>\n</div>"
    ],
-   "rules": [],
+   "rules": [
+    "Bold, a list or a link in it is [formatted text](#formatted-text). A note that names a person is a [mention](#mention)."
+   ],
    "classes": [
     "s-field",
     "s-field-q",
@@ -2074,6 +2290,118 @@
    "called": [
     "textarea",
     "multiline"
+   ]
+  },
+  {
+   "name": "Formatted text",
+   "section": "Fields",
+   "about": "A longer text with five marks: bold, italic, a list, a numbered list and a link (F13). A bar of real buttons stands over the text, and the text stays plain HTML. Nothing else is offered: no colour, size, heading or underline.",
+   "markup": [
+    "<div class=\"s-field\">\n  <div class=\"s-field-q\"><span class=\"s-field-l\" id=\"rt-1-l\">What the team needs</span><p class=\"s-hint\" id=\"rt-1-h\">Approvers read this first.</p></div>\n  <div class=\"s-rich\">\n    <div class=\"s-rich-bar\" role=\"toolbar\" aria-label=\"Marks\" aria-controls=\"rt-1\">\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"b\" aria-pressed=\"false\" aria-label=\"Bold\" aria-keyshortcuts=\"Control+B Meta+B\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#bold\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"i\" aria-pressed=\"false\" aria-label=\"Italic\" aria-keyshortcuts=\"Control+I Meta+I\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#italic\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"ul\" aria-pressed=\"false\" aria-label=\"List\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"ol\" aria-pressed=\"false\" aria-label=\"Numbered list\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list-numbered\"/></svg></button>\n      <button class=\"s-icbtn\" type=\"button\" data-mark=\"a\" data-pop=\"rt-1-a\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"rt-1-a\" aria-label=\"Link\" aria-keyshortcuts=\"Control+K Meta+K\" tabindex=\"-1\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#link\"/></svg></button>\n    </div>\n    <div class=\"s-rich-link\" id=\"rt-1-a\" role=\"dialog\" aria-label=\"Link\" hidden>\n      <label for=\"rt-1-u\">Address</label>\n      <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input\" id=\"rt-1-u\" type=\"url\" placeholder=\"https://example.com/rules\" data-autofocus><button class=\"s-btn s-btn3\" type=\"button\">Add link</button></div>\n    </div>\n    <div class=\"s-rich-b\" id=\"rt-1\" contenteditable=\"true\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"rt-1-l\" aria-describedby=\"rt-1-h\" aria-placeholder=\"Two laptops for the new starters in Field sales\"><p>Two laptops for the <b>new starters</b> in Field sales, who start on 4 January.</p><ul><li>One for Mei Chen</li><li>One for Daniel Ruiz</li></ul><p>The cost is inside the <a href=\"#\">team's budget</a>.</p></div>\n    <input type=\"hidden\" name=\"need\">\n  </div>\n</div>"
+   ],
+   "rules": [
+    "The buttons are a toolbar, as the W3C's: Tab reaches the one last used, the arrows, Home and End move along it, Enter or Space presses. Each mark shows it is on with `aria-pressed`. In the text, Ctrl or Cmd with B, I and K give bold, italic and a link: there Ctrl K makes a link and does not open the [command menu](#command-menu).",
+    "Write `tabindex=\"-1\"` on every button but the first. The link's button opens its panel as any panel of the kit (`data-pop`), with `data-autofocus` on the address. Enter adds the link and Escape closes the panel, and both give the focus back to the text. The address takes a web or an email address; an empty one takes the link away. A link in the text is underlined (M24).",
+    "The marks a field offers are the `data-mark` buttons of its bar. What is pasted keeps its words, its lines and only those marks, and Ctrl with U makes nothing. A field without the bar takes plain text, as a [note with mentions](#mention) does.",
+    "The text is `p`, `b`, `i`, `ul`, `ol`, `li` and `a`, and nothing else. A hidden field inside `s-rich` keeps it for the form; a product in a framework reads the `innerHTML` of `s-rich-b`. Clean it again on the server, as any text a person sends.",
+    "Shown once saved, the same HTML stands in `s-rich-v`, as text (F3).",
+    "A mistake puts `aria-invalid=\"true\"` on `s-rich-b`, with the reason under the field. Not now is `contenteditable=\"false\"` and `aria-disabled=\"true\"` on it, and `disabled` on the buttons.",
+    "`fields.js` gives it its behaviour. A product may use its own editor library instead, such as Tiptap, Lexical or ProseMirror, in the same look: the frame is `s-rich`, the bar `s-rich-bar` with `s-icbtn` buttons and `aria-pressed`, the text `s-rich-b`, the panel of a link `s-rich-link`, and the saved text `s-rich-v`. It offers the same five marks and no more."
+   ],
+   "classes": [
+    "s-field",
+    "s-field-q",
+    "s-field-l",
+    "s-hint",
+    "s-rich",
+    "s-rich-bar",
+    "s-icbtn",
+    "s-rich-link",
+    "s-cluster",
+    "s-cluster--tight",
+    "s-input",
+    "s-btn",
+    "s-btn3",
+    "s-rich-b"
+   ],
+   "codes": [
+    "F13",
+    "M24",
+    "F3"
+   ],
+   "also": [
+    "rich",
+    "text",
+    "richtext",
+    "editor",
+    "wysiwyg",
+    "bold",
+    "italic",
+    "list",
+    "link",
+    "markdown",
+    "tiptap",
+    "lexical",
+    "prosemirror",
+    "quill"
+   ],
+   "id": "formatted-text",
+   "called": [
+    "rich text editor",
+    "WYSIWYG",
+    "text editor"
+   ]
+  },
+  {
+   "name": "Mention",
+   "section": "Fields",
+   "about": "In a note, @ and the first letters of a name open the list of the people who may read it, with the keys of a combobox. Choosing one puts the person's name in the note, in the chosen tint, as one piece. The first example shows the list open, as a picture; the second is a working one.",
+   "markup": [
+    "<div class=\"s-field s-w-l\">\n  <span class=\"s-field-l\" id=\"mn-0-l\">Add a note</span>\n  <div class=\"s-combo\">\n    <div class=\"s-rich\"><div class=\"s-rich-b\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"mn-0-l\" aria-autocomplete=\"list\" aria-controls=\"mn-0-p\" aria-activedescendant=\"mn-0-p1\"><p>Quote received. @da</p></div></div>\n    <ul class=\"s-listbox is-static\" id=\"mn-0-p\" role=\"listbox\" aria-label=\"People\">\n      <li class=\"s-opt is-active\" id=\"mn-0-p1\" role=\"option\" aria-selected=\"false\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DR</span><span><b class=\"s-opt-t\">Daniel Ruiz</b><small>Finance approver</small></span></span></li>\n      <li class=\"s-opt\" role=\"option\" aria-selected=\"false\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DA</span><span><b class=\"s-opt-t\">Dana Adams</b><small>Service desk</small></span></span></li>\n    </ul>\n  </div>\n</div>",
+    "<div class=\"s-field s-w-l\">\n  <div class=\"s-field-q\"><span class=\"s-field-l\" id=\"mn-1-l\">Add a note</span><p class=\"s-hint\" id=\"mn-1-h\">Type @ to name a person, who then sees the note.</p></div>\n  <div class=\"s-rich\">\n    <div class=\"s-rich-b\" id=\"mn-1\" contenteditable=\"true\" role=\"textbox\" aria-multiline=\"true\" aria-labelledby=\"mn-1-l\" aria-describedby=\"mn-1-h\" aria-autocomplete=\"list\" aria-controls=\"mn-1-p\" data-mention=\"mn-1-p\"></div>\n    <input type=\"hidden\" name=\"note\">\n  </div>\n  <ul class=\"s-listbox\" id=\"mn-1-p\" role=\"listbox\" aria-label=\"People\" hidden>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-101\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">AM</span><span><b class=\"s-opt-t\">Alex Morgan</b><small>Requester</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-102\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">MC</span><span><b class=\"s-opt-t\">Mei Chen</b><small>Team lead</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-103\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">DR</span><span><b class=\"s-opt-t\">Daniel Ruiz</b><small>Finance approver</small></span></span></li>\n    <li class=\"s-opt\" role=\"option\" aria-selected=\"false\" data-value=\"p-104\"><span class=\"s-person\"><span class=\"s-av s-av--sm\" aria-hidden=\"true\">PS</span><span><b class=\"s-opt-t\">Priya Shah</b><small>Service desk</small></span></span></li>\n  </ul>\n</div>"
+   ],
+   "rules": [
+    "The note field is [formatted text](#formatted-text) without its bar, so it takes plain text, and `data-mention` names the list of people. The list holds only the people who may open the record: a note never names somebody who cannot read it.",
+    "The keys are the W3C's for a combobox whose first answer is marked as it narrows: Down and Up move, Enter or Tab takes the person, Escape closes the list and keeps what was typed. A space after two words, or a name that matches nobody, closes it too.",
+    "The list stands under the caret, or over it where there is no room, and narrows to the people with a word of their name that begins with what follows @: \"da\" finds Daniel Ruiz and Dana Adams. A product that asks its server fills the list as the words change.",
+    "The mention is `<span class=\"s-at\" contenteditable=\"false\" data-value=\"p-103\">Daniel Ruiz</span>`: the person's whole name (W12), never a handle, and their code for the product. Backspace takes it away whole.",
+    "A saved note shows the same `s-at`, as in [Notes on a record](#notes-on-a-record). The product tells the person named, in their [work tray](#work-tray).",
+    "A product with its own editor opens the same list at the caret with `NovusKit.offer(field, list, words, pick, caret)`."
+   ],
+   "classes": [
+    "s-field",
+    "s-w-l",
+    "s-field-l",
+    "s-combo",
+    "s-rich",
+    "s-rich-b",
+    "s-listbox",
+    "s-opt",
+    "s-person",
+    "s-av",
+    "s-av--sm",
+    "s-opt-t",
+    "s-field-q",
+    "s-hint"
+   ],
+   "codes": [
+    "W12"
+   ],
+   "also": [
+    "mentions",
+    "at",
+    "tag",
+    "person",
+    "people",
+    "notify",
+    "note",
+    "comment"
+   ],
+   "id": "mention",
+   "called": [
+    "mentions",
+    "@mention",
+    "tag a person"
    ]
   },
   {
@@ -2117,6 +2445,63 @@
     "file input",
     "file picker",
     "file trigger"
+   ]
+  },
+  {
+   "name": "Colour picker",
+   "section": "Fields",
+   "about": "For an admin choosing a colour that other people will see: the product's main colour, or a label's. A few swatches, and the colour's code, which is the answer the form sends. A colour that would not work is refused, and the field says why (T3, T4).",
+   "markup": [
+    "<fieldset class=\"s-fieldset s-colour\" data-colour=\"accent\">\n  <legend>Main colour</legend>\n  <div class=\"s-stack\">\n    <div class=\"s-swatches\">\n      <label class=\"s-swatch\" style=\"--c:#0E70B3\"><input type=\"radio\" name=\"cp-main\" value=\"#0E70B3\"><span class=\"s-sr\">Blue</span></label>\n      <label class=\"s-swatch\" style=\"--c:#1D4ED8\"><input type=\"radio\" name=\"cp-main\" value=\"#1D4ED8\"><span class=\"s-sr\">Royal blue</span></label>\n      <label class=\"s-swatch\" style=\"--c:#1E3A8A\"><input type=\"radio\" name=\"cp-main\" value=\"#1E3A8A\"><span class=\"s-sr\">Navy</span></label>\n      <label class=\"s-swatch\" style=\"--c:#0F766E\"><input type=\"radio\" name=\"cp-main\" value=\"#0F766E\" checked><span class=\"s-sr\">Teal</span></label>\n      <label class=\"s-swatch\" style=\"--c:#0E7490\"><input type=\"radio\" name=\"cp-main\" value=\"#0E7490\"><span class=\"s-sr\">Cyan</span></label>\n      <label class=\"s-swatch\" style=\"--c:#475569\"><input type=\"radio\" name=\"cp-main\" value=\"#475569\"><span class=\"s-sr\">Slate</span></label>\n      <label class=\"s-swatch\" style=\"--c:#BE185D\"><input type=\"radio\" name=\"cp-main\" value=\"#BE185D\"><span class=\"s-sr\">Magenta</span></label>\n      <label class=\"s-swatch\" style=\"--c:#DB2777\"><input type=\"radio\" name=\"cp-main\" value=\"#DB2777\"><span class=\"s-sr\">Pink</span></label>\n    </div>\n    <div class=\"s-field\">\n      <div class=\"s-field-q\"><label for=\"cp-main-code\">Colour code</label><p class=\"s-hint\" id=\"cp-main-code-h\">Buttons, links and the chosen row take it.</p></div>\n      <div class=\"s-ctl s-w-s\"><span class=\"s-colour-well\" aria-hidden=\"true\"></span><input id=\"cp-main-code\" class=\"s-mono\" value=\"#0F766E\" maxlength=\"7\" spellcheck=\"false\" autocomplete=\"off\" aria-describedby=\"cp-main-code-h cp-main-code-e\"></div>\n      <p class=\"s-field__error\" id=\"cp-main-code-e\" hidden><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span></span></p>\n    </div>\n  </div>\n</fieldset>",
+    "<fieldset class=\"s-fieldset s-colour\" data-colour=\"label\">\n  <legend>Colour of the label</legend>\n  <div class=\"s-stack\">\n    <div class=\"s-swatches\">\n      <label class=\"s-swatch\" style=\"--c:#3B82C4\"><input type=\"radio\" name=\"cp-label\" value=\"#3B82C4\"><span class=\"s-sr\">Blue</span></label>\n      <label class=\"s-swatch\" style=\"--c:#13897F\"><input type=\"radio\" name=\"cp-label\" value=\"#13897F\" checked><span class=\"s-sr\">Teal</span></label>\n      <label class=\"s-swatch\" style=\"--c:#3A8A3F\"><input type=\"radio\" name=\"cp-label\" value=\"#3A8A3F\"><span class=\"s-sr\">Green</span></label>\n      <label class=\"s-swatch\" style=\"--c:#B7791F\"><input type=\"radio\" name=\"cp-label\" value=\"#B7791F\"><span class=\"s-sr\">Amber</span></label>\n      <label class=\"s-swatch\" style=\"--c:#D9622B\"><input type=\"radio\" name=\"cp-label\" value=\"#D9622B\"><span class=\"s-sr\">Orange</span></label>\n      <label class=\"s-swatch\" style=\"--c:#D64545\"><input type=\"radio\" name=\"cp-label\" value=\"#D64545\"><span class=\"s-sr\">Red</span></label>\n      <label class=\"s-swatch\" style=\"--c:#C2418A\"><input type=\"radio\" name=\"cp-label\" value=\"#C2418A\"><span class=\"s-sr\">Magenta</span></label>\n      <label class=\"s-swatch\" style=\"--c:#7A8899\"><input type=\"radio\" name=\"cp-label\" value=\"#7A8899\"><span class=\"s-sr\">Grey</span></label>\n    </div>\n    <div class=\"s-field\">\n      <div class=\"s-field-q\"><label for=\"cp-label-code\">Colour code</label><p class=\"s-hint\" id=\"cp-label-code-h\">A dot of it stands beside the label's name.</p></div>\n      <div class=\"s-ctl s-w-s\"><span class=\"s-colour-well\" aria-hidden=\"true\"></span><input id=\"cp-label-code\" class=\"s-mono\" value=\"#13897F\" maxlength=\"7\" spellcheck=\"false\" autocomplete=\"off\" aria-describedby=\"cp-label-code-h cp-label-code-e\"></div>\n      <p class=\"s-field__error\" id=\"cp-label-code-e\" hidden><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span></span></p>\n    </div>\n  </div>\n</fieldset>"
+   ],
+   "rules": [
+    "`data-colour=\"accent\"` checks a main colour as `npx novus-design-kit theme` does, with the same code: it refuses one near green, amber, red or violet, one that is nearly grey, and one whose family cannot be read in both themes (T4). `data-colour=\"label\"` checks that a label's colour stands 3 to 1 on a section in both themes, so its dot can be seen. A label's name says what it is, never its colour alone.",
+    "`colour.js` does it. Load it on the page that has one: `<script src=\"/design/colour.js\" defer></script>`. It checks when a swatch is chosen and when the field is left, then on every key while the mistake shows (F9). It adds the # and writes three digits as six.",
+    "The code field holds the answer. It sends `input` and `change`, and carries `aria-invalid=\"true\"` while the colour is refused. The product checks it again when it saves, with `NovusColour.accent()` or `NovusColour.label()`.",
+    "Offer six to ten swatches that pass, each named for a screen reader. The arrows move between them, as between radio buttons. The chosen one has a ring as well as its code in the field, so it is never told by colour alone.",
+    "Not the browser's colour well, whose window is different in every browser (C10), and not for a person's own look: people choose light, dark and clearer edges, never a colour (T9)."
+   ],
+   "classes": [
+    "s-fieldset",
+    "s-colour",
+    "s-stack",
+    "s-swatches",
+    "s-swatch",
+    "s-sr",
+    "s-field",
+    "s-field-q",
+    "s-hint",
+    "s-ctl",
+    "s-w-s",
+    "s-colour-well",
+    "s-mono",
+    "s-field__error"
+   ],
+   "codes": [
+    "T3",
+    "T4",
+    "F9",
+    "C10",
+    "T9"
+   ],
+   "also": [
+    "color",
+    "picker",
+    "swatch",
+    "swatches",
+    "palette",
+    "hex",
+    "brand",
+    "accent",
+    "label",
+    "colour"
+   ],
+   "id": "colour-picker",
+   "called": [
+    "color picker",
+    "color input",
+    "swatch picker"
    ]
   },
   {
@@ -2346,7 +2731,8 @@
     "`s-main` has `tabindex=\"0\"`: it is the part that scrolls, so the arrows and Page Down must reach it without a mouse.",
     "On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.",
     "`data-col=\"split\"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.",
-    "A new screen is a tab of the row that owns its job. A new row needs a decision (M14)."
+    "A new screen is a tab of the row that owns its job. A new row needs a decision (M14).",
+    "A person who works in more than one organisation sees it at the top of the menu, in the [workspace switcher](#workspace-switcher) (M25)."
    ],
    "classes": [
     "s-app",
@@ -2377,7 +2763,8 @@
    ],
    "codes": [
     "T10",
-    "M14"
+    "M14",
+    "M25"
    ],
    "also": [],
    "id": "shell",
@@ -2438,7 +2825,8 @@
     "<div class=\"s-apps-panel\">\n  <div class=\"s-apps-h\">Novus products</div>\n  <ul class=\"s-apps-grid\">\n    <li><a class=\"s-apps-tile\" href=\"#\" aria-current=\"true\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg></span><span>novasample</span></a></li>\n    <li><a class=\"s-apps-tile\" href=\"#\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#package\"/></svg></span><span>novaother</span></a></li>\n  </ul>\n</div>"
    ],
    "rules": [
-    "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown."
+    "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.",
+    "It changes the product, never the organisation the person works in: that is the [workspace switcher](#workspace-switcher)."
    ],
    "classes": [
     "s-apps-panel",
@@ -2454,6 +2842,69 @@
    ],
    "id": "product-switcher",
    "called": []
+  },
+  {
+   "name": "Workspace switcher",
+   "section": "Moving around",
+   "about": "The organisation, or the workspace, a person works in, under the product's name at the top of the menu (M25). Its button lists the others this person belongs to, with their role in each. Only for people with more than one.",
+   "markup": [
+    "<div class=\"s-app\" data-rail=\"open\"><nav class=\"s-nav\" aria-label=\"Main\">\n  <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n  <div class=\"s-ws\">\n    <button class=\"s-ws-btn\" type=\"button\" data-pop=\"ws-1\" aria-expanded=\"false\" aria-controls=\"ws-1\" aria-label=\"Workspace: Example Ltd. Change\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-n\">Example Ltd</span><svg class=\"ico s-ws-ch\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></button>\n    <div class=\"s-ws-pop\" id=\"ws-1\" hidden>\n      <div class=\"s-ws-h\">Your workspaces</div>\n      <a class=\"s-ws-i\" href=\"#\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">ET</span><span class=\"s-ws-t\"><b>Example Ltd training</b><small>Admin</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">SG</span><span class=\"s-ws-t\"><b>Sample Group</b><small>Reviewer</small></span></a>\n    </div>\n  </div>\n  <div class=\"s-nav-list\">\n    <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#home\"/></svg></span><span class=\"s-navlink-t\">Dashboard</span></a></div>\n    <div class=\"s-navgroup\"><span class=\"s-navhead\">Requests</span>\n      <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#inbox\"/></svg></span><span class=\"s-navlink-t\">To approve</span><span class=\"s-badge-n\">4</span></a>\n      <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list\"/></svg></span><span class=\"s-navlink-t\">All requests</span></a>\n    </div>\n  </div>\n</nav></div>"
+   ],
+   "rules": [
+    "It stands in `s-nav`, after `s-nav-head` and before `s-nav-list`, and stays in sight while the menu scrolls. Folded, it is the workspace's mark, and its list opens beside the menu.",
+    "`s-ws-m` is the workspace's two letters, or its own small logo as an `img` with `alt=\"\"`. Write the name in full: a long one is cut with an ellipsis on the button and wraps in the list.",
+    "Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.",
+    "Changing the workspace reloads the page, and the browser's tab title names it: \"To approve - Example Ltd training - novasample\". The work of one workspace never shows in another.",
+    "A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.",
+    "Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25)."
+   ],
+   "classes": [
+    "s-app",
+    "s-nav",
+    "s-nav-head",
+    "s-logo",
+    "s-logo-m",
+    "s-logo-n",
+    "s-ws",
+    "s-ws-btn",
+    "s-ws-m",
+    "s-ws-n",
+    "s-ws-ch",
+    "s-ws-pop",
+    "s-ws-h",
+    "s-ws-i",
+    "s-ws-t",
+    "s-nav-list",
+    "s-nav-landmarks",
+    "s-navlink",
+    "s-navlink-ic",
+    "s-navlink-t",
+    "s-navgroup",
+    "s-navhead",
+    "s-badge-n"
+   ],
+   "codes": [
+    "M25"
+   ],
+   "also": [
+    "workspace",
+    "organisation",
+    "organization",
+    "org",
+    "account",
+    "tenant",
+    "team",
+    "switch",
+    "change",
+    "company"
+   ],
+   "id": "workspace-switcher",
+   "called": [
+    "account switcher",
+    "organisation switcher",
+    "team switcher",
+    "tenant switcher"
+   ]
   },
   {
    "name": "Pages of a list",
@@ -2510,9 +2961,14 @@
    "section": "Moving around",
    "about": "For working down a pile on a wide window: the list stays, and each record opens beside it. Under 62rem the record takes the page, and the way back is the list.",
    "markup": [
-    "<div class=\"s-beside\">\n  <section class=\"s-card s-beside-l\"><ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\" aria-current=\"true\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1051</span><span class=\"s-rows-s\">Over the team's budget</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1049</span><span class=\"s-rows-s\">Supplier not approved</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n  </ul></section>\n  <section class=\"s-card s-beside-r\"><header><div class=\"s-card-head\"><h2>REQ-1051</h2><span class=\"s-tag s-tag--wait\">Waiting</span></div></header><div class=\"s-card-body\"><p>Over the team's budget by USD 1,250.</p></div></section>\n</div>"
+    "<div class=\"s-beside\">\n  <section class=\"s-card s-beside-l\"><ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\" aria-current=\"true\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1051</span><span class=\"s-rows-s\">Over the team's budget</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1049</span><span class=\"s-rows-s\">Supplier not approved</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n  </ul></section>\n  <section class=\"s-card s-beside-r\"><header><div class=\"s-card-head\"><h2>REQ-1051</h2><span class=\"s-tag s-tag--wait\">Waiting</span></div></header><div class=\"s-card-body\"><p>Over the team's budget by USD 1,250.</p></div></section>\n</div>",
+    "<div class=\"s-beside\">\n  <section class=\"s-card s-beside-l\" id=\"lb-list\" aria-label=\"Waiting requests\"><ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\" aria-current=\"true\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1051</span><span class=\"s-rows-s\">Over the team's budget</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1049</span><span class=\"s-rows-s\">Supplier not approved</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1044</span><span class=\"s-rows-s\">Six requests in an hour</span></span><span class=\"s-rows-e\">Tomorrow</span></a></li>\n  </ul></section>\n  <div class=\"s-beside-sep\" role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-label=\"Width of the list\" aria-controls=\"lb-list\" aria-valuenow=\"30\" aria-valuemin=\"20\" aria-valuemax=\"50\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#drag\"/></svg></div>\n  <section class=\"s-card s-beside-r\"><header><div class=\"s-card-head\"><h2>REQ-1051</h2><span class=\"s-tag s-tag--wait\">Waiting</span></div></header><div class=\"s-card-body\"><p>Over the team's budget by USD 1,250.00.</p></div></section>\n</div>"
    ],
-   "rules": [],
+   "rules": [
+    "`s-beside-sep` stands between the two, with `aria-controls` naming the list, and its place as a share of the whole width, 0 to 100: `aria-valuenow`, and the least and most the list may take in `aria-valuemin` and `aria-valuemax`.",
+    "The keys are the W3C's for a window splitter: Left and Right move it by 2, Home and End to the least and the most, and Enter makes the list as narrow as it may be, then puts it back. A press picks it up and the next press puts it down, for a person who cannot drag (Y10). A double press puts it back as it was made. `tables.js` moves it, keeps `aria-valuenow` true, and keeps the place in this browser, by the list's id.",
+    "Under 62rem the record takes the page, so there is no edge."
+   ],
    "classes": [
     "s-beside",
     "s-card",
@@ -2527,12 +2983,30 @@
     "s-card-head",
     "s-tag",
     "s-tag--wait",
-    "s-card-body"
+    "s-card-body",
+    "s-beside-sep"
    ],
-   "codes": [],
-   "also": [],
+   "codes": [
+    "U7",
+    "Y10"
+   ],
+   "also": [
+    "split",
+    "view",
+    "splitter",
+    "resizable",
+    "panes",
+    "panel",
+    "master",
+    "detail"
+   ],
    "id": "list-beside-the-record",
-   "called": []
+   "called": [
+    "split view",
+    "splitter",
+    "resizable panes",
+    "split panel"
+   ]
   },
   {
    "name": "Table",
@@ -2551,7 +3025,8 @@
     "Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.",
     "No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.",
     "`s-tbl--dense` has 36 px rows, for people who compare all day (U10).",
-    "An empty cell is empty. No dash and no \"N/A\" (W11)."
+    "An empty cell is empty. No dash and no \"N/A\" (W11).",
+    "A list people work in all day may let each person choose its [columns](#columns-a-person-chooses) and their [widths](#column-widths), open a row's [details](#row-details) under it, and change a value [in its cell](#value-edited-in-place). `tables.js` does these."
    ],
    "classes": [
     "s-card",
@@ -2610,6 +3085,140 @@
    "also": [],
    "id": "parts-of-a-table",
    "called": []
+  },
+  {
+   "name": "Columns a person chooses",
+   "section": "Data",
+   "about": "A list people use all day lets each of them hide the columns they do not need. The Columns menu stands on the section's title line, and the choice is kept for that person (U7).",
+   "markup": [
+    "<section class=\"s-card\">\n  <header>\n    <div class=\"s-card-head\"><h2>Requests</h2></div>\n    <div class=\"s-card-acts\"><div class=\"s-more\">\n      <button class=\"s-btn s-btn3\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-pop=\"cc-cols\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#columns\"/></svg>Columns</button>\n      <div class=\"s-more-menu\" id=\"cc-cols\" role=\"menu\" aria-label=\"Columns shown\" data-cols=\"cc-requests\" hidden>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" aria-disabled=\"true\">Request</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" data-col=\"owner\">Owner</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" data-col=\"team\">Team</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" data-col=\"cost\">Cost</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" data-col=\"raised\">Raised</button>\n      </div>\n    </div></div>\n  </header>\n  <div class=\"s-scroll\">\n    <table class=\"s-tbl\" id=\"cc-requests\">\n      <thead><tr><th>Request</th><th data-col=\"owner\">Owner</th><th data-col=\"team\">Team</th><th class=\"s-num\" data-col=\"cost\">Cost</th><th data-col=\"raised\">Raised</th></tr></thead>\n      <tbody>\n        <tr><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Owner\">Alex Morgan</td><td data-label=\"Team\">Field sales</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400.00</td><td data-label=\"Raised\">18 Dec</td></tr>\n        <tr><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Owner\">Mei Chen</td><td data-label=\"Team\">Support</td><td class=\"s-num\" data-label=\"Cost\">USD 845.00</td><td data-label=\"Raised\">17 Dec</td></tr>\n        <tr><td><a href=\"#\">REQ-1058</a></td><td data-label=\"Owner\">Daniel Ruiz</td><td data-label=\"Team\">Facilities</td><td class=\"s-num\" data-label=\"Cost\">USD 2,300.00</td><td data-label=\"Raised\">16 Dec</td></tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+   ],
+   "rules": [
+    "`data-cols` on the menu names the table's `id`, and `data-col` names a column, on its item and on its head. Write the menu as it opens the first time: an item with `aria-checked=\"false\"` starts hidden.",
+    "The first column names the row, so it always stays: its item is ticked and `aria-disabled=\"true\"`.",
+    "Each item is a `menuitemcheckbox` (Menu of actions). Space or Enter ticks it and the menu stays open; Escape closes it.",
+    "`tables.js` hides the column's cells, the rows that arrive later too, and keeps the choice in this browser, by the table's id. Load it after `kit.min.js`: `<script src=\"/design/tables.js\" defer></script>`. A product with its own script keeps the choice for the person, not in the address.",
+    "Offer only columns somebody needs. Eight shown is still the limit (Table)."
+   ],
+   "classes": [
+    "s-card",
+    "s-card-head",
+    "s-card-acts",
+    "s-more",
+    "s-btn",
+    "s-btn3",
+    "s-more-menu",
+    "s-more-i",
+    "s-scroll",
+    "s-tbl",
+    "s-num"
+   ],
+   "codes": [
+    "U7"
+   ],
+   "also": [
+    "columns",
+    "column",
+    "chooser",
+    "picker",
+    "visibility",
+    "hide",
+    "show",
+    "management",
+    "personalise",
+    "preferences"
+   ],
+   "id": "columns-a-person-chooses",
+   "called": [
+    "column chooser",
+    "column picker",
+    "column visibility",
+    "column management"
+   ]
+  },
+  {
+   "name": "Column widths",
+   "section": "Data",
+   "about": "A person makes a column wider to read a long reason, or narrower to see more. They drag the edge of its head, or go to the edge and use the arrows. The widths are kept for that person (U7).",
+   "markup": [
+    "<section class=\"s-card\"><div class=\"s-scroll\">\n  <table class=\"s-tbl\" id=\"cw-requests\" data-resize>\n    <thead><tr><th>Request</th><th>Reason</th><th>Owner</th><th class=\"s-num\">Cost</th></tr></thead>\n    <tbody>\n      <tr><td><a href=\"#\">REQ-1051</a></td><td data-label=\"Reason\">Over the team's budget for the quarter</td><td data-label=\"Owner\">Mei Chen</td><td class=\"s-num\" data-label=\"Cost\">USD 6,250.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1049</a></td><td data-label=\"Reason\">Supplier not approved yet</td><td data-label=\"Owner\">Priya Shah</td><td class=\"s-num\" data-label=\"Cost\">USD 1,120.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1044</a></td><td data-label=\"Reason\">Six requests from one person in an hour</td><td data-label=\"Owner\">Alex Morgan</td><td class=\"s-num\" data-label=\"Cost\">USD 940.00</td></tr>\n    </tbody>\n  </table>\n</div></section>"
+   ],
+   "rules": [
+    "`data-resize` and an `id` on the table. `tables.js` puts an edge at the end of each head: `<span class=\"s-colsize\" role=\"separator\" aria-orientation=\"vertical\" tabindex=\"0\">`, named \"Width of Reason\", with its width in `aria-valuenow` and its least and most in `aria-valuemin` and `aria-valuemax`. A product that draws its own table writes the same.",
+    "The keys are the W3C's for a window splitter: Left and Right move the edge by 16 px, Home makes the column as narrow as it may be, End as wide as the section. Without dragging, a press on the edge picks it up and the next press puts it down there (Y10); Escape puts it back. A double press puts the column back as it was made.",
+    "A column is never narrower than 7rem (`--nt-w-xs`) or its longest word, and its words wrap, never cut. The last column takes what is left, so it has no edge, and the column of ticks has none either.",
+    "The edge shows when the head is pointed at, and is blue while it moves. On a phone the table is cards, and there are no edges.",
+    "A table that is too wide needs fewer columns (Columns a person chooses, `s-col-low`), not narrower ones."
+   ],
+   "classes": [
+    "s-card",
+    "s-scroll",
+    "s-tbl",
+    "s-num"
+   ],
+   "codes": [
+    "U7",
+    "Y10"
+   ],
+   "also": [
+    "resize",
+    "resizable",
+    "column",
+    "width",
+    "drag",
+    "edge",
+    "splitter"
+   ],
+   "id": "column-widths",
+   "called": [
+    "column resizing",
+    "resizable columns"
+   ]
+  },
+  {
+   "name": "Row details",
+   "section": "Data",
+   "about": "A row that opens to show more under it: what a person needs to decide from the list, without leaving it. The button in its first cell opens and closes it; the name beside the button still opens the record.",
+   "markup": [
+    "<section class=\"s-card\"><div class=\"s-scroll\"><table class=\"s-tbl\">\n  <thead><tr><th>Request</th><th>Reason</th><th class=\"s-num\">Cost</th><th>Priority</th></tr></thead>\n  <tbody>\n    <tr><td><div class=\"s-cluster s-cluster--tight\"><button class=\"s-icbtn s-expand-b\" type=\"button\" aria-expanded=\"true\" aria-controls=\"rd-1047\" aria-label=\"Details of REQ-1047\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button><a href=\"#\">REQ-1047</a></div></td><td data-label=\"Reason\">New supplier, then a large order</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400.00</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--bad\">High</span></td></tr>\n    <tr class=\"s-expand\" id=\"rd-1047\"><td colspan=\"4\"><dl class=\"s-kv\"><dt>Requester</dt><dd>Alex Morgan</dd><dt>Supplier</dt><dd>Added today by Daniel Ruiz</dd><dt>Earlier orders</dt><dd>None from this supplier</dd></dl></td></tr>\n    <tr><td><div class=\"s-cluster s-cluster--tight\"><button class=\"s-icbtn s-expand-b\" type=\"button\" aria-expanded=\"false\" aria-controls=\"rd-1053\" aria-label=\"Details of REQ-1053\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button><a href=\"#\">REQ-1053</a></div></td><td data-label=\"Reason\">Six requests in an hour</td><td class=\"s-num\" data-label=\"Cost\">USD 845.00</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--wait\">Medium</span></td></tr>\n    <tr class=\"s-expand\" id=\"rd-1053\" hidden><td colspan=\"4\"><dl class=\"s-kv\"><dt>Requester</dt><dd>Priya Shah</dd><dt>Requests today</dt><dd>6, all under USD 200.00</dd></dl></td></tr>\n  </tbody>\n</table></div></section>"
+   ],
+   "rules": [
+    "The button is `s-expand-b` with `aria-expanded` and `aria-controls`, which names the row of details, and a name that says whose details. Enter or Space opens and closes it, as the W3C's disclosure does. `kit.js` turns the chevron and shows the row; a product's own script sets the same two.",
+    "The row of details is `s-expand`, with one cell that spans every column. It holds facts, a few rows or a note: never a form, and never a second table.",
+    "It is not a row that opens: a row with `tabindex=\"0\"` opens the record or the drawer, and does not also open in place. One of the two in a list.",
+    "On a phone the details are the end of the row's card."
+   ],
+   "classes": [
+    "s-card",
+    "s-scroll",
+    "s-tbl",
+    "s-num",
+    "s-cluster",
+    "s-cluster--tight",
+    "s-icbtn",
+    "s-expand-b",
+    "s-tag",
+    "s-tag--bad",
+    "s-expand",
+    "s-kv",
+    "s-tag--wait"
+   ],
+   "codes": [],
+   "also": [
+    "expand",
+    "expandable",
+    "row",
+    "expansion",
+    "nested",
+    "detail",
+    "disclosure"
+   ],
+   "id": "row-details",
+   "called": [
+    "expandable row",
+    "row expansion",
+    "detail row"
+   ]
   },
   {
    "name": "What changed",
@@ -2885,15 +3494,17 @@
    "section": "Data",
    "about": "What people wrote about a record, oldest first, and one field to add to it. What the product did by itself is in the [history](#history), not here.",
    "markup": [
-    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">MC</span><div class=\"s-remarks-h\"><b>Mei Chen</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">AM</span><div class=\"s-remarks-h\"><b>Alex Morgan</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Quote received. It matches the cost.</p></li>\n</ul>"
+    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">MC</span><div class=\"s-remarks-h\"><b>Mei Chen</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">AM</span><div class=\"s-remarks-h\"><b>Alex Morgan</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Quote received. It matches the cost. <span class=\"s-at\" data-value=\"p-103\">Daniel Ruiz</span>, it is yours to approve.</p></li>\n</ul>"
    ],
    "rules": [
-    "A note cannot be changed after it is saved. A correction is a new note."
+    "A note cannot be changed after it is saved. A correction is a new note.",
+    "The field to add one is a [note with mentions](#mention). A person named in a note shows as their name, in `s-at`."
    ],
    "classes": [
     "s-remarks",
     "s-av",
-    "s-remarks-h"
+    "s-remarks-h",
+    "s-at"
    ],
    "codes": [],
    "also": [],
@@ -4279,12 +4890,27 @@
   "chat": "Conversation",
   "copilot": "Conversation",
   "comments": "Notes on a record",
+  "account switcher": "Workspace switcher",
+  "organisation switcher": "Workspace switcher",
+  "team switcher": "Workspace switcher",
+  "tenant switcher": "Workspace switcher",
   "chart.js": "Chart, drawn by charts.js",
   "graph": "Chart, drawn by charts.js",
   "histogram": "Chart, drawn by charts.js",
+  "color picker": "Colour picker",
+  "color input": "Colour picker",
+  "swatch picker": "Colour picker",
+  "column chooser": "Columns a person chooses",
+  "column picker": "Columns a person chooses",
+  "column visibility": "Columns a person chooses",
+  "column management": "Columns a person chooses",
+  "column resizing": "Column widths",
+  "resizable columns": "Column widths",
   "data grid": "Table",
   "date picker": "Date",
   "calendar": "Date",
+  "date range picker": "Date range",
+  "period picker": "Date range",
   "description list": "Facts",
   "property list": "Facts",
   "key value": "Facts",
@@ -4292,6 +4918,12 @@
   "divider": "nothing: sections are separated by space (E2)",
   "dropzone": "File drop and Files",
   "uploader": "File drop and Files",
+  "editable cell": "Value edited in place",
+  "inline edit": "Value edited in place",
+  "cell editing": "Value edited in place",
+  "expandable row": "Row details",
+  "row expansion": "Row details",
+  "detail row": "Row details",
   "file input": "File field",
   "file picker": "File field",
   "file trigger": "File field",
@@ -4302,6 +4934,9 @@
   "kpi": "Figures",
   "metric": "Figures",
   "stat": "Figures",
+  "mentions": "Mention",
+  "@mention": "Mention",
+  "tag a person": "Mention",
   "loader": "Loading, Spinner, Long work",
   "loading bar": "Loading bar",
   "top progress": "Loading bar",
@@ -4319,6 +4954,15 @@
   "side sheet": "Drawer",
   "pagination": "Pages of a list",
   "pill": "Tag, or Chip in a filter",
+  "rtl": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "right to left": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "i18n": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "localisation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "locale": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "translation": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
+  "rich text editor": "Formatted text",
+  "wysiwyg": "Formatted text",
+  "text editor": "Formatted text",
   "popover": "s-menu-pop, as in Person menu",
   "progress bar": "Meter, Long work, Loading bar",
   "scrollbar": "What the browser would draw",
@@ -4332,10 +4976,16 @@
   "rating": "none. Ask in words",
   "stars": "none. Ask in words",
   "snackbar": "Toast",
+  "split view": "List beside the record",
+  "splitter": "List beside the record",
+  "resizable panes": "List beside the record",
+  "split panel": "List beside the record",
   "stepper": "Steps for something done once, Form page for daily work",
   "wizard": "Steps for something done once, Form page for daily work",
   "textarea": "Long text",
   "multiline": "Long text",
+  "time zone picker": "Time zone",
+  "time zone select": "Time zone",
   "timeline": "History",
   "activity log": "History",
   "toggle": "Switch"
@@ -4344,7 +4994,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.8.0\""
+   "value": "\"1.9.0\""
   },
   {
    "name": "--neutral-0",
@@ -6015,6 +6665,28 @@
    ]
   },
   {
+   "name": "bold",
+   "group": "Acts",
+   "means": "Bold, a mark in formatted text",
+   "words": [
+    "strong",
+    "format",
+    "editor",
+    "text"
+   ]
+  },
+  {
+   "name": "italic",
+   "group": "Acts",
+   "means": "Italic, a mark in formatted text",
+   "words": [
+    "emphasis",
+    "format",
+    "editor",
+    "text"
+   ]
+  },
+  {
    "name": "link",
    "group": "Acts",
    "means": "A link, linked records",
@@ -6500,6 +7172,17 @@
    ]
   },
   {
+   "name": "list-numbered",
+   "group": "Data",
+   "means": "A numbered list",
+   "words": [
+    "ordered",
+    "numbers",
+    "steps",
+    "format"
+   ]
+  },
+  {
    "name": "table",
    "group": "Data",
    "means": "A table",
@@ -6854,10 +7537,28 @@
  ],
  "templates": [
   {
+   "name": "account",
+   "kind": "page",
+   "file": "pages/account.html",
+   "about": "Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces."
+  },
+  {
    "name": "approve",
    "kind": "page",
    "file": "pages/approve.html",
    "about": "A decision for a second person. What changes is shown before and after, with who asked and why. The two answers stay in sight in the bar at the foot."
+  },
+  {
+   "name": "audit-entry",
+   "kind": "page",
+   "file": "pages/audit-entry.html",
+   "about": "One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5)."
+  },
+  {
+   "name": "audit",
+   "kind": "page",
+   "file": "pages/audit.html",
+   "about": "A log. Who did what and when, newest first, at the exact time. A row opens the change beside the list. Nobody can edit an entry (U5)."
   },
   {
    "name": "dashboard",
@@ -6872,16 +7573,64 @@
    "about": "A form. One column, the fields in the order a person would answer them aloud, the save bar at the foot."
   },
   {
+   "name": "import-check",
+   "kind": "page",
+   "file": "pages/import-check.html",
+   "about": "Import, step 3 of 3. Nothing is written yet. It says what the import does, and each row with a mistake says what to change (U22)."
+  },
+  {
+   "name": "import-columns",
+   "kind": "page",
+   "file": "pages/import-columns.html",
+   "about": "Import, step 2 of 3. Each column of the file is matched to a field, by its name where it can be. A column it cannot match says so where it is."
+  },
+  {
+   "name": "import-running",
+   "kind": "page",
+   "file": "pages/import-running.html",
+   "about": "Import, running. Long work says what it does, how far it is and how to stop it. People can leave, and the tray says when it is done (U1, U22)."
+  },
+  {
+   "name": "import",
+   "kind": "page",
+   "file": "pages/import.html",
+   "about": "Import a file, step 1 of 3: upload. Something done once is a form with steps. It says what the file holds, and earlier imports stay in sight."
+  },
+  {
    "name": "list",
    "kind": "page",
    "file": "pages/list.html",
    "about": "A list. People work down it, so the rows start in the first screenful."
   },
   {
+   "name": "notifications",
+   "kind": "page",
+   "file": "pages/notifications.html",
+   "about": "Notifications. For each kind of event, in the product or not, and by email at once, in a daily summary or never. Work that waits for the person always reaches them (U23)."
+  },
+  {
    "name": "record",
    "kind": "page",
    "file": "pages/record.html",
    "about": "A record. It opens on its state and the reason for it. Evidence, related things and history follow in that order."
+  },
+  {
+   "name": "roles",
+   "kind": "page",
+   "file": "pages/roles.html",
+   "about": "Roles and permissions. What each role allows and who holds it, in one table that everyone can read, so a person without a right finds who has it (U13, U21)."
+  },
+  {
+   "name": "search-none",
+   "kind": "page",
+   "file": "pages/search-none.html",
+   "about": "Nothing matches. It says what was looked for, offers the nearest word, and takes away the filter that narrows it, each in one press."
+  },
+  {
+   "name": "search",
+   "kind": "page",
+   "file": "pages/search.html",
+   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked, and each group opens its own list with the same words."
   },
   {
    "name": "settings",
@@ -6948,6 +7697,18 @@
    "kind": "state",
    "file": "pages/not-found.html",
    "about": "No such page or record. It never says whether a record exists that this person may not see."
+  },
+  {
+   "name": "offline-back",
+   "kind": "state",
+   "file": "pages/offline-back.html",
+   "about": "Back online. The banner goes, a toast says what was sent, and the list catches up without moving the row in sight (U24)."
+  },
+  {
+   "name": "offline",
+   "kind": "state",
+   "file": "pages/offline.html",
+   "about": "Offline. One banner across the top of every page says since when, and what happens to what is typed. The page keeps what it showed, with its time (U24)."
   },
   {
    "name": "document",
@@ -7125,6 +7886,7 @@
   "s-apps-panel",
   "s-apps-tile",
   "s-aside-h",
+  "s-at",
   "s-av",
   "s-av--sm",
   "s-avs",
@@ -7136,6 +7898,7 @@
   "s-beside",
   "s-beside-l",
   "s-beside-r",
+  "s-beside-sep",
   "s-box",
   "s-brand",
   "s-btn",
@@ -7148,8 +7911,13 @@
   "s-c3",
   "s-c4",
   "s-cal",
+  "s-cal--range",
+  "s-cal-b",
   "s-cal-d",
   "s-cal-h",
+  "s-cal-m",
+  "s-cal-q",
+  "s-cal-s",
   "s-cal-t",
   "s-callout",
   "s-callout--attention",
@@ -7231,6 +7999,9 @@
   "s-code-note",
   "s-col-low",
   "s-col-pin",
+  "s-colour",
+  "s-colour-well",
+  "s-colsize",
   "s-combo",
   "s-count",
   "s-crumbs",
@@ -7258,6 +8029,7 @@
   "s-drop-over",
   "s-drop-t",
   "s-edit",
+  "s-edit-say",
   "s-empty",
   "s-empty--page",
   "s-empty-act",
@@ -7269,6 +8041,7 @@
   "s-err-c",
   "s-err-h",
   "s-expand",
+  "s-expand-b",
   "s-field",
   "s-field--error",
   "s-field-l",
@@ -7297,6 +8070,7 @@
   "s-filterbar-search",
   "s-filterbar-x",
   "s-flash",
+  "s-flip",
   "s-fmore",
   "s-fmore-b",
   "s-fold",
@@ -7554,6 +8328,11 @@
   "s-ref",
   "s-remarks",
   "s-remarks-h",
+  "s-rich",
+  "s-rich-b",
+  "s-rich-bar",
+  "s-rich-link",
+  "s-rich-v",
   "s-rise",
   "s-rows",
   "s-rows-e",
@@ -7612,6 +8391,8 @@
   "s-steps",
   "s-sub",
   "s-subtitle",
+  "s-swatch",
+  "s-swatches",
   "s-switch",
   "s-tab",
   "s-tab-i",
@@ -7666,7 +8447,16 @@
   "s-w-xs",
   "s-who",
   "s-who-ch",
-  "s-who-n"
+  "s-who-n",
+  "s-ws",
+  "s-ws-btn",
+  "s-ws-ch",
+  "s-ws-h",
+  "s-ws-i",
+  "s-ws-m",
+  "s-ws-n",
+  "s-ws-pop",
+  "s-ws-t"
  ],
  "states": [
   "is-act",
@@ -7709,6 +8499,8 @@
   "data-chosen",
   "data-close",
   "data-col",
+  "data-colour",
+  "data-cols",
   "data-copy",
   "data-cover-pause",
   "data-day",
@@ -7719,8 +8511,11 @@
   "data-echo",
   "data-edges",
   "data-edges-set",
+  "data-edit",
+  "data-error",
   "data-eye",
   "data-filter",
+  "data-from",
   "data-hint",
   "data-icons",
   "data-index",
@@ -7729,33 +8524,48 @@
   "data-label",
   "data-late",
   "data-light",
+  "data-mark",
   "data-max",
+  "data-mention",
   "data-menu",
   "data-min",
   "data-mine",
   "data-month",
   "data-more",
+  "data-moving",
   "data-name",
   "data-native",
   "data-nav-toggle",
   "data-new",
   "data-none",
+  "data-offset",
   "data-open",
   "data-own",
   "data-paused",
+  "data-period",
   "data-pop",
   "data-rail",
+  "data-required",
+  "data-resize",
   "data-rested",
   "data-s",
   "data-set",
+  "data-sized",
+  "data-span",
+  "data-start",
   "data-state",
   "data-theme",
   "data-theme-set",
   "data-theme-switch",
+  "data-to",
   "data-toast",
   "data-tone",
+  "data-typed",
   "data-unit",
-  "data-value"
+  "data-value",
+  "data-view",
+  "data-was",
+  "data-zones"
  ],
  "variables": [
   "--accent",
@@ -7781,6 +8591,7 @@
   "--at",
   "--attention",
   "--bad",
+  "--beside-l",
   "--bg",
   "--bg-muted",
   "--bg-subtle",
@@ -7797,6 +8608,7 @@
   "--border",
   "--border-strong",
   "--c",
+  "--cal-months",
   "--caps",
   "--cb-lead",
   "--ce",
@@ -7993,6 +8805,7 @@
   "--rail-mark",
   "--rail-on",
   "--rail-text",
+  "--range",
   "--red-300",
   "--red-400",
   "--red-50",
@@ -8071,10 +8884,14 @@
  ],
  "bare": {
   "a": [
+   "s-card-body",
+   "s-cluster",
+   "s-cluster--tight",
    "s-col-pin",
    "s-crumbs",
    "s-index",
    "s-index-strip",
+   "s-kv",
    "s-props-v",
    "s-pub-doc-g",
    "s-pub-foot-c",
@@ -8084,6 +8901,7 @@
    "s-pub-reach",
    "s-pub-row",
    "s-pub-toc",
+   "s-rich-b",
    "s-signin-foot",
    "s-signin-row",
    "s-srcs",
@@ -8094,6 +8912,7 @@
    "s-field",
    "s-field--error",
    "s-field-q",
+   "s-rich-link",
    "s-set-q",
    "s-w-l"
   ],
@@ -8104,6 +8923,8 @@
    "s-filled",
    "s-menu-row",
    "s-range",
+   "s-rich",
+   "s-swatch",
    "s-switch",
    "s-tagin",
    "s-viewsw-s"

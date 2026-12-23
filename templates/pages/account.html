@@ -1,0 +1,41 @@
+title: Your settings
+says: Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces.
+---
+<div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Your settings</h1></div></div></div>
+<nav class="s-tabs" aria-label="Parts of your settings"><ul class="s-tabs-list"><li class="s-tab-i"><a class="s-tab s-tab-on" href="account.html" aria-current="page"><span>Account</span></a></li><li class="s-tab-i"><a class="s-tab" href="notifications.html"><span>Notifications</span></a></li></ul></nav>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Name and email</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Name</b><span>Alex Morgan</span></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your name">Edit</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Email</b><span>alex.morgan@example.com</span><p class="s-hint">Notices go here. A new address is checked by a link.</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your email">Edit</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Sign-in</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Password</b><p class="s-hint">Changed 4 Nov 2026</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" data-open="pw">Change password</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Two-step sign-in</b><p class="s-hint">A code from the app on your phone, after the password.</p></div><div class="s-set-a"><span class="s-tag s-tag--good">On</span><button class="s-btn s-btn3" type="button">Change phone</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Signed in on</h2><button class="s-btn s-btn3" type="button" data-toast="2 devices are signed out">Sign out the others</button></div><p class="s-card-desc">A device you do not know? Sign it out, then change your password.</p></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Chrome on Windows</b><p class="s-hint">Now</p></div><div class="s-set-a"><span class="s-tag">This device</span></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Safari on iPhone</b><p class="s-hint">Last used today, 08:12</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Sign out Safari on iPhone" data-toast="Safari on iPhone is signed out">Sign out</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Edge on Windows</b><p class="s-hint">Last used 16 Dec 2026, 18:05</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Sign out Edge on Windows" data-toast="Edge on Windows is signed out">Sign out</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Language and time</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><label for="lang">Language</label></div><div class="s-set-a"><select class="s-select s-w-m" id="lang"><option selected>English</option><option lang="de">Deutsch</option><option lang="es">Español</option><option lang="fr">Français</option></select></div></div>
+    <div class="s-set-i"><div class="s-set-q"><label for="tz">Time zone</label><p class="s-hint" id="tz-h">Every time in the product is shown in it.</p></div><div class="s-set-a"><select class="s-select s-w-m" id="tz" aria-describedby="tz-h"><option selected>The company's, UTC+1</option><option>UTC-5</option><option>UTC</option><option>UTC+2</option><option>UTC+8</option></select></div></div>
+  </div>
+</section>
+<dialog class="s-dialog" id="pw" aria-labelledby="pw-h">
+  <div class="s-dialog-head"><h2 id="pw-h">Change your password</h2><button class="s-icbtn" type="button" data-close aria-label="Close">{{i:close}}</button></div>
+  <div class="s-field"><label for="pw-now">Password now</label><input class="s-input" id="pw-now" type="password" autocomplete="current-password" autofocus></div>
+  <div class="s-field"><div class="s-field-q"><label for="pw-new">New password</label><p class="s-hint" id="pw-new-h">At least 12 characters. A short sentence is easy to remember.</p></div><input class="s-input" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-h"></div>
+  <p>Your other devices are signed out.</p>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-close data-toast="Password changed">Change password</button></div>
+</dialog>

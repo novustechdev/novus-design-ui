@@ -3,7 +3,7 @@
 The kit is stylesheets, icons and markup. Any framework can show it. The package is `novus-design-kit`, and this design is version 1. Nothing is loaded from another host.
 
 ```text
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.9.0/novus-design-kit-1.9.0.tgz
 ```
 
 On npm the name `novus-design-kit` still gives 0.x, the old design, until version 1 is published there. Until then take the address above. Afterwards `npm install novus-design-kit@1` is the same.
@@ -80,6 +80,14 @@ attributes. `kit.js` is short and shows what each one does; `kit.min.js` is the 
   `data-filter="none"` on `s-combo` and renders the rows; one that wants to do all of it itself puts `data-own`.
 - `NovusKit.wait("Loading the requests")` and `NovusKit.wait(false)` show and take away the loading bar, at the times of V11, so a component does not
   need its own timer.
+- In another language, give `kit.js` its words once with `NovusKit.words({...})`, from the same file as the product's own (W15). It writes dates and
+  numbers in the language of `<html lang>`, and reads it again each time, so a product that changes the language changes `lang` (W16).
+  `NovusKit.number()` and `NovusKit.amount()` write the product's own figures the same way.
+- `tables.js` is for a product without a framework. In one, the component keeps the hidden columns, the widths and the place of an edge for the person,
+  and renders the same classes and `aria-` attributes: `s-colsize` and `s-beside-sep` with `role="separator"`, `s-expand-b` with `aria-expanded`.
+  With `tables.js`, a cell edited in place sends `novus:edit` with `detail.value`, `detail.before` and `detail.wait(promise)`.
+- The colour picker's check is `NovusColour.accent(hex)` and `NovusColour.label(hex)` from `colour.js`, the same the `theme` command runs. Each
+  gives `problems`, a list of words, empty when the colour may be used.
 - It sets up the menu when the page appears. If your own code holds the menu instead, begin with `data-rail="closed"` under 1100 px, or a phone starts with the menu open.
 
 ## Tailwind 4
@@ -130,5 +138,5 @@ The same roles, as files for the phone's own tools. The look of a control is the
 A product in Java, PHP, .NET or Python needs the files, not the package. This copies them, and is run again for a new version:
 
 ```text
-npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.8.0/novus-design-kit-1.8.0.tgz init --to public/design
+npx -y https://github.com/novustechdev/novus-design-ui/releases/download/v1.9.0/novus-design-kit-1.9.0.tgz init --to public/design
 ```

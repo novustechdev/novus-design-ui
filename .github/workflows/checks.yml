@@ -35,6 +35,19 @@ jobs:
           node tests/browser/commands.mjs
           node tests/browser/delivery.mjs
           node tests/browser/motion.mjs
+          node tests/browser/languages.mjs
+      - name: Pictures of every finished page and some components, held against the stored ones
+        run: |
+          npx playwright-core install chromium-headless-shell
+          node tests/browser/pictures.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: picture-differences
+          path: .novus-pictures
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: site

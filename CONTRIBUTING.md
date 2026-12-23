@@ -10,6 +10,33 @@
 
 What is a change to the kit and what stays in a product, and what a version number means: [Versions and changes](guides/GOVERNANCE.md).
 
+## Tests in a browser
+
+The tests in `tests/browser/` open the built site in Chrome. They need two packages that the kit does not depend on, installed as CI installs them:
+
+```bash
+npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1 axe-core@4.10.3
+node tests/browser/audit.mjs
+```
+
+### Pictures
+
+`tests/browser/pictures.mjs` takes a picture of every finished page and of the examples of a few components, in light and dark at 1440 and 390 px. It holds each
+against the one stored in `tests/pictures/`, and fails when one has changed by more than the text's own edges do. It writes a picture of each difference to
+`.novus-pictures/`: the change in red, over the new picture in grey.
+
+```bash
+npx playwright-core install chromium-headless-shell   # once: the Chrome that draws the pictures, the same build as CI
+node tests/browser/pictures.mjs                         # what changed
+node tests/browser/pictures.mjs list button             # only these pages
+node tests/browser/pictures.mjs --update                # make every stored picture again
+node tests/browser/pictures.mjs --update list           # or only those of one page
+```
+
+When a change of look is meant, run it first and open the pictures of the differences: only what you meant should be red. Then make the pictures again with
+`--update` and commit them with the change, so the reviewer sees them too. After several changes of look are merged, make them all again at once. The stored
+pictures are halved and their colours rounded, so they are small files to compare, not pictures of the look.
+
 **This repository is public.** No customer's name, logo or photograph, no real data, no password, no inside address.
 
 ## Release

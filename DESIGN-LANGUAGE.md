@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.8, 23 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.9, 23 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -14,7 +14,7 @@ review, a test or a commit can point to it.
 | M | the menu and its children, the way back, tabs, links | [guides/MENU.md](guides/MENU.md) |
 | S | the sign-in pages and their cover | [guides/SIGN-IN.md](guides/SIGN-IN.md) |
 | I | icons, the product's mark, the favicon | [guides/ICONS.md](guides/ICONS.md) |
-| W | words: length, characters, numbers, dates | [guides/WORDS.md](guides/WORDS.md) |
+| W | words: length, characters, numbers, dates, other languages and right to left | [guides/WORDS.md](guides/WORDS.md) |
 | U | everyday use: waiting, undo, approval, queues, failures | [guides/ENTERPRISE.md](guides/ENTERPRISE.md) |
 | V | movement | [guides/MOTION.md](guides/MOTION.md) |
 | G | charts and figures | [guides/CHARTS.md](guides/CHARTS.md) |
@@ -298,6 +298,18 @@ the person tries to save; then it is a mistake, in red.
 segmented control switches a view at once. Inside a condition or a sentence it may also hold a saved
 answer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.
 
+**F11. A period is one field.** Its two days are typed or picked in one place, never in two date fields
+that can disagree. The periods most people want, such as "Last 7 days", are offered first and take one
+press. The calendar shows two months on a wide screen and one on a phone, and the days between are marked.
+
+**F12. A time zone is chosen by a city.** People know where they are, not their offset. Each zone shows a
+city, its name and today's offset, and the person's own comes first. Never a list of offsets alone, and
+never a time without its zone when people work in more than one.
+
+**F13. Formatted text takes five marks.** Bold, italic, a list, a numbered list and a link, with a mention
+in a note. Nothing that changes the product's look: no colour, size, font, heading or underline. What is
+pasted keeps its words and only the marks the field offers, and the text stays plain HTML.
+
 ## 7. Consistency
 
 **C1. One value, one control.** A value is set in one place on a page. Anywhere else it is shown, it is
@@ -383,8 +395,8 @@ Every page also has its other states, designed and not left over: loading, empty
 **Motion.** It confirms what a person did: a menu opens, a drawer arrives, a toast leaves the way it came. It takes 120, 180 or 260 ms, eases out, and moves opacity and transform only. Four things may
 repeat, and each stops with its reason. With "reduce motion" on there is none. The rules are V1 to V10 in [Movement](guides/MOTION.md).
 
-**Access.** The target is WCAG 2.2, level AA. Every act has a key, everything has a name, the focus can be seen, colour is never alone, and nothing is lost at 320 px or with the text doubled. The rules are Y1 to Y11 in
-[For everyone](guides/ACCESS.md).
+**Access.** The target is WCAG 2.2, level AA. Every act has a key, everything has a name, the focus can be seen, colour is never alone, and nothing is lost at 320 px or with the text doubled. The rules are in
+[For everyone](guides/ACCESS.md), and the [Conformance report](guides/ACR.md) says how far the kit meets the target, criterion by criterion.
 
 ## 11. Checks
 

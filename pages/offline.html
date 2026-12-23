@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Offline. One banner across the top of every page says since when, and what happens to what is typed. The page keeps what it showed, with its time (U24). From novus-design-kit: change the words and the rows, keep the order. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requests - novasample</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Before the first paint, so the page never flashes in the wrong theme. */
+(function(d,s){try{var t=s.getItem("novus.theme"),e=s.getItem("novus.edges");if(t)d.setAttribute("data-theme",t);if(e)d.setAttribute("data-edges",e)}catch(x){}}(document.documentElement,localStorage));
+</script>
+<link rel="stylesheet" href="/design/kit.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the page</a>
+<div class="s-banner s-banner--danger" role="alert">No connection since 10:42. What you type is kept and sent when it returns.</div>
+<div class="s-app" data-rail="open">
+  <!-- The menu. Keep only the rows this product has (M2), and the product's own name and mark. -->
+  <nav class="s-nav" aria-label="Main">
+    <div class="s-nav-head">
+      <a class="s-logo" href="dashboard.html" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a>
+      <button class="s-icbtn" type="button" data-nav-toggle aria-label="Close the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button>
+    </div>
+    <div class="s-nav-list">
+      <ul class="s-navl">
+        <li><a class="s-navlink" href="dashboard.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#dashboard"/></svg></span><span class="s-navlink-t">Dashboard</span></a></li>
+      </ul>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-work">Work</span>
+        <ul class="s-navl" aria-labelledby="nav-work">
+          <li><a class="s-navlink" href="list.html" aria-current="page"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">Requests</span><span class="s-badge-n" aria-label="12 waiting">12</span></a></li>
+          <li><a class="s-navlink" href="approve.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#audit"/></svg></span><span class="s-navlink-t">Approvals</span><span class="s-badge-n" data-late aria-label="3, one is late">3</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flag"/></svg></span><span class="s-navlink-t">Flagged</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-who">Company</span>
+        <ul class="s-navl" aria-labelledby="nav-who">
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#package"/></svg></span><span class="s-navlink-t">Suppliers</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-org"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#building"/></svg></span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-org">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Teams</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Offices</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">People</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-money">Money</span>
+        <ul class="s-navl" aria-labelledby="nav-money">
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-budgets"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chart-bar"/></svg></span><span class="s-navlink-t">Budgets</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-budgets">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Cost centres</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Overspend</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Forecasts</span></a></li>
+            </ul>
+          </li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#report"/></svg></span><span class="s-navlink-t">Reports</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-setup">Set-up</span>
+        <ul class="s-navl" aria-labelledby="nav-setup">
+          <li><a class="s-navlink" href="form.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#sliders"/></svg></span><span class="s-navlink-t">Limits</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-access"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#key"/></svg></span><span class="s-navlink-t">Access</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-access">
+              <li><a class="s-navlink" href="roles.html"><span class="s-navlink-t">Roles</span></a></li>
+              <li><a class="s-navlink" href="audit.html"><span class="s-navlink-t">Audit log</span></a></li>
+              <li><a class="s-navlink" href="settings.html"><span class="s-navlink-t">Settings</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="s-navscrim"></div>
+  <header class="s-hdr">
+    <button class="s-icbtn s-navtoggle" type="button" data-nav-toggle aria-expanded="true" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
+    <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
+    <div class="s-hdr-sp">
+      <button class="s-icbtn" type="button" aria-label="Help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
+      <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
+      <div class="s-more">
+        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
+        <div class="s-menu-pop" id="who" hidden>
+          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
+          <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
+          <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
+          <a class="s-btn s-btn3 s-menu-act" href="account.html">Your settings</a>
+          <a class="s-btn s-btn3 s-menu-act" href="signed-out.html">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- The page. Its zones stand in this order (P1). Leave out what it does not need. -->
+  <main class="s-main" id="main" tabindex="0"><div class="s-view">
+<div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Requests</h1></div><div class="s-subtitle">Updated 10:42</div></div><div class="s-pg-actions"><button class="s-btn s-btn3" type="button">Export</button><button class="s-btn" type="button">Create request</button></div></div>
+<section class="s-card" aria-label="Requests waiting">
+  <div class="s-scroll s-scroll--page">
+    <table class="s-tbl">
+      <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th class="s-col-low">Owner</th><th aria-sort="ascending"><button class="s-sort" type="button">Due<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button></th></tr></thead>
+      <tbody>
+        <tr tabindex="0"><td><a href="record.html">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td class="s-num" data-label="Cost">USD 18,400.00</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 09:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1051</a></td><td data-label="Reason">Over the team's budget</td><td class="s-num" data-label="Cost">USD 6,250.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 17:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1049</a></td><td data-label="Reason">Supplier is not approved yet</td><td class="s-num" data-label="Cost">USD 1,840.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">Today, 17:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1044</a></td><td data-label="Reason">Cost centre is closed</td><td class="s-num" data-label="Cost">USD 227.50</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 12:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1053</a></td><td data-label="Reason">Over the team's budget</td><td class="s-num" data-label="Cost">USD 7,100.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 12:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1040</a></td><td data-label="Reason">Over the team's budget</td><td class="s-num" data-label="Cost">USD 5,020.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">21 Dec, 12:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1036</a></td><td data-label="Reason">Supplier is not approved yet</td><td class="s-num" data-label="Cost">USD 619.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 17:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1033</a></td><td data-label="Reason">Over the team's budget</td><td class="s-num" data-label="Cost">USD 9,800.00</td><td data-label="State"><span class="s-tag s-tag--info">Asked the requester</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">21 Dec, 17:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1031</a></td><td data-label="Reason">Cost centre is closed</td><td class="s-num" data-label="Cost">USD 1,402.50</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">22 Dec, 12:00</td></tr>
+        <tr tabindex="0"><td><a href="record.html">REQ-1028</a></td><td data-label="Reason">Supplier is not approved yet</td><td class="s-num" data-label="Cost">USD 3,180.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">22 Dec, 12:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  </div></main>
+
+</div>
+<script src="/design/kit.min.js" defer></script>
+</body>
+</html>

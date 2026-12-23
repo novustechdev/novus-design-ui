@@ -1,4 +1,4 @@
-# Novus design system 1.8.0
+# Novus design system 1.9.0
 
 > The look, the parts and the rules of every Novus product screen and document. Plain CSS with the class prefix `s-`, optional `kit.js`, Geist. Package: `novus-design-kit` 1.x. Version 0.x (Carlito, classes such as `btn` and `card`) is the previous design, at https://ui-kit.novustech.dev/v0/. Never mix the two.
 
@@ -26,6 +26,7 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [Principles](https://ui-kit.novustech.dev/principles.md): Seven, and the order they are weighed in
 - [Consistency](https://ui-kit.novustech.dev/consistency.md): One name, one look, one place
 - [For everyone](https://ui-kit.novustech.dev/access.md): Keys, names, contrast, touch, how to test
+- [Conformance report](https://ui-kit.novustech.dev/conformance.md): WCAG 2.2 A and AA, each criterion and how it is known
 - [Colour](https://ui-kit.novustech.dev/colour.md): Roles, states, the menu, both themes
 - [Type](https://ui-kit.novustech.dev/type.md): Geist, eight sizes
 - [Space and lines](https://ui-kit.novustech.dev/space.md): Five gaps, five paddings, three lines

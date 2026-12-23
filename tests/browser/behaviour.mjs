@@ -141,12 +141,21 @@ await it("the shapes of a wait show after 0.3 s, then breathe together (V11, V12
     await new Promise(x => setTimeout(x, 100)); const early = at().slice(0, 2); await new Promise(x => setTimeout(x, 1200)); const later = at().slice(0, 2); box.remove(); return { early, later }; });
   assert.deepEqual(r.early, [0, 0], "they flashed"); assert.ok(r.later[0] > 0.55 && Math.abs(r.later[0] - r.later[1]) < 0.02, `not in step: ${r.later}`);
 });
-await go("tooltip.html");
 await it("a tooltip waits for the pointer and not for the keys (V14)", async () => {
-  const tip = () => eye(() => +getComputedStyle(document.querySelector(".s-info-tip")).opacity);
-  await p.hover(".s-info"); await p.waitForTimeout(120); assert.equal(await tip(), 0, "it flashed under a passing pointer"); await p.waitForTimeout(450); assert.equal(await tip(), 1);
-  await p.mouse.move(5, 5); await p.waitForTimeout(250); assert.equal(await tip(), 0);
-  await p.locator(".s-info").first().focus(); await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Tab"); await p.waitForTimeout(150); assert.ok(await tip() > 0.95, "the keys waited");
+  // In a tab of its own: after a page change in the same tab, Chrome sometimes skips the first transition under the pointer.
+  // The page's clock stands still, and each step sets the time it is read at, so a busy machine cannot make it late.
+  const q = await context.newPage(), cdp = await context.newCDPSession(q);
+  try {
+    await q.goto("file://" + join(SITE, "tooltip.html")); await q.waitForTimeout(250);
+    await cdp.send("Animation.enable"); await cdp.send("Animation.setPlaybackRate", { playbackRate: 0 });
+    const at = ms => q.evaluate(ms => { const tip = document.querySelector(".s-info-tip"), fade = tip.getAnimations().find(a => a.transitionProperty === "opacity"); if (fade) fade.currentTime = ms; return { opacity: +getComputedStyle(tip).opacity, delay: fade ? fade.effect.getComputedTiming().delay : null }; }, ms);
+    const wait = await q.evaluate(() => { const v = getComputedStyle(document.documentElement).getPropertyValue("--wait").trim(); return parseFloat(v) * (v.endsWith("ms") ? 1 : 1000); });
+    await q.hover(".s-info"); let r = await at(120); assert.equal(r.opacity, 0, "it flashed under a passing pointer"); assert.equal(r.delay, wait, `it waits ${r.delay} ms, not --wait`);
+    assert.equal((await at(wait - 1)).opacity, 0, "it showed before --wait"); assert.equal((await at(wait + 1000)).opacity, 1);
+    await q.mouse.move(5, 5); assert.equal((await at(1000)).opacity, 0);
+    await q.locator(".s-info").first().focus(); await q.keyboard.press("Shift+Tab"); await at(1000);
+    await q.keyboard.press("Tab"); r = await at(150); assert.equal(r.delay, 0, "the keys waited"); assert.ok(r.opacity > 0.95, "the keys waited");
+  } finally { await q.close(); }
 });
 await go("what-the-browser-would-draw.html");
 await it("scrollbars, selected text and found words are in the kit's colours (C10)", async () => {
@@ -154,5 +163,186 @@ await it("scrollbars, selected text and found words are in the kit's colours (C1
     return { bar: css.scrollbarColor, thumb: css.getPropertyValue("--scroll-thumb").trim(), sel: getComputedStyle(document.body, "::selection").backgroundColor, mark, sub: css.getPropertyValue("--accent-subtle").trim() }; });
   assert.ok(c.bar.includes("163, 175, 190") || c.bar.toLowerCase().includes(c.thumb.toLowerCase()), c.bar);
   assert.equal(c.sel, "rgb(205, 227, 250)"); assert.equal(c.mark, "rgb(205, 227, 250)");
+});
+await go("columns-a-person-chooses.html"); await eye(() => localStorage.clear()); await go("columns-a-person-chooses.html");
+await it("a person hides a column from the Columns menu, never the first, and it is kept (U7)", async () => {
+  const hidden = c => p.evaluate(c => [...document.querySelectorAll(`#cc-requests [data-col=${c}]`)].every(th => th.hidden) && [...document.querySelectorAll("#cc-requests tbody tr")].every(r => r.cells[[...r.parentElement.parentElement.tHead.rows[0].cells].findIndex(h => h.dataset.col === c)].hidden), c);
+  assert.ok(await hidden("raised"), "a column written as unticked shows");
+  await p.click("[data-pop=cc-cols]"); await p.keyboard.press("ArrowDown"); assert.equal(await at(), "Owner"); await p.keyboard.press("Space");
+  assert.equal(await p.getAttribute("#cc-cols [data-col=owner]", "aria-checked"), "false"); assert.ok(await hidden("owner"), "the column still shows");
+  assert.ok(!await eye(() => document.querySelector("#cc-cols").hidden), "the menu closed on a tick");
+  await p.locator("#cc-cols [aria-disabled=true]").dispatchEvent("click"); assert.ok(await p.locator("#cc-requests th").first().isVisible(), "the first column went");
+  await p.keyboard.press("Escape"); await go("columns-a-person-chooses.html");
+  assert.ok(await hidden("owner"), "the choice was not kept"); assert.equal(await p.getAttribute("#cc-cols [data-col=owner]", "aria-checked"), "false");
+  await eye(() => { const r = document.querySelector("#cc-requests tbody tr").cloneNode(true); document.querySelector("#cc-requests tbody").appendChild(r); }); await p.waitForTimeout(100);
+  assert.ok(await hidden("owner"), "a row that came later shows the hidden column");
+  await p.setViewportSize({ width: 390, height: 800 }); await p.waitForTimeout(100);
+  assert.ok(!await p.locator('#cc-requests td[data-label="Owner"]').first().isVisible(), "a hidden column shows on a phone"); await p.setViewportSize({ width: 1440, height: 900 });
+  await eye(() => localStorage.clear());
+});
+await go("column-widths.html"); await eye(() => localStorage.clear()); await go("column-widths.html");
+await it("a column's edge moves by drag, by a press and a press, and by key; a double press puts it back (U7, Y10)", async () => {
+  const th = "#cw-requests th:nth-child(2)", edge = `${th} .s-colsize`, wide = () => p.evaluate(s => document.querySelector(s).offsetWidth, th);
+  const first = await wide(); assert.equal(await p.getAttribute(edge, "role"), "separator"); assert.equal(+await p.getAttribute(edge, "aria-valuenow"), first);
+  assert.equal(await p.getAttribute(edge, "aria-label"), "Width of Reason"); assert.equal(+await p.getAttribute(edge, "aria-valuemin"), 112);
+  assert.ok(!await p.locator("#cw-requests th:last-child .s-colsize").isVisible(), "the last column has an edge");
+  await p.focus(edge); await p.keyboard.press("ArrowRight"); assert.ok(Math.abs(await wide() - first - 16) <= 1, "Right did not widen it by 16");
+  await p.keyboard.press("Home"); const least = await wide(); assert.ok(least < first && least >= 112, `Home made it ${least}`);
+  await go("column-widths.html"); assert.equal(await wide(), least, "the width was not kept");
+  await p.dblclick(edge); assert.ok(Math.abs(await wide() - first) <= 1, "a double press did not put it back");
+  const b = await p.locator(edge).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+  await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 80, y, { steps: 5 }); await p.mouse.up();
+  assert.ok(Math.abs(await wide() - first - 80) <= 4, `a drag moved it ${await wide() - first}`);
+  const now = await wide(), c = await p.locator(edge).boundingBox();
+  await p.mouse.click(c.x + c.width / 2, c.y + c.height / 2); assert.ok(await p.evaluate(s => document.querySelector(s).hasAttribute("data-moving"), edge), "a press did not pick it up");
+  await p.mouse.click(c.x + c.width / 2 - 60, c.y + 200); assert.ok(Math.abs(await wide() - now + 60) <= 4, `the next press moved it ${await wide() - now}`);
+  assert.ok(!await p.evaluate(s => document.querySelector(s).hasAttribute("data-moving"), edge));
+  await p.mouse.click(c.x + c.width / 2 - 60, c.y + c.height / 2); await p.keyboard.press("Escape"); assert.ok(Math.abs(await wide() - now + 60) <= 4, "Escape did not leave it");
+  await eye(() => localStorage.clear());
+});
+await go("row-details.html");
+await it("a row's details open and close from its first cell", async () => {
+  const b = '[aria-controls="rd-1053"]';
+  assert.equal(await p.getAttribute(b, "aria-expanded"), "false"); assert.ok(!await p.locator("#rd-1053").isVisible());
+  await p.focus(b); await p.keyboard.press("Enter"); assert.equal(await p.getAttribute(b, "aria-expanded"), "true"); assert.ok(await p.locator("#rd-1053").isVisible());
+  await p.keyboard.press("Space"); assert.equal(await p.getAttribute(b, "aria-expanded"), "false"); assert.ok(!await p.locator("#rd-1053").isVisible());
+});
+await go("value-edited-in-place.html");
+await it("a value is edited in its cell: Enter or F2, Enter, Escape, Tab, and what became of it in words (U19)", async () => {
+  const owner = '#ve-requests [data-edit="Owner of REQ-1061"]', limit = '#ve-requests [data-edit="Limit in USD of REQ-1061"]', field = "#ve-requests td>input";
+  await p.focus(owner); await p.keyboard.press("Enter"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-label")), "Owner of REQ-1061");
+  assert.ok(!await p.locator(owner).isVisible(), "the value shows beside its field");
+  await p.keyboard.type("Alex Morgan"); await p.keyboard.press("Enter");
+  assert.equal((await p.textContent(owner)).trim(), "Alex Morgan"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-label")), "Change the owner of REQ-1061, Alex Morgan");
+  assert.equal(await p.textContent(`${owner} ~ [role=status]`), "Saved");
+  await p.keyboard.press("F2"); await p.keyboard.type("Mei Chen"); await p.keyboard.press("Escape"); assert.equal((await p.textContent(owner)).trim(), "Alex Morgan", "Escape kept the change");
+  await p.keyboard.press("F2"); await p.keyboard.press("Tab"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-label")), "Limit in USD of REQ-1061", "Tab did not open the next");
+  await p.fill(field, ""); await p.keyboard.press("Enter"); assert.equal(await p.getAttribute(field, "aria-invalid"), "true");
+  assert.equal((await p.textContent(`${field} ~ [role=alert]`)).trim(), "Enter a limit in USD.");
+  await eye(() => document.querySelector("#ve-requests").addEventListener("novus:edit", e => { e.detail.value = "4,200.00"; e.detail.wait(new Promise((_, no) => setTimeout(() => no("Over the team's budget. Not saved."), 150))); }, { once: true }));
+  await p.keyboard.type("4200"); await p.keyboard.press("Enter");
+  assert.equal(await p.textContent(`${limit} ~ [role=status]`), "Saving"); assert.equal((await p.textContent(limit)).trim(), "4,200.00");
+  await p.waitForTimeout(250); assert.equal((await p.textContent(limit)).trim(), "5,000.00", "a refused value stayed");
+  assert.equal((await p.textContent(`${limit} ~ [role=alert]`)).trim(), "Over the team's budget. Not saved.");
+  await p.click(limit); assert.equal(await p.inputValue(field), "4,200.00", "what was typed was lost (U2)"); await p.keyboard.press("Escape");
+});
+await go("list-beside-the-record.html"); await eye(() => localStorage.clear()); await go("list-beside-the-record.html");
+await it("the edge between the list and the record moves by key and by drag, is kept, and is gone on a phone (U7)", async () => {
+  const sep = ".s-beside-sep", now = async () => +await p.getAttribute(sep, "aria-valuenow"), list = () => eye(() => document.querySelector("#lb-list").offsetWidth);
+  assert.ok(await p.locator(sep).isVisible(), "no edge on a wide window"); assert.ok(await p.locator("#lb-list").isVisible());
+  const first = await now(), w = await list(); await p.focus(sep);
+  await p.keyboard.press("ArrowRight"); assert.ok(Math.abs(await now() - first - 2) < 0.2, "Right did not move it"); assert.ok(await list() > w);
+  await p.keyboard.press("End"); assert.equal(await now(), 50); await p.keyboard.press("Home"); assert.equal(await now(), 20);
+  await p.keyboard.press("End"); await p.keyboard.press("Enter"); assert.equal(await now(), 20, "Enter did not fold it"); await p.keyboard.press("Enter"); assert.equal(await now(), 50, "Enter did not put it back");
+  await go("list-beside-the-record.html"); assert.equal(await now(), 50, "the place was not kept");
+  await p.dblclick(sep); assert.ok(Math.abs(await list() - w) <= 1, "a double press did not put it back");
+  const b = await p.locator(sep).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + 40); await p.mouse.down(); await p.mouse.move(b.x + b.width / 2 + 100, b.y + 40, { steps: 5 }); await p.mouse.up();
+  assert.ok(Math.abs(await list() - w - 100) <= 3, `a drag moved it ${await list() - w}`);
+  await p.setViewportSize({ width: 390, height: 800 }); await p.waitForTimeout(150);
+  assert.ok(!await p.locator(sep).isVisible(), "the edge shows on a phone"); await p.setViewportSize({ width: 1440, height: 900 });
+  await eye(() => localStorage.clear());
+});
+await go("colour-picker.html");
+await it("a colour is chosen from swatches or typed, and refused in words when it would not work (U20, T4)", async () => {
+  const main = "#cp-main-code", err = "#cp-main-code-e", checked = () => eye(() => document.querySelector("input[name=cp-main]:checked")?.value || "");
+  assert.equal(await checked(), "#0F766E"); assert.equal(await p.getAttribute(main, "aria-invalid"), null);
+  for (const [hex, why] of [["#16a34a", /green/], ["D97706", /amber/], ["#DC2626", /red/], ["#7C3AED", /violet/], ["#888", /grey/], ["#0F76", /six digits/]]) {
+    await p.fill(main, hex); await p.keyboard.press("Tab");
+    assert.equal(await p.getAttribute(main, "aria-invalid"), "true", hex); assert.match(await p.textContent(err), why); assert.ok(await p.locator(err).isVisible());
+  }
+  assert.equal(await p.inputValue(main), "#0F76"); await p.fill(main, "#888"); await p.keyboard.press("Tab"); assert.equal(await p.inputValue(main), "#888888", "three digits were not written as six");
+  await p.focus(main); await p.fill(main, "#0E70B"); await p.keyboard.type("3"); assert.equal(await p.getAttribute(main, "aria-invalid"), null, "the mistake stayed while it was put right (F9)");
+  assert.equal(await checked(), "#0E70B3");
+  await p.click('label.s-swatch:has([value="#BE185D"])'); assert.equal(await p.inputValue(main), "#BE185D");
+  await p.keyboard.press("ArrowRight"); assert.equal(await p.inputValue(main), "#DB2777", "the arrows did not choose");
+  const label = "#cp-label-code"; await p.fill(label, "#E8C34A"); await p.keyboard.press("Tab"); assert.match(await p.textContent("#cp-label-code-e"), /pale/);
+  await p.fill(label, "#3A8A3F"); await p.keyboard.press("Tab"); assert.equal(await p.getAttribute(label, "aria-invalid"), null, "green was refused for a label");
+  await p.click('[data-ex-theme=dark] >> nth=0'); assert.equal(await eye(() => NovusColour.accent("#0F766E").problems.length), 0);
+});
+await go("date-range.html");
+await it("a period takes two presses, or one for a ready period, and is typed in one field (F11)", async () => {
+  const f = "#dr-1", cal = "#dr-1-cal", value = () => eye(() => { const i = document.querySelector("#dr-1"); return [i.value, i.dataset.from || "", i.dataset.to || ""]; });
+  await p.click("[data-pop=dr-1-cal]"); await p.waitForTimeout(100);
+  assert.equal(await p.locator(`${cal} .s-cal-m`).count(), 2, "two months on a wide screen");
+  assert.equal(await eye(() => document.activeElement.dataset.day), "1 Dec 2026", "the focus is not on the first day of the period");
+  await p.keyboard.press("ArrowRight"); await p.keyboard.press("Enter");
+  assert.equal(await p.textContent(`${cal} .s-cal-s`), "Choose the last day");
+  await p.keyboard.press("PageDown"); assert.equal(await eye(() => document.activeElement.dataset.day), "2 Jan 2027", "Page Down did not go a month");
+  assert.ok(await p.locator(`${cal} .s-cal-d.is-in`).count() > 20, "the days between are not marked");
+  await p.keyboard.press("Shift+PageDown"); await p.keyboard.press("Shift+PageUp"); await p.keyboard.press("Enter");
+  assert.deepEqual(await value(), ["2 Dec 2026 to 2 Jan 2027", "2026-12-02", "2027-01-02"]);
+  assert.ok(await eye(() => document.querySelector("#dr-1-cal").hidden)); assert.equal(await at(), "dr-1");
+  await p.click("[data-pop=dr-1-cal]"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.keyboard.press("Escape");
+  assert.deepEqual((await value())[0], "2 Dec 2026 to 2 Jan 2027", "Escape changed the period"); assert.equal(await at(), "Choose the dates");
+  await p.click("[data-pop=dr-1-cal]"); await p.click(`${cal} [data-period="7"]`);
+  const [, from, to] = await value(), today = await eye(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); });
+  assert.equal(to, today); assert.equal((new Date(to) - new Date(from)) / 864e5, 6, "the last 7 days are not 7");
+  await p.fill(f, "5/1/27 - 2 1 27"); await p.keyboard.press("Tab"); assert.deepEqual(await value(), ["2 Jan 2027 to 5 Jan 2027", "2027-01-02", "2027-01-05"]);
+  await p.fill(f, "next week"); await p.keyboard.press("Tab"); assert.deepEqual((await value()).slice(1), ["", ""], "a period it cannot read kept its days");
+  await p.setViewportSize({ width: 390, height: 800 }); await p.click("[data-pop=dr-1-cal]"); await p.waitForTimeout(100);
+  assert.equal(await p.locator(`${cal} .s-cal-m`).count(), 1, "two months on a phone"); await p.keyboard.press("Escape"); await p.setViewportSize({ width: 1440, height: 900 });
+});
+await go("time-zone.html");
+await it("a time zone is found by its city, the person's own first, with its offset in the field (F12)", async () => {
+  await p.click("#tz-1"); await p.waitForTimeout(100);
+  const first = await eye(() => document.querySelector("#tz-1-l [role=option]").textContent), n = await p.locator("#tz-1-l [role=option]").count();
+  assert.match(first, /^.+Your time zone, .+UTC[+-]\d/, first); assert.ok(n > 300, `${n} zones`);
+  await p.fill("#tz-1", "singap"); assert.match(await eye(() => document.querySelector("#tz-1-l [role=option]:not([hidden])").textContent), /^Singapore/);
+  await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter");
+  assert.deepEqual(await eye(() => [document.querySelector("#tz-1").value, document.querySelector("#tz-1").dataset.value, document.querySelector("#tz-1-u").textContent]), ["Singapore", "Asia/Singapore", "UTC+8"]);
+  await p.fill("#tz-1", "+5:30"); assert.ok(await eye(() => [...document.querySelectorAll("#tz-1-l [role=option]:not([hidden])")].some(o => o.dataset.value === "Asia/Kolkata" && o.textContent.startsWith("Kolkata"))), "an offset does not find its zone, by the city's name of today");
+  await p.keyboard.press("Escape");
+});
+await go("formatted-text.html");
+await it("formatted text takes its five marks by key and by its toolbar, and a paste keeps only those (F13)", async () => {
+  const html = () => eye(() => document.querySelector("#rt-1").innerHTML);
+  await p.locator("#rt-1 ul li").first().click(); await p.keyboard.press("End"); await p.keyboard.press("Shift+Home"); await p.keyboard.press("Control+b");
+  assert.match(await html(), /<li><b>One for Mei Chen<\/b><\/li>/); assert.equal(await p.getAttribute("[data-mark=b]", "aria-pressed"), "true");
+  assert.equal(await p.getAttribute("[data-mark=ul]", "aria-pressed"), "true", "the list it is in is not shown");
+  await p.keyboard.press("Control+u"); assert.ok(!/<u>/.test(await html()), "Ctrl U underlined");
+  await p.keyboard.press("Control+k"); assert.equal(await at(), "rt-1-u", "Ctrl K did not ask for the address");
+  assert.ok(!await eye(() => [...document.querySelectorAll("dialog")].some(d => d.open)), "Ctrl K opened the search too");
+  await p.keyboard.type("example.com/rules"); await p.keyboard.press("Enter");
+  assert.match(await html(), /<a href="https:\/\/example.com\/rules"><b>One for Mei Chen<\/b><\/a>|<b><a href="https:\/\/example.com\/rules">One for Mei Chen<\/a><\/b>/);
+  assert.ok(await eye(() => document.querySelector("#rt-1-a").hidden)); assert.equal(await at(), "rt-1", "the focus did not go back to the text");
+  await p.keyboard.press("Control+k"); await p.fill("#rt-1-u", "javascript:alert(1)"); await p.keyboard.press("Enter"); assert.ok(!/javascript:/i.test(await html()), "a script became a link");
+  await p.locator("[data-mark=b]").focus();
+  await p.keyboard.press("ArrowRight"); assert.equal(await at(), "Italic"); await p.keyboard.press("End"); assert.equal(await at(), "Link"); await p.keyboard.press("Home"); assert.equal(await at(), "Bold");
+  assert.deepEqual(await eye(() => [...document.querySelectorAll(".s-rich-bar button")].map(b => b.tabIndex)), [0, -1, -1, -1, -1], "more than one button in the Tab order");
+  const pasted = await eye(() => { const t = document.querySelector("#rt-1"), dt = new DataTransfer(); t.focus(); getSelection().selectAllChildren(t); getSelection().collapseToEnd();
+    dt.setData("text/html", '<h1 style="color:red">Plan</h1><p class="x"><span style="font-weight:700">Two</span> <u>laptops</u><img src="x.png"><script>x()</script> <a href="javascript:x()">here</a> <i>now</i></p>'); dt.setData("text/plain", "Plan Two laptops here now");
+    t.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })); return t.innerHTML; });
+  assert.match(pasted, /<b>Two<\/b>/); assert.match(pasted, /<i>now<\/i>/); assert.ok(!/<(h1|u|img|script|span)\b|style=|class=|javascript:/i.test(pasted), pasted.slice(-240));
+  assert.equal(await eye(() => document.querySelector('.s-rich input[type="hidden"]').value), await html(), "the form does not hold the text");
+});
+await go("mention.html");
+await it("@ in a note opens the people, with the combobox's keys, and a mention is their whole name", async () => {
+  const open = () => eye(() => document.querySelector("#mn-1-p").matches(":popover-open")), rows = () => eye(() => [...document.querySelectorAll("#mn-1-p [role=option]:not([hidden]) .s-opt-t")].map(o => o.textContent));
+  await p.click("#mn-1"); await p.keyboard.type("Quote received. @");
+  assert.ok(await open(), "@ did not open the list"); assert.equal((await rows()).length, 4);
+  assert.equal(await p.getAttribute("#mn-1", "aria-activedescendant"), await eye(() => document.querySelector("#mn-1-p [role=option]").id), "the first is not marked");
+  await p.keyboard.type("pr"); assert.deepEqual(await rows(), ["Priya Shah"], "it matched inside a word");
+  await p.keyboard.press("Backspace"); await p.keyboard.press("Backspace"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter");
+  assert.ok(!await open(), "the list stayed");
+  await p.keyboard.type("can you check it?");
+  assert.equal(await eye(() => document.querySelector("#mn-1").textContent.replace(/\u00a0/g, " ")), "Quote received. Mei Chen can you check it?");
+  assert.deepEqual(await eye(() => { const a = document.querySelector("#mn-1 .s-at"); return [a.textContent, a.dataset.value, a.contentEditable]; }), ["Mei Chen", "p-102", "false"]);
+  await p.keyboard.type(" @zz"); assert.ok(!await open(), "a name that matches nobody kept the list");
+  await p.keyboard.press("Backspace"); await p.keyboard.press("Backspace"); await p.keyboard.type("a"); assert.ok(await open());
+  await p.keyboard.press("Escape"); assert.ok(!await open(), "Escape did not close it"); assert.match(await eye(() => document.querySelector("#mn-1").textContent), /@a$/, "Escape lost the words");
+  await p.keyboard.press("Enter"); assert.ok(!await eye(() => /Alex Morgan/.test(document.querySelector("#mn-1").textContent)), "Enter picked after Escape");
+  await p.keyboard.type("@"); await p.click("#mn-1-p [data-value=p-104]"); assert.equal(await at(), "mn-1", "a press on a person took the focus");
+  assert.deepEqual(await eye(() => [...document.querySelectorAll("#mn-1 .s-at")].map(a => a.textContent)), ["Mei Chen", "Priya Shah"], "a press did not put the person in");
+});
+await go("workspace-switcher.html");
+await it("the workspace's list opens from the top of the menu, by key, and beside a folded menu (M25)", async () => {
+  const btn = "[data-pop=ws-1]";
+  await p.focus(btn); await p.keyboard.press("Enter"); assert.equal(await p.getAttribute(btn, "aria-expanded"), "true"); assert.ok(await p.isVisible("#ws-1"));
+  await p.keyboard.press("Tab"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-current")), "true", "Tab does not go into the list");
+  await p.keyboard.press("Escape"); assert.ok(!await p.isVisible("#ws-1")); assert.match(await at(), /^Workspace: Example Ltd/);
+  await eye(() => { document.querySelector(".doc-ex .s-app").dataset.rail = "closed"; }); await p.waitForTimeout(300);
+  assert.ok(await eye(() => document.querySelector(".doc-ex .s-ws-n").getBoundingClientRect().width <= 1), "the name shows in a folded menu");
+  await p.click(btn); const r = await eye(() => { const n = document.querySelector(".doc-ex .s-nav").getBoundingClientRect(), w = document.querySelector("#ws-1").getBoundingClientRect(); return [w.left - n.right, w.width]; });
+  assert.ok(r[0] >= 0 && r[1] > 200, `the list is not beside the folded menu: ${r}`); await p.keyboard.press("Escape");
 });
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

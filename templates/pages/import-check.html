@@ -1,0 +1,38 @@
+title: Import requests
+nav: list.html
+says: Import, step 3 of 3. Nothing is written yet. It says what the import does, and each row with a mistake says what to change (U22).
+---
+<div class="s-pg-head"><div class="s-pg-head-main"><nav class="s-crumbs" aria-label="Back to"><ol><li><a href="list.html">Requests</a></li></ol></nav><div class="s-h1-row"><h1 class="s-h1">Import requests</h1></div></div></div>
+<div class="s-formpage">
+<div class="s-formpage-main">
+<ol class="s-steps" aria-label="Steps of the import">
+  <li><span class="s-mark" data-s="done">{{i:check}}</span>File<span class="s-sr">, done</span></li>
+  <li><span class="s-mark" data-s="done">{{i:check}}</span>Columns<span class="s-sr">, done</span></li>
+  <li aria-current="step"><span class="s-mark" data-s="now">3</span>Check<span class="s-sr">, you are here</span></li>
+</ol>
+<div class="s-figures">
+  <div class="s-figure"><span class="s-figure-v">3,400</span><span class="s-figure-k">New requests</span><span class="s-figure-n">Rows with no reference</span></div>
+  <div class="s-figure"><span class="s-figure-v">12</span><span class="s-figure-k">Requests changed</span><span class="s-figure-n">Matched by their reference</span></div>
+  <div class="s-figure"><a class="s-figure-a" href="#rows"><span class="s-figure-v">18</span><span class="s-figure-k">Rows left out</span><span class="s-figure-n">Each says what to change</span></a></div>
+</div>
+<section class="s-card" id="rows">
+  <header class="s-head2"><div class="s-head2-row"><h2>Rows that need a change</h2><button class="s-btn s-btn3" type="button">Export these rows</button></div><p class="s-card-desc">Change them in the file and choose it again, or import without them.</p></header>
+  <div class="s-scroll">
+    <table class="s-tbl">
+      <thead><tr><th>Row</th><th>Column</th><th>In the file</th><th>What to change</th></tr></thead>
+      <tbody>
+        <tr><td>Row 14</td><td data-label="Column">Cost</td><td data-label="In the file">6.250,00</td><td data-label="What to change">Write it as 6250.00</td></tr>
+        <tr><td>Row 27</td><td data-label="Column">Team</td><td data-label="In the file">Feild sales</td><td data-label="What to change">Did you mean Field sales?</td></tr>
+        <tr><td>Row 31</td><td data-label="Column">Due date</td><td data-label="In the file">31/02/2027</td><td data-label="What to change">Enter a date that exists</td></tr>
+        <tr><td>Row 40</td><td data-label="Column">Supplier</td><td data-label="In the file"></td><td data-label="What to change">Add the supplier</td></tr>
+        <tr><td>Row 52</td><td data-label="Column">Requester</td><td data-label="In the file">d.ruiz@example</td><td data-label="What to change">Enter the whole email address</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="s-listfoot"><span class="s-listfoot-n">1 to 5 of 18</span>
+    <nav class="s-pager" aria-label="Pages"><button class="s-icbtn" type="button" aria-label="Previous page" disabled>{{i:chevron-left}}</button><a class="s-pager-i" href="#" aria-current="page">1</a><a class="s-pager-i" href="#">2</a><a class="s-pager-i" href="#">3</a><a class="s-pager-i" href="#">4</a><button class="s-icbtn" type="button" aria-label="Next page">{{i:chevron-right}}</button></nav>
+  </div>
+</section>
+<div class="s-savebar"><span class="s-savebar-n"><b>3,412 rows are ready.</b> 18 are left out.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Import 3,412 requests</button></div>
+</div>
+</div>

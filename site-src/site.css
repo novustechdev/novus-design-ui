@@ -121,10 +121,12 @@
 .ref-demo{position:relative;min-width:0}
 .ref-demo:has(.s-more-menu:not([hidden])){min-height:13rem}
 .ref-demo .s-more-menu{inset-inline:0 auto}
+.ref-demo .s-card-acts .s-more-menu{inset-inline:auto 0}
 .ref-demo--frame{height:19rem;overflow:hidden;transform:translateZ(0);padding:0;background:var(--bg-muted)}
 .ref-demo :is(.s-tray,.s-apps-panel){max-width:100%}
 .ref-demo .s-app{height:24rem}
 .ref-demo--frame .s-app{height:19rem}
+.ref-demo--frame:has(.s-ws),.ref-demo--frame:has(.s-ws) .s-app{height:25rem}
 .ref-demo--tall{height:41rem}
 .ref-demo--tall .s-app{height:41rem}
 .ref-demo--narrow>*{max-width:34rem}
@@ -279,6 +281,15 @@
 .doc-art-pick .s-select{background-color:var(--surface)}
 .doc-art-wait{align-items:stretch;width:min(18rem,100%)}
 .doc-art-wait .s-skel{animation:none} /* a picture of a wait: on a public page only the cover moves (Q10) */
+/* New in 1.9: a columns menu, dates in four languages, and the check of an import. */
+.doc-art-pick .s-more-menu.is-static{position:static;display:flex;box-shadow:var(--shadow-2)}
+.doc-art-langs{display:flex;flex-direction:column;gap:var(--gap-peer);width:min(16rem,100%);color:var(--rail-text);font-size:var(--text-lg);line-height:var(--lh-lg)}
+.doc-art-langs [dir="rtl"]{text-align:start;color:var(--rail-accent)}
+.doc-art-import{align-items:stretch;width:min(19rem,100%)}
+.doc-art-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-peer);color:var(--text-secondary);font-size:var(--text-xs);line-height:var(--lh-xs)}
+.doc-art-nums>span{display:flex;flex-direction:column;gap:var(--space-1)}
+.doc-art-nums b{color:var(--text);font-size:var(--text-xl);line-height:1}
+.doc-art-nums>span:last-child b{color:var(--danger-text)}
 /* New in 1.8: a stacked chart, a slide, and colour by kind. */
 .doc-art-stack{align-items:stretch;width:min(18rem,100%)}
 .doc-art-bars{display:flex;align-items:flex-end;justify-content:space-around;height:7rem;border-bottom:var(--line) solid var(--chart-axis)}

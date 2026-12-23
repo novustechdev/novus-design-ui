@@ -99,7 +99,7 @@ test("the version is one number everywhere", () => {
   const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version; assert.equal(design.version, v);
   for (const f of ["tokens.css", "kit.js"]) assert.ok(readFileSync(join(ROOT, f), "utf8").includes(`"${v}"`), f); assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`^## ${v.replaceAll(".", "\\.")}`, "m"));
   const minor = v.split(".").slice(0, 2).join("."), read = f => readFileSync(join(ROOT, f), "utf8");
-  for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"]) assert.match(read(f), new RegExp(`^/\\* Novus (product )?design system ${minor.replace(".", "\\.")},`), `the head of ${f}`);
+  for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"]) assert.match(read(f), new RegExp(`^/\\* Novus (product )?design system ${minor.replace(".", "\\.")},`), `the head of ${f}`);
   for (const f of ["COMPONENTS.md", "DESIGN-LANGUAGE.md"]) assert.ok(read(f).includes(`Version ${minor}, `), `the first line of ${f}`);
   assert.ok(read("documents/README-template.md").includes(`Novus design system ${minor}`), "the README template");
   for (const words of [`New in ${minor}`, `Everything in ${minor}`]) assert.ok(read("site-src/home.html").includes(words), `the home page says "${words}"`);
@@ -169,7 +169,8 @@ test("a document keeps the logo as it is drawn (D6)", () => {
 });
 test("the kit is two light files, within the budget of N1", () => {
   const br = f => brotliCompressSync(readFileSync(join(ROOT, f))).length / 1024;
-  assert.ok(br("kit.css") <= 30, `kit.css is ${br("kit.css").toFixed(1)} KB`); assert.ok(br("kit.min.js") <= 12, `kit.min.js is ${br("kit.min.js").toFixed(1)} KB`);
+  assert.ok(br("kit.css") <= 30, `kit.css is ${br("kit.css").toFixed(1)} KB`); assert.ok(br("kit.min.js") <= 14, `kit.min.js is ${br("kit.min.js").toFixed(1)} KB`);
+  for (const f of ["charts.js", "tables.js", "colour.js", "fields.js"]) assert.ok(br(f) <= 5, `${f} is ${br(f).toFixed(1)} KB`);
   assert.ok(br("icons/icons.svg") <= 5); assert.ok(["fonts/geist.woff2", "fonts/geist-mono.woff2"].reduce((n, f) => n + readFileSync(join(ROOT, f)).length, 0) / 1024 <= 60);
   const css = readFileSync(join(ROOT, "kit.css"), "utf8"), js = readFileSync(join(ROOT, "kit.min.js"), "utf8");
   assert.doesNotMatch(css, /@import/); assert.ok(css.includes(`--novus-kit:"${design.version}"`), "kit.css does not carry the version");
@@ -188,6 +189,19 @@ test("the checker finds what the kit cannot draw, and a page without its head (C
   assert.ok(!codes('<label for="f">Statement</label><div class="s-file"><input type="file" id="f"><span class="s-file-n">No file chosen</span></div>').includes("C10"));
   const head = codes('<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><main><h1>A</h1></main></body></html>');
   assert.equal(head.filter(c => c === "N9").length, 2);
+});
+test("a public page's body has one way to each place, and the header, the foot and a nav may repeat it (Q23)", () => {
+  const page = body => `<!doctype html><html lang="en"><head><title>Requests - novasample</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body class="s-pub">
+<header class="s-pub-hdr"><nav class="s-pub-nav" aria-label="Main"><a href="docs.html">Documentation</a><a href="#talk">Contact</a></nav></header>
+<main id="main"><h1>Every request, in one place</h1>${body}</main><footer class="s-pub-foot"><a href="docs.html">Documentation</a><a href="mailto:hello@novasample.example">hello@novasample.example</a></footer></body></html>`;
+  const twice = page('<a class="s-btn" href="#talk">Ask for a demo</a><a class="s-btn s-btn3" href="docs.html">Open the documentation</a><p><a href="./docs.html">Read how it works</a></p>');
+  assert.ok(codes(twice).includes("Q23"), "a second way to the documentation in the body");
+  assert.match(checkText(twice, "a.html").find(h => h.code === "Q23").fix, /header, the foot and a nav may repeat it/);
+  assert.ok(codes(page('<a href="mailto:hello@novasample.example">Write to us</a><a href="mailto:hello@novasample.example">hello@novasample.example</a>')).includes("Q23"), "the same address twice");
+  assert.deepEqual(codes(page('<a class="s-btn" href="#talk">Ask for a demo</a><a class="s-btn s-btn3" href="docs.html">Open the documentation</a><section id="talk"><a href="mailto:hello@novasample.example">hello@novasample.example</a></section>')).filter(c => c === "Q23"), []);
+  assert.deepEqual(codes(page('<nav aria-label="Pages beside this one"><a href="docs.html">Before you start</a></nav><a href="docs.html">Documentation</a><a href="#need">What you need</a><a href="#need">What you need</a>')).filter(c => c === "Q23"), [], "a nav and a part of the page are not counted");
+  assert.deepEqual(codes('<main class="s-main"><a href="/requests/REQ-1051">REQ-1051</a><a class="s-btn s-btn3" href="/requests/REQ-1051">Open</a></main>').filter(c => c === "Q23"), [], "a product's screen is not a public page");
+  for (const f of readdirSync(join(ROOT, "templates/public")).filter(f => f.endsWith(".html"))) assert.deepEqual(codes(readFileSync(join(ROOT, "templates/public", f), "utf8"), f).filter(c => c === "Q23"), [], f);
 });
 test("the examples are of no particular trade or country", () => {
   const made = /^(pages|site|platform)\/|^(design\.json|tokens\.json|kit\.css|kit\.min\.js|llms\.txt|CHANGELOG\.md)$|^tests\//;

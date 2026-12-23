@@ -50,6 +50,11 @@
   "about": "Keys, names, contrast, touch, how to test"
  },
  {
+  "slug": "conformance",
+  "title": "Conformance report",
+  "about": "WCAG 2.2 A and AA, each criterion and how it is known"
+ },
+ {
   "slug": "colour",
   "title": "Colour",
   "about": "Roles, states, the menu, both themes"

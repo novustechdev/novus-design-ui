@@ -50,7 +50,8 @@ SECTIONS = [
         ("Basics", [
             ("principles", "Principles", [(DL, "Principles")], "Seven, and the order they are weighed in"),
             ("consistency", "Consistency", [(DL, "Consistency")], "One name, one look, one place"),
-            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test")]),
+            ("access", "For everyone", [("guides/ACCESS.md", None)], "Keys, names, contrast, touch, how to test"),
+            ("conformance", "Conformance report", [("guides/ACR.md", None)], "WCAG 2.2 A and AA, each criterion and how it is known")]),
         ("Style", [
             ("colour", "Colour", [(DL, "Colour")], "Roles, states, the menu, both themes"),
             ("type", "Type", [(DL, "Type")], "Geist, eight sizes"),
@@ -156,17 +157,27 @@ def all_pages():
                 yield key, group, s, t, sources, a, "rules" if s == "rules" else "guide"
 
 
+# Icons that point, and turn in right to left (W17). components.css knows them by name in a <use>, and by s-flip once drawn.
+FLIP = {"arrow-left", "arrow-right", "chevron-left", "chevron-right", "undo", "redo", "send", "sign-in", "sign-out", "external"}
+
+
 def ico(name, cls="ico"):
     if name not in ICONS:
         problems.append(f"no icon named {name}")
         return ""
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    return f'<svg class="{cls}{" s-flip" if name in FLIP else ""}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 def fill_icons(code):
     """{{i:name}} in a template, and <use href="/design/icons.svg#name"/> in an example, become the drawing."""
     code = re.sub(r"\{\{i:([\w-]+)\}\}", lambda m: ico(m.group(1)), code)
-    return re.sub(r'<use href="/design/icons\.svg#([\w-]+)"\s*/>', lambda m: ICONS.get(m.group(1)) or ico(m.group(1)), code)
+
+    def drawn(m):
+        svg, name = m.group(1) or "", m.group(2)
+        if svg and name in FLIP:
+            svg = re.sub(r'class="([^"]*)"', r'class="\1 s-flip"', svg, count=1)
+        return svg + (ICONS.get(name) or ico(name))
+    return re.sub(r'(<svg\b[^>]*>)?<use href="/design/icons\.svg#([\w-]+)"\s*/>', drawn, code)
 
 
 # ---- Markdown, only what these files use.
@@ -516,7 +527,10 @@ SHOW = {"example-head": lambda _: '<h2 class="s-sr" id="example">Example</h2>', 
 SCREENS = {}
 TABS = {"loading": "Loading", "empty": "Empty", "no-match": "No match", "error": "Error", "not-allowed": "Not allowed", "not-found": "Not found",
         "sign-in": "Sign in", "sign-in-mistake": "Mistake", "sign-in-code": "Code", "signed-out": "Signed out", "list": "List", "record": "Record",
-        "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision"}
+        "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision",
+        "roles": "Roles", "import": "File", "import-columns": "Columns", "import-check": "Check", "import-running": "Importing",
+        "audit": "Audit log", "audit-entry": "One entry", "account": "Account", "notifications": "Notifications",
+        "search": "Results", "search-none": "Nothing matches", "offline": "Offline", "offline-back": "Back online"}
 ROWS = [("REQ-1047", "Supplier is not approved yet", "18,400.00", "bad", "Late", "Alex Morgan", "Today, 09:00"),
         ("REQ-1051", "Over the team's budget", "6,250.00", "wait", "Waiting", "Alex Morgan", "Today, 17:00"),
         ("REQ-1049", "Supplier is not approved yet", "1,840.00", "wait", "Waiting", "Mei Chen", "Today, 17:00"),
@@ -581,11 +595,18 @@ def read_screens():
             first_three = [("REQ-1047",), ("REQ-1051",), ("REQ-1049",)]
             by_id = {r[0]: r for r in ROWS}
             body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False, True)).replace("{{bars}}", bars())
-            after = ""
-            if "<dialog" in body:
-                body, _, rest = body.partition("<dialog")
-                after = "<dialog" + rest.rstrip()
-            page = (HERE / "templates" / shell).read_text().replace("{{main}}", body.rstrip()).replace("{{after}}", after)
+            # A banner is true on every page, so it stands before the app (Banner). A drawer and a dialog stand beside the page, after it.
+            before, after = "", ""
+            if body.lstrip().startswith('<div class="s-banner'):
+                before, _, body = body.lstrip().partition("\n")
+                before += "\n"
+            cut = [i for i in (body.find('<aside class="s-drawer'), body.find("<dialog")) if i > -1]
+            if cut:
+                body, after = body[:min(cut)], body[min(cut):].rstrip()
+            page = (HERE / "templates" / shell).read_text().replace("{{main}}", body.rstrip()).replace("{{after}}", after).replace("{{before}}", before)
+            if after.startswith('<aside class="s-drawer'):
+                # An open drawer: a sheet over the list (Drawer).
+                page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
             if "cover" in meta:
                 page = page.replace("{{cover}}", (HERE / "covers" / f'{meta["cover"]}.html').read_text().rstrip())
@@ -1045,7 +1066,7 @@ def main():
     for words in (f"New in {minor}", f"Everything in {minor}"):
         if words not in home:
             problems.append(f"site-src/home.html: it should say \"{words}\", the version this is")
-    # One way to each place: no page is linked twice on the home page, so no two buttons or links compete (Q3).
+    # One way to each place: no page is linked twice in the home page's body, so no two buttons or links compete (Q23).
     for link in {h for h in re.findall(r'href="([^"#][^"]*)"', home) if re.findall(r'href="([^"#][^"]*)"', home).count(h) > 1}:
         problems.append(f"site-src/home.html: {link} is linked twice; give each place one way in")
     # The weight of the kit, as a server sends it: Brotli, as N1 counts it.
@@ -1090,7 +1111,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "design").mkdir(parents=True)
     (OUT / "screens").mkdir()
-    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"):
+    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"):
         shutil.copy(HERE / name, OUT / "design" / name)
     for name in ("design.json", "tokens.json", "llms.txt"):
         shutil.copy(HERE / name, OUT / name)
