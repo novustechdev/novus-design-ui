@@ -25,10 +25,10 @@ no small line in capitals, no tag that says "new".
 
 | Text | At most | Example |
 |---|---|---|
-| The headline | 8 words, 44 characters, two lines | Every payment of the bank, in one place |
-| The sentences under it | 2, with 25 words together | Send, hold, settle and report from one screen. |
+| The headline | 8 words, 44 characters, two lines | Every request of the company, in one place |
+| The sentences under it | 2, with 25 words together | Ask, approve, track and report from one screen. |
 | The head of a band | 5 words | What it does |
-| The line under that head | 30 words, and better none | The answers a bank asks for first. |
+| The line under that head | 30 words, and better none | The answers a buyer asks for first. |
 | A row | a name and one sentence | Each day closes by itself. |
 
 A headline that would fit another company's product is the wrong one. Cover the logo and read it again.
@@ -76,7 +76,7 @@ Nothing slides by itself.
 
 **Q11. Proof is what can be checked.** In this order: the product itself, the documentation, an audit with its date, the status page, a figure with its source.
 A client's name, logo or words need that client's written agreement, kept on file with its date. Without it, say what kind of client:
-"A bank in Southeast Asia".
+"A retailer in Europe".
 
 **Q12. No fact without an owner.** For every number, place and promise, somebody in the company can show where it comes from. Review the page twice a year, and
 take out what nobody can show.
@@ -115,7 +115,7 @@ It stands on another host than the product, or it is down when it is needed.
 | Page | Title | Sentence | Button |
 |---|---|---|---|
 | Not found (404) | This page does not exist | The address may be wrong, or the page has moved. | Go to the start |
-| Down for work (503) | We are back at 06:00 | The work began at 02:00, and payments sent now will wait. | none |
+| Down for work (503) | We are back at 06:00 | The work began at 02:00, and requests sent now will wait. | none |
 | A mistake on our side (500) | This page did not load | Nothing you did was lost. | Load it again |
 
 Send the true status code with it. A page that is not there and answers 200 is kept by search engines. Say a time with its time zone when readers are in more than one.
@@ -126,7 +126,7 @@ Send the true status code with it. A page that is not there and answers 200 is k
 
 | What | How |
 |---|---|
-| Title | the page, then the product: "Send a first payment - novasample". At most 60 characters |
+| Title | the page, then the product: "Send a first request - novasample". At most 60 characters |
 | Description | one true sentence, at most 155 characters |
 | Canonical address | one for each page, without what stands after a question mark |
 | Sharing | `og:title`, `og:description`, `og:url`, and a picture 1200 by 630 px with the name and the headline |
@@ -151,7 +151,7 @@ Never change the language because of where somebody is. Only offer a language if
 - A carousel, a figure that counts up, or a countdown.
 - A stock photograph, a quote nobody gave, or a wall of logos without agreement.
 - A chat window or a newsletter that opens by itself.
-- "Trusted by leading banks", or a button that only says "Learn more".
+- "Trusted by leading companies", or a button that only says "Learn more".
 
 ## Before it goes out
 

@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.7.0",
+ "version": "1.7.1",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -122,7 +122,7 @@
   },
   "F7": {
    "title": "The unit is inside the field",
-   "text": "\"LKR\" before an amount, \"minutes\" after a duration. The field points\nto it with `aria-describedby`, because a screen reader does not read it.",
+   "text": "\"USD\" before an amount, \"minutes\" after a duration. The field points\nto it with `aria-describedby`, because a screen reader does not read it.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "F8": {
@@ -237,7 +237,7 @@
   },
   "Y2": {
    "title": "Everything has a name",
-   "text": "A button without a word has an `aria-label` that says what it does and to what: \"Remove invoice-2231.pdf\", not \"Remove\". A field has its label, and its hint and error are tied to it\nwith `aria-describedby`. A dialog is named by its title. The name begins with the words on the screen.",
+   "text": "A button without a word has an `aria-label` that says what it does and to what: \"Remove quote-2231.pdf\", not \"Remove\". A field has its label, and its hint and error are tied to it\nwith `aria-describedby`. A dialog is named by its title. The name begins with the words on the screen.",
    "file": "guides/ACCESS.md"
   },
   "Y3": {
@@ -257,7 +257,7 @@
   },
   "Y6": {
    "title": "The page says its language and its title",
-   "text": "`<html lang=\"en\">`, and `lang=\"si\"` or `lang=\"ta\"` on a part in another one. The title is the page first and the product after it: \"PAY-204418 - novasample\". One `h1`, and headings that do not skip a level.",
+   "text": "`<html lang=\"en\">`, and `lang=\"fr\"` or `lang=\"de\"` on a part in another one. The title is the page first and the product after it: \"REQ-1051 - novasample\". One `h1`, and headings that do not skip a level.",
    "file": "guides/ACCESS.md"
   },
   "Y7": {
@@ -342,7 +342,7 @@
   },
   "G2": {
    "title": "One chart answers one question, and its title is the answer's name",
-   "text": "\"Payments held by day\", not \"Analytics\". If there are two questions there are two charts.",
+   "text": "\"Requests waiting by day\", not \"Analytics\". If there are two questions there are two charts.",
    "file": "guides/CHARTS.md"
   },
   "G3": {
@@ -357,7 +357,7 @@
   },
   "G5": {
    "title": "State colours mean states",
-   "text": "Approved, held and refused may be green, amber and red, because that is what those colours mean. No other series is. Violet is a model's, so \"found by the model\" beside \"found by a rule\" is\nblue and teal, and the words say which.",
+   "text": "Approved, waiting and refused may be green, amber and red, because that is what those colours mean. No other series is. Violet is a model's, so \"found by the model\" beside \"found by a rule\" is\nblue and teal, and the words say which.",
    "file": "guides/CHARTS.md"
   },
   "G6": {
@@ -387,7 +387,7 @@
   },
   "G11": {
    "title": "A figure has three parts",
-   "text": "What it is, the number, and what makes it mean something: \"Held today, 46, 12 more than yesterday\". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.",
+   "text": "What it is, the number, and what makes it mean something: \"Waiting today, 46, 12 more than yesterday\". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.",
    "file": "guides/CHARTS.md"
   },
   "G12": {
@@ -527,7 +527,7 @@
   },
   "D4": {
    "title": "A colour means what it means on a screen",
-   "text": "Paper is white and has no dark theme.\n\n| For | Token | In the Office theme |\n|---|---|---|\n| Text, quiet text | `--text`, `--text-muted` | Text 1, Accent 5 |\n| The cover, the first and last slide | `--rail` | Text 2 |\n| What is asked, what is new | `--accent-subtle` | Accent 1, lighter 90% |\n| A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |\n| The series of a chart, in order | `--chart-1` to `--chart-4` | Accent 1 to 4 |\n| Released, waiting, returned | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |\n| A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |",
+   "text": "Paper is white and has no dark theme.\n\n| For | Token | In the Office theme |\n|---|---|---|\n| Text, quiet text | `--text`, `--text-muted` | Text 1, Accent 5 |\n| The cover, the first and last slide | `--rail` | Text 2 |\n| What is asked, what is new | `--accent-subtle` | Accent 1, lighter 90% |\n| A link, a number of a step | `--accent-text` | Hyperlink, Accent 6 |\n| The series of a chart, in order | `--chart-1` to `--chart-4` | Accent 1 to 4 |\n| Approved, waiting, sent back | `--success`, `--warning`, `--danger` | not in the theme, so that nobody uses them for anything else |\n| A model's work | `--ai-wash` with `--ai-badge-ink` | not in the theme |",
    "file": "guides/DOCUMENTS.md"
   },
   "D5": {
@@ -552,7 +552,7 @@
   },
   "D9": {
    "title": "A title says what was found",
-   "text": "\"The daily limit holds the most and stops the least\", not \"Analysis of holds\". A slide's title is a full sentence of at\nmost 12 words. A section of a report may be shorter. Rules W2 to W11 hold for the rest, and the same number is written the same way in every file.",
+   "text": "\"The budget check stops the most and slows the least\", not \"Analysis of waits\". A slide's title is a full sentence of at\nmost 12 words. A section of a report may be shorter. Rules W2 to W11 hold for the rest, and the same number is written the same way in every file.",
    "file": "guides/DOCUMENTS.md"
   },
   "D10": {
@@ -572,7 +572,7 @@
   },
   "D13": {
    "title": "A model's work is marked",
-   "text": "Text that a model drafted stands on violet ground, with a line that says who checked it: \"A model's draft, checked by Ishara\nMendis\". What it read is written under it. A file that a model made from start to end and nobody read is not sent.",
+   "text": "Text that a model drafted stands on violet ground, with a line that says who checked it: \"A model's draft, checked by Mei\nChen\". What it read is written under it. A file that a model made from start to end and nobody read is not sent.",
    "file": "guides/DOCUMENTS.md"
   },
   "D14": {
@@ -597,7 +597,7 @@
   },
   "D18": {
    "title": "Excel: one table to a sheet",
-   "text": "The data starts in the first cell, with one row for each thing and one head row that stays in view.\n\n- A number is a number and a date is a date. The unit is in the head: \"Amount, LKR\". A reference such as an account number is text, so its zeros stay.\n- Nothing is merged, and there is no empty row or title above the data.\n- Filters are on. Columns are as wide as what they hold. Money has two decimals.\n- Totals stand on their own sheet, as formulas. Under the data they would be sorted away.\n- The last sheet is About: what it is, where it came from and with which filter, when, by whom, the time zone, what was left out, who may read it.\n- It prints: one page wide, the head on every page, the name and the page in the foot.\n- An export from a product has the columns the person sees, in that order, and all the rows that match, not only the page they were on.\n\nText from a person that begins with `=`, `+`, `-` or `@` is written as text, or the workbook runs it as a formula. In a CSV file an apostrophe stands before it.",
+   "text": "The data starts in the first cell, with one row for each thing and one head row that stays in view.\n\n- A number is a number and a date is a date. The unit is in the head: \"Cost, USD\". A reference such as an order number is text, so its zeros stay.\n- Nothing is merged, and there is no empty row or title above the data.\n- Filters are on. Columns are as wide as what they hold. Money has two decimals.\n- Totals stand on their own sheet, as formulas. Under the data they would be sorted away.\n- The last sheet is About: what it is, where it came from and with which filter, when, by whom, the time zone, what was left out, who may read it.\n- It prints: one page wide, the head on every page, the name and the page in the foot.\n- An export from a product has the columns the person sees, in that order, and all the rows that match, not only the page they were on.\n\nText from a person that begins with `=`, `+`, `-` or `@` is written as text, or the workbook runs it as a formula. In a CSV file an apostrophe stands before it.",
    "file": "guides/DOCUMENTS.md"
   },
   "D19": {
@@ -612,7 +612,7 @@
   },
   "D21": {
    "title": "A diagram has three shapes and one colour of line",
-   "text": "A rectangle does something. A pill begins or ends it. Blue is the part the picture is about, and there is\nonly one. Violet is a model.\n\n- Left to right, then down. Lines are straight, turn once, and do not cross.\n- A line has a word when it could mean two things: \"Release\", \"Return\".\n- At most nine shapes. More is two diagrams.\n- Text is 13 px or more at the size it is shown.\n- It is an SVG with its text as text, a title and a description. Each colour is a token with its value behind it, so it is right in a product, in a README and in the dark.",
+   "text": "A rectangle does something. A pill begins or ends it. Blue is the part the picture is about, and there is\nonly one. Violet is a model.\n\n- Left to right, then down. Lines are straight, turn once, and do not cross.\n- A line has a word when it could mean two things: \"Approve\", \"Send back\".\n- At most nine shapes. More is two diagrams.\n- Text is 13 px or more at the size it is shown.\n- It is an SVG with its text as text, a title and a description. Each colour is a token with its value behind it, so it is right in a product, in a README and in the dark.",
    "file": "guides/DOCUMENTS.md"
   },
   "D22": {
@@ -622,7 +622,7 @@
   },
   "D23": {
    "title": "A file's name sorts itself",
-   "text": "Date, what it is, version: `2026-12-04 Payments on hold v1.0.pdf`. No \"final\", no \"new\", no name of a person. An export adds its range: `Payments on\nhold 2026-11-23 to 2026-11-30.xlsx`. The name never holds a customer's name or number.",
+   "text": "Date, what it is, version: `2026-12-04 Requests waiting v1.0.pdf`. No \"final\", no \"new\", no name of a person. An export adds its range: `Requests\nwaiting 2026-11-23 to 2026-11-30.xlsx`. The name never holds a person's name or number.",
    "file": "guides/DOCUMENTS.md"
   },
   "D24": {
@@ -637,7 +637,7 @@
   },
   "U1": {
    "title": "Say what is happening, according to how long it takes",
-   "text": "| It takes | Show |\n|---|---|\n| Under 0.3 s | nothing. A sign that flashes is worse than none |\n| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. When the old page or list stays in sight while the new one comes, a loading bar at its top instead. The button that was pressed says it is working. Once shown, it stays for 0.3 s. How each moves is V11 and V12 |\n| Over 10 s | a bar, what it is doing, how far it is, and a way to stop |\n| Over a minute | it runs by itself, people go on working, and the tray says when it is done |\n\nA list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind \"4 new payments\".",
+   "text": "| It takes | Show |\n|---|---|\n| Under 0.3 s | nothing. A sign that flashes is worse than none |\n| 0.3 to 10 s | the shape of what is coming, or a small spinner where it will appear. When the old page or list stays in sight while the new one comes, a loading bar at its top instead. The button that was pressed says it is working. Once shown, it stays for 0.3 s. How each moves is V11 and V12 |\n| Over 10 s | a bar, what it is doing, how far it is, and a way to stop |\n| Over a minute | it runs by itself, people go on working, and the tray says when it is done |\n\nA list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind \"4 new requests\".",
    "file": "guides/ENTERPRISE.md"
   },
   "U2": {
@@ -647,7 +647,7 @@
   },
   "U3": {
    "title": "Let people undo, and ask only when they cannot",
-   "text": "A question before every act is pressed without being read.\n\n| The act | Do |\n|---|---|\n| Can be undone | do it at once, and offer Undo in the toast for 10 seconds |\n| Can be undone, and touches many | do it, say how many, offer Undo |\n| Cannot be undone | a dialog that names the thing, says what follows and has the act on its button |\n| Cannot be undone, and touches money already sent or many customers | the same dialog, and they type the name of the thing |\n| Needs a second person | send it to them (U4). The first person is not asked twice |\n\nThe dialog opens with the focus on the safe answer. A dialog never says \"Are you sure?\".",
+   "text": "A question before every act is pressed without being read.\n\n| The act | Do |\n|---|---|\n| Can be undone | do it at once, and offer Undo in the toast for 10 seconds |\n| Can be undone, and touches many | do it, say how many, offer Undo |\n| Cannot be undone | a dialog that names the thing, says what follows and has the act on its button |\n| Cannot be undone, and touches money already spent or many people | the same dialog, and they type the name of the thing |\n| Needs a second person | send it to them (U4). The first person is not asked twice |\n\nThe dialog opens with the focus on the safe answer. A dialog never says \"Are you sure?\".",
    "file": "guides/ENTERPRISE.md"
   },
   "U4": {
@@ -702,7 +702,7 @@
   },
   "U14": {
    "title": "Sensitive values are covered",
-   "text": "A card number shows the last four digits, an identity number the last three. Showing more takes a press, is written down (U5), and covers\nitself again when they leave. Nothing sensitive is in an address, a tab's title or a notice on a locked phone.",
+   "text": "A phone number shows the last four digits, an identity number the last three. Showing more takes a press, is written down (U5), and covers\nitself again when they leave. Nothing sensitive is in an address, a tab's title or a notice on a locked phone.",
    "file": "guides/ENTERPRISE.md"
   },
   "U15": {
@@ -757,7 +757,7 @@
   },
   "I7": {
    "title": "The idea",
-   "text": "One object, seen straight from the front, in as few parts as possible: five at most. The object people would draw on paper: a\ncard, a bank, a folder. Nothing that only a programmer knows, no letters, no hands, no flags of countries. If it needs explaining, use a word.",
+   "text": "One object, seen straight from the front, in as few parts as possible: five at most. The object people would draw on paper: a\ncalendar, a lock, a folder. Nothing that only a programmer knows, no letters, no hands, no flags of countries. If it needs explaining, use a word.",
    "file": "guides/ICONS.md"
   },
   "I8": {
@@ -792,7 +792,7 @@
   },
   "I13": {
    "title": "The tab says the page first",
-   "text": "\"Payments - novasample\", \"PAY-204418 - novasample\". People with twenty tabs open see the first twelve letters. The name\nchanges with every page, and it is the page's own title (C5). Where work waits, a count may stand in front: \"(3) Approvals - novasample\". The icon itself\nnever blinks or changes.",
+   "text": "\"Requests - novasample\", \"REQ-1051 - novasample\". People with twenty tabs open see the first twelve letters. The name\nchanges with every page, and it is the page's own title (C5). Where work waits, a count may stand in front: \"(3) Approvals - novasample\". The icon itself\nnever blinks or changes.",
    "file": "guides/ICONS.md"
   },
   "I14": {
@@ -807,7 +807,7 @@
   },
   "M2": {
    "title": "A row, a child or a tab: decide by how people think of it",
-   "text": "Ask in this order.\n\n| Ask | Then it is |\n|---|---|\n| Is it the same list with a filter on, such as \"Open\" or \"Mine\"? | a tab or a filter, never in the menu |\n| Is it another side of one thing, read in the same visit? | a tab |\n| Is it a different thing, opened on its own, that belongs to a family? | a child |\n| Does somebody open it first thing in the morning? | a row of its own |\n| Is it used twice a year? | a child under set-up, or a section of Settings |\n| Is it an act, such as \"New payment\"? | a button on the page it belongs to |",
+   "text": "Ask in this order.\n\n| Ask | Then it is |\n|---|---|\n| Is it the same list with a filter on, such as \"Open\" or \"Mine\"? | a tab or a filter, never in the menu |\n| Is it another side of one thing, read in the same visit? | a tab |\n| Is it a different thing, opened on its own, that belongs to a family? | a child |\n| Does somebody open it first thing in the morning? | a row of its own |\n| Is it used twice a year? | a child under set-up, or a section of Settings |\n| Is it an act, such as \"New request\"? | a button on the page it belongs to |",
    "file": "guides/MENU.md"
   },
   "M3": {
@@ -827,7 +827,7 @@
   },
   "M6": {
    "title": "Names are things, in the words people say",
-   "text": "One or two words, 18 characters at most, so nothing is cut short at 248 px. A noun:\n\"Payments\", not \"Manage payments\". Not the name of a module, a team or a project. A child does not repeat its parent: Settlement, then\nFiles, not \"Settlement files\". Every name appears once in the whole menu, and it is the title of the page it opens (C5).\n\n| Not this | This |\n|---|---|\n| Transaction Management Module | Payments |\n| TM-Ops Console | Payments |\n| Master Data > Merchant Master | Merchants > Shops |\n| Settlement > Settlement Files | Settlement > Files |\n| View reports | Reports |\n| Misc, Others, General | put each where it belongs |",
+   "text": "One or two words, 18 characters at most, so nothing is cut short at 248 px. A noun:\n\"Requests\", not \"Manage requests\". Not the name of a module, a team or a project. A child does not repeat its parent: Budgets, then\nPlans, not \"Budget plans\". Every name appears once in the whole menu, and it is the title of the page it opens (C5).\n\n| Not this | This |\n|---|---|\n| Request Management Module | Requests |\n| RM-Ops Console | Requests |\n| Master Data > Team Master | Organisation > Teams |\n| Budgets > Budget Plans | Budgets > Plans |\n| View reports | Reports |\n| Misc, Others, General | put each where it belongs |",
    "file": "guides/MENU.md"
   },
   "M7": {
@@ -907,17 +907,17 @@
   },
   "M22": {
    "title": "A new tab only to leave the product",
-   "text": "Inside the product a link opens where it is, never in a new tab by itself: people do that\nwith Ctrl when they want to. A link to another site, or to help from the middle of a task, opens a new tab. It ends with the `external`\nicon and tells a screen reader so, and it has `rel=\"noopener\"`. A link that downloads a file says what it gives: \"Statement, PDF, 240 KB\".",
+   "text": "Inside the product a link opens where it is, never in a new tab by itself: people do that\nwith Ctrl when they want to. A link to another site, or to help from the middle of a task, opens a new tab. It ends with the `external`\nicon and tells a screen reader so, and it has `rel=\"noopener\"`. A link that downloads a file says what it gives: \"Report, PDF, 240 KB\".",
    "file": "guides/MENU.md"
   },
   "M23": {
    "title": "A link's words say where it goes",
-   "text": "The name of the page or the thing: \"Lanka Steel, Kandy\", \"Payment rules\". Never \"here\", \"click\nhere\", \"more\", \"read more\" or a bare address. The same words lead to the same place everywhere, and two places on one page never share\nwords.",
+   "text": "The name of the page or the thing: \"Field sales, North office\", \"Request rules\". Never \"here\", \"click\nhere\", \"more\", \"read more\" or a bare address. The same words lead to the same place everywhere, and two places on one page never share\nwords.",
    "file": "guides/MENU.md"
   },
   "M24": {
    "title": "A link in a sentence is underlined",
-   "text": "Colour alone does not say it is a link (Y4). In a table, the menu, tabs and the way back, the\nplace says it, so the line shows only when it is pointed at.\n\n| Not this | This |\n|---|---|\n| Merchants > Shops > Lanka Steel, Kandy, on the shop's own page | Shops |\n| A way back on a page of the menu | none: the menu shows where you are |\n| A way back to the list that forgets its filters | the list's address, with its filters |\n| A `div` with a click that opens PAY-204418 | an `<a>` with the payment's own address, and PAY-204418 as its words |\n| A link to another page of the product with `target=\"_blank\"` | a plain link |\n| \"For the rules, click here.\" | \"See the payment rules.\" |",
+   "text": "Colour alone does not say it is a link (Y4). In a table, the menu, tabs and the way back, the\nplace says it, so the line shows only when it is pointed at.\n\n| Not this | This |\n|---|---|\n| Organisation > Teams > Field sales, on the team's own page | Teams |\n| A way back on a page of the menu | none: the menu shows where you are |\n| A way back to the list that forgets its filters | the list's address, with its filters |\n| A `div` with a click that opens REQ-1051 | an `<a>` with the request's own address, and REQ-1051 as its words |\n| A link to another page of the product with `target=\"_blank\"` | a plain link |\n| \"For the rules, click here.\" | \"See the request rules.\" |",
    "file": "guides/MENU.md"
   },
   "V1": {
@@ -1037,7 +1037,7 @@
   },
   "P8": {
    "title": "The column on the right holds facts only",
-   "text": "Up to eight, each a label and a few words: who owns it, when it is due, the customer, the\nbranch. No button, no chart, no form, no sentence. On a phone the column goes under the content, so nothing a decision needs may\nstand only there.",
+   "text": "Up to eight, each a label and a few words: who owns it, when it is due, the requester, the\noffice. No button, no chart, no form, no sentence. On a phone the column goes under the content, so nothing a decision needs may\nstand only there.",
    "file": "guides/PLACEMENT.md"
   },
   "P9": {
@@ -1087,7 +1087,7 @@
   },
   "Q2": {
    "title": "The first screenful says what the product does",
-   "text": "It holds a headline, one or two sentences, two buttons and one picture. Nothing above the headline:\nno small line in capitals, no tag that says \"new\".\n\n| Text | At most | Example |\n|---|---|---|\n| The headline | 8 words, 44 characters, two lines | Every payment of the bank, in one place |\n| The sentences under it | 2, with 25 words together | Send, hold, settle and report from one screen. |\n| The head of a band | 5 words | What it does |\n| The line under that head | 30 words, and better none | The answers a bank asks for first. |\n| A row | a name and one sentence | Each day closes by itself. |\n\nA headline that would fit another company's product is the wrong one. Cover the logo and read it again.",
+   "text": "It holds a headline, one or two sentences, two buttons and one picture. Nothing above the headline:\nno small line in capitals, no tag that says \"new\".\n\n| Text | At most | Example |\n|---|---|---|\n| The headline | 8 words, 44 characters, two lines | Every request of the company, in one place |\n| The sentences under it | 2, with 25 words together | Ask, approve, track and report from one screen. |\n| The head of a band | 5 words | What it does |\n| The line under that head | 30 words, and better none | The answers a buyer asks for first. |\n| A row | a name and one sentence | Each day closes by itself. |\n\nA headline that would fit another company's product is the wrong one. Cover the logo and read it again.",
    "file": "guides/PUBLIC.md"
   },
   "Q3": {
@@ -1132,7 +1132,7 @@
   },
   "Q11": {
    "title": "Proof is what can be checked",
-   "text": "In this order: the product itself, the documentation, an audit with its date, the status page, a figure with its source.\nA client's name, logo or words need that client's written agreement, kept on file with its date. Without it, say what kind of client:\n\"A bank in Southeast Asia\".",
+   "text": "In this order: the product itself, the documentation, an audit with its date, the status page, a figure with its source.\nA client's name, logo or words need that client's written agreement, kept on file with its date. Without it, say what kind of client:\n\"A retailer in Europe\".",
    "file": "guides/PUBLIC.md"
   },
   "Q12": {
@@ -1167,12 +1167,12 @@
   },
   "Q18": {
    "title": "A page that is only a message",
-   "text": "What happened in seven words at most, one sentence, and one way on.\n\n| Page | Title | Sentence | Button |\n|---|---|---|---|\n| Not found (404) | This page does not exist | The address may be wrong, or the page has moved. | Go to the start |\n| Down for work (503) | We are back at 06:00 | The work began at 02:00, and payments sent now will wait. | none |\n| A mistake on our side (500) | This page did not load | Nothing you did was lost. | Load it again |\n\nSend the true status code with it. A page that is not there and answers 200 is kept by search engines. Say a time with its time zone when readers are in more than one.",
+   "text": "What happened in seven words at most, one sentence, and one way on.\n\n| Page | Title | Sentence | Button |\n|---|---|---|---|\n| Not found (404) | This page does not exist | The address may be wrong, or the page has moved. | Go to the start |\n| Down for work (503) | We are back at 06:00 | The work began at 02:00, and requests sent now will wait. | none |\n| A mistake on our side (500) | This page did not load | Nothing you did was lost. | Load it again |\n\nSend the true status code with it. A page that is not there and answers 200 is kept by search engines. Say a time with its time zone when readers are in more than one.",
    "file": "guides/PUBLIC.md"
   },
   "Q19": {
    "title": "Six things in the head of every page",
-   "text": "| What | How |\n|---|---|\n| Title | the page, then the product: \"Send a first payment - novasample\". At most 60 characters |\n| Description | one true sentence, at most 155 characters |\n| Canonical address | one for each page, without what stands after a question mark |\n| Sharing | `og:title`, `og:description`, `og:url`, and a picture 1200 by 630 px with the name and the headline |\n| Icons | the set from `icons/make_favicon.py` |\n| Language | `lang` on the page |\n\nAt the root stand `sitemap.xml`, `robots.txt` and `llms.txt`, a short plain list of the pages an assistant should read first. A test site and an older version carry `noindex`.",
+   "text": "| What | How |\n|---|---|\n| Title | the page, then the product: \"Send a first request - novasample\". At most 60 characters |\n| Description | one true sentence, at most 155 characters |\n| Canonical address | one for each page, without what stands after a question mark |\n| Sharing | `og:title`, `og:description`, `og:url`, and a picture 1200 by 630 px with the name and the headline |\n| Icons | the set from `icons/make_favicon.py` |\n| Language | `lang` on the page |\n\nAt the root stand `sitemap.xml`, `robots.txt` and `llms.txt`, a short plain list of the pages an assistant should read first. A test site and an older version carry `noindex`.",
    "file": "guides/PUBLIC.md"
   },
   "Q20": {
@@ -1197,12 +1197,12 @@
   },
   "S2": {
    "title": "The cover holds five things and no more",
-   "text": "| What | Where | How much |\n|---|---|---|\n| The product's mark and name | top left | once |\n| The art | behind everything | one of the four covers |\n| A headline | bottom left | what the product does, in verbs: at most five words, two lines |\n| A caption | under it | one sentence, at most 60 characters |\n| The pause button | bottom right | an icon, with its name for a screen reader |\n\n\"Decide, alert, investigate, report.\" and \"Fraud and financial crime, decided in real time.\" is the pattern: what people do here, then\nfor what. No customer's logo, no photograph, no number of users, no version, no slogan that would fit any product.",
+   "text": "| What | Where | How much |\n|---|---|---|\n| The product's mark and name | top left | once |\n| The art | behind everything | one of the four covers |\n| A headline | bottom left | what the product does, in verbs: at most five words, two lines |\n| A caption | under it | one sentence, at most 60 characters |\n| The pause button | bottom right | an icon, with its name for a screen reader |\n\n\"Ask, approve, track, report.\" and \"Every request, decided in one place.\" is the pattern: what people do here, then\nfor what. No customer's logo, no photograph, no number of users, no version, no slogan that would fit any product.",
    "file": "guides/SIGN-IN.md"
   },
   "S3": {
    "title": "The art says what the product does",
-   "text": "Pick the cover that is closest, and keep it: it becomes how people recognise the product.\n\n\n| Cover | It shows | For a product that |\n|---|---|---|\n| `flow` | streams that cross at points where something is decided | decides or watches: payments, fraud, messages |\n| `hub` | one place that many things reach | connects: cards, QR, gateways, branches |\n| `grid` | cells that light up in turn | keeps and finds: documents, search, records |\n| `match` | two lists paired off line by line | compares: reconciliation, settlement, checks |\n\nThe product's own mark stands very large and very quiet behind the art (`s-hero-art`). A mark made of closed shapes is drawn thinner with\n`--art-w`, so it stays behind.\n\nA fifth cover needs a fifth idea. Draw it from the same five parts, in an 800 by 900 box: a track, a light on a track, a node, a ring,\na tile. Keep the lower left quiet, because the words stand there. The art fades there by itself.",
+   "text": "Pick the cover that is closest, and keep it: it becomes how people recognise the product.\n\n\n| Cover | It shows | For a product that |\n|---|---|---|\n| `flow` | streams that cross at points where something is decided | decides or watches: requests, alerts, messages |\n| `hub` | one place that many things reach | connects: services, devices, partners, sites |\n| `grid` | cells that light up in turn | keeps and finds: documents, search, records |\n| `match` | two lists paired off line by line | compares: records, stock counts, checks |\n\nThe product's own mark stands very large and very quiet behind the art (`s-hero-art`). A mark made of closed shapes is drawn thinner with\n`--art-w`, so it stays behind.\n\nA fifth cover needs a fifth idea. Draw it from the same five parts, in an 800 by 900 box: a track, a light on a track, a node, a ring,\na tile. Keep the lower left quiet, because the words stand there. The art fades there by itself.",
    "file": "guides/SIGN-IN.md"
   },
   "S4": {
@@ -1262,27 +1262,27 @@
   },
   "W1": {
    "title": "Sentence case, everywhere",
-   "text": "\"Create payment\", not \"Create Payment\" or \"CREATE PAYMENT\". A name keeps its own capitals. No full stop after\na title, a label, a button, a tag or a line that is not a sentence.",
+   "text": "\"Create request\", not \"Create Request\" or \"CREATE REQUEST\". A name keeps its own capitals. No full stop after\na title, a label, a button, a tag or a line that is not a sentence.",
    "file": "guides/WORDS.md"
   },
   "W2": {
    "title": "Every text has a length",
-   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Payments |\n| A page title | 3 words, 30 characters | Payments |\n| The line under it | 12 words | Payments the bank sent and received |\n| A section title | 5 words | Why it is on hold |\n| The line under a section title | 12 words | How much may leave before a payment is held. |\n| A tab, a column head, a tag | 3 words | On hold |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Officers see this on every payment it holds. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Return this payment? |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No payments yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the daily limit |\n| A sentence anywhere | 20 words | |",
+   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Requests |\n| A page title | 3 words, 30 characters | Requests |\n| The line under it | 12 words | Requests your teams sent, and who decides each |\n| A section title | 5 words | Why it waits |\n| The line under a section title | 12 words | How much a team may spend before a request waits. |\n| A tab, a column head, a tag | 3 words | Waiting |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Approvers see this on every request it flags. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the team's budget |\n| A sentence anywhere | 20 words | |",
    "file": "guides/WORDS.md"
   },
   "W3": {
    "title": "One idea in a sentence, the important word first",
-   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor releases it\", not \"It will be released by a supervisor\". Now, not the future: \"This removes 214\npayments\".",
+   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor approves it\", not \"It will be approved by a supervisor\". Now, not the future: \"This removes 214\nrequests\".",
    "file": "guides/WORDS.md"
   },
   "W4": {
    "title": "A button is a verb and its thing",
-   "text": "It says what happens, so it can be understood without the title. The same act has the same word\neverywhere: if the button says Release, so do the dialog, the toast and the history.\n\n| Use | For | Not |\n|---|---|---|\n| Create | something new, from the beginning | New, Add new |\n| Add | one more of something to what is here | Insert, Append |\n| Save | keep what was typed | Submit, Update, OK |\n| Edit | open something to change it | Modify, Amend |\n| Delete | gone from the product | Remove, Purge |\n| Remove | taken off this list, still exists elsewhere | Delete |\n| Send for approval, Approve, Send back | the three steps of a second person | Escalate, Reject, Return |\n| Export | a file to keep | Download data, Extract |\n| Cancel | leave without saving | Close, Back, Discard |",
+   "text": "It says what happens, so it can be understood without the title. The same act has the same word\neverywhere: if the button says Approve, so do the dialog, the toast and the history.\n\n| Use | For | Not |\n|---|---|---|\n| Create | something new, from the beginning | New, Add new |\n| Add | one more of something to what is here | Insert, Append |\n| Save | keep what was typed | Submit, Update, OK |\n| Edit | open something to change it | Modify, Amend |\n| Delete | gone from the product | Remove, Purge |\n| Remove | taken off this list, still exists elsewhere | Delete |\n| Send for approval, Approve, Send back | the three steps of a second person | Escalate, Reject, Return |\n| Export | a file to keep | Download data, Extract |\n| Cancel | leave without saving | Close, Back, Discard |",
    "file": "guides/WORDS.md"
   },
   "W5": {
    "title": "A title names the page, a heading answers a question",
-   "text": "\"Payments\". \"Why it is on hold\". Not \"Overview\", \"Details\", \"Information\" or\n\"General\", which name nothing.",
+   "text": "\"Requests\". \"Why it waits\". Not \"Overview\", \"Details\", \"Information\" or\n\"General\", which name nothing.",
    "file": "guides/WORDS.md"
   },
   "W6": {
@@ -1292,12 +1292,12 @@
   },
   "W7": {
    "title": "Each kind has a shape",
-   "text": "| Kind | Shape | Example |\n|---|---|---|\n| A mistake in a field | what to do | Enter an amount above zero. |\n| A failure | what did not happen. What to do. Reference | The list did not load. Try again, or look at fewer days. Reference 7f3a-21c9 |\n| Nothing yet | what will be here. When or how | No payments yet. Payments appear here within a minute. |\n| Nothing matches | what was looked for. What to try | No payment matches \"Lanka Stel\". Check the spelling. |\n| A question that has to be answered | the act and the thing? What follows, and if it can be undone | Return this payment? LKR 6,250,000.00 goes back today. It cannot be undone. |\n| Done | the thing and what became of it | Payment released |\n| Waiting | who, for what | Waits for Anusha Fernando |\n| Not allowed | who may | Only supervisors can open the audit log |\n| A step of work | an -ing word and the thing | Reading the file |\n\nNobody is blamed and nobody apologises. Not \"you entered an invalid amount\", not \"Oops\", not \"Sorry\". Say sorry only when the bank has really\ncaused harm, and then a person writes it.",
+   "text": "| Kind | Shape | Example |\n|---|---|---|\n| A mistake in a field | what to do | Enter an amount above zero. |\n| A failure | what did not happen. What to do. Reference | The list did not load. Try again, or look at fewer days. Reference 7f3a-21c9 |\n| Nothing yet | what will be here. When or how | No requests yet. Requests appear here within a minute. |\n| Nothing matches | what was looked for. What to try | No request matches \"Harbur Supplies\". Check the spelling. |\n| A question that has to be answered | the act and the thing? What follows, and if it can be undone | Send this request back? Alex Morgan sees it again today. It cannot be undone. |\n| Done | the thing and what became of it | Request approved |\n| Waiting | who, for what | Waits for Sam Okafor |\n| Not allowed | who may | Only supervisors can open the audit log |\n| A step of work | an -ing word and the thing | Reading the file |\n\nNobody is blamed and nobody apologises. Not \"you entered an invalid amount\", not \"Oops\", not \"Sorry\". Say sorry only when the company has really\ncaused harm, and then a person writes it.",
    "file": "guides/WORDS.md"
   },
   "W8": {
    "title": "Words that are not used",
-   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate | say what it does |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| It is important to note that | nothing |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: analyst, officer, customer |",
+   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate | say what it does |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| It is important to note that | nothing |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: approver, reviewer, requester |",
    "file": "guides/WORDS.md"
   },
   "W9": {
@@ -1312,22 +1312,22 @@
   },
   "W11": {
    "title": "One way to write each",
-   "text": "| What | Write | Not |\n|---|---|---|\n| Money | LKR 6,250,000.00 | Rs. 6250000, 6.25 mn |\n| Money in a figure | LKR 84.2M, with the whole number in its tooltip | LKR 84,213,900.55 |\n| Less than zero | -LKR 4,200.00 | (4,200.00), red alone |\n| A number | 1,250 | 1250 |\n| A share | 62%, 0.4% | 62.00 %, .4% |\n| A range | 50 to 100 | 50-100 |\n| A date | 18 Dec 2026 | 12/18/26, 18.12.2026 |\n| In a list, this year | 18 Dec | |\n| A date with its time | 18 Dec 2026, 09:12 | 9:12 AM |\n| Today | Today, 17:00 | |\n| How long ago, under a day | 5 minutes ago, with the exact time in its tooltip | a few moments ago |\n| Between two countries | 18 Dec 2026, 09:12 (UTC+5:30) | 09:12 IST |\n| How long it takes | 15 minutes, 2 hours | 00:15:00 |\n| A count | 12 payments, 1 payment, no payments | 12 payment(s) |\n| A value nobody has | an empty cell in a table, \"Not given\" in facts | N/A, null, -, 0 |\n\nA time is in the bank's own time zone, and the page says so once where two zones can meet. Anything that is evidence shows the exact time, never\n\"ago\". Amounts in one column have the same decimals.",
+   "text": "| What | Write | Not |\n|---|---|---|\n| Money | USD 6,250.00 | $6250, 6.25k |\n| Money in a figure | USD 84.2M, with the whole number in its tooltip | USD 84,213,900.55 |\n| Less than zero | -USD 4,200.00 | (4,200.00), red alone |\n| A number | 1,250 | 1250 |\n| A share | 62%, 0.4% | 62.00 %, .4% |\n| A range | 50 to 100 | 50-100 |\n| A date | 18 Dec 2026 | 12/18/26, 18.12.2026 |\n| In a list, this year | 18 Dec | |\n| A date with its time | 18 Dec 2026, 09:12 | 9:12 AM |\n| Today | Today, 17:00 | |\n| How long ago, under a day | 5 minutes ago, with the exact time in its tooltip | a few moments ago |\n| Between two countries | 18 Dec 2026, 09:12 (UTC+1) | 09:12 CET |\n| How long it takes | 15 minutes, 2 hours | 00:15:00 |\n| A count | 12 requests, 1 request, no requests | 12 request(s) |\n| A value nobody has | an empty cell in a table, \"Not given\" in facts | N/A, null, -, 0 |\n\nA time is in the company's own time zone, and the page says so once where two zones can meet. Anything that is evidence shows the exact time, never\n\"ago\". Amounts in one column have the same decimals.",
    "file": "guides/WORDS.md"
   },
   "W12": {
    "title": "People by name, things by what people call them",
-   "text": "\"Nuwan Perera\", not \"usr_0192\". A code is shown only where somebody matches or copies it,\nin mono. A stored value is turned into words: `ACCOUNT_TAKEOVER` is \"Account takeover\". A name is never shortened, joined with others or put in\ncapitals.",
+   "text": "\"Alex Morgan\", not \"usr_0192\". A code is shown only where somebody matches or copies it,\nin mono. A stored value is turned into words: `NEW_SUPPLIER` is \"New supplier\". A name is never shortened, joined with others or put in\ncapitals.",
    "file": "guides/WORDS.md"
   },
   "W13": {
    "title": "A model's text obeys the same lengths",
-   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 payments and 2 notes\". When it is cut, it is cut at the end of a sentence.",
+   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 requests and 2 notes\". When it is cut, it is cut at the end of a sentence.",
    "file": "guides/WORDS.md"
   },
   "W14": {
    "title": "Every text can grow and turn around",
-   "text": "Sinhala, Tamil and Sinhala-English bank words are longer and taller than English.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Sinhala and Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve Noto Sans Sinhala and Noto Sans Tamil\n  from the product when it offers those languages.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the forms in W11 in every language.\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who works in a branch reads it first.",
+   "text": "Words in most languages are longer than in English, and some scripts are taller.\n\n- Leave 40% more width than the English needs, on buttons, tabs, labels and heads. Let them wrap; do not fix a width around a word.\n- Scripts such as Devanagari, Thai, Sinhala or Tamil need a taller line: 1.6 times the size for reading. Geist does not hold them, so serve\n  the Noto Sans of that script from the product when it offers the language.\n- Keep whole sentences in the language file, with named gaps: \"{count} of {total} shown\". Never build one from pieces.\n- Numbers, dates and money keep the forms in W11 in every language.\n- Put the language on the page (`lang`), and write each choice of language in its own letters.\n- Word for word is not a translation. A person who does the work in that language reads it first.",
    "file": "guides/WORDS.md"
   }
  },
@@ -1337,7 +1337,7 @@
    "section": "Page",
    "about": "Every page starts with one. The title is one or two words and matches the menu. The subtitle is one line, and only where the title does not already say it. The page's one solid button stands here, except on a form page, where it stands in the save bar.",
    "markup": [
-    "<div class=\"s-pg-head\">\n  <div class=\"s-pg-head-main\">\n    <div class=\"s-h1-row\"><h1 class=\"s-h1\">Alerts</h1></div>\n    <div class=\"s-subtitle\">Payments the rules or the model flagged</div>\n  </div>\n  <div class=\"s-pg-actions\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Export</button>\n    <button class=\"s-btn\" type=\"button\">Create rule</button>\n  </div>\n</div>"
+    "<div class=\"s-pg-head\">\n  <div class=\"s-pg-head-main\">\n    <div class=\"s-h1-row\"><h1 class=\"s-h1\">Alerts</h1></div>\n    <div class=\"s-subtitle\">Requests the rules or the model flagged</div>\n  </div>\n  <div class=\"s-pg-actions\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Export</button>\n    <button class=\"s-btn\" type=\"button\">Create rule</button>\n  </div>\n</div>"
    ],
    "rules": [
     "Do not write a paragraph under the title. How a page works belongs in its help, one press away.",
@@ -1365,7 +1365,7 @@
    "section": "Page",
    "about": "The pages above this one, over the title, on a page that stands under another. Each step is a page that exists, in the words of its title. It does not repeat the page's own name, because the title says it. On a phone only the nearest page is left, with an arrow back.",
    "markup": [
-    "<div class=\"s-pg-head\"><div class=\"s-pg-head-main\">\n  <nav class=\"s-crumbs\" aria-label=\"Back to\"><ol><li><a href=\"#\">Shops</a></li><li><a href=\"#\">Lanka Steel, Kandy</a></li></ol></nav>\n  <div class=\"s-h1-row\"><h1 class=\"s-h1\">Terminal KDY-04</h1><span class=\"s-tag s-tag--good\">Working</span></div>\n</div></div>"
+    "<div class=\"s-pg-head\"><div class=\"s-pg-head-main\">\n  <nav class=\"s-crumbs\" aria-label=\"Back to\"><ol><li><a href=\"#\">Teams</a></li><li><a href=\"#\">Field sales, North office</a></li></ol></nav>\n  <div class=\"s-h1-row\"><h1 class=\"s-h1\">Terminal KDY-04</h1><span class=\"s-tag s-tag--good\">Working</span></div>\n</div></div>"
    ],
    "rules": [
     "A page in the menu has none. A family of the menu is never a step, because it has no page (M17).",
@@ -1400,7 +1400,7 @@
    "section": "Page",
    "about": "A white sheet on the tinted page. The ground separates it, so it has no drawn frame, and nothing inside it is framed again. Its title says what it holds, and its own actions sit on the title's line.",
    "markup": [
-    "<section class=\"s-card\">\n  <header>\n    <div class=\"s-card-head\"><h2>Linked accounts</h2>\n      <div class=\"s-card-meta\"><span class=\"s-count\">4</span></div></div>\n    <div class=\"s-card-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Add account</button></div>\n  </header>\n  <div class=\"s-pad\">Content sits 24 px from the edge.</div>\n</section>"
+    "<section class=\"s-card\">\n  <header>\n    <div class=\"s-card-head\"><h2>Linked suppliers</h2>\n      <div class=\"s-card-meta\"><span class=\"s-count\">4</span></div></div>\n    <div class=\"s-card-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Add supplier</button></div>\n  </header>\n  <div class=\"s-pad\">Content sits 24 px from the edge.</div>\n</section>"
    ],
    "rules": [
     "Stack sections in `<div class=\"s-view\">`, or in any plain `<div>` inside it. Both keep them 24 px apart, so never set a margin between two sections.",
@@ -1436,7 +1436,7 @@
    "section": "Page",
    "about": "In a form, each section opens the same way: its title, one line under it that says what it is for, then its content 24 px below (L7). The body is a stack, so its fields and blocks are 24 px apart.",
    "markup": [
-    "<section class=\"s-card\">\n  <header class=\"s-head2\">\n    <div class=\"s-head2-row\"><h2>Scoring</h2><button class=\"s-btn s-btn3\" type=\"button\">Reset</button></div>\n    <p class=\"s-card-desc\">What the rule does to a payment it fires on.</p>\n  </header>\n  <div class=\"s-card-body\">\n    <div class=\"s-field\">\n      <div class=\"s-field-q\"><label for=\"sc-pts\">Points</label><p class=\"s-hint\" id=\"sc-pts-h\">Added to the score, 0 to 1,000.</p></div>\n      <div class=\"s-ctl s-w-unit\"><input id=\"sc-pts\" class=\"s-num\" value=\"300\" aria-describedby=\"sc-pts-h sc-pts-u\"><span class=\"s-ctl-ad\" id=\"sc-pts-u\">points</span></div>\n    </div>\n  </div>\n</section>"
+    "<section class=\"s-card\">\n  <header class=\"s-head2\">\n    <div class=\"s-head2-row\"><h2>Scoring</h2><button class=\"s-btn s-btn3\" type=\"button\">Reset</button></div>\n    <p class=\"s-card-desc\">What the rule does to a request it fires on.</p>\n  </header>\n  <div class=\"s-card-body\">\n    <div class=\"s-field\">\n      <div class=\"s-field-q\"><label for=\"sc-pts\">Points</label><p class=\"s-hint\" id=\"sc-pts-h\">Added to the score, 0 to 1,000.</p></div>\n      <div class=\"s-ctl s-w-unit\"><input id=\"sc-pts\" class=\"s-num\" value=\"300\" aria-describedby=\"sc-pts-h sc-pts-u\"><span class=\"s-ctl-ad\" id=\"sc-pts-u\">points</span></div>\n    </div>\n  </div>\n</section>"
    ],
    "rules": [
     "The line under the title says what the section is for. It never explains how to use it (C3).",
@@ -1471,7 +1471,7 @@
    "section": "Page",
    "about": "Five parts carry every gap on a page, so a component never needs a margin (L2). `--gap` on `s-stack` and `s-cluster` picks the step: `s-stack--tight` (8), `s-stack--peer` (12), `s-stack--group` (48); a stack is 24 by default and a cluster 12.",
    "markup": [
-    "<section class=\"s-card\"><div class=\"s-card-body\">\n  <div class=\"s-stack s-stack--group\">\n    <div class=\"s-group\">\n      <h3 class=\"s-group-h\">Where it applies</h3>\n      <div class=\"s-pair\">\n        <div class=\"s-field\"><label for=\"ly-cat\">Category</label><select class=\"s-select\" id=\"ly-cat\"><option>Card fraud</option></select></div>\n        <div class=\"s-field\"><label for=\"ly-ev\">Event type</label><select class=\"s-select\" id=\"ly-ev\"><option>Transaction</option></select></div>\n      </div>\n    </div>\n    <div class=\"s-group\">\n      <h3 class=\"s-group-h\">Who is told</h3>\n      <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\" checked><span class=\"s-check-t\">Notify the branch</span></label>\n      <div class=\"s-cluster\"><button class=\"s-btn s-btn3\" type=\"button\">Run the test</button><button class=\"s-btn s-btn3\" type=\"button\">Clear the result</button></div>\n    </div>\n  </div>\n</div></section>"
+    "<section class=\"s-card\"><div class=\"s-card-body\">\n  <div class=\"s-stack s-stack--group\">\n    <div class=\"s-group\">\n      <h3 class=\"s-group-h\">Where it applies</h3>\n      <div class=\"s-pair\">\n        <div class=\"s-field\"><label for=\"ly-cat\">Category</label><select class=\"s-select\" id=\"ly-cat\"><option>Purchases</option></select></div>\n        <div class=\"s-field\"><label for=\"ly-ev\">Event type</label><select class=\"s-select\" id=\"ly-ev\"><option>New request</option></select></div>\n      </div>\n    </div>\n    <div class=\"s-group\">\n      <h3 class=\"s-group-h\">Who is told</h3>\n      <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\" checked><span class=\"s-check-t\">Tell the team</span></label>\n      <div class=\"s-cluster\"><button class=\"s-btn s-btn3\" type=\"button\">Run the test</button><button class=\"s-btn s-btn3\" type=\"button\">Clear the result</button></div>\n    </div>\n  </div>\n</div></section>"
    ],
    "rules": [
     "Measure a gap from what you see to what you see (L1). A target that is bigger than its shape reaches out invisibly and never pushes its neighbours away (L3).",
@@ -1530,7 +1530,7 @@
    "section": "Page",
    "about": "One row for each setting: its name and what it does on the left, its control on the right. Under 640 px a field goes under its name, and a switch stays at the right.",
    "markup": [
-    "<section class=\"s-card\">\n  <header class=\"s-head2\"><div class=\"s-head2-row\"><h2>Sign-in</h2></div></header>\n  <div class=\"s-set\">\n    <div class=\"s-set-i\"><div class=\"s-set-q\"><label for=\"st-1\">Sign out after no activity</label><p class=\"s-hint\" id=\"st-1h\">A person is warned two minutes before.</p></div><div class=\"s-set-a\"><div class=\"s-ctl s-w-unit\"><input class=\"s-num\" id=\"st-1\" value=\"15\" inputmode=\"numeric\" aria-describedby=\"st-1h st-1u\"><span class=\"s-ctl-ad\" id=\"st-1u\">minutes</span></div></div></div>\n    <div class=\"s-set-i\"><div class=\"s-set-q\"><b id=\"st-2\">Second person above a limit</b><p class=\"s-hint\">Off means one officer can release any amount.</p></div><div class=\"s-set-a\"><label class=\"s-switch\"><input type=\"checkbox\" role=\"switch\" checked aria-labelledby=\"st-2\"></label></div></div>\n  </div>\n</section>"
+    "<section class=\"s-card\">\n  <header class=\"s-head2\"><div class=\"s-head2-row\"><h2>Sign-in</h2></div></header>\n  <div class=\"s-set\">\n    <div class=\"s-set-i\"><div class=\"s-set-q\"><label for=\"st-1\">Sign out after no activity</label><p class=\"s-hint\" id=\"st-1h\">A person is warned two minutes before.</p></div><div class=\"s-set-a\"><div class=\"s-ctl s-w-unit\"><input class=\"s-num\" id=\"st-1\" value=\"15\" inputmode=\"numeric\" aria-describedby=\"st-1h st-1u\"><span class=\"s-ctl-ad\" id=\"st-1u\">minutes</span></div></div></div>\n    <div class=\"s-set-i\"><div class=\"s-set-q\"><b id=\"st-2\">Second person above a limit</b><p class=\"s-hint\">Off means one approver can approve any amount.</p></div><div class=\"s-set-a\"><label class=\"s-switch\"><input type=\"checkbox\" role=\"switch\" checked aria-labelledby=\"st-2\"></label></div></div>\n  </div>\n</section>"
    ],
    "rules": [
     "The page saves in one way: each control at once, or one bar for all. Never both."
@@ -1560,7 +1560,7 @@
    "section": "Page",
    "about": "At most four, each a number somebody acts on, with a way to the list behind it. The note says what the number is compared with.",
    "markup": [
-    "<div class=\"s-figures\">\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">128</span><span class=\"s-figure-k\">Open alerts</span><span class=\"s-figure-n\">14 past their deadline</span></a></div>\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">36</span><span class=\"s-figure-k\">Open cases</span><span class=\"s-figure-n\">5 unassigned</span></a></div>\n  <div class=\"s-figure\"><span class=\"s-figure-v\">LKR 4.2M</span><span class=\"s-figure-k\">Value held</span><span class=\"s-figure-n\">today</span></div>\n</div>"
+    "<div class=\"s-figures\">\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">128</span><span class=\"s-figure-k\">Open alerts</span><span class=\"s-figure-n\">14 past their deadline</span></a></div>\n  <div class=\"s-figure\"><a class=\"s-figure-a\" href=\"#\"><span class=\"s-figure-v\">36</span><span class=\"s-figure-k\">Open cases</span><span class=\"s-figure-n\">5 unassigned</span></a></div>\n  <div class=\"s-figure\"><span class=\"s-figure-v\">USD 42.3K</span><span class=\"s-figure-k\">Value waiting</span><span class=\"s-figure-n\">today</span></div>\n</div>"
    ],
    "rules": [
     "Do not show a figure nobody acts on, and do not colour one to decorate it."
@@ -1642,7 +1642,7 @@
     "<button class=\"s-add\" type=\"button\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#plus\"/></svg><span>Add condition</span></button>"
    ],
    "rules": [
-    "Use it only for a list that grows in place: conditions, values, accounts on a case. Anything else is an outlined button."
+    "Use it only for a list that grows in place: conditions, values, people on a project. Anything else is an outlined button."
    ],
    "classes": [
     "s-add"
@@ -1716,7 +1716,7 @@
    "section": "Fields",
    "about": "A field is a soft frame (F1): a white well, one even 1 px light edge the same all round, a 1 px lift under it, 40 px tall on a desktop and 44 px on touch. Its question stands above it: the label, and the hint between the label and the control, so it is read before typing and nothing covers it. The error stands under the control and says what to change (F4, F5).",
    "markup": [
-    "<div class=\"s-form\">\n  <div class=\"s-field\">\n    <div class=\"s-field-q\"><label for=\"f-name\">Rule name</label><p class=\"s-hint\" id=\"f-name-h\">Analysts see this on every alert the rule raises.</p></div>\n    <input class=\"s-input s-w-l\" id=\"f-name\" placeholder=\"Large transfer to a new payee\" aria-describedby=\"f-name-h\">\n  </div>\n  <div class=\"s-field s-field--error\">\n    <label for=\"f-limit\">Limit</label>\n    <div class=\"s-ctl s-w-s\"><span class=\"s-ctl-ad\" id=\"f-limit-u\">LKR</span><input id=\"f-limit\" class=\"s-num\" value=\"-500\" aria-invalid=\"true\" aria-describedby=\"f-limit-u f-limit-e\"></div>\n    <p class=\"s-field__error\" id=\"f-limit-e\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Enter an amount above zero.</span></p>\n  </div>\n  <div class=\"s-field\">\n    <label for=\"f-code\">Reason code <span class=\"s-optional\">optional</span></label>\n    <input class=\"s-input s-mono s-w-s\" id=\"f-code\" placeholder=\"CARD_TEST_01\">\n  </div>\n</div>"
+    "<div class=\"s-form\">\n  <div class=\"s-field\">\n    <div class=\"s-field-q\"><label for=\"f-name\">Rule name</label><p class=\"s-hint\" id=\"f-name-h\">Reviewers see this on every request the rule flags.</p></div>\n    <input class=\"s-input s-w-l\" id=\"f-name\" placeholder=\"Large order from a new supplier\" aria-describedby=\"f-name-h\">\n  </div>\n  <div class=\"s-field s-field--error\">\n    <label for=\"f-limit\">Limit</label>\n    <div class=\"s-ctl s-w-s\"><span class=\"s-ctl-ad\" id=\"f-limit-u\">USD</span><input id=\"f-limit\" class=\"s-num\" value=\"-500\" aria-invalid=\"true\" aria-describedby=\"f-limit-u f-limit-e\"></div>\n    <p class=\"s-field__error\" id=\"f-limit-e\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Enter an amount above zero.</span></p>\n  </div>\n  <div class=\"s-field\">\n    <label for=\"f-code\">Reason code <span class=\"s-optional\">optional</span></label>\n    <input class=\"s-input s-mono s-w-s\" id=\"f-code\" placeholder=\"NEW_SUPPLIER_01\">\n  </div>\n</div>"
    ],
    "rules": [
     "Never use the placeholder as the label or the instructions. It is an example and it disappears.",
@@ -1762,7 +1762,7 @@
    "section": "Fields",
    "about": "The unit is inside the field, so a person types the number only (F7). The field points to the unit with `aria-describedby`, because a screen reader does not read it.",
    "markup": [
-    "<div class=\"s-cluster\">\n  <div class=\"s-ctl s-w-s\"><span class=\"s-ctl-ad\" id=\"n-amt-u\">LKR</span><input class=\"s-num\" value=\"500,000\" aria-label=\"Amount\" aria-describedby=\"n-amt-u\"></div>\n  <div class=\"s-ctl s-w-unit\"><input class=\"s-num\" value=\"300\" aria-label=\"Points\" aria-describedby=\"n-pts-u\"><span class=\"s-ctl-ad\" id=\"n-pts-u\">points</span></div>\n  <div class=\"s-ctl s-w-unit\"><input class=\"s-num\" value=\"15\" aria-label=\"Window\" aria-describedby=\"n-min-u\"><span class=\"s-ctl-ad\" id=\"n-min-u\">minutes</span></div>\n</div>"
+    "<div class=\"s-cluster\">\n  <div class=\"s-ctl s-w-s\"><span class=\"s-ctl-ad\" id=\"n-amt-u\">USD</span><input class=\"s-num\" value=\"5,000\" aria-label=\"Amount\" aria-describedby=\"n-amt-u\"></div>\n  <div class=\"s-ctl s-w-unit\"><input class=\"s-num\" value=\"300\" aria-label=\"Points\" aria-describedby=\"n-pts-u\"><span class=\"s-ctl-ad\" id=\"n-pts-u\">points</span></div>\n  <div class=\"s-ctl s-w-unit\"><input class=\"s-num\" value=\"15\" aria-label=\"Window\" aria-describedby=\"n-min-u\"><span class=\"s-ctl-ad\" id=\"n-min-u\">minutes</span></div>\n</div>"
    ],
    "rules": [
     "No number spinner (C10): use `type=\"number\"` only inside `s-ctl`, which hides it, or a text input with `inputmode=\"decimal\"`."
@@ -1826,10 +1826,10 @@
    "section": "Fields",
    "about": "Money is typed as plain digits and shown with commas when the person leaves the field. The currency stands inside the field, before the number, as its three letters (W11).",
    "markup": [
-    "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"am-1\">Amount</label><p class=\"s-hint\" id=\"am-1h\">At most LKR 5,000,000 without a second person.</p></div>\n  <div class=\"s-ctl\"><span class=\"s-ctl-ad\" id=\"am-1u\">LKR</span><input class=\"s-num\" id=\"am-1\" inputmode=\"decimal\" autocomplete=\"off\" value=\"1,250,000.00\" aria-describedby=\"am-1u am-1h\"></div>\n</div>"
+    "<div class=\"s-field s-w-m\">\n  <div class=\"s-field-q\"><label for=\"am-1\">Amount</label><p class=\"s-hint\" id=\"am-1h\">At most USD 5,000 without a second person.</p></div>\n  <div class=\"s-ctl\"><span class=\"s-ctl-ad\" id=\"am-1u\">USD</span><input class=\"s-num\" id=\"am-1\" inputmode=\"decimal\" autocomplete=\"off\" value=\"1,250.00\" aria-describedby=\"am-1u am-1h\"></div>\n</div>"
    ],
    "rules": [
-    "It takes what people paste: \"LKR 1 250 000\", \"1,250,000.00\" and \"1250000\" are the same amount. It never rounds.",
+    "It takes what people paste: \"USD 1 250\", \"1,250.00\" and \"1250\" are the same amount. It never rounds.",
     "If the currency can be chosen, the dropdown stands before the amount as its own field, in an `s-pair`."
    ],
    "classes": [
@@ -1853,7 +1853,7 @@
    "section": "Fields",
    "about": "A short format is one field with an example in its hint. It is not split into boxes, and the product puts in the spaces.",
    "markup": [
-    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+94</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"77 123 4567\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">From</label><input class=\"s-input\" id=\"fr-1\" value=\"1 Dec 2026\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">To</label><input class=\"s-input\" id=\"to-1\" value=\"31 Dec 2026\"></div>\n  </div>\n</div>"
+    "<div class=\"s-form\">\n  <div class=\"s-field s-w-s\"><div class=\"s-field-q\"><label for=\"tm-1\">Cut-off time</label><p class=\"s-hint\" id=\"tm-1h\">24 hours: 16:30</p></div><input class=\"s-input\" id=\"tm-1\" inputmode=\"numeric\" value=\"16:30\" aria-describedby=\"tm-1h\"></div>\n  <div class=\"s-field s-w-m\"><div class=\"s-field-q\"><label for=\"ph-1\">Mobile number</label><p class=\"s-hint\" id=\"ph-1h\">With or without the country code</p></div><div class=\"s-ctl\"><span class=\"s-ctl-ad\">+44</span><input id=\"ph-1\" type=\"tel\" autocomplete=\"tel-national\" value=\"20 7946 0134\" aria-describedby=\"ph-1h\"></div></div>\n  <div class=\"s-pair\">\n    <div class=\"s-field\"><label for=\"fr-1\">From</label><input class=\"s-input\" id=\"fr-1\" value=\"1 Dec 2026\"></div>\n    <div class=\"s-field\"><label for=\"to-1\">To</label><input class=\"s-input\" id=\"to-1\" value=\"31 Dec 2026\"></div>\n  </div>\n</div>"
    ],
    "rules": [
     "A code sent by message is one field of the length of the code (`s-otp`), never six boxes."
@@ -1880,7 +1880,7 @@
    "section": "Fields",
    "about": "A number people choose by feel, between two ends they know, such as a threshold they watch a result for. If the exact number matters, it is a field.",
    "markup": [
-    "<div class=\"s-field\"><label for=\"rg-1\">Hold over this score</label>\n  <div class=\"s-range\"><input id=\"rg-1\" type=\"range\" min=\"0\" max=\"100\" value=\"70\"><output for=\"rg-1\">70</output></div></div>"
+    "<div class=\"s-field\"><label for=\"rg-1\">Flag over this score</label>\n  <div class=\"s-range\"><input id=\"rg-1\" type=\"range\" min=\"0\" max=\"100\" value=\"70\"><output for=\"rg-1\">70</output></div></div>"
    ],
    "rules": [
     "The number always stands beside it. `data-unit` adds what it is a number of. The arrows move it by one step."
@@ -1899,7 +1899,7 @@
    "section": "Fields",
    "about": "One value on a record that people change often. Pressing it turns it into its field, with Save and Cancel beside it. Enter saves, Escape puts the old value back.",
    "markup": [
-    "<div class=\"s-cluster\">\n  <button class=\"s-edit\" type=\"button\" aria-label=\"Change the owner, Nuwan Perera\">Nuwan Perera<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button>\n  <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input s-w-m\" aria-label=\"Owner\" value=\"Nuwan Perera\"><button class=\"s-btn s-btn3\" type=\"button\">Save</button><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button></div>\n</div>"
+    "<div class=\"s-cluster\">\n  <button class=\"s-edit\" type=\"button\" aria-label=\"Change the owner, Alex Morgan\">Alex Morgan<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#edit\"/></svg></button>\n  <div class=\"s-cluster s-cluster--tight\"><input class=\"s-input s-w-m\" aria-label=\"Owner\" value=\"Alex Morgan\"><button class=\"s-btn s-btn3\" type=\"button\">Save</button><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button></div>\n</div>"
    ],
    "rules": [
     "For one value at a time. Three or more on one record are an Edit page, and anything a second person must approve is never edited in place (U4)."
@@ -2092,7 +2092,7 @@
    "section": "Fields",
    "about": "One fact that is on or off and saved with the form, its label on the right. The whole line is the target. Checkboxes and radio buttons keep a firm edge in every look, because an empty one must still be found. A bare `input type=\"checkbox\"` takes the same look.",
    "markup": [
-    "<div class=\"s-stack s-stack--peer\">\n  <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\" checked><span class=\"s-check-t\">Notify the branch</span></label>\n  <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\"><span class=\"s-check-t\">The rule is on</span><span class=\"s-hint\">A rule that is off stays in the set and never fires.</span></label>\n</div>"
+    "<div class=\"s-stack s-stack--peer\">\n  <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\" checked><span class=\"s-check-t\">Tell the team</span></label>\n  <label class=\"s-check\"><input class=\"s-box\" type=\"checkbox\"><span class=\"s-check-t\">The rule is on</span><span class=\"s-hint\">A rule that is off stays in the set and never fires.</span></label>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2133,7 +2133,7 @@
    "section": "Fields",
    "about": "Two to four answers that each need a sentence to be chosen well. Two columns, one on a phone.",
    "markup": [
-    "<fieldset class=\"s-choices\">\n  <legend>Outcome</legend>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Add points only</span><span class=\"s-choice-d\">The policy decides from the total score.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\" checked><span class=\"s-choice-t\">Send it to review</span><span class=\"s-choice-d\">An analyst looks at it before it goes through.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Ask the customer to confirm</span><span class=\"s-choice-d\">The customer proves it is them before it goes through.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Decline</span><span class=\"s-choice-d\">The payment is refused.</span></label>\n</fieldset>"
+    "<fieldset class=\"s-choices\">\n  <legend>Outcome</legend>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Add points only</span><span class=\"s-choice-d\">The rules decide from the total score.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\" checked><span class=\"s-choice-t\">Send it to review</span><span class=\"s-choice-d\">A reviewer looks at it before it goes through.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Ask the requester to confirm</span><span class=\"s-choice-d\">The requester adds a reason before it goes through.</span></label>\n  <label class=\"s-choice\"><input class=\"s-dot-i\" type=\"radio\" name=\"cc-o\"><span class=\"s-choice-t\">Decline</span><span class=\"s-choice-d\">The request is refused.</span></label>\n</fieldset>"
    ],
    "rules": [],
    "classes": [
@@ -2188,7 +2188,7 @@
    "section": "Fields",
    "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list.",
    "markup": [
-    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Account, customer or alert id\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>"
+    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>"
    ],
    "rules": [
     "Set `data-set=\"true\"` while the menu is narrowing the list, and `\"false\"` on its \"Any\" answer.",
@@ -2305,7 +2305,7 @@
    "section": "Moving around",
    "about": "The menu on the left, a header for search and the person, and the page. The menu is navy in both themes, or deep blue, white or pale blue when the product chooses one (T10). The whole page, with its head and its scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](guides/MENU.md).",
    "markup": [
-    "<div class=\"s-app\">\n  <nav class=\"s-nav\" aria-label=\"Main\">\n    <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n    <div class=\"s-nav-list\">\n      <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Dashboard</span></a></div>\n      <div class=\"s-navgroup\"><span class=\"s-navhead\">Investigate</span>\n        <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Alerts</span><span class=\"s-badge-n\">12</span></a>\n        <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Cases</span></a>\n      </div>\n    </div>\n  </nav>\n  <header class=\"s-hdr\">\n    <button class=\"s-cmdbtn\" type=\"button\" aria-label=\"Search\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><span class=\"s-cmdbtn-l\">Search</span></button>\n    <div class=\"s-hdr-sp\"><button class=\"s-who\" type=\"button\"><span class=\"s-av\">NP</span><span class=\"s-who-n\">Analyst</span></button></div>\n  </header>\n  <main class=\"s-main\"><div class=\"s-view\"><div class=\"s-pg-head\"><div class=\"s-pg-head-main\"><h1 class=\"s-h1\">Alerts</h1></div></div></div></main>\n</div>"
+    "<div class=\"s-app\">\n  <nav class=\"s-nav\" aria-label=\"Main\">\n    <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n    <div class=\"s-nav-list\">\n      <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Dashboard</span></a></div>\n      <div class=\"s-navgroup\"><span class=\"s-navhead\">Investigate</span>\n        <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Alerts</span><span class=\"s-badge-n\">12</span></a>\n        <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Cases</span></a>\n      </div>\n    </div>\n  </nav>\n  <header class=\"s-hdr\">\n    <button class=\"s-cmdbtn\" type=\"button\" aria-label=\"Search\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><span class=\"s-cmdbtn-l\">Search</span></button>\n    <div class=\"s-hdr-sp\"><button class=\"s-who\" type=\"button\"><span class=\"s-av\">AM</span><span class=\"s-who-n\">Reviewer</span></button></div>\n  </header>\n  <main class=\"s-main\"><div class=\"s-view\"><div class=\"s-pg-head\"><div class=\"s-pg-head-main\"><h1 class=\"s-h1\">Alerts</h1></div></div></div></main>\n</div>"
    ],
    "rules": [
     "The real shell is the height of the window. Leave out the `height` in this example.",
@@ -2362,7 +2362,7 @@
    "section": "Moving around",
    "about": "A family of two to seven screens under one row (M3, M4). The row is a button and only opens. Put it in the menu's list like any other row.",
    "markup": [
-    "<div class=\"s-app\" data-rail=\"open\"><nav class=\"s-nav\" aria-label=\"Example\"><div class=\"s-nav-list\">\n  <ul class=\"s-navl\">\n    <li class=\"s-navp\">\n      <button class=\"s-navlink\" type=\"button\" aria-expanded=\"true\" aria-controls=\"nc-1\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#store\"/></svg></span><span class=\"s-navlink-t\">Merchants</span><svg class=\"ico s-navlink-ch\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></button>\n      <ul class=\"s-navsub\" id=\"nc-1\">\n        <li><a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Shops</span></a></li>\n        <li><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Terminals</span><span class=\"s-badge-n\">4</span></a></li>\n      </ul>\n    </li>\n    <li><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#report\"/></svg></span><span class=\"s-navlink-t\">Reports</span></a></li>\n  </ul></div></nav></div>"
+    "<div class=\"s-app\" data-rail=\"open\"><nav class=\"s-nav\" aria-label=\"Example\"><div class=\"s-nav-list\">\n  <ul class=\"s-navl\">\n    <li class=\"s-navp\">\n      <button class=\"s-navlink\" type=\"button\" aria-expanded=\"true\" aria-controls=\"nc-1\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#building\"/></svg></span><span class=\"s-navlink-t\">Organisation</span><svg class=\"ico s-navlink-ch\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></button>\n      <ul class=\"s-navsub\" id=\"nc-1\">\n        <li><a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-t\">Teams</span></a></li>\n        <li><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-t\">Offices</span><span class=\"s-badge-n\">4</span></a></li>\n      </ul>\n    </li>\n    <li><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#report\"/></svg></span><span class=\"s-navlink-t\">Reports</span></a></li>\n  </ul></div></nav></div>"
    ],
    "rules": [
     "Set `aria-expanded` and nothing else: it shows the children, turns the chevron and hides the family's own count.",
@@ -2403,7 +2403,7 @@
    "section": "Moving around",
    "about": "The other Novus products this person may open, behind a button at the left of the header. Only for people with more than one.",
    "markup": [
-    "<div class=\"s-apps-panel\">\n  <div class=\"s-apps-h\">Novus products</div>\n  <ul class=\"s-apps-grid\">\n    <li><a class=\"s-apps-tile\" href=\"#\" aria-current=\"true\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg></span><span>novasample</span></a></li>\n    <li><a class=\"s-apps-tile\" href=\"#\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#card\"/></svg></span><span>novaother</span></a></li>\n  </ul>\n</div>"
+    "<div class=\"s-apps-panel\">\n  <div class=\"s-apps-h\">Novus products</div>\n  <ul class=\"s-apps-grid\">\n    <li><a class=\"s-apps-tile\" href=\"#\" aria-current=\"true\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg></span><span>novasample</span></a></li>\n    <li><a class=\"s-apps-tile\" href=\"#\"><span class=\"s-apps-mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#package\"/></svg></span><span>novaother</span></a></li>\n  </ul>\n</div>"
    ],
    "rules": [
     "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown."
@@ -2457,7 +2457,7 @@
    "section": "Moving around",
    "about": "On a record opened from a list: the one before and the one after, in the order of that list, and where this one is (U6).",
    "markup": [
-    "<div class=\"s-cluster s-cluster--tight\">\n  <span class=\"s-muted\">3 of 12 on hold</span>\n  <button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous payment\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button>\n  <button class=\"s-icbtn\" type=\"button\" aria-label=\"Next payment\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button>\n</div>"
+    "<div class=\"s-cluster s-cluster--tight\">\n  <span class=\"s-muted\">3 of 12 waiting</span>\n  <button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous request\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button>\n  <button class=\"s-icbtn\" type=\"button\" aria-label=\"Next request\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2478,7 +2478,7 @@
    "section": "Moving around",
    "about": "For working down a pile on a wide window: the list stays, and each record opens beside it. Under 62rem the record takes the page, and the way back is the list.",
    "markup": [
-    "<div class=\"s-beside\">\n  <section class=\"s-card s-beside-l\"><ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\" aria-current=\"true\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">PAY-204418</span><span class=\"s-rows-s\">Over the daily limit</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">PAY-204397</span><span class=\"s-rows-s\">Name does not match</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n  </ul></section>\n  <section class=\"s-card s-beside-r\"><header><div class=\"s-card-head\"><h2>PAY-204418</h2><span class=\"s-tag s-tag--wait\">On hold</span></div></header><div class=\"s-card-body\"><p>Over the daily limit by LKR 1,250,000.</p></div></section>\n</div>"
+    "<div class=\"s-beside\">\n  <section class=\"s-card s-beside-l\"><ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\" aria-current=\"true\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1051</span><span class=\"s-rows-s\">Over the team's budget</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1049</span><span class=\"s-rows-s\">Supplier not approved</span></span><span class=\"s-rows-e\">17:00</span></a></li>\n  </ul></section>\n  <section class=\"s-card s-beside-r\"><header><div class=\"s-card-head\"><h2>REQ-1051</h2><span class=\"s-tag s-tag--wait\">Waiting</span></div></header><div class=\"s-card-body\"><p>Over the team's budget by USD 1,250.</p></div></section>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2507,11 +2507,11 @@
    "section": "Data",
    "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value.",
    "markup": [
-    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Alerts</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Account</th><th>Reason</th><th class=\"s-num\">Amount</th><th>Severity</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-004108</a></td><td data-label=\"Reason\">New device, then a large transfer</td><td class=\"s-num\" data-label=\"Amount\">LKR 250,000</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Takeover</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">ACC-000359</a></td><td data-label=\"Reason\">Six transfers in an hour</td><td class=\"s-num\" data-label=\"Amount\">LKR 84,500</td><td data-label=\"Severity\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Mule accounts</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">26 to 50 of 128</span><nav class=\"s-pager\" aria-label=\"Pages\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button><a class=\"s-pager-i\" href=\"#\">1</a><a class=\"s-pager-i\" href=\"#\" aria-current=\"page\">2</a><a class=\"s-pager-i\" href=\"#\">3</a><span class=\"s-pager-gap\" aria-hidden=\"true\">...</span><a class=\"s-pager-i\" href=\"#\">6</a><button class=\"s-icbtn\" type=\"button\" aria-label=\"Next page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button></nav></div>\n</section>"
+    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Flagged</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Request</th><th>Reason</th><th class=\"s-num\">Cost</th><th>Priority</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">New supplier, then a large order</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Suppliers</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Reason\">Six requests in an hour</td><td class=\"s-num\" data-label=\"Cost\">USD 845</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Purchases</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">26 to 50 of 128</span><nav class=\"s-pager\" aria-label=\"Pages\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button><a class=\"s-pager-i\" href=\"#\">1</a><a class=\"s-pager-i\" href=\"#\" aria-current=\"page\">2</a><a class=\"s-pager-i\" href=\"#\">3</a><span class=\"s-pager-gap\" aria-hidden=\"true\">...</span><a class=\"s-pager-i\" href=\"#\">6</a><button class=\"s-icbtn\" type=\"button\" aria-label=\"Next page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button></nav></div>\n</section>"
    ],
    "rules": [
     "A column the list can be sorted by has a button in its head (`s-sort`, with a chevron), and the head carries `aria-sort` while it is the order. Only one column at a time.",
-    "To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class=\"s-sel\" scope=\"col\"><input type=\"checkbox\" aria-label=\"Choose every row shown\"></th>` and each row `<td class=\"s-sel\"><input type=\"checkbox\" aria-label=\"Choose PAY-204391\"></td>`.",
+    "To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class=\"s-sel\" scope=\"col\"><input type=\"checkbox\" aria-label=\"Choose every row shown\"></th>` and each row `<td class=\"s-sel\"><input type=\"checkbox\" aria-label=\"Choose REQ-1047\"></td>`.",
     "`s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.",
     "`tabindex=\"0\"` on a row makes it a row that opens. Enter opens the record and Space the drawer.",
     "`s-col-low`, on the head and on every cell of a column, lets that column step aside when the list is narrow.",
@@ -2559,7 +2559,7 @@
    "section": "Data",
    "about": "A total under its column, rows under a small heading, a first column that stays while the rest scrolls sideways, and an act at the end of a row.",
    "markup": [
-    "<section class=\"s-card\"><div class=\"s-scroll\"><table class=\"s-tbl\">\n  <thead><tr><th class=\"s-col-pin\">Branch</th><th class=\"s-num\">Payments</th><th class=\"s-num\">Amount</th><th class=\"s-end\"><span class=\"s-sr\">Acts</span></th></tr></thead>\n  <tbody>\n    <tr class=\"s-tbl-g\"><th colspan=\"4\" scope=\"rowgroup\">Central Province</th></tr>\n    <tr><td class=\"s-col-pin\"><a href=\"#\">Kandy</a></td><td class=\"s-num\" data-label=\"Payments\">412</td><td class=\"s-num\" data-label=\"Amount\">LKR 18,204,500.00</td><td class=\"s-end\"><button class=\"s-btn s-btn3\" type=\"button\">Settle</button></td></tr>\n    <tr><td class=\"s-col-pin\"><a href=\"#\">Matale</a></td><td class=\"s-num\" data-label=\"Payments\">96</td><td class=\"s-num\" data-label=\"Amount\">LKR 2,110,000.00</td><td class=\"s-end\"><button class=\"s-btn s-btn3\" type=\"button\">Settle</button></td></tr>\n  </tbody>\n  <tfoot><tr><td class=\"s-col-pin\">Total</td><td class=\"s-num\" data-label=\"Payments\">508</td><td class=\"s-num\" data-label=\"Amount\">LKR 20,314,500.00</td><td></td></tr></tfoot>\n</table></div></section>"
+    "<section class=\"s-card\"><div class=\"s-scroll\"><table class=\"s-tbl\">\n  <thead><tr><th class=\"s-col-pin\">Team</th><th class=\"s-num\">Requests</th><th class=\"s-num\">Cost</th><th class=\"s-end\"><span class=\"s-sr\">Acts</span></th></tr></thead>\n  <tbody>\n    <tr class=\"s-tbl-g\"><th colspan=\"4\" scope=\"rowgroup\">North office</th></tr>\n    <tr><td class=\"s-col-pin\"><a href=\"#\">Field sales</a></td><td class=\"s-num\" data-label=\"Requests\">412</td><td class=\"s-num\" data-label=\"Cost\">USD 182,045.00</td><td class=\"s-end\"><button class=\"s-btn s-btn3\" type=\"button\">Review</button></td></tr>\n    <tr><td class=\"s-col-pin\"><a href=\"#\">Support</a></td><td class=\"s-num\" data-label=\"Requests\">96</td><td class=\"s-num\" data-label=\"Cost\">USD 21,100.00</td><td class=\"s-end\"><button class=\"s-btn s-btn3\" type=\"button\">Review</button></td></tr>\n  </tbody>\n  <tfoot><tr><td class=\"s-col-pin\">Total</td><td class=\"s-num\" data-label=\"Requests\">508</td><td class=\"s-num\" data-label=\"Cost\">USD 203,145.00</td><td></td></tr></tfoot>\n</table></div></section>"
    ],
    "rules": [],
    "classes": [
@@ -2584,7 +2584,7 @@
    "section": "Data",
    "about": "A change waiting for a second person: each value now and after, only the ones that differ. What goes is struck through and what comes is marked, so it reads without colour. The whole screen is [Decision](guides/SCREENS.md#decision).",
    "markup": [
-    "<section class=\"s-card\"><table class=\"s-tbl\">\n  <thead><tr><th>Value</th><th>Now</th><th>After approval</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\">Most in one day</th><td data-label=\"Now\"><del>LKR 5,000,000</del></td><td data-label=\"After approval\"><ins>LKR 8,000,000</ins></td></tr>\n    <tr><th scope=\"row\">Told by email</th><td data-label=\"Now\"></td><td data-label=\"After approval\"><ins>Kandy branch</ins></td></tr>\n  </tbody>\n</table></section>"
+    "<section class=\"s-card\"><table class=\"s-tbl\">\n  <thead><tr><th>Value</th><th>Now</th><th>After approval</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\">Most without a second person</th><td data-label=\"Now\"><del>USD 5,000</del></td><td data-label=\"After approval\"><ins>USD 8,000</ins></td></tr>\n    <tr><th scope=\"row\">Told by email</th><td data-label=\"Now\"></td><td data-label=\"After approval\"><ins>North office</ins></td></tr>\n  </tbody>\n</table></section>"
    ],
    "rules": [],
    "classes": [
@@ -2601,7 +2601,7 @@
    "section": "Data",
    "about": "A short list where each thing has a name and one line about it: linked records, files, people. Two columns or more of values are a table.",
    "markup": [
-    "<section class=\"s-card\"><header><div class=\"s-card-head\"><h2>Earlier payments</h2></div></header>\n  <ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">PAY-198220</span><span class=\"s-rows-s\">2 Dec 2026, to Lanka Steel (Pvt) Ltd</span></span><span class=\"s-rows-e\">LKR 410,000.00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">PAY-191754</span><span class=\"s-rows-s\">18 Nov 2026, to Colombo Freight</span></span><span class=\"s-rows-e\">LKR 96,400.00</span></a></li>\n  </ul></section>"
+    "<section class=\"s-card\"><header><div class=\"s-card-head\"><h2>Earlier requests</h2></div></header>\n  <ul class=\"s-rows\">\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1024</span><span class=\"s-rows-s\">2 Dec 2026, to Harbour Supplies Ltd</span></span><span class=\"s-rows-e\">USD 4,100.00</span></a></li>\n    <li><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">REQ-1019</span><span class=\"s-rows-s\">18 Nov 2026, to Brightline Freight</span></span><span class=\"s-rows-e\">USD 964.00</span></a></li>\n  </ul></section>"
    ],
    "rules": [],
    "classes": [
@@ -2624,10 +2624,10 @@
    "section": "Data",
    "about": "One word about state: an outcome, a severity, a status. The class says the meaning and the word says it too, so colour is never the only signal. A tag is a state; a value somebody chose is a token (Values in a field).",
    "markup": [
-    "<div class=\"s-cluster s-cluster--tight\">\n  <span class=\"s-tag s-tag--good\">Approved</span>\n  <span class=\"s-tag s-tag--wait\">On hold</span>\n  <span class=\"s-tag s-tag--bad\">Refused</span>\n  <span class=\"s-tag s-tag--info\">Asked the customer</span>\n  <span class=\"s-tag\">Draft</span>\n  <span class=\"s-tag s-tag--ai\">AI draft</span>\n</div>"
+    "<div class=\"s-cluster s-cluster--tight\">\n  <span class=\"s-tag s-tag--good\">Approved</span>\n  <span class=\"s-tag s-tag--wait\">Waiting</span>\n  <span class=\"s-tag s-tag--bad\">Refused</span>\n  <span class=\"s-tag s-tag--info\">Asked the requester</span>\n  <span class=\"s-tag\">Draft</span>\n  <span class=\"s-tag s-tag--ai\">AI draft</span>\n</div>"
    ],
    "rules": [
-    "A stored value in capitals is shown as words (C4): the product turns `ACCOUNT_TAKEOVER` into \"Account takeover\". `s-tag--caps` only lowers a single capitalised word, \"DRAFT\" to \"Draft\".",
+    "A stored value in capitals is shown as words (C4): the product turns `NEW_SUPPLIER` into \"New supplier\". `s-tag--caps` only lowers a single capitalised word, \"DRAFT\" to \"Draft\".",
     "The names in capitals (`s-APPROVE`, `s-REVIEW`, `s-DECLINE`, `s-HIGH`, `s-MEDIUM`, `s-CHALLENGE`, `s-AI`) draw the same tags for an older product. A new one uses the names above."
    ],
    "table": "| Class | Meaning |\n|---|---|\n| `s-tag--good` | good, finished, passed |\n| `s-tag--wait` | waiting for somebody, medium |\n| `s-tag--bad` | refused, failed, late, high |\n| `s-tag--info` | for information, in progress |\n| `s-tag--ai` | a model wrote or proposed it |\n| none | neutral |",
@@ -2661,7 +2661,7 @@
    "section": "Data",
    "about": "The unchanging facts about one thing. `s-kv` inside a section, `s-props-l` in a record's side column.",
    "markup": [
-    "<dl class=\"s-kv\">\n  <dt>Customer</dt><dd>Nuwan Silva</dd>\n  <dt>Account opened</dt><dd>14 Mar 2024</dd>\n  <dt>Last login</dt><dd>15 Dec 2026, 07:12</dd>\n</dl>"
+    "<dl class=\"s-kv\">\n  <dt>Requester</dt><dd>Daniel Ruiz</dd>\n  <dt>Joined</dt><dd>14 Mar 2024</dd>\n  <dt>Last login</dt><dd>15 Dec 2026, 07:12</dd>\n</dl>"
    ],
    "rules": [],
    "classes": [
@@ -2682,7 +2682,7 @@
    "section": "Data",
    "about": "Why something was decided. The sentence and its points come first. The code it came from is small print.",
    "markup": [
-    "<div>\n  <div class=\"s-rc\"><span class=\"code\">VEL_OUT_1H</span><span>Six transfers out in one hour</span><span class=\"w\">+180</span></div>\n  <div class=\"s-rc\"><span class=\"code\">DEV_NEW_24H</span><span>First seen on this device today</span><span class=\"w\">+95</span></div>\n</div>"
+    "<div>\n  <div class=\"s-rc\"><span class=\"code\">MANY_1H</span><span>Six requests from one person in an hour</span><span class=\"w\">+180</span></div>\n  <div class=\"s-rc\"><span class=\"code\">NEW_SUPPLIER</span><span>The supplier was added today</span><span class=\"w\">+95</span></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2698,7 +2698,7 @@
    "section": "Data",
    "about": "A page about one thing: title, state and actions on one line, then the answer, then the evidence. The facts stand in a column on the right.",
    "markup": [
-    "<div class=\"s-record\">\n  <header class=\"s-record-head\">\n    <div class=\"s-record-t\"><h1 class=\"s-h1\">CASE-2041</h1><span class=\"s-record-pills\"><span class=\"s-tag s-tag--wait\">In review</span></span></div>\n    <div class=\"s-record-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Reassign</button><button class=\"s-btn\" type=\"button\">Close case</button></div>\n  </header>\n  <div class=\"s-record-grid\">\n    <div class=\"s-record-main\"><section class=\"s-card\"><header><div class=\"s-card-head\"><h2>Why it was flagged</h2></div></header><div class=\"s-pad\">Reasons, then evidence.</div></section></div>\n    <aside class=\"s-record-props\" aria-label=\"Properties\"><dl class=\"s-props-l\">\n      <div class=\"s-props-r\"><dt class=\"s-props-k\">Owner</dt><dd class=\"s-props-v\">Unassigned</dd></div>\n      <div class=\"s-props-r\"><dt class=\"s-props-k\">Due</dt><dd class=\"s-props-v\">Today, 17:00</dd></div>\n    </dl></aside>\n  </div>\n</div>"
+    "<div class=\"s-record\">\n  <header class=\"s-record-head\">\n    <div class=\"s-record-t\"><h1 class=\"s-h1\">REQ-1051</h1><span class=\"s-record-pills\"><span class=\"s-tag s-tag--wait\">In review</span></span></div>\n    <div class=\"s-record-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Reassign</button><button class=\"s-btn\" type=\"button\">Approve request</button></div>\n  </header>\n  <div class=\"s-record-grid\">\n    <div class=\"s-record-main\"><section class=\"s-card\"><header><div class=\"s-card-head\"><h2>Why it was flagged</h2></div></header><div class=\"s-pad\">Reasons, then evidence.</div></section></div>\n    <aside class=\"s-record-props\" aria-label=\"Properties\"><dl class=\"s-props-l\">\n      <div class=\"s-props-r\"><dt class=\"s-props-k\">Owner</dt><dd class=\"s-props-v\">Unassigned</dd></div>\n      <div class=\"s-props-r\"><dt class=\"s-props-k\">Due</dt><dd class=\"s-props-v\">Today, 17:00</dd></div>\n    </dl></aside>\n  </div>\n</div>"
    ],
    "rules": [
     "Only facts stand in the side column. A [conversation](#conversation), notes, a form or a chart is a section in the body, or a [drawer](#drawer) that opens from a button."
@@ -2735,10 +2735,10 @@
    "section": "Data",
    "about": "A step a record waits at for a person: what it waits for, the note the step wrote, and the one or two buttons this person may use next. When this person may not act, the sentence naming who may stands in their place. It is drawn on a record and in the drawer beside a list.",
    "markup": [
-    "<div class=\"s-gate\">\n  <span class=\"s-tag s-tag--wait\">Waiting for approval</span>\n  <p class=\"s-gate-note\">Nuwan Perera asked for this rule to go live.</p>\n  <div class=\"s-gate-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Send back</button><button class=\"s-btn s-btn3\" type=\"button\">Approve</button></div>\n</div>"
+    "<div class=\"s-gate\">\n  <span class=\"s-tag s-tag--wait\">Waiting for approval</span>\n  <p class=\"s-gate-note\">Alex Morgan asked for this rule to go live.</p>\n  <div class=\"s-gate-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Send back</button><button class=\"s-btn s-btn3\" type=\"button\">Approve</button></div>\n</div>"
    ],
    "rules": [
-    "Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead: \"Anusha Fernando or another supervisor approves this.\""
+    "Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead: \"Sam Okafor or another supervisor approves this.\""
    ],
    "classes": [
     "s-gate",
@@ -2783,7 +2783,7 @@
    "section": "Data",
    "about": "Code a person reads and copies, such as the expression a rule saves or a payload. Never edited here. One frame: a strip with what it is and Copy, then the code, which wraps inside the frame (`s-code-b--scroll` makes a wide payload scroll sideways instead). Highlight only what helps reading: the fields, and the joining words.",
    "markup": [
-    "<div class=\"s-code\">\n  <div class=\"s-code-h\"><span class=\"s-code-l\">What the rule saves</span><button class=\"s-btn s-btn3\" type=\"button\">Copy</button></div>\n  <pre class=\"s-code-b\"><span class=\"c-f\">feature.account_small_count_5m</span> >= 3\n<span class=\"c-k\">and</span> <span class=\"c-f\">event.channel</span> in [\"card_ecom\", \"card_pos\"]</pre>\n</div>"
+    "<div class=\"s-code\">\n  <div class=\"s-code-h\"><span class=\"s-code-l\">What the rule saves</span><button class=\"s-btn s-btn3\" type=\"button\">Copy</button></div>\n  <pre class=\"s-code-b\"><span class=\"c-f\">feature.requester_count_1h</span> >= 3\n<span class=\"c-k\">and</span> <span class=\"c-f\">request.team</span> in [\"field_sales\", \"support\"]</pre>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2804,7 +2804,7 @@
    "section": "Data",
    "about": "Who did it or whose it is: initials, the name and, if it helps, what they are. Several people overlap, and the rest are counted.",
    "markup": [
-    "<div class=\"s-cluster\">\n  <span class=\"s-person\"><span class=\"s-av\" aria-hidden=\"true\">NP</span><span><b>Nuwan Perera</b><small>Payments officer</small></span></span>\n  <span class=\"s-avs\" role=\"img\" aria-label=\"Nuwan Perera, Ishara Mendis and 3 others\"><span class=\"s-av s-av--sm\">NP</span><span class=\"s-av s-av--sm\">IM</span><span class=\"s-av s-av--sm\">+3</span></span>\n</div>"
+    "<div class=\"s-cluster\">\n  <span class=\"s-person\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span><b>Alex Morgan</b><small>Approver</small></span></span>\n  <span class=\"s-avs\" role=\"img\" aria-label=\"Alex Morgan, Mei Chen and 3 others\"><span class=\"s-av s-av--sm\">AM</span><span class=\"s-av s-av--sm\">MC</span><span class=\"s-av s-av--sm\">+3</span></span>\n</div>"
    ],
    "rules": [
     "Initials, not photographs and not a drawn face. In a table the name alone is enough."
@@ -2826,9 +2826,9 @@
   {
    "name": "Tree",
    "section": "Data",
-   "about": "Things inside things: branches of a region, accounts under a customer. A row with more inside opens, and a row without is the thing itself.",
+   "about": "Things inside things: teams in an office, folders in a folder. A row with more inside opens, and a row without is the thing itself.",
    "markup": [
-    "<ul class=\"s-tree\">\n  <li><button class=\"s-tree-i\" type=\"button\" aria-expanded=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg>Central Province<span class=\"s-tree-e\">2</span></button>\n    <ul><li><a class=\"s-tree-i\" href=\"#\" aria-current=\"true\">Kandy<span class=\"s-tree-e\">412</span></a></li><li><a class=\"s-tree-i\" href=\"#\">Matale<span class=\"s-tree-e\">96</span></a></li></ul></li>\n  <li><button class=\"s-tree-i\" type=\"button\" aria-expanded=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg>Western Province<span class=\"s-tree-e\">6</span></button><ul><li><a class=\"s-tree-i\" href=\"#\">Colombo</a></li></ul></li>\n</ul>"
+    "<ul class=\"s-tree\">\n  <li><button class=\"s-tree-i\" type=\"button\" aria-expanded=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg>North office<span class=\"s-tree-e\">2</span></button>\n    <ul><li><a class=\"s-tree-i\" href=\"#\" aria-current=\"true\">Field sales<span class=\"s-tree-e\">412</span></a></li><li><a class=\"s-tree-i\" href=\"#\">Support<span class=\"s-tree-e\">96</span></a></li></ul></li>\n  <li><button class=\"s-tree-i\" type=\"button\" aria-expanded=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg>Head office<span class=\"s-tree-e\">6</span></button><ul><li><a class=\"s-tree-i\" href=\"#\">Finance</a></li></ul></li>\n</ul>"
    ],
    "rules": [
     "Three levels at most. It is for choosing a place in a structure, never the product's menu (M1)."
@@ -2850,7 +2850,7 @@
    "section": "Data",
    "about": "What people wrote about a record, oldest first, and one field to add to it. What the product did by itself is in the [history](#history), not here.",
    "markup": [
-    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">IM</span><div class=\"s-remarks-h\"><b>Ishara Mendis</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the customer. They expect this payment and will send the invoice.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">NP</span><div class=\"s-remarks-h\"><b>Nuwan Perera</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Invoice received. It matches the amount.</p></li>\n</ul>"
+    "<ul class=\"s-remarks\">\n  <li><span class=\"s-av\" aria-hidden=\"true\">MC</span><div class=\"s-remarks-h\"><b>Mei Chen</b><time datetime=\"2026-12-18T10:05\">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>\n  <li><span class=\"s-av\" aria-hidden=\"true\">AM</span><div class=\"s-remarks-h\"><b>Alex Morgan</b><time datetime=\"2026-12-18T11:20\">18 Dec, 11:20</time></div><p>Quote received. It matches the cost.</p></li>\n</ul>"
    ],
    "rules": [
     "A note cannot be changed after it is saved. A correction is a new note."
@@ -2872,7 +2872,7 @@
    "section": "Data",
    "about": "Files on a record or on their way to it: the name, the size, how far it is, and what went wrong in words.",
    "markup": [
-    "<ul class=\"s-files\">\n  <li><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#file\"/></svg><span><b>invoice-2231.pdf</b><small>214 KB, added by Ishara Mendis</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Remove invoice-2231.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></li>\n  <li><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#file\"/></svg><span><b>statement-november.pdf</b><small>1.2 of 3.4 MB</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Stop statement-november.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button><div class=\"s-meter\" role=\"progressbar\" aria-valuenow=\"35\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Sending statement-november.pdf\"><i style=\"--f:35\"></i></div></li>\n  <li data-state=\"bad\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span><b>photo.heic</b><small>This kind of file cannot be opened. Send a PDF, PNG or JPG.</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Remove photo.heic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></li>\n</ul>"
+    "<ul class=\"s-files\">\n  <li><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#file\"/></svg><span><b>quote-2231.pdf</b><small>214 KB, added by Mei Chen</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Remove quote-2231.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></li>\n  <li><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#file\"/></svg><span><b>statement-november.pdf</b><small>1.2 of 3.4 MB</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Stop statement-november.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button><div class=\"s-meter\" role=\"progressbar\" aria-valuenow=\"35\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Sending statement-november.pdf\"><i style=\"--f:35\"></i></div></li>\n  <li data-state=\"bad\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span><b>photo.heic</b><small>This kind of file cannot be opened. Send a PDF, PNG or JPG.</small></span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Remove photo.heic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></li>\n</ul>"
    ],
    "rules": [],
    "classes": [
@@ -2893,7 +2893,7 @@
    "section": "Data",
    "about": "Photographs that belong to a record, small, in the order they came. Pressing one opens it whole in a [dialog](#dialog) or as a [document](#document).",
    "markup": [
-    "<ul class=\"s-pics\">\n  <li><button type=\"button\" aria-label=\"Open front-bumper.jpg\"><img src=\"invoice-2231-1.svg\" alt=\"\"></button><span>front-bumper.jpg</span></li>\n  <li><button type=\"button\" aria-label=\"Open lamp.jpg\"><img src=\"invoice-2231-1.svg\" alt=\"\"></button><span>lamp.jpg</span></li>\n</ul>"
+    "<ul class=\"s-pics\">\n  <li><button type=\"button\" aria-label=\"Open front-bumper.jpg\"><img src=\"quote-2231-1.svg\" alt=\"\"></button><span>front-bumper.jpg</span></li>\n  <li><button type=\"button\" aria-label=\"Open lamp.jpg\"><img src=\"quote-2231-1.svg\" alt=\"\"></button><span>lamp.jpg</span></li>\n</ul>"
    ],
    "rules": [
     "The name is under it, or what it shows if somebody said so. A picture that did not load keeps its place and its name."
@@ -2916,7 +2916,7 @@
    "section": "Data",
    "about": "A file people must read to decide, shown where they decide. Its bar names it and gives the way to keep it. The page stays white in the dark theme, because it is paper.",
    "markup": [
-    "<div class=\"s-doc\" style=\"--h:14rem\">\n  <div class=\"s-doc-h\"><b>invoice-2231.pdf</b><span class=\"s-muted\">Page 1 of 2</span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Download invoice-2231.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#download\"/></svg></button></div>\n  <div class=\"s-doc-b\" tabindex=\"0\" role=\"region\" aria-label=\"invoice-2231.pdf, page 1\"><img src=\"invoice-2231-1.svg\" alt=\"Invoice 2231, page 1\"></div>\n</div>"
+    "<div class=\"s-doc\" style=\"--h:14rem\">\n  <div class=\"s-doc-h\"><b>quote-2231.pdf</b><span class=\"s-muted\">Page 1 of 2</span><button class=\"s-icbtn\" type=\"button\" aria-label=\"Download quote-2231.pdf\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#download\"/></svg></button></div>\n  <div class=\"s-doc-b\" tabindex=\"0\" role=\"region\" aria-label=\"quote-2231.pdf, page 1\"><img src=\"quote-2231-1.svg\" alt=\"Quote 2231, page 1\"></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -2936,7 +2936,7 @@
    "section": "The form page",
    "about": "A long form is one page with an index, not a wizard, because the people who use it use it often (L8). At desktop width the index stands beside the form, with the reading of what it will save under it. At phone width the index stays at the top as a row of marks with the current part's name, and the reading moves into the form. The save bar is docked to the bottom.",
    "markup": [
-    "<div class=\"s-formpage\">\n  <div class=\"s-formpage-main\">\n    <nav class=\"s-index-strip\" aria-label=\"Parts of the form\"><ol><li><a href=\"#\" aria-current=\"step\"><span class=\"s-mark\" data-s=\"now\">1</span></a></li><li><a href=\"#\"><span class=\"s-mark\">2</span></a></li></ol><span class=\"s-index-strip-t\">Definition</span><span class=\"s-index-strip-n\">1 of 2</span></nav>\n    <section class=\"s-card\">\n      <header class=\"s-head2\"><div class=\"s-head2-row\"><h2>Definition</h2></div><p class=\"s-card-desc\">What the rule is called and where it applies.</p></header>\n      <div class=\"s-card-body\"><div class=\"s-field\"><label for=\"fp-n\">Rule name</label><input class=\"s-input s-w-l\" id=\"fp-n\" value=\"Card testing burst\"></div></div>\n    </section>\n    <div class=\"s-savebar\"><span class=\"s-savebar-n\"><b>Not saved yet.</b> Both parts are filled in.</span><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button><button class=\"s-btn\" type=\"button\">Save rule</button></div>\n  </div>\n  <div class=\"s-formpage-aside\">\n    <nav aria-label=\"Parts of the form\"><span class=\"s-aside-h\">Parts</span>\n      <ol class=\"s-index\"><li><a href=\"#\" aria-current=\"step\"><span class=\"s-mark\" data-s=\"now\">1</span>Definition</a></li><li><a href=\"#\"><span class=\"s-mark\">2</span>Conditions</a></li></ol>\n    </nav>\n  </div>\n</div>"
+    "<div class=\"s-formpage\">\n  <div class=\"s-formpage-main\">\n    <nav class=\"s-index-strip\" aria-label=\"Parts of the form\"><ol><li><a href=\"#\" aria-current=\"step\"><span class=\"s-mark\" data-s=\"now\">1</span></a></li><li><a href=\"#\"><span class=\"s-mark\">2</span></a></li></ol><span class=\"s-index-strip-t\">Definition</span><span class=\"s-index-strip-n\">1 of 2</span></nav>\n    <section class=\"s-card\">\n      <header class=\"s-head2\"><div class=\"s-head2-row\"><h2>Definition</h2></div><p class=\"s-card-desc\">What the rule is called and where it applies.</p></header>\n      <div class=\"s-card-body\"><div class=\"s-field\"><label for=\"fp-n\">Rule name</label><input class=\"s-input s-w-l\" id=\"fp-n\" value=\"Many requests at once\"></div></div>\n    </section>\n    <div class=\"s-savebar\"><span class=\"s-savebar-n\"><b>Not saved yet.</b> Both parts are filled in.</span><button class=\"s-btn s-btn3\" type=\"button\">Cancel</button><button class=\"s-btn\" type=\"button\">Save rule</button></div>\n  </div>\n  <div class=\"s-formpage-aside\">\n    <nav aria-label=\"Parts of the form\"><span class=\"s-aside-h\">Parts</span>\n      <ol class=\"s-index\"><li><a href=\"#\" aria-current=\"step\"><span class=\"s-mark\" data-s=\"now\">1</span>Definition</a></li><li><a href=\"#\"><span class=\"s-mark\">2</span>Conditions</a></li></ol>\n    </nav>\n  </div>\n</div>"
    ],
    "rules": [
     "One column for the form, at most 46rem (L6). A section can be wider when what it holds is wider, such as a list of conditions or a chart; the fields in it keep their own widths.",
@@ -3005,7 +3005,7 @@
    "section": "The form page",
    "about": "What happens to a record after it is saved, one line under each step.",
    "markup": [
-    "<ol class=\"s-path\">\n  <li><span class=\"s-mark\" data-s=\"now\">1</span><span class=\"s-path-t\">Draft</span><span class=\"s-path-d\">Saved into draft version 9.</span></li>\n  <li><span class=\"s-mark\">2</span><span class=\"s-path-t\">Review</span><span class=\"s-path-d\">A second person checks it.</span></li>\n  <li><span class=\"s-mark\">3</span><span class=\"s-path-t\">Published</span><span class=\"s-path-d\">It runs on new payments.</span></li>\n  <li><span class=\"s-mark\">4</span><span class=\"s-path-t\">Watched</span><span class=\"s-path-d\">Its alerts are measured daily.</span></li>\n</ol>"
+    "<ol class=\"s-path\">\n  <li><span class=\"s-mark\" data-s=\"now\">1</span><span class=\"s-path-t\">Draft</span><span class=\"s-path-d\">Saved into draft version 9.</span></li>\n  <li><span class=\"s-mark\">2</span><span class=\"s-path-t\">Review</span><span class=\"s-path-d\">A second person checks it.</span></li>\n  <li><span class=\"s-mark\">3</span><span class=\"s-path-t\">Published</span><span class=\"s-path-d\">It runs on new requests.</span></li>\n  <li><span class=\"s-mark\">4</span><span class=\"s-path-t\">Watched</span><span class=\"s-path-d\">Its alerts are measured daily.</span></li>\n</ol>"
    ],
    "rules": [],
    "classes": [
@@ -3066,7 +3066,7 @@
    "section": "The form page",
    "about": "What the form will save, said in words, beside the form and under its index. Below 68rem it moves into the form as `s-readback--inline`. It follows the form as it changes. A word that stands for a field takes the person to that field. It cannot be edited.",
    "markup": [
-    "<div class=\"s-readback\">\n  <h3>The rule reads</h3>\n  <p class=\"s-readback-t\">When a transaction matches all of these: <span class=\"s-readback-v\">at least 3 transactions on the account in the last five minutes</span>, and <span class=\"s-readback-v\">the channel is card_ecom or card_pos</span> <span class=\"s-readback-todo\">(one more is not finished)</span>. Then <span class=\"s-readback-v\">send it to review</span>.</p>\n  <div class=\"s-readback-foot\"><span>Last test: <b>4 of 4,326</b> payments in seven days</span><span>Saves into draft version 9</span></div>\n</div>"
+    "<div class=\"s-readback\">\n  <h3>The rule reads</h3>\n  <p class=\"s-readback-t\">When a request matches all of these: <span class=\"s-readback-v\">at least 3 requests from the same person in the last hour</span>, and <span class=\"s-readback-v\">the team is field_sales or support</span> <span class=\"s-readback-todo\">(one more is not finished)</span>. Then <span class=\"s-readback-v\">send it to review</span>.</p>\n  <div class=\"s-readback-foot\"><span>Last test: <b>4 of 4,326</b> requests in seven days</span><span>Saves into draft version 9</span></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -3086,7 +3086,7 @@
    "section": "Over the page",
    "about": "One row of a list at a glance, without leaving the list. It shows what decides the next step, and a button to the full record. `data-drawer=\"open\"` on `s-app` shows it: a column beside the list when the shell has `data-col=\"split\"` and the window is 1100 px or wider, a sheet over the page otherwise, and the whole screen below 760 px, with Back.",
    "markup": [
-    "<aside class=\"s-drawer\" data-open=\"true\" aria-label=\"ACC-004108\">\n  <header class=\"s-drawer-head\"><button class=\"s-btn s-btn3 s-drawer-back\" type=\"button\">Back</button><h2 class=\"s-drawer-title\" tabindex=\"-1\">ACC-004108</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></header>\n  <div class=\"s-drawer-body\"><dl class=\"s-kv\"><dt>Severity</dt><dd><span class=\"s-tag s-tag--bad\">High</span></dd><dt>Amount</dt><dd>LKR 250,000</dd></dl></div>\n  <div class=\"s-drawer-foot\"><button class=\"s-btn\" type=\"button\">Open alert</button></div>\n</aside>"
+    "<aside class=\"s-drawer\" data-open=\"true\" aria-label=\"REQ-1047\">\n  <header class=\"s-drawer-head\"><button class=\"s-btn s-btn3 s-drawer-back\" type=\"button\">Back</button><h2 class=\"s-drawer-title\" tabindex=\"-1\">REQ-1047</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></header>\n  <div class=\"s-drawer-body\"><dl class=\"s-kv\"><dt>Priority</dt><dd><span class=\"s-tag s-tag--bad\">High</span></dd><dt>Cost</dt><dd>USD 18,400</dd></dl></div>\n  <div class=\"s-drawer-foot\"><button class=\"s-btn\" type=\"button\">Open request</button></div>\n</aside>"
    ],
    "rules": [
     "Back shows only when the drawer covers the whole screen, and the close button hides then.",
@@ -3127,7 +3127,7 @@
    "section": "Over the page",
    "about": "A question that has to be answered before anything else. Use the browser's own `<dialog>` and open it with `showModal()`, which holds the focus and closes on Escape. Its parts are 24 px apart.",
    "markup": [
-    "<dialog class=\"s-dialog\" open>\n  <div class=\"s-dialog-head\"><h2>Delete this rule?</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <p>New payments will no longer be checked against it. Alerts it already raised stay.</p>\n  <div class=\"s-dialog-foot\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Keep rule</button>\n    <button class=\"s-btn s-btn--danger\" type=\"button\">Delete rule</button>\n  </div>\n</dialog>"
+    "<dialog class=\"s-dialog\" open>\n  <div class=\"s-dialog-head\"><h2>Delete this rule?</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <p>New requests will no longer be checked against it. Flags it already raised stay.</p>\n  <div class=\"s-dialog-foot\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Keep rule</button>\n    <button class=\"s-btn s-btn--danger\" type=\"button\">Delete rule</button>\n  </div>\n</dialog>"
    ],
    "rules": [
     "The title asks the question, and the buttons repeat the verb. Never \"Are you sure?\" with \"Yes\".",
@@ -3204,7 +3204,7 @@
    "section": "Messages and states",
    "about": "Something true about this page that changes what the reader does: a consequence or a warning. One or two lines. The line under a section title and a field's hint are not notes (C3).",
    "markup": [
-    "<div class=\"s-stack s-stack--peer\">\n  <div class=\"s-callout\"><b class=\"s-callout-h\">Figures run until midnight</b><div class=\"s-callout-b\">Today's transfers appear tomorrow.</div></div>\n  <div class=\"s-callout s-callout--attention\"><b class=\"s-callout-h\">Two rules overlap</b><div class=\"s-callout-b\">Both flag transfers above LKR 500,000.</div></div>\n  <div class=\"s-callout s-callout--danger\"><b class=\"s-callout-h\">The feed stopped at 06:40</b><div class=\"s-callout-b\">Payments since then have not been checked.</div></div>\n</div>"
+    "<div class=\"s-stack s-stack--peer\">\n  <div class=\"s-callout\"><b class=\"s-callout-h\">Figures run until midnight</b><div class=\"s-callout-b\">Today's requests appear tomorrow.</div></div>\n  <div class=\"s-callout s-callout--attention\"><b class=\"s-callout-h\">Two rules overlap</b><div class=\"s-callout-b\">Both flag requests above USD 5,000.</div></div>\n  <div class=\"s-callout s-callout--danger\"><b class=\"s-callout-h\">The feed stopped at 06:40</b><div class=\"s-callout-b\">Requests since then have not been checked.</div></div>\n</div>"
    ],
    "rules": [
     "Do not use a note to explain how the page works."
@@ -3237,7 +3237,7 @@
    "section": "Messages and states",
    "about": "A whole list or page with nothing in it: says what would be here and offers the one action that fills it. An empty part of a form uses Empty part instead (L10).",
    "markup": [
-    "<div class=\"s-empty\"><b>No open alerts</b><span>New ones appear here as payments are flagged.</span><button class=\"s-btn s-btn3\" type=\"button\">See closed alerts</button></div>"
+    "<div class=\"s-empty\"><b>No flagged requests</b><span>New ones appear here as the rules flag them.</span><button class=\"s-btn s-btn3\" type=\"button\">See closed requests</button></div>"
    ],
    "rules": [],
    "classes": [
@@ -3261,7 +3261,7 @@
    "section": "Messages and states",
    "about": "A page or a part this person's role may not open: what it is, who may, and the way back. It never shows the data it hides, not even a count. When the message is the whole page (not allowed, not found, down for work) it is `s-empty s-empty--page` with an `h1`.",
    "markup": [
-    "<div class=\"s-empty\"><b>Only supervisors can see the audit log</b><span>Ask Anusha Fernando or another supervisor if you need an entry from it.</span><a class=\"s-btn s-btn3\" href=\"#\">Back to alerts</a></div>"
+    "<div class=\"s-empty\"><b>Only supervisors can see the audit log</b><span>Ask Sam Okafor or another supervisor if you need an entry from it.</span><a class=\"s-btn s-btn3\" href=\"#\">Back to requests</a></div>"
    ],
    "rules": [],
    "classes": [
@@ -3364,7 +3364,7 @@
    "section": "Messages and states",
    "about": "Work that takes over ten seconds (U1): what it is doing, how far it is, what is left, and a way to stop. Over a minute, people go on working and the tray tells them when it is done. Until how far is known, the bar is `s-meter s-meter--wait`, and a part goes across it.",
    "markup": [
-    "<div class=\"s-job\">\n  <div class=\"s-job-h\"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>\n  <div class=\"s-meter\" role=\"progressbar\" aria-valuenow=\"34\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reading settlement file\"><i style=\"--f:34\"></i></div>\n  <div class=\"s-job-f\"><span>About 2 minutes left</span><button class=\"s-btn s-btn3\" type=\"button\">Stop</button></div>\n</div>"
+    "<div class=\"s-job\">\n  <div class=\"s-job-h\"><b>Reading the import file</b><span>1,240 of 3,600 rows</span></div>\n  <div class=\"s-meter\" role=\"progressbar\" aria-valuenow=\"34\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reading settlement file\"><i style=\"--f:34\"></i></div>\n  <div class=\"s-job-f\"><span>About 2 minutes left</span><button class=\"s-btn s-btn3\" type=\"button\">Stop</button></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -3479,7 +3479,7 @@
    "section": "Messages and states",
    "about": "One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious.",
    "markup": [
-    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-banner\">Test system. Nothing here moves money.</div>\n  <div class=\"s-banner s-banner--attention\" role=\"status\">Payments stop for maintenance tonight, 23:00 to 01:00.</div>\n  <div class=\"s-banner s-banner--danger\" role=\"alert\">No connection. What you type is kept and sent when it returns.</div>\n</div>"
+    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-banner\">Test system. Nothing here moves money.</div>\n  <div class=\"s-banner s-banner--attention\" role=\"status\">Requests stop for maintenance tonight, 23:00 to 01:00.</div>\n  <div class=\"s-banner s-banner--danger\" role=\"alert\">No connection. What you type is kept and sent when it returns.</div>\n</div>"
    ],
    "rules": [
     "It is the first child of the body, before `s-app`. What concerns one page is a note on that page."
@@ -3523,7 +3523,7 @@
    "section": "Messages and states",
    "about": "Only where the shape of what is coming has no room: in a small panel, at the end of a list being added to. A button has its own (`aria-busy`).",
    "markup": [
-    "<div class=\"s-cluster s-cluster--tight\" role=\"status\"><span class=\"s-spinner\" aria-hidden=\"true\"></span>Looking up the account</div>"
+    "<div class=\"s-cluster s-cluster--tight\" role=\"status\"><span class=\"s-spinner\" aria-hidden=\"true\"></span>Looking up the supplier</div>"
    ],
    "rules": [],
    "classes": [
@@ -3561,7 +3561,7 @@
    "section": "A model's work",
    "about": "Violet means a model produced this, and nothing else is violet. The panel says so in words. Nothing it wrote is saved, filed or sent until a person accepts it.",
    "markup": [
-    "<div class=\"s-ai-draft\">\n  <div class=\"s-ai-head2\"><span class=\"s-tag s-tag--ai\">AI draft</span>Summary of this case</div>\n  <p class=\"s-ai-prose\">Six transfers left the account within an hour of a login from a new device. Four went to accounts opened this month.</p>\n  <div class=\"s-cluster\"><button class=\"s-btn s-btn3\" type=\"button\">Use this text</button><button class=\"s-btn s-btn3\" type=\"button\">Discard</button></div>\n</div>"
+    "<div class=\"s-ai-draft\">\n  <div class=\"s-ai-head2\"><span class=\"s-tag s-tag--ai\">AI draft</span>Summary of this request</div>\n  <p class=\"s-ai-prose\">Six requests came from one person within an hour, all for the same new supplier. Four of them are over the team's budget.</p>\n  <div class=\"s-cluster\"><button class=\"s-btn s-btn3\" type=\"button\">Use this text</button><button class=\"s-btn s-btn3\" type=\"button\">Discard</button></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -3623,7 +3623,7 @@
    "section": "A model's work",
    "about": "Asking the assistant, and its answer. The question stands at the right on a tint, the answer is plain text on the page, and what it used is listed under it and can be opened (U15).",
    "markup": [
-    "<div class=\"s-chat\">\n  <div class=\"s-chat-q\"><p>Why was PAY-204418 held?</p></div>\n  <div class=\"s-chat-a\">\n    <span class=\"s-ai-mark\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#spark\"/></svg><span>Assistant</span></span>\n    <p>It is over the account's daily limit by LKR 1,250,000 <a class=\"s-ref\" href=\"#src-1\" aria-label=\"Source 1\">1</a>. The payee was added today <a class=\"s-ref\" href=\"#src-2\" aria-label=\"Source 2\">2</a>.</p>\n    <ul class=\"s-srcs\"><li id=\"src-1\"><span class=\"s-ref\">1</span><a href=\"#\">Daily limit, ACC-004108</a></li><li id=\"src-2\"><span class=\"s-ref\">2</span><a href=\"#\">Payee record, Lanka Steel (Pvt) Ltd</a></li></ul>\n    <div class=\"s-chat-acts\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Copy the answer\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#copy\"/></svg></button><button class=\"s-btn s-btn3\" type=\"button\">This is wrong</button></div>\n  </div>\n  <form class=\"s-chat-in\" onsubmit=\"return false\"><textarea aria-label=\"Ask about this payment\" rows=\"1\" placeholder=\"Ask about this payment\"></textarea><div><span class=\"s-hint\">It can be wrong. Check what it cites.</span><button class=\"s-btn\" type=\"submit\">Ask</button></div></form>\n</div>"
+    "<div class=\"s-chat\">\n  <div class=\"s-chat-q\"><p>Why does REQ-1051 wait?</p></div>\n  <div class=\"s-chat-a\">\n    <span class=\"s-ai-mark\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#spark\"/></svg><span>Assistant</span></span>\n    <p>It is over the team's budget by USD 1,250 <a class=\"s-ref\" href=\"#src-1\" aria-label=\"Source 1\">1</a>. The supplier was added today <a class=\"s-ref\" href=\"#src-2\" aria-label=\"Source 2\">2</a>.</p>\n    <ul class=\"s-srcs\"><li id=\"src-1\"><span class=\"s-ref\">1</span><a href=\"#\">Budget, Field sales</a></li><li id=\"src-2\"><span class=\"s-ref\">2</span><a href=\"#\">Supplier record, Harbour Supplies Ltd</a></li></ul>\n    <div class=\"s-chat-acts\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Copy the answer\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#copy\"/></svg></button><button class=\"s-btn s-btn3\" type=\"button\">This is wrong</button></div>\n  </div>\n  <form class=\"s-chat-in\" onsubmit=\"return false\"><textarea aria-label=\"Ask about this request\" rows=\"1\" placeholder=\"Ask about this request\"></textarea><div><span class=\"s-hint\">It can be wrong. Check what it cites.</span><button class=\"s-btn\" type=\"submit\">Ask</button></div></form>\n</div>"
    ],
    "rules": [
     "While it answers, the text arrives with `s-caret` on its last line, and the button says Stop. The page does not scroll by itself if the person has scrolled up.",
@@ -3660,7 +3660,7 @@
    "section": "Condition builder",
    "about": "A list of conditions that decides when something happens: a rule, a filter, an audience. One list, joined by all or any, said once above it (B1). Each condition after the first starts with its joining word, which follows that choice. Each condition is one control (B2): what it checks on the top line, the test and the value on the line under it, in one frame, with its actions in one menu at the end of the row (B5). The test fits the type of what is checked (B3).",
    "markup": [
-    "<div class=\"s-cb\">\n  <div class=\"s-cb-bar\">\n    <fieldset class=\"s-cb-join\"><legend class=\"s-sr\">Fire when</legend><span>Fire when</span>\n      <span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Fire when\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbj\" value=\"all\" checked>All</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbj\" value=\"any\">Any</label></span>\n      <span>of these are true</span></fieldset>\n    <div class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Show\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbv\" value=\"b\" checked>Builder</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbv\" value=\"e\">Expression</label></div>\n  </div>\n  <div class=\"s-cb-view\">\n    <ol class=\"s-cb-list\" aria-label=\"Conditions\">\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">If</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 1, what it checks: transactions on the account in the last five minutes, proposed by the assistant\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-cb-name\">Transactions on the account in the last five minutes</span><span class=\"s-ai-mark\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#spark\"/></svg><span>Proposed</span></span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 1, test\"><option selected>Is at least</option><option>Is at most</option><option>Is more than</option><option>Is less than</option></select>\n            <div class=\"s-ctl s-cb-val\"><input class=\"s-num\" value=\"3\" aria-label=\"Condition 1, value\" aria-describedby=\"cb1-u\"><span class=\"s-ctl-ad\" id=\"cb1-u\">transactions</span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 1 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 2, what it checks: channel\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-cb-name\">Channel</span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 2, test\"><option selected>Is one of</option><option>Is not one of</option></select>\n            <div class=\"s-ctl s-tagin s-cb-val\"><span class=\"s-tok s-mono\">card_ecom<button type=\"button\" aria-label=\"Remove card_ecom\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span><span class=\"s-tok s-mono\">card_pos<button type=\"button\" aria-label=\"Remove card_pos\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span><input placeholder=\"Add a value\" aria-label=\"Condition 2, values\" role=\"combobox\" aria-expanded=\"false\"></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 2 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box is-bool\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 3, what it checks: SIM swap in 48 hours\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-cb-name\">SIM swap in 48 hours</span></button>\n          <div class=\"s-cb-test\">\n            <span class=\"s-cb-is\" aria-hidden=\"true\">Is</span>\n            <div class=\"s-cb-yn\"><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Condition 3, value\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cb3\" value=\"yes\" checked>Yes</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cb3\" value=\"no\">No</label></span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 3 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row is-todo\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 4, what it checks: distinct devices on the account in the last 24 hours\" aria-describedby=\"cb4-need\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-cb-name\">Distinct devices on the account in the last 24 hours</span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 4, test\"><option selected>Is at least</option></select>\n            <div class=\"s-ctl s-cb-val\"><input class=\"s-num\" aria-label=\"Condition 4, value\" aria-describedby=\"cb4-u cb4-need\"><span class=\"s-ctl-ad\" id=\"cb4-u\">devices</span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 4 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n        <p class=\"s-cb-need\" id=\"cb4-need\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Needs a value</span></p>\n      </li>\n    </ol>\n    <button class=\"s-add\" type=\"button\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#plus\"/></svg><span>Add condition</span></button>\n  </div>\n  <div class=\"s-cb-result\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#flask\"/></svg><span class=\"s-cb-result-t\" role=\"status\"><span class=\"s-cb-count\">3 of 4 conditions finished.</span>Changed since the last test, which matched <b>4 of 4,326</b> payments in seven days.</span><a class=\"s-cb-result-a\" href=\"#\">Test again</a></div>\n</div>"
+    "<div class=\"s-cb\">\n  <div class=\"s-cb-bar\">\n    <fieldset class=\"s-cb-join\"><legend class=\"s-sr\">Fire when</legend><span>Fire when</span>\n      <span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Fire when\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbj\" value=\"all\" checked>All</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbj\" value=\"any\">Any</label></span>\n      <span>of these are true</span></fieldset>\n    <div class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Show\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbv\" value=\"b\" checked>Builder</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cbv\" value=\"e\">Expression</label></div>\n  </div>\n  <div class=\"s-cb-view\">\n    <ol class=\"s-cb-list\" aria-label=\"Conditions\">\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">If</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 1, what it checks: requests from the same person in the last hour, proposed by the assistant\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-cb-name\">Requests from the same person in the last hour</span><span class=\"s-ai-mark\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#spark\"/></svg><span>Proposed</span></span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 1, test\"><option selected>Is at least</option><option>Is at most</option><option>Is more than</option><option>Is less than</option></select>\n            <div class=\"s-ctl s-cb-val\"><input class=\"s-num\" value=\"3\" aria-label=\"Condition 1, value\" aria-describedby=\"cb1-u\"><span class=\"s-ctl-ad\" id=\"cb1-u\">requests</span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 1 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 2, what it checks: team\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-cb-name\">Channel</span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 2, test\"><option selected>Is one of</option><option>Is not one of</option></select>\n            <div class=\"s-ctl s-tagin s-cb-val\"><span class=\"s-tok s-mono\">field_sales<button type=\"button\" aria-label=\"Remove field_sales\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span><span class=\"s-tok s-mono\">support<button type=\"button\" aria-label=\"Remove support\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></span><input placeholder=\"Add a value\" aria-label=\"Condition 2, values\" role=\"combobox\" aria-expanded=\"false\"></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 2 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box is-bool\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 3, what it checks: supplier added this week\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-cb-name\">Supplier added this week</span></button>\n          <div class=\"s-cb-test\">\n            <span class=\"s-cb-is\" aria-hidden=\"true\">Is</span>\n            <div class=\"s-cb-yn\"><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Condition 3, value\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cb3\" value=\"yes\" checked>Yes</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"cb3\" value=\"no\">No</label></span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 3 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n      </li>\n      <li class=\"s-cb-row is-todo\">\n        <span class=\"s-cb-lead\" aria-hidden=\"true\">and</span>\n        <div class=\"s-cb-box\">\n          <button class=\"s-select s-select--wrap s-cb-field\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Condition 4, what it checks: distinct suppliers for the team in the last 30 days\" aria-describedby=\"cb4-need\"><svg class=\"ico s-cb-glyph\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-cb-name\">Distinct suppliers for the team in the last 30 days</span></button>\n          <div class=\"s-cb-test\">\n            <select class=\"s-select s-cb-op\" aria-label=\"Condition 4, test\"><option selected>Is at least</option></select>\n            <div class=\"s-ctl s-cb-val\"><input class=\"s-num\" aria-label=\"Condition 4, value\" aria-describedby=\"cb4-u cb4-need\"><span class=\"s-ctl-ad\" id=\"cb4-u\">suppliers</span></div>\n          </div>\n        </div>\n        <button class=\"s-icbtn s-cb-more\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Condition 4 actions\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#more\"/></svg></button>\n        <p class=\"s-cb-need\" id=\"cb4-need\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Needs a value</span></p>\n      </li>\n    </ol>\n    <button class=\"s-add\" type=\"button\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#plus\"/></svg><span>Add condition</span></button>\n  </div>\n  <div class=\"s-cb-result\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#flask\"/></svg><span class=\"s-cb-result-t\" role=\"status\"><span class=\"s-cb-count\">3 of 4 conditions finished.</span>Changed since the last test, which matched <b>4 of 4,326</b> requests in seven days.</span><a class=\"s-cb-result-a\" href=\"#\">Test again</a></div>\n</div>"
    ],
    "rules": [
     "**Picked, never typed (B4).** The top line opens the field picker. A person never types a code. Picking the same field again changes nothing.",
@@ -3731,7 +3731,7 @@
    "section": "Condition builder",
    "about": "What a condition checks, picked from a searchable list grouped by subject (B4). The fields used most by the organisation's live rules come first. Each item has its name, its code in small type under it, a sign for what it is, and its type on the right. The current one is marked Chosen.",
    "markup": [
-    "<div class=\"s-pick is-static\" role=\"dialog\" aria-label=\"Choose what to check\">\n  <div class=\"s-pick-head\"><div class=\"s-ctl s-filled\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><input role=\"combobox\" aria-expanded=\"true\" aria-controls=\"pk-o\" aria-autocomplete=\"list\" placeholder=\"Search 163 fields and features\" aria-label=\"Search fields and features\"></div><span class=\"s-pick-count\" aria-live=\"polite\"></span></div>\n  <div class=\"s-pick-body\">\n    <div class=\"s-pick-nav\" role=\"group\" aria-label=\"Groups\">\n      <button class=\"s-pick-cat is-on\" type=\"button\">Used most here<span class=\"s-pick-n\">13</span></button>\n      <span class=\"s-pick-nh\">Features</span>\n      <button class=\"s-pick-cat\" type=\"button\">Account<span class=\"s-pick-n\">37</span></button>\n      <button class=\"s-pick-cat\" type=\"button\">Device<span class=\"s-pick-n\">15</span></button>\n      <span class=\"s-pick-nh\">On the payment</span>\n      <button class=\"s-pick-cat\" type=\"button\">Payment fields<span class=\"s-pick-n\">19</span></button>\n    </div>\n    <ul class=\"s-pick-opts\" id=\"pk-o\" role=\"listbox\">\n      <li class=\"s-pick-opt is-act\" role=\"option\" aria-selected=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Amount in LKR</span><span class=\"s-pick-r\">event.amount_lkr</span></span><span class=\"s-pick-k\">In 13 rules</span></li>\n      <li class=\"s-pick-opt is-cur\" role=\"option\" aria-selected=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Channel</span><span class=\"s-pick-r\">event.channel</span></span><span class=\"s-pick-k\">Chosen</span></li>\n      <li class=\"s-pick-opt\" role=\"option\" aria-selected=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Transactions on the account in the last five minutes</span><span class=\"s-pick-r\">feature.account_small_count_5m</span></span><span class=\"s-pick-k\">Number</span></li>\n    </ul>\n  </div>\n  <div class=\"s-pick-foot\"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> choose</span><span><kbd>Esc</kbd> close</span><span class=\"s-pick-legend\"><span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg>Feature</span><span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg>Payment field</span></span></div>\n</div>"
+    "<div class=\"s-pick is-static\" role=\"dialog\" aria-label=\"Choose what to check\">\n  <div class=\"s-pick-head\"><div class=\"s-ctl s-filled\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><input role=\"combobox\" aria-expanded=\"true\" aria-controls=\"pk-o\" aria-autocomplete=\"list\" placeholder=\"Search 163 fields and features\" aria-label=\"Search fields and features\"></div><span class=\"s-pick-count\" aria-live=\"polite\"></span></div>\n  <div class=\"s-pick-body\">\n    <div class=\"s-pick-nav\" role=\"group\" aria-label=\"Groups\">\n      <button class=\"s-pick-cat is-on\" type=\"button\">Used most here<span class=\"s-pick-n\">13</span></button>\n      <span class=\"s-pick-nh\">Features</span>\n      <button class=\"s-pick-cat\" type=\"button\">Requester<span class=\"s-pick-n\">37</span></button>\n      <button class=\"s-pick-cat\" type=\"button\">Team<span class=\"s-pick-n\">15</span></button>\n      <span class=\"s-pick-nh\">On the request</span>\n      <button class=\"s-pick-cat\" type=\"button\">Request fields<span class=\"s-pick-n\">19</span></button>\n    </div>\n    <ul class=\"s-pick-opts\" id=\"pk-o\" role=\"listbox\">\n      <li class=\"s-pick-opt is-act\" role=\"option\" aria-selected=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Cost in USD</span><span class=\"s-pick-r\">request.cost_usd</span></span><span class=\"s-pick-k\">In 13 rules</span></li>\n      <li class=\"s-pick-opt is-cur\" role=\"option\" aria-selected=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Team</span><span class=\"s-pick-r\">request.team</span></span><span class=\"s-pick-k\">Chosen</span></li>\n      <li class=\"s-pick-opt\" role=\"option\" aria-selected=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg><span class=\"s-pick-t\"><span class=\"s-pick-l\">Requests from the same person in the last hour</span><span class=\"s-pick-r\">feature.requester_count_1h</span></span><span class=\"s-pick-k\">Number</span></li>\n    </ul>\n  </div>\n  <div class=\"s-pick-foot\"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> choose</span><span><kbd>Esc</kbd> close</span><span class=\"s-pick-legend\"><span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#activity\"/></svg>Feature</span><span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#field\"/></svg>Request field</span></span></div>\n</div>"
    ],
    "rules": [
     "The search box keeps the focus while the arrows move through the list; Enter picks; Escape closes from anywhere in the picker and gives the focus back to the condition.",
@@ -3840,7 +3840,7 @@
    "section": "Shared parts of a product",
    "about": "An id a person may copy: shortened in a list, whole in its title and in the record, with Copy when pointed at.",
    "markup": [
-    "<span class=\"s-id\" title=\"cas_01M9XA4YS8ET1FC76K7SVA0NQX\"><span class=\"s-id-t\">cas_01M9...0NQX</span><button class=\"s-icbtn s-id-copy\" type=\"button\" aria-label=\"Copy the case id\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#copy\"/></svg></button></span>"
+    "<span class=\"s-id\" title=\"req_01M9XA4YS8ET1FC76K7SVA0NQX\"><span class=\"s-id-t\">req_01M9...0NQX</span><button class=\"s-icbtn s-id-copy\" type=\"button\" aria-label=\"Copy the request id\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#copy\"/></svg></button></span>"
    ],
    "rules": [],
    "classes": [
@@ -3859,7 +3859,7 @@
    "section": "Shared parts of a product",
    "about": "A share or a score as one bar, with the number in words beside it. `--f` on each fill is its share, 0 to 100. One fill is a share; several are the parts of a whole, 2 px apart, in the chart colours. `data-tone` gives a fill a state only when the bar means one.",
    "markup": [
-    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-cluster\"><span>Reviewed</span><b>62%</b></div>\n  <div class=\"s-meter s-meter--fill\" role=\"progressbar\" aria-valuenow=\"62\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reviewed\"><i style=\"--f:62\"></i></div>\n  <div class=\"s-meter\" role=\"img\" aria-label=\"Card 48%, transfer 30%, wallet 22%\"><i style=\"--f:48\"></i><i style=\"--f:30\"></i><i style=\"--f:22\"></i></div>\n</div>"
+    "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-cluster\"><span>Reviewed</span><b>62%</b></div>\n  <div class=\"s-meter s-meter--fill\" role=\"progressbar\" aria-valuenow=\"62\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Reviewed\"><i style=\"--f:62\"></i></div>\n  <div class=\"s-meter\" role=\"img\" aria-label=\"Purchases 48%, access 30%, travel 22%\"><i style=\"--f:48\"></i><i style=\"--f:30\"></i><i style=\"--f:22\"></i></div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -3912,7 +3912,7 @@
    "section": "Shared parts of a product",
    "about": "Amounts compared by name, drawn without a script. The longest is 100 and the others follow (`--f`).",
    "markup": [
-    "<ul class=\"s-hbars\" aria-label=\"Payments on hold by reason\">\n  <li><span>Over the daily limit</span><span><i style=\"--f:100\"></i></span><b>46</b></li>\n  <li><span>Name does not match</span><span><i style=\"--f:61\"></i></span><b>28</b></li>\n  <li><span>Other</span><span><i data-tone=\"other\" style=\"--f:20\"></i></span><b>9</b></li>\n</ul>"
+    "<ul class=\"s-hbars\" aria-label=\"Requests waiting by reason\">\n  <li><span>Over the budget</span><span><i style=\"--f:100\"></i></span><b>46</b></li>\n  <li><span>Supplier not approved</span><span><i style=\"--f:61\"></i></span><b>28</b></li>\n  <li><span>Other</span><span><i data-tone=\"other\" style=\"--f:20\"></i></span><b>9</b></li>\n</ul>"
    ],
    "rules": [],
    "classes": [
@@ -3928,7 +3928,7 @@
    "section": "Shared parts of a product",
    "about": "An amount in two directions, such as the hour and the day. One hue, from light to dark. The number is in the cell's `title` and for a screen reader.",
    "markup": [
-    "<div class=\"s-scroll\"><table class=\"s-heat\"><caption class=\"s-sr\">Payments held, by day and hour</caption>\n  <tr><td data-none></td><th scope=\"col\">09</th><th scope=\"col\">10</th><th scope=\"col\">11</th><th scope=\"col\">12</th></tr>\n  <tr><th scope=\"row\">Mon</th><td style=\"--f:10\"><span class=\"s-sr\">4</span></td><td style=\"--f:55\"><span class=\"s-sr\">21</span></td><td style=\"--f:90\"><span class=\"s-sr\">35</span></td><td style=\"--f:30\"><span class=\"s-sr\">12</span></td></tr>\n  <tr><th scope=\"row\">Tue</th><td style=\"--f:5\"><span class=\"s-sr\">2</span></td><td style=\"--f:40\"><span class=\"s-sr\">15</span></td><td style=\"--f:100\"><span class=\"s-sr\">39</span></td><td data-none><span class=\"s-sr\">No data</span></td></tr>\n</table></div>"
+    "<div class=\"s-scroll\"><table class=\"s-heat\"><caption class=\"s-sr\">Requests waiting, by day and hour</caption>\n  <tr><td data-none></td><th scope=\"col\">09</th><th scope=\"col\">10</th><th scope=\"col\">11</th><th scope=\"col\">12</th></tr>\n  <tr><th scope=\"row\">Mon</th><td style=\"--f:10\"><span class=\"s-sr\">4</span></td><td style=\"--f:55\"><span class=\"s-sr\">21</span></td><td style=\"--f:90\"><span class=\"s-sr\">35</span></td><td style=\"--f:30\"><span class=\"s-sr\">12</span></td></tr>\n  <tr><th scope=\"row\">Tue</th><td style=\"--f:5\"><span class=\"s-sr\">2</span></td><td style=\"--f:40\"><span class=\"s-sr\">15</span></td><td style=\"--f:100\"><span class=\"s-sr\">39</span></td><td data-none><span class=\"s-sr\">No data</span></td></tr>\n</table></div>"
    ],
    "rules": [],
    "classes": [
@@ -3946,7 +3946,7 @@
    "section": "Shared parts of a product",
    "about": "What happened to one record, newest first: when, what, and who. The dot is neutral; it is blue for where the record is now, and takes a state only when the entry was one (`data-tone`: `now`, `good`, `bad`, `ai`).",
    "markup": [
-    "<ol class=\"s-timeline\">\n  <li data-tone=\"now\"><time>15 Dec 2026, 09:40</time><b>Sent to a second person</b><p>Nuwan Perera</p></li>\n  <li data-tone=\"ai\"><time>15 Dec 2026, 09:31</time><b>Summary drafted by the assistant</b><p>Accepted by Nuwan Perera</p></li>\n  <li><time>15 Dec 2026, 07:12</time><b>Assigned</b><p>Assigned to Nuwan Perera by the queue</p></li>\n</ol>"
+    "<ol class=\"s-timeline\">\n  <li data-tone=\"now\"><time>15 Dec 2026, 09:40</time><b>Sent to a second person</b><p>Alex Morgan</p></li>\n  <li data-tone=\"ai\"><time>15 Dec 2026, 09:31</time><b>Summary drafted by the assistant</b><p>Accepted by Alex Morgan</p></li>\n  <li><time>15 Dec 2026, 07:12</time><b>Assigned</b><p>Assigned to Alex Morgan by the queue</p></li>\n</ol>"
    ],
    "rules": [],
    "classes": [
@@ -3965,7 +3965,7 @@
    "section": "Shared parts of a product",
    "about": "A record's own changes as rows, with the audit entries for the same thing under them.",
    "markup": [
-    "<div class=\"s-activity\">\n  <ol class=\"s-activity-l\">\n    <li class=\"s-activity-i\"><span class=\"s-activity-w\">15 Dec, 09:40</span><span class=\"s-activity-who\">Nuwan Perera</span><span>Asked for this rule to go live</span></li>\n    <li class=\"s-activity-i\"><span class=\"s-activity-w\">14 Dec, 16:05</span><span class=\"s-activity-who\">Nuwan Perera</span><span>Changed the limit to 3 transactions</span><span class=\"s-activity-why\">After the seven-day test.</span></li>\n  </ol>\n</div>"
+    "<div class=\"s-activity\">\n  <ol class=\"s-activity-l\">\n    <li class=\"s-activity-i\"><span class=\"s-activity-w\">15 Dec, 09:40</span><span class=\"s-activity-who\">Alex Morgan</span><span>Asked for this rule to go live</span></li>\n    <li class=\"s-activity-i\"><span class=\"s-activity-w\">14 Dec, 16:05</span><span class=\"s-activity-who\">Alex Morgan</span><span>Changed the limit to 3 requests</span><span class=\"s-activity-why\">After the seven-day test.</span></li>\n  </ol>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -4013,7 +4013,7 @@
    "section": "Shared parts of a product",
    "about": "What waits for this person, behind the bell in the header: grouped by what they must do, newest first, with a way to the full list.",
    "markup": [
-    "<div>\n  <div class=\"s-tray\">\n    <div class=\"s-tray-h\"><span>Your work</span><span class=\"s-tray-n\" data-mine>3</span></div>\n    <div class=\"s-tray-b\">\n      <div class=\"s-tray-sec-h\"><span>To approve</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">Rule: card testing burst</span><span class=\"s-tray-row-m\">Nuwan Perera, 2 hours ago</span></a>\n      <div class=\"s-tray-sec-h\"><span>Your cases</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">CASE-2041, mule ring</span><span class=\"s-tray-row-m\">Due today, 17:00</span></a>\n    </div>\n    <div class=\"s-tray-f\"><a href=\"#\">Open your work</a></div>\n  </div>\n</div>"
+    "<div>\n  <div class=\"s-tray\">\n    <div class=\"s-tray-h\"><span>Your work</span><span class=\"s-tray-n\" data-mine>3</span></div>\n    <div class=\"s-tray-b\">\n      <div class=\"s-tray-sec-h\"><span>To approve</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">Rule: many requests at once</span><span class=\"s-tray-row-m\">Alex Morgan, 2 hours ago</span></a>\n      <div class=\"s-tray-sec-h\"><span>Your requests</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">REQ-1051, new laptops</span><span class=\"s-tray-row-m\">Due today, 17:00</span></a>\n    </div>\n    <div class=\"s-tray-f\"><a href=\"#\">Open your work</a></div>\n  </div>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -4040,7 +4040,7 @@
    "section": "Shared parts of a product",
    "about": "Who is signed in, where, and the few settings that are theirs: theme, clearer edges, sign out.",
    "markup": [
-    "<div class=\"s-menu-pop\">\n  <div class=\"s-menu-id\"><span class=\"s-av\">NP</span><span class=\"s-menu-idt\"><span class=\"who\">Nuwan Perera</span><span class=\"s-menu-role\">Analyst</span></span></div>\n  <dl class=\"s-menu-kv\"><dt>Bank</dt><dd>Lanka Trust Bank</dd></dl>\n  <div class=\"s-menu-row\"><span class=\"s-menu-rowt\">Theme</span><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Theme\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\" checked>Light</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Dark</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Device</label></span></div>\n  <label class=\"s-menu-row s-switch\"><span class=\"s-menu-rowt\">Clearer edges</span><input type=\"checkbox\" role=\"switch\"></label>\n  <button class=\"s-btn s-btn3 s-menu-act\" type=\"button\">Sign out</button>\n</div>"
+    "<div class=\"s-menu-pop\">\n  <div class=\"s-menu-id\"><span class=\"s-av\">AM</span><span class=\"s-menu-idt\"><span class=\"who\">Alex Morgan</span><span class=\"s-menu-role\">Reviewer</span></span></div>\n  <dl class=\"s-menu-kv\"><dt>Company</dt><dd>Example Ltd</dd></dl>\n  <div class=\"s-menu-row\"><span class=\"s-menu-rowt\">Theme</span><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Theme\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\" checked>Light</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Dark</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Device</label></span></div>\n  <label class=\"s-menu-row s-switch\"><span class=\"s-menu-rowt\">Clearer edges</span><input type=\"checkbox\" role=\"switch\"></label>\n  <button class=\"s-btn s-btn3 s-menu-act\" type=\"button\">Sign out</button>\n</div>"
    ],
    "rules": [],
    "classes": [
@@ -4069,7 +4069,7 @@
    "section": "Shared parts of a product",
    "about": "Every screen and every record one search away, opened from the header's search or with Ctrl K. The browser's own dialog holds the focus and Escape. Results are grouped by kind; the arrows move and Enter opens.",
    "markup": [
-    "<dialog class=\"s-cmd\" open aria-label=\"Search\">\n  <div class=\"s-cmd-q\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><input class=\"s-cmd-in\" aria-label=\"Search screens and records\" value=\"2041\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <div class=\"s-cmd-list\" role=\"listbox\" aria-label=\"Results\">\n    <div role=\"group\" aria-labelledby=\"cmd-g-cases\"><div class=\"s-cmd-g\" id=\"cmd-g-cases\">Cases</div>\n      <button class=\"s-cmd-i on\" type=\"button\" role=\"option\" aria-selected=\"true\"><span class=\"s-cmd-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#case\"/></svg></span><span class=\"s-cmd-l\"><span>CASE-<mark>2041</mark></span><span class=\"s-cmd-s\">Mule ring, Nuwan Perera</span></span><span class=\"s-cmd-h\"><kbd>Enter</kbd></span></button>\n    </div>\n    <div role=\"group\" aria-labelledby=\"cmd-g-pay\"><div class=\"s-cmd-g\" id=\"cmd-g-pay\">Payments</div>\n      <button class=\"s-cmd-i\" type=\"button\" role=\"option\" aria-selected=\"false\"><span class=\"s-cmd-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#transfer\"/></svg></span><span class=\"s-cmd-l\"><span>PAY-<mark>2041</mark>87</span><span class=\"s-cmd-s\">LKR 5,400,000.00 to Lanka Steel, held over the daily limit since this morning and waiting for a second officer</span></span></button>\n    </div>\n  </div>\n  <div class=\"s-cmd-foot\"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Esc</kbd> close</span></div>\n</dialog>"
+    "<dialog class=\"s-cmd\" open aria-label=\"Search\">\n  <div class=\"s-cmd-q\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg><input class=\"s-cmd-in\" aria-label=\"Search screens and records\" value=\"104\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <div class=\"s-cmd-list\" role=\"listbox\" aria-label=\"Results\">\n    <div role=\"group\" aria-labelledby=\"cmd-g-req\"><div class=\"s-cmd-g\" id=\"cmd-g-req\">Requests</div>\n      <button class=\"s-cmd-i on\" type=\"button\" role=\"option\" aria-selected=\"true\"><span class=\"s-cmd-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#inbox\"/></svg></span><span class=\"s-cmd-l\"><span>REQ-<mark>104</mark>7</span><span class=\"s-cmd-s\">A new supplier, Alex Morgan</span></span><span class=\"s-cmd-h\"><kbd>Enter</kbd></span></button>\n    </div>\n    <div role=\"group\" aria-labelledby=\"cmd-g-ord\"><div class=\"s-cmd-g\" id=\"cmd-g-ord\">Orders</div>\n      <button class=\"s-cmd-i\" type=\"button\" role=\"option\" aria-selected=\"false\"><span class=\"s-cmd-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#package\"/></svg></span><span class=\"s-cmd-l\"><span>ORD-<mark>104</mark>87</span><span class=\"s-cmd-s\">USD 18,400.00 to Harbour Supplies Ltd, over the team's budget since this morning and waiting for a second approver</span></span></button>\n    </div>\n  </div>\n  <div class=\"s-cmd-foot\"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Esc</kbd> close</span></div>\n</dialog>"
    ],
    "rules": [
     "A result is a row: the icon of its kind in a tile, its name, one line under it, and a hint at the end if it helps. Each part but the name may be left out.",
@@ -4273,7 +4273,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.7.0\""
+   "value": "\"1.7.1\""
   },
   {
    "name": "--neutral-0",
@@ -6779,7 +6779,7 @@
    "name": "sign-in",
    "kind": "sign-in",
    "file": "pages/sign-in.html",
-   "about": "The page. The bank's own sign-on first, then the password for the few who need it."
+   "about": "The page. The company's own sign-on first, then the password for the few who need it."
   },
   {
    "name": "signed-out",
@@ -6875,19 +6875,19 @@
    "name": "one-page",
    "kind": "document",
    "file": "documents/one-page.html",
-   "about": "Raise the daily limit for settled accounts"
+   "about": "Raise the budget for known suppliers"
   },
   {
    "name": "report",
    "kind": "document",
    "file": "documents/report.html",
-   "about": "Payments on hold, November 2026"
+   "about": "Requests waiting, November 2026"
   },
   {
    "name": "slides",
    "kind": "document",
    "file": "documents/slides.html",
-   "about": "Fewer holds, same safety"
+   "about": "Fewer waits, same checks"
   }
  ],
  "classes": [

@@ -26,7 +26,7 @@ test("the checker finds what is not in the kit", () => {
 test("it reads JSX, Vue and class lists in scripts", () => {
   assert.ok(codes('export const A = () => <button className="s-buton" onClick={() => a > b}>Go</button>;', "a.tsx").includes("C1"));
   assert.ok(codes('el.classList.add("s-hiden")', "a.js").includes("C1"));
-  assert.deepEqual(codes('export const A = ({ on }) => <button type="button" className={on ? "s-btn" : "s-btn s-btn3"} onClick={() => go(a > b)}>Release payment</button>;', "a.tsx"), []);
+  assert.deepEqual(codes('export const A = ({ on }) => <button type="button" className={on ? "s-btn" : "s-btn s-btn3"} onClick={() => go(a > b)}>Approve request</button>;', "a.tsx"), []);
 });
 test("it says what to write instead", () => {
   assert.match(checkText('<button class="s-button">Save</button>', "a.html")[0].fix, /s-btn/);
@@ -48,11 +48,11 @@ test("what a component cites exists", () => {
 });
 test("links say where they go, and a new tab is only for leaving (M21 to M23)", () => {
   const bad = [['<a href="/rules">click here</a>', "M23"], ['<a href="/rules">Read more</a>', "M23"], ['<a href="https://a.org/x">https://a.org/x</a>', "M23"],
-    ['<a href="/payments/PAY-1" target="_blank">PAY-1</a>', "M22"], ['<a href="https://www.cbsl.gov.lk" target="_blank">Central Bank</a>', "M22"], ['<div onclick="go(1)">PAY-2</div>', "M21"]];
+    ['<a href="/requests/REQ-1" target="_blank">REQ-1</a>', "M22"], ['<a href="https://www.w3.org" target="_blank">W3C</a>', "M22"], ['<div onclick="go(1)">REQ-2</div>', "M21"]];
   for (const [code, want] of bad) assert.ok(codes(code).includes(want), `${want} was not found in ${code}: ${codes(code)}`);
   assert.ok(codes("export const R = ({ p }) => <li onClick={() => open(p.id)}>{p.id}</li>;", "a.tsx").includes("M21"));
-  const good = ['<a href="https://www.cbsl.gov.lk" target="_blank" rel="noopener">Central Bank rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>',
-    '<button class="s-btn s-btn3" type="button" onclick="save()">Save</button>', '<a href="/shops/12">Lanka Steel, Kandy</a>', '<tr tabindex="0" onclick="go(3)"><td><a href="/p/3">PAY-3</a></td></tr>'];
+  const good = ['<a href="https://www.w3.org" target="_blank" rel="noopener">The W3C rules <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#external"/></svg><span class="s-sr"> (opens a new tab)</span></a>',
+    '<button class="s-btn s-btn3" type="button" onclick="save()">Save</button>', '<a href="/teams/12">Field sales</a>', '<tr tabindex="0" onclick="go(3)"><td><a href="/p/3">REQ-3</a></td></tr>'];
   for (const code of good) assert.deepEqual(codes(code).filter(c => /^M2/.test(c)), [], code);
 });
 test("each component says what other kits call it", () => {
@@ -77,7 +77,7 @@ test("init, add, check and doctor in an empty product", () => {
   run(["init", "--to", "public/design", "--mcp", "--hook"], dir);
   const claude = readFileSync(join(dir, "CLAUDE.md"), "utf8"); assert.match(claude, /My own words\./); assert.equal(claude.split("novus-design-kit: start").length, 2); assert.doesNotMatch(claude, /\{\{/);
   assert.equal(JSON.parse(readFileSync(join(dir, ".claude/settings.json"), "utf8")).hooks.PostToolUse.length, 1);
-  r = run(["add", "list", "public/payments.html"], dir); assert.equal(r.status, 0, r.stderr); assert.equal(run(["add", "list", "public/payments.html"], dir).status, 2, "it must not write over a file");
+  r = run(["add", "list", "public/requests.html"], dir); assert.equal(r.status, 0, r.stderr); assert.equal(run(["add", "list", "public/requests.html"], dir).status, 2, "it must not write over a file");
   r = run(["check", "public"], dir); assert.equal(r.status, 0, r.stdout); r = run(["doctor"], dir); assert.equal(r.status, 0, r.stdout);
   writeFileSync(join(dir, "public/design/components.css"), readFileSync(join(dir, "public/design/components.css"), "utf8") + "\n.s-btn{color:red}\n"); assert.equal(run(["doctor"], dir).status, 1);
   writeFileSync(join(dir, "public/old.html"), '<button class="btn btn--primary">Save</button>'); assert.match(run(["doctor"], dir).stdout, /0\.x design is still used/);
@@ -98,6 +98,11 @@ test("the tool server answers", async () => {
 test("the version is one number everywhere", () => {
   const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version; assert.equal(design.version, v);
   for (const f of ["tokens.css", "kit.js"]) assert.ok(readFileSync(join(ROOT, f), "utf8").includes(`"${v}"`), f); assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`^## ${v.replaceAll(".", "\\.")}`, "m"));
+  const minor = v.split(".").slice(0, 2).join("."), read = f => readFileSync(join(ROOT, f), "utf8");
+  for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js"]) assert.match(read(f), new RegExp(`^/\\* Novus (product )?design system ${minor.replace(".", "\\.")},`), `the head of ${f}`);
+  for (const f of ["COMPONENTS.md", "DESIGN-LANGUAGE.md"]) assert.ok(read(f).includes(`Version ${minor}, `), `the first line of ${f}`);
+  assert.ok(read("documents/README-template.md").includes(`Novus design system ${minor}`), "the README template");
+  for (const words of [`New in ${minor}`, `Everything in ${minor}`]) assert.ok(read("site-src/home.html").includes(words), `the home page says "${words}"`);
 });
 test("nothing that belongs inside is in the package", () => {
   const files = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: ROOT, encoding: "utf8" }))[0].files.map(f => f.path);
@@ -163,4 +168,11 @@ test("the checker finds what the kit cannot draw, and a page without its head (C
   assert.ok(!codes('<label for="f">Statement</label><div class="s-file"><input type="file" id="f"><span class="s-file-n">No file chosen</span></div>').includes("C10"));
   const head = codes('<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><main><h1>A</h1></main></body></html>');
   assert.equal(head.filter(c => c === "N9").length, 2);
+});
+test("the examples are of no particular trade or country", () => {
+  const made = /^(pages|site|platform)\/|^(design\.json|tokens\.json|kit\.css|kit\.min\.js|llms\.txt|CHANGELOG\.md)$|^tests\//;
+  const words = /\bLKR\b|\brupees?\b|Sri Lanka|\bLanka\b|\bKandy\b|\bColombo\b|\bPerera\b|\bNuwan\b|\bAnusha\b|\bIshara\b|\bPAY-\d|\bpayees?\b|\bpayments?\b|cbsl\.gov|\+94\b/i;
+  const files = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(f => /\.(md|html|css|js|mjs|py|svg|txt|json)$/.test(f) && !made.test(f));
+  const found = files.flatMap(f => readFileSync(join(ROOT, f), "utf8").split("\n").map((line, i) => words.test(line) ? `${f}:${i + 1}: ${line.trim().slice(0, 80)}` : null).filter(Boolean));
+  assert.deepEqual(found, [], "an example names one trade or country");
 });

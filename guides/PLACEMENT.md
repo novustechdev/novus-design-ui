@@ -84,8 +84,8 @@ a filter nobody uses.
 **P7. A record reads from the answer to the detail.** Where it is now and what it waits for. Why. The thing itself. What it is linked
 to. What happened before. Raw data, closed. Put first what decides the next step, not what was stored first.
 
-**P8. The column on the right holds facts only.** Up to eight, each a label and a few words: who owns it, when it is due, the customer, the
-branch. No button, no chart, no form, no sentence. On a phone the column goes under the content, so nothing a decision needs may
+**P8. The column on the right holds facts only.** Up to eight, each a label and a few words: who owns it, when it is due, the requester, the
+office. No button, no chart, no form, no sentence. On a phone the column goes under the content, so nothing a decision needs may
 stand only there.
 
 **P9. The columns of a table go from what it is to what to do.** What names the row, and opens it. What it is about. The amount. Its

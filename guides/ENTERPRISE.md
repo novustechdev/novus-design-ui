@@ -14,12 +14,12 @@ impresses in a meeting and tires people by noon has failed. These are the rules 
 | Over 10 s | a bar, what it is doing, how far it is, and a way to stop |
 | Over a minute | it runs by itself, people go on working, and the tray says when it is done |
 
-A list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind "4 new payments".
+A list that is loading, or that failed, never says it is empty. New rows never push away the row somebody is about to press: they wait behind "4 new requests".
 
 ```html narrow
 <div class="s-job">
-  <div class="s-job-h"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>
-  <div class="s-meter" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Reading settlement file"><i style="--f:34"></i></div>
+  <div class="s-job-h"><b>Reading the import file</b><span>1,240 of 3,600 rows</span></div>
+  <div class="s-meter" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Reading the import file"><i style="--f:34"></i></div>
   <div class="s-job-f"><span>About 2 minutes left. You can leave this page.</span><button class="s-btn s-btn3" type="button">Stop</button></div>
 </div>
 ```
@@ -36,7 +36,7 @@ that names them: "Leave without saving this limit?". If nothing changed, it does
 | Can be undone | do it at once, and offer Undo in the toast for 10 seconds |
 | Can be undone, and touches many | do it, say how many, offer Undo |
 | Cannot be undone | a dialog that names the thing, says what follows and has the act on its button |
-| Cannot be undone, and touches money already sent or many customers | the same dialog, and they type the name of the thing |
+| Cannot be undone, and touches money already spent or many people | the same dialog, and they type the name of the thing |
 | Needs a second person | send it to them (U4). The first person is not asked twice |
 
 The dialog opens with the focus on the safe answer. A dialog never says "Are you sure?".
@@ -76,7 +76,7 @@ sections stay. No code, no stack trace, no page with only an error unless the wh
 **U13. A closed door says who has the key.** An act a person may not use is left out. If they would look for it, it is named with who may do it. A page they may not see says what it is, who may open it,
 and nothing it holds, not even a count.
 
-**U14. Sensitive values are covered.** A card number shows the last four digits, an identity number the last three. Showing more takes a press, is written down (U5), and covers
+**U14. Sensitive values are covered.** A phone number shows the last four digits, an identity number the last three. Showing more takes a press, is written down (U5), and covers
 itself again when they leave. Nothing sensitive is in an address, a tab's title or a notice on a locked phone.
 
 ## A model's help

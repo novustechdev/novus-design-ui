@@ -1,4 +1,4 @@
-// Novus design system 1.7.0. Made by tools/catalog.mjs from tokens.css. Do not edit.
+// Novus design system 1.7.1. Made by tools/catalog.mjs from tokens.css. Do not edit.
 import 'package:flutter/widgets.dart';
 
 class NovusColors {

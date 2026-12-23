@@ -1,4 +1,4 @@
-/* Novus product design system 1.6, components. Every shared component, written once. A value comes
+/* Novus product design system 1.7, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 

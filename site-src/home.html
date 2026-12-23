@@ -97,7 +97,7 @@
           <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true" inert>
             <div class="doc-art-panel">
               <div class="s-viewsw" role="group" aria-label="Period"><a class="s-viewsw-s s-viewsw-on" aria-current="true">Day</a><a class="s-viewsw-s">Week</a><a class="s-viewsw-s">Month</a></div>
-              <div class="s-cluster s-cluster--tight"><span class="s-tag s-tag--good">Approved</span><span class="s-tag s-tag--wait">On hold</span><span class="s-tag s-tag--bad">Refused</span><span class="s-tag">Draft</span></div>
+              <div class="s-cluster s-cluster--tight"><span class="s-tag s-tag--good">Approved</span><span class="s-tag s-tag--wait">Waiting</span><span class="s-tag s-tag--bad">Refused</span><span class="s-tag">Draft</span></div>
               <div class="s-cluster"><label class="s-switch"><input type="checkbox" role="switch" checked>Live updates</label><button class="s-btn s-btn3" type="button">Export</button></div>
             </div>
           </div>
@@ -111,7 +111,7 @@
         </article>
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
-            <div class="doc-art-icons">{{i:dashboard}}{{i:bank}}{{i:card}}{{i:shield}}{{i:chart-line}}{{i:bell}}{{i:people}}{{i:transfer}}{{i:wallet}}{{i:lock}}{{i:report}}{{i:search}}</div>
+            <div class="doc-art-icons">{{i:dashboard}}{{i:inbox}}{{i:calendar}}{{i:shield}}{{i:chart-line}}{{i:bell}}{{i:people}}{{i:file}}{{i:folder}}{{i:lock}}{{i:report}}{{i:search}}</div>
           </div>
           <div class="doc-tile-t"><h3><a href="icons.html">Icons</a></h3><p>{{icons}} icons on one grid, and a favicon from any mark.</p></div>
         </article>
@@ -156,13 +156,14 @@ src/requests.html:5: a second solid button on the page (C2): Send for approval
 
   <section class="s-pub-band s-pub-band--side s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.6: the Novus colours</h2>
-        <div class="s-cluster"><a class="s-btn s-btn3" href="customise.html#the-menu-and-the-cover">Try the colours</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.6</a></div></div>
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.7: the kit's own controls</h2>
+        <div class="s-cluster"><a class="s-btn s-btn3" href="dropdown.html">Try the dropdown</a><a class="s-btn s-btn3" href="changes.html">Everything in 1.7</a></div></div>
       <ul class="s-pub-rows">
-        <li class="s-pub-row"><h3 class="s-pub-h3">Main colour</h3><div><p>The light blue of the logo, on buttons, links and the place a person is.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Menu</h3><div><p>Navy. A product may choose deep blue, white or pale blue instead, once, for everybody.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Cover light</h3><div><p>Light blue, or another colour of the logo: orange, gold, green or white.</p></div></li>
-        <li class="s-pub-row"><h3 class="s-pub-h3">Charts</h3><div><p>The fourth colour is navy, so it is easier to tell from teal.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Controls</h3><div><p>Dropdowns, combo boxes, file fields and scrollbars in the kit's look, the same in every browser.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Waiting</h3><div><p>A sign of waiting shows after 0.3 s. Loading shapes breathe, then stop, and a bar runs on top.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Movement</h3><div><p>Pages fade into each other in 180 ms, and every frame fits in 33 ms on a slow laptop.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Delivery</h3><div><p>One stylesheet and one script, 32 KB together, and rules for caching and search engines.</p></div></li>
+        <li class="s-pub-row"><h3 class="s-pub-h3">Examples</h3><div><p>Every example is of no particular trade or country: requests, teams and approvals.</p></div></li>
       </ul>
     </div>
   </section>

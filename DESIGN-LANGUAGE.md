@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.6, 21 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.7, 22 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -100,7 +100,7 @@ Each role, with its value in light and in dark. Use the role, never the value: p
 ## 3. Type
 
 Geist, with Geist Mono for an identifier read character by character and for code. Serve both from the
-product itself. Do not load a font from another host, because a bank's network may not reach it.
+product itself. Do not load a font from another host, because a company's network may not reach it.
 
 <!-- show: type -->
 
@@ -279,7 +279,7 @@ search box, and a field that collects several values, may instead name what to t
 
 At phone width the 20rem and 30rem fields fill the column.
 
-**F7. The unit is inside the field.** "LKR" before an amount, "minutes" after a duration. The field points
+**F7. The unit is inside the field.** "USD" before an amount, "minutes" after a duration. The field points
 to it with `aria-describedby`, because a screen reader does not read it.
 
 **F8. Mark the optional fields.** With the word "optional". Not the required ones with a star.

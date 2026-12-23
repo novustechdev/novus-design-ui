@@ -21,7 +21,7 @@ The contract is in `CLAUDE.md`, between the novus-design-kit marks. This is how 
    | see whether today is normal | `dashboard` |
    | sign in | `sign-in` |
 
-2. `npx novus-design-kit add list public/payments.html`, or `src/Payments.tsx`, `.vue`, `.svelte`. In a framework, move the shell into a component of its own, once, and split the rest at the kit's own classes.
+2. `npx novus-design-kit add list public/requests.html`, or `src/Requests.tsx`, `.vue`, `.svelte`. In a framework, move the shell into a component of its own, once, and split the rest at the kit's own classes.
 3. Write the one sentence the page answers. Take out every part that does not help it.
 4. Put in the real words and rows. Then the states: `show loading`, `show empty`, `show no-match`, `show error`, `show not-allowed`.
 

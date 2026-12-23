@@ -67,7 +67,7 @@ all day. Ours do.
 **Check a field on leaving it, or on sending.** Checking early can interrupt. Finding out at the end of twenty fields is worse for somebody who enters forty a day. So: not before they
 leave the field, and never while they are still typing the first time.
 
-**Pages or an endless list.** Lightning scrolls. In a bank people say "page 3" to each other, print, and need to reach the foot. Pages.
+**Pages or an endless list.** Lightning scrolls. At work people say "page 3" to each other, print, and need to reach the foot. Pages.
 
 **A sign on a link that leaves.** GOV.UK writes "opens in new tab" in the link's words and uses no icon. Its readers are on one site that
 seldom sends them away. Ours work in tables and narrow columns, where those words would double a link, and they need to see at a glance that
@@ -161,12 +161,12 @@ stops after ten seconds, when a wait that long should say so in words (U1, V12).
 
 ## What is ours alone
 
-None of the pages read gives a rule for these, and a bank needs them.
+None of the pages read gives a rule for these, and a product at work needs them.
 
 - The screen where a second person answers for what the first one did (U4, and [Decision](SCREENS.md#decision)).
 - A moving cover that says what the product does, is drawn from five parts, can be paused and comes to rest (S3 to S5).
 - Rules a program can check: gaps, paddings, names, characters and the length of a text.
-- Room for Sinhala and Tamil (W14), and one way to write a rupee (W11).
+- Room for longer words and taller scripts (W14), and one way to write money (W11).
 - Conditions built as one sentence (B1 to B8).
 
 ## What was read

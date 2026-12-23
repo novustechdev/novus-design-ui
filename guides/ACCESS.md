@@ -15,7 +15,7 @@ The target is WCAG 2.2, level AA. It is also what makes a screen quick: a clear 
 | Slider | goes to it | one step | | |
 | Chart | goes to it | the next point | | |
 
-**Y2. Everything has a name.** A button without a word has an `aria-label` that says what it does and to what: "Remove invoice-2231.pdf", not "Remove". A field has its label, and its hint and error are tied to it
+**Y2. Everything has a name.** A button without a word has an `aria-label` that says what it does and to what: "Remove quote-2231.pdf", not "Remove". A field has its label, and its hint and error are tied to it
 with `aria-describedby`. A dialog is named by its title. The name begins with the words on the screen.
 
 **Y3. The focus can be seen, and goes where the work goes.** It is a 2 px line, never taken away. When a dialog opens it goes into the first field. When it closes it goes back to what opened it. When a row is taken away it goes to the next row.
@@ -26,7 +26,7 @@ there for everyone who needs more (F1).
 
 **Y5. A picture says what it shows, or says nothing.** `alt="Front of the ID card, name and number covered"` when it carries something. `alt=""` when it only decorates. An icon beside its word is `aria-hidden`.
 
-**Y6. The page says its language and its title.** `<html lang="en">`, and `lang="si"` or `lang="ta"` on a part in another one. The title is the page first and the product after it: "PAY-204418 - novasample". One `h1`, and headings that do not skip a level.
+**Y6. The page says its language and its title.** `<html lang="en">`, and `lang="fr"` or `lang="de"` on a part in another one. The title is the page first and the product after it: "REQ-1051 - novasample". One `h1`, and headings that do not skip a level.
 
 **Y7. It holds together when it is made big or narrow.** At 320 px wide, and with the text doubled, nothing is lost and nothing scrolls sideways. A table becomes cards, and each cell brings its head along in `data-label`.
 
@@ -46,4 +46,4 @@ there for everyone who needs more (F1).
 4. Turn on "more contrast", "reduce motion" and forced colours, one at a time.
 5. Run axe on every page, in both themes. It finds about a third of what is wrong. Steps 1 to 4 find the rest.
 
-Write what you found and when. A product sold to a bank is asked for it.
+Write what you found and when. A product sold to a large company is asked for it.

@@ -1,6 +1,6 @@
 # Components
 
-Version 1.6, 21 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.7, 22 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -28,7 +28,7 @@ except on a form page, where it stands in the save bar.
 <div class="s-pg-head">
   <div class="s-pg-head-main">
     <div class="s-h1-row"><h1 class="s-h1">Alerts</h1></div>
-    <div class="s-subtitle">Payments the rules or the model flagged</div>
+    <div class="s-subtitle">Requests the rules or the model flagged</div>
   </div>
   <div class="s-pg-actions">
     <button class="s-btn s-btn3" type="button">Export</button>
@@ -47,7 +47,7 @@ repeat the page's own name, because the title says it. On a phone only the neare
 
 ```html
 <div class="s-pg-head"><div class="s-pg-head-main">
-  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Shops</a></li><li><a href="#">Lanka Steel, Kandy</a></li></ol></nav>
+  <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="#">Teams</a></li><li><a href="#">Field sales, North office</a></li></ol></nav>
   <div class="s-h1-row"><h1 class="s-h1">Terminal KDY-04</h1><span class="s-tag s-tag--good">Working</span></div>
 </div></div>
 ```
@@ -64,9 +64,9 @@ inside it is framed again. Its title says what it holds, and its own actions sit
 ```html
 <section class="s-card">
   <header>
-    <div class="s-card-head"><h2>Linked accounts</h2>
+    <div class="s-card-head"><h2>Linked suppliers</h2>
       <div class="s-card-meta"><span class="s-count">4</span></div></div>
-    <div class="s-card-acts"><button class="s-btn s-btn3" type="button">Add account</button></div>
+    <div class="s-card-acts"><button class="s-btn s-btn3" type="button">Add supplier</button></div>
   </header>
   <div class="s-pad">Content sits 24 px from the edge.</div>
 </section>
@@ -87,7 +87,7 @@ then its content 24 px below (L7). The body is a stack, so its fields and blocks
 <section class="s-card">
   <header class="s-head2">
     <div class="s-head2-row"><h2>Scoring</h2><button class="s-btn s-btn3" type="button">Reset</button></div>
-    <p class="s-card-desc">What the rule does to a payment it fires on.</p>
+    <p class="s-card-desc">What the rule does to a request it fires on.</p>
   </header>
   <div class="s-card-body">
     <div class="s-field">
@@ -123,13 +123,13 @@ Five parts carry every gap on a page, so a component never needs a margin (L2). 
     <div class="s-group">
       <h3 class="s-group-h">Where it applies</h3>
       <div class="s-pair">
-        <div class="s-field"><label for="ly-cat">Category</label><select class="s-select" id="ly-cat"><option>Card fraud</option></select></div>
-        <div class="s-field"><label for="ly-ev">Event type</label><select class="s-select" id="ly-ev"><option>Transaction</option></select></div>
+        <div class="s-field"><label for="ly-cat">Category</label><select class="s-select" id="ly-cat"><option>Purchases</option></select></div>
+        <div class="s-field"><label for="ly-ev">Event type</label><select class="s-select" id="ly-ev"><option>New request</option></select></div>
       </div>
     </div>
     <div class="s-group">
       <h3 class="s-group-h">Who is told</h3>
-      <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Notify the branch</span></label>
+      <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Tell the team</span></label>
       <div class="s-cluster"><button class="s-btn s-btn3" type="button">Run the test</button><button class="s-btn s-btn3" type="button">Clear the result</button></div>
     </div>
   </div>
@@ -162,7 +162,7 @@ at the right.
   <header class="s-head2"><div class="s-head2-row"><h2>Sign-in</h2></div></header>
   <div class="s-set">
     <div class="s-set-i"><div class="s-set-q"><label for="st-1">Sign out after no activity</label><p class="s-hint" id="st-1h">A person is warned two minutes before.</p></div><div class="s-set-a"><div class="s-ctl s-w-unit"><input class="s-num" id="st-1" value="15" inputmode="numeric" aria-describedby="st-1h st-1u"><span class="s-ctl-ad" id="st-1u">minutes</span></div></div></div>
-    <div class="s-set-i"><div class="s-set-q"><b id="st-2">Second person above a limit</b><p class="s-hint">Off means one officer can release any amount.</p></div><div class="s-set-a"><label class="s-switch"><input type="checkbox" role="switch" checked aria-labelledby="st-2"></label></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b id="st-2">Second person above a limit</b><p class="s-hint">Off means one approver can approve any amount.</p></div><div class="s-set-a"><label class="s-switch"><input type="checkbox" role="switch" checked aria-labelledby="st-2"></label></div></div>
   </div>
 </section>
 ```
@@ -178,7 +178,7 @@ the number is compared with.
 <div class="s-figures">
   <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">128</span><span class="s-figure-k">Open alerts</span><span class="s-figure-n">14 past their deadline</span></a></div>
   <div class="s-figure"><a class="s-figure-a" href="#"><span class="s-figure-v">36</span><span class="s-figure-k">Open cases</span><span class="s-figure-n">5 unassigned</span></a></div>
-  <div class="s-figure"><span class="s-figure-v">LKR 4.2M</span><span class="s-figure-k">Value held</span><span class="s-figure-n">today</span></div>
+  <div class="s-figure"><span class="s-figure-v">USD 42.3K</span><span class="s-figure-k">Value waiting</span><span class="s-figure-n">today</span></div>
 </div>
 ```
 
@@ -233,7 +233,7 @@ row will appear: under them, on their left edge (L10). Blue words and a plus.
 <button class="s-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#plus"/></svg><span>Add condition</span></button>
 ```
 
-- Use it only for a list that grows in place: conditions, values, accounts on a case. Anything else
+- Use it only for a list that grows in place: conditions, values, people on a project. Anything else
   is an outlined button.
 
 ### Icon button
@@ -305,17 +305,17 @@ error stands under the control and says what to change (F4, F5).
 ```html
 <div class="s-form">
   <div class="s-field">
-    <div class="s-field-q"><label for="f-name">Rule name</label><p class="s-hint" id="f-name-h">Analysts see this on every alert the rule raises.</p></div>
-    <input class="s-input s-w-l" id="f-name" placeholder="Large transfer to a new payee" aria-describedby="f-name-h">
+    <div class="s-field-q"><label for="f-name">Rule name</label><p class="s-hint" id="f-name-h">Reviewers see this on every request the rule flags.</p></div>
+    <input class="s-input s-w-l" id="f-name" placeholder="Large order from a new supplier" aria-describedby="f-name-h">
   </div>
   <div class="s-field s-field--error">
     <label for="f-limit">Limit</label>
-    <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="f-limit-u">LKR</span><input id="f-limit" class="s-num" value="-500" aria-invalid="true" aria-describedby="f-limit-u f-limit-e"></div>
+    <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="f-limit-u">USD</span><input id="f-limit" class="s-num" value="-500" aria-invalid="true" aria-describedby="f-limit-u f-limit-e"></div>
     <p class="s-field__error" id="f-limit-e"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter an amount above zero.</span></p>
   </div>
   <div class="s-field">
     <label for="f-code">Reason code <span class="s-optional">optional</span></label>
-    <input class="s-input s-mono s-w-s" id="f-code" placeholder="CARD_TEST_01">
+    <input class="s-input s-mono s-w-s" id="f-code" placeholder="NEW_SUPPLIER_01">
   </div>
 </div>
 ```
@@ -357,7 +357,7 @@ with `aria-describedby`, because a screen reader does not read it.
 
 ```html
 <div class="s-cluster">
-  <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="n-amt-u">LKR</span><input class="s-num" value="500,000" aria-label="Amount" aria-describedby="n-amt-u"></div>
+  <div class="s-ctl s-w-s"><span class="s-ctl-ad" id="n-amt-u">USD</span><input class="s-num" value="5,000" aria-label="Amount" aria-describedby="n-amt-u"></div>
   <div class="s-ctl s-w-unit"><input class="s-num" value="300" aria-label="Points" aria-describedby="n-pts-u"><span class="s-ctl-ad" id="n-pts-u">points</span></div>
   <div class="s-ctl s-w-unit"><input class="s-num" value="15" aria-label="Window" aria-describedby="n-min-u"><span class="s-ctl-ad" id="n-min-u">minutes</span></div>
 </div>
@@ -393,12 +393,12 @@ Money is typed as plain digits and shown with commas when the person leaves the 
 
 ```html
 <div class="s-field s-w-m">
-  <div class="s-field-q"><label for="am-1">Amount</label><p class="s-hint" id="am-1h">At most LKR 5,000,000 without a second person.</p></div>
-  <div class="s-ctl"><span class="s-ctl-ad" id="am-1u">LKR</span><input class="s-num" id="am-1" inputmode="decimal" autocomplete="off" value="1,250,000.00" aria-describedby="am-1u am-1h"></div>
+  <div class="s-field-q"><label for="am-1">Amount</label><p class="s-hint" id="am-1h">At most USD 5,000 without a second person.</p></div>
+  <div class="s-ctl"><span class="s-ctl-ad" id="am-1u">USD</span><input class="s-num" id="am-1" inputmode="decimal" autocomplete="off" value="1,250.00" aria-describedby="am-1u am-1h"></div>
 </div>
 ```
 
-- It takes what people paste: "LKR 1 250 000", "1,250,000.00" and "1250000" are the same amount. It never rounds.
+- It takes what people paste: "USD 1 250", "1,250.00" and "1250" are the same amount. It never rounds.
 - If the currency can be chosen, the dropdown stands before the amount as its own field, in an `s-pair`.
 
 ### Time, phone and other short formats
@@ -408,7 +408,7 @@ A short format is one field with an example in its hint. It is not split into bo
 ```html
 <div class="s-form">
   <div class="s-field s-w-s"><div class="s-field-q"><label for="tm-1">Cut-off time</label><p class="s-hint" id="tm-1h">24 hours: 16:30</p></div><input class="s-input" id="tm-1" inputmode="numeric" value="16:30" aria-describedby="tm-1h"></div>
-  <div class="s-field s-w-m"><div class="s-field-q"><label for="ph-1">Mobile number</label><p class="s-hint" id="ph-1h">With or without the country code</p></div><div class="s-ctl"><span class="s-ctl-ad">+94</span><input id="ph-1" type="tel" autocomplete="tel-national" value="77 123 4567" aria-describedby="ph-1h"></div></div>
+  <div class="s-field s-w-m"><div class="s-field-q"><label for="ph-1">Mobile number</label><p class="s-hint" id="ph-1h">With or without the country code</p></div><div class="s-ctl"><span class="s-ctl-ad">+44</span><input id="ph-1" type="tel" autocomplete="tel-national" value="20 7946 0134" aria-describedby="ph-1h"></div></div>
   <div class="s-pair">
     <div class="s-field"><label for="fr-1">From</label><input class="s-input" id="fr-1" value="1 Dec 2026"></div>
     <div class="s-field"><label for="to-1">To</label><input class="s-input" id="to-1" value="31 Dec 2026"></div>
@@ -423,7 +423,7 @@ A short format is one field with an example in its hint. It is not split into bo
 A number people choose by feel, between two ends they know, such as a threshold they watch a result for. If the exact number matters, it is a field.
 
 ```html narrow
-<div class="s-field"><label for="rg-1">Hold over this score</label>
+<div class="s-field"><label for="rg-1">Flag over this score</label>
   <div class="s-range"><input id="rg-1" type="range" min="0" max="100" value="70"><output for="rg-1">70</output></div></div>
 ```
 
@@ -435,8 +435,8 @@ One value on a record that people change often. Pressing it turns it into its fi
 
 ```html
 <div class="s-cluster">
-  <button class="s-edit" type="button" aria-label="Change the owner, Nuwan Perera">Nuwan Perera<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button>
-  <div class="s-cluster s-cluster--tight"><input class="s-input s-w-m" aria-label="Owner" value="Nuwan Perera"><button class="s-btn s-btn3" type="button">Save</button><button class="s-btn s-btn3" type="button">Cancel</button></div>
+  <button class="s-edit" type="button" aria-label="Change the owner, Alex Morgan">Alex Morgan<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button>
+  <div class="s-cluster s-cluster--tight"><input class="s-input s-w-m" aria-label="Owner" value="Alex Morgan"><button class="s-btn s-btn3" type="button">Save</button><button class="s-btn s-btn3" type="button">Cancel</button></div>
 </div>
 ```
 
@@ -588,7 +588,7 @@ be found. A bare `input type="checkbox"` takes the same look.
 
 ```html
 <div class="s-stack s-stack--peer">
-  <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Notify the branch</span></label>
+  <label class="s-check"><input class="s-box" type="checkbox" checked><span class="s-check-t">Tell the team</span></label>
   <label class="s-check"><input class="s-box" type="checkbox"><span class="s-check-t">The rule is on</span><span class="s-hint">A rule that is off stays in the set and never fires.</span></label>
 </div>
 ```
@@ -614,10 +614,10 @@ Two to four answers that each need a sentence to be chosen well. Two columns, on
 ```html
 <fieldset class="s-choices">
   <legend>Outcome</legend>
-  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Add points only</span><span class="s-choice-d">The policy decides from the total score.</span></label>
-  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o" checked><span class="s-choice-t">Send it to review</span><span class="s-choice-d">An analyst looks at it before it goes through.</span></label>
-  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Ask the customer to confirm</span><span class="s-choice-d">The customer proves it is them before it goes through.</span></label>
-  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Decline</span><span class="s-choice-d">The payment is refused.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Add points only</span><span class="s-choice-d">The rules decide from the total score.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o" checked><span class="s-choice-t">Send it to review</span><span class="s-choice-d">A reviewer looks at it before it goes through.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Ask the requester to confirm</span><span class="s-choice-d">The requester adds a reason before it goes through.</span></label>
+  <label class="s-choice"><input class="s-dot-i" type="radio" name="cc-o"><span class="s-choice-t">Decline</span><span class="s-choice-d">The request is refused.</span></label>
 </fieldset>
 ```
 
@@ -651,7 +651,7 @@ question and its answer together, and turns blue when it is narrowing the list.
 <div class="s-filterbar">
   <div class="s-filterbar-search">
     <label class="s-sr" for="f-q">Search</label>
-    <input class="s-input" id="f-q" type="search" placeholder="Account, customer or alert id">
+    <input class="s-input" id="f-q" type="search" placeholder="Request, person or supplier">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
   </div>
   <details class="s-filterbar-g s-fsel" data-set="true">
@@ -756,7 +756,7 @@ scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](gu
   </nav>
   <header class="s-hdr">
     <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
-    <div class="s-hdr-sp"><button class="s-who" type="button"><span class="s-av">NP</span><span class="s-who-n">Analyst</span></button></div>
+    <div class="s-hdr-sp"><button class="s-who" type="button"><span class="s-av">AM</span><span class="s-who-n">Reviewer</span></button></div>
   </header>
   <main class="s-main"><div class="s-view"><div class="s-pg-head"><div class="s-pg-head-main"><h1 class="s-h1">Alerts</h1></div></div></div></main>
 </div>
@@ -780,10 +780,10 @@ A family of two to seven screens under one row (M3, M4). The row is a button and
 <div class="s-app" data-rail="open"><nav class="s-nav" aria-label="Example"><div class="s-nav-list">
   <ul class="s-navl">
     <li class="s-navp">
-      <button class="s-navlink" type="button" aria-expanded="true" aria-controls="nc-1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#store"/></svg></span><span class="s-navlink-t">Merchants</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
+      <button class="s-navlink" type="button" aria-expanded="true" aria-controls="nc-1"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#building"/></svg></span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
       <ul class="s-navsub" id="nc-1">
-        <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Shops</span></a></li>
-        <li><a class="s-navlink" href="#"><span class="s-navlink-t">Terminals</span><span class="s-badge-n">4</span></a></li>
+        <li><a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-t">Teams</span></a></li>
+        <li><a class="s-navlink" href="#"><span class="s-navlink-t">Offices</span><span class="s-badge-n">4</span></a></li>
       </ul>
     </li>
     <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#report"/></svg></span><span class="s-navlink-t">Reports</span></a></li>
@@ -804,7 +804,7 @@ The other Novus products this person may open, behind a button at the left of th
   <div class="s-apps-h">Novus products</div>
   <ul class="s-apps-grid">
     <li><a class="s-apps-tile" href="#" aria-current="true"><span class="s-apps-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg></span><span>novasample</span></a></li>
-    <li><a class="s-apps-tile" href="#"><span class="s-apps-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#card"/></svg></span><span>novaother</span></a></li>
+    <li><a class="s-apps-tile" href="#"><span class="s-apps-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#package"/></svg></span><span>novaother</span></a></li>
   </ul>
 </div>
 ```
@@ -830,9 +830,9 @@ On a record opened from a list: the one before and the one after, in the order o
 
 ```html
 <div class="s-cluster s-cluster--tight">
-  <span class="s-muted">3 of 12 on hold</span>
-  <button class="s-icbtn" type="button" aria-label="Previous payment"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-left"/></svg></button>
-  <button class="s-icbtn" type="button" aria-label="Next payment"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button>
+  <span class="s-muted">3 of 12 waiting</span>
+  <button class="s-icbtn" type="button" aria-label="Previous request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-left"/></svg></button>
+  <button class="s-icbtn" type="button" aria-label="Next request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button>
 </div>
 ```
 
@@ -843,10 +843,10 @@ For working down a pile on a wide window: the list stays, and each record opens 
 ```html
 <div class="s-beside">
   <section class="s-card s-beside-l"><ul class="s-rows">
-    <li><a class="s-rows-i" href="#" aria-current="true"><span class="s-rows-m"><span class="s-rows-t">PAY-204418</span><span class="s-rows-s">Over the daily limit</span></span><span class="s-rows-e">17:00</span></a></li>
-    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-204397</span><span class="s-rows-s">Name does not match</span></span><span class="s-rows-e">17:00</span></a></li>
+    <li><a class="s-rows-i" href="#" aria-current="true"><span class="s-rows-m"><span class="s-rows-t">REQ-1051</span><span class="s-rows-s">Over the team's budget</span></span><span class="s-rows-e">17:00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">REQ-1049</span><span class="s-rows-s">Supplier not approved</span></span><span class="s-rows-e">17:00</span></a></li>
   </ul></section>
-  <section class="s-card s-beside-r"><header><div class="s-card-head"><h2>PAY-204418</h2><span class="s-tag s-tag--wait">On hold</span></div></header><div class="s-card-body"><p>Over the daily limit by LKR 1,250,000.</p></div></section>
+  <section class="s-card s-beside-r"><header><div class="s-card-head"><h2>REQ-1051</h2><span class="s-tag s-tag--wait">Waiting</span></div></header><div class="s-card-body"><p>Over the team's budget by USD 1,250.</p></div></section>
 </div>
 ```
 
@@ -860,13 +860,13 @@ phone layout shows beside the value.
 
 ```html
 <section class="s-card">
-  <header><div class="s-card-head"><h2>Alerts</h2></div></header>
+  <header><div class="s-card-head"><h2>Flagged</h2></div></header>
   <div class="s-scroll s-scroll--page">
     <table class="s-tbl">
-      <thead><tr><th>Account</th><th>Reason</th><th class="s-num">Amount</th><th>Severity</th><th class="s-col-low">Queue</th></tr></thead>
+      <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>Priority</th><th class="s-col-low">Queue</th></tr></thead>
       <tbody>
-        <tr tabindex="0"><td><a href="#">ACC-004108</a></td><td data-label="Reason">New device, then a large transfer</td><td class="s-num" data-label="Amount">LKR 250,000</td><td data-label="Severity"><span class="s-tag s-tag--bad">High</span></td><td class="s-col-low" data-label="Queue">Takeover</td></tr>
-        <tr tabindex="0"><td><a href="#">ACC-000359</a></td><td data-label="Reason">Six transfers in an hour</td><td class="s-num" data-label="Amount">LKR 84,500</td><td data-label="Severity"><span class="s-tag s-tag--wait">Medium</span></td><td class="s-col-low" data-label="Queue">Mule accounts</td></tr>
+        <tr tabindex="0"><td><a href="#">REQ-1047</a></td><td data-label="Reason">New supplier, then a large order</td><td class="s-num" data-label="Cost">USD 18,400</td><td data-label="Priority"><span class="s-tag s-tag--bad">High</span></td><td class="s-col-low" data-label="Queue">Suppliers</td></tr>
+        <tr tabindex="0"><td><a href="#">REQ-1053</a></td><td data-label="Reason">Six requests in an hour</td><td class="s-num" data-label="Cost">USD 845</td><td data-label="Priority"><span class="s-tag s-tag--wait">Medium</span></td><td class="s-col-low" data-label="Queue">Purchases</td></tr>
       </tbody>
     </table>
   </div>
@@ -876,7 +876,7 @@ phone layout shows beside the value.
 
 - A column the list can be sorted by has a button in its head (`s-sort`, with a chevron), and the
   head carries `aria-sort` while it is the order. Only one column at a time.
-- To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class="s-sel" scope="col"><input type="checkbox" aria-label="Choose every row shown"></th>` and each row `<td class="s-sel"><input type="checkbox" aria-label="Choose PAY-204391"></td>`.
+- To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class="s-sel" scope="col"><input type="checkbox" aria-label="Choose every row shown"></th>` and each row `<td class="s-sel"><input type="checkbox" aria-label="Choose REQ-1047"></td>`.
 - `s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go
   by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.
 - `tabindex="0"` on a row makes it a row that opens. Enter opens the record and Space the drawer.
@@ -894,13 +894,13 @@ A total under its column, rows under a small heading, a first column that stays 
 
 ```html
 <section class="s-card"><div class="s-scroll"><table class="s-tbl">
-  <thead><tr><th class="s-col-pin">Branch</th><th class="s-num">Payments</th><th class="s-num">Amount</th><th class="s-end"><span class="s-sr">Acts</span></th></tr></thead>
+  <thead><tr><th class="s-col-pin">Team</th><th class="s-num">Requests</th><th class="s-num">Cost</th><th class="s-end"><span class="s-sr">Acts</span></th></tr></thead>
   <tbody>
-    <tr class="s-tbl-g"><th colspan="4" scope="rowgroup">Central Province</th></tr>
-    <tr><td class="s-col-pin"><a href="#">Kandy</a></td><td class="s-num" data-label="Payments">412</td><td class="s-num" data-label="Amount">LKR 18,204,500.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Settle</button></td></tr>
-    <tr><td class="s-col-pin"><a href="#">Matale</a></td><td class="s-num" data-label="Payments">96</td><td class="s-num" data-label="Amount">LKR 2,110,000.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Settle</button></td></tr>
+    <tr class="s-tbl-g"><th colspan="4" scope="rowgroup">North office</th></tr>
+    <tr><td class="s-col-pin"><a href="#">Field sales</a></td><td class="s-num" data-label="Requests">412</td><td class="s-num" data-label="Cost">USD 182,045.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Review</button></td></tr>
+    <tr><td class="s-col-pin"><a href="#">Support</a></td><td class="s-num" data-label="Requests">96</td><td class="s-num" data-label="Cost">USD 21,100.00</td><td class="s-end"><button class="s-btn s-btn3" type="button">Review</button></td></tr>
   </tbody>
-  <tfoot><tr><td class="s-col-pin">Total</td><td class="s-num" data-label="Payments">508</td><td class="s-num" data-label="Amount">LKR 20,314,500.00</td><td></td></tr></tfoot>
+  <tfoot><tr><td class="s-col-pin">Total</td><td class="s-num" data-label="Requests">508</td><td class="s-num" data-label="Cost">USD 203,145.00</td><td></td></tr></tfoot>
 </table></div></section>
 ```
 
@@ -913,8 +913,8 @@ without colour. The whole screen is [Decision](guides/SCREENS.md#decision).
 <section class="s-card"><table class="s-tbl">
   <thead><tr><th>Value</th><th>Now</th><th>After approval</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Most in one day</th><td data-label="Now"><del>LKR 5,000,000</del></td><td data-label="After approval"><ins>LKR 8,000,000</ins></td></tr>
-    <tr><th scope="row">Told by email</th><td data-label="Now"></td><td data-label="After approval"><ins>Kandy branch</ins></td></tr>
+    <tr><th scope="row">Most without a second person</th><td data-label="Now"><del>USD 5,000</del></td><td data-label="After approval"><ins>USD 8,000</ins></td></tr>
+    <tr><th scope="row">Told by email</th><td data-label="Now"></td><td data-label="After approval"><ins>North office</ins></td></tr>
   </tbody>
 </table></section>
 ```
@@ -924,10 +924,10 @@ without colour. The whole screen is [Decision](guides/SCREENS.md#decision).
 A short list where each thing has a name and one line about it: linked records, files, people. Two columns or more of values are a table.
 
 ```html
-<section class="s-card"><header><div class="s-card-head"><h2>Earlier payments</h2></div></header>
+<section class="s-card"><header><div class="s-card-head"><h2>Earlier requests</h2></div></header>
   <ul class="s-rows">
-    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-198220</span><span class="s-rows-s">2 Dec 2026, to Lanka Steel (Pvt) Ltd</span></span><span class="s-rows-e">LKR 410,000.00</span></a></li>
-    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">PAY-191754</span><span class="s-rows-s">18 Nov 2026, to Colombo Freight</span></span><span class="s-rows-e">LKR 96,400.00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">REQ-1024</span><span class="s-rows-s">2 Dec 2026, to Harbour Supplies Ltd</span></span><span class="s-rows-e">USD 4,100.00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">REQ-1019</span><span class="s-rows-s">18 Nov 2026, to Brightline Freight</span></span><span class="s-rows-e">USD 964.00</span></a></li>
   </ul></section>
 ```
 
@@ -940,9 +940,9 @@ it too, so colour is never the only signal. A tag is a state; a value somebody c
 ```html
 <div class="s-cluster s-cluster--tight">
   <span class="s-tag s-tag--good">Approved</span>
-  <span class="s-tag s-tag--wait">On hold</span>
+  <span class="s-tag s-tag--wait">Waiting</span>
   <span class="s-tag s-tag--bad">Refused</span>
-  <span class="s-tag s-tag--info">Asked the customer</span>
+  <span class="s-tag s-tag--info">Asked the requester</span>
   <span class="s-tag">Draft</span>
   <span class="s-tag s-tag--ai">AI draft</span>
 </div>
@@ -957,8 +957,8 @@ it too, so colour is never the only signal. A tag is a state; a value somebody c
 | `s-tag--ai` | a model wrote or proposed it |
 | none | neutral |
 
-- A stored value in capitals is shown as words (C4): the product turns `ACCOUNT_TAKEOVER` into
-  "Account takeover". `s-tag--caps` only lowers a single capitalised word, "DRAFT" to "Draft".
+- A stored value in capitals is shown as words (C4): the product turns `NEW_SUPPLIER` into
+  "New supplier". `s-tag--caps` only lowers a single capitalised word, "DRAFT" to "Draft".
 - The names in capitals (`s-APPROVE`, `s-REVIEW`, `s-DECLINE`, `s-HIGH`, `s-MEDIUM`, `s-CHALLENGE`, `s-AI`) draw the same tags for an older product. A new one uses
   the names above.
 
@@ -968,8 +968,8 @@ The unchanging facts about one thing. `s-kv` inside a section, `s-props-l` in a 
 
 ```html
 <dl class="s-kv">
-  <dt>Customer</dt><dd>Nuwan Silva</dd>
-  <dt>Account opened</dt><dd>14 Mar 2024</dd>
+  <dt>Requester</dt><dd>Daniel Ruiz</dd>
+  <dt>Joined</dt><dd>14 Mar 2024</dd>
   <dt>Last login</dt><dd>15 Dec 2026, 07:12</dd>
 </dl>
 ```
@@ -981,8 +981,8 @@ print.
 
 ```html
 <div>
-  <div class="s-rc"><span class="code">VEL_OUT_1H</span><span>Six transfers out in one hour</span><span class="w">+180</span></div>
-  <div class="s-rc"><span class="code">DEV_NEW_24H</span><span>First seen on this device today</span><span class="w">+95</span></div>
+  <div class="s-rc"><span class="code">MANY_1H</span><span>Six requests from one person in an hour</span><span class="w">+180</span></div>
+  <div class="s-rc"><span class="code">NEW_SUPPLIER</span><span>The supplier was added today</span><span class="w">+95</span></div>
 </div>
 ```
 
@@ -994,8 +994,8 @@ facts stand in a column on the right.
 ```html
 <div class="s-record">
   <header class="s-record-head">
-    <div class="s-record-t"><h1 class="s-h1">CASE-2041</h1><span class="s-record-pills"><span class="s-tag s-tag--wait">In review</span></span></div>
-    <div class="s-record-acts"><button class="s-btn s-btn3" type="button">Reassign</button><button class="s-btn" type="button">Close case</button></div>
+    <div class="s-record-t"><h1 class="s-h1">REQ-1051</h1><span class="s-record-pills"><span class="s-tag s-tag--wait">In review</span></span></div>
+    <div class="s-record-acts"><button class="s-btn s-btn3" type="button">Reassign</button><button class="s-btn" type="button">Approve request</button></div>
   </header>
   <div class="s-record-grid">
     <div class="s-record-main"><section class="s-card"><header><div class="s-card-head"><h2>Why it was flagged</h2></div></header><div class="s-pad">Reasons, then evidence.</div></section></div>
@@ -1018,13 +1018,13 @@ in their place. It is drawn on a record and in the drawer beside a list.
 ```html
 <div class="s-gate">
   <span class="s-tag s-tag--wait">Waiting for approval</span>
-  <p class="s-gate-note">Nuwan Perera asked for this rule to go live.</p>
+  <p class="s-gate-note">Alex Morgan asked for this rule to go live.</p>
   <div class="s-gate-acts"><button class="s-btn s-btn3" type="button">Send back</button><button class="s-btn s-btn3" type="button">Approve</button></div>
 </div>
 ```
 
 - Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead:
-  "Anusha Fernando or another supervisor approves this."
+  "Sam Okafor or another supervisor approves this."
 
 ### Journey line
 
@@ -1058,8 +1058,8 @@ reading: the fields, and the joining words.
 ```html
 <div class="s-code">
   <div class="s-code-h"><span class="s-code-l">What the rule saves</span><button class="s-btn s-btn3" type="button">Copy</button></div>
-  <pre class="s-code-b"><span class="c-f">feature.account_small_count_5m</span> >= 3
-<span class="c-k">and</span> <span class="c-f">event.channel</span> in ["card_ecom", "card_pos"]</pre>
+  <pre class="s-code-b"><span class="c-f">feature.requester_count_1h</span> >= 3
+<span class="c-k">and</span> <span class="c-f">request.team</span> in ["field_sales", "support"]</pre>
 </div>
 ```
 
@@ -1069,8 +1069,8 @@ Who did it or whose it is: initials, the name and, if it helps, what they are. S
 
 ```html
 <div class="s-cluster">
-  <span class="s-person"><span class="s-av" aria-hidden="true">NP</span><span><b>Nuwan Perera</b><small>Payments officer</small></span></span>
-  <span class="s-avs" role="img" aria-label="Nuwan Perera, Ishara Mendis and 3 others"><span class="s-av s-av--sm">NP</span><span class="s-av s-av--sm">IM</span><span class="s-av s-av--sm">+3</span></span>
+  <span class="s-person"><span class="s-av" aria-hidden="true">AM</span><span><b>Alex Morgan</b><small>Approver</small></span></span>
+  <span class="s-avs" role="img" aria-label="Alex Morgan, Mei Chen and 3 others"><span class="s-av s-av--sm">AM</span><span class="s-av s-av--sm">MC</span><span class="s-av s-av--sm">+3</span></span>
 </div>
 ```
 
@@ -1078,13 +1078,13 @@ Who did it or whose it is: initials, the name and, if it helps, what they are. S
 
 ### Tree
 
-Things inside things: branches of a region, accounts under a customer. A row with more inside opens, and a row without is the thing itself.
+Things inside things: teams in an office, folders in a folder. A row with more inside opens, and a row without is the thing itself.
 
 ```html narrow
 <ul class="s-tree">
-  <li><button class="s-tree-i" type="button" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>Central Province<span class="s-tree-e">2</span></button>
-    <ul><li><a class="s-tree-i" href="#" aria-current="true">Kandy<span class="s-tree-e">412</span></a></li><li><a class="s-tree-i" href="#">Matale<span class="s-tree-e">96</span></a></li></ul></li>
-  <li><button class="s-tree-i" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>Western Province<span class="s-tree-e">6</span></button><ul><li><a class="s-tree-i" href="#">Colombo</a></li></ul></li>
+  <li><button class="s-tree-i" type="button" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>North office<span class="s-tree-e">2</span></button>
+    <ul><li><a class="s-tree-i" href="#" aria-current="true">Field sales<span class="s-tree-e">412</span></a></li><li><a class="s-tree-i" href="#">Support<span class="s-tree-e">96</span></a></li></ul></li>
+  <li><button class="s-tree-i" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg>Head office<span class="s-tree-e">6</span></button><ul><li><a class="s-tree-i" href="#">Finance</a></li></ul></li>
 </ul>
 ```
 
@@ -1096,8 +1096,8 @@ What people wrote about a record, oldest first, and one field to add to it. What
 
 ```html
 <ul class="s-remarks">
-  <li><span class="s-av" aria-hidden="true">IM</span><div class="s-remarks-h"><b>Ishara Mendis</b><time datetime="2026-12-18T10:05">18 Dec, 10:05</time></div><p>Called the customer. They expect this payment and will send the invoice.</p></li>
-  <li><span class="s-av" aria-hidden="true">NP</span><div class="s-remarks-h"><b>Nuwan Perera</b><time datetime="2026-12-18T11:20">18 Dec, 11:20</time></div><p>Invoice received. It matches the amount.</p></li>
+  <li><span class="s-av" aria-hidden="true">MC</span><div class="s-remarks-h"><b>Mei Chen</b><time datetime="2026-12-18T10:05">18 Dec, 10:05</time></div><p>Called the requester. The team needs the laptops and will send the quote.</p></li>
+  <li><span class="s-av" aria-hidden="true">AM</span><div class="s-remarks-h"><b>Alex Morgan</b><time datetime="2026-12-18T11:20">18 Dec, 11:20</time></div><p>Quote received. It matches the cost.</p></li>
 </ul>
 ```
 
@@ -1109,7 +1109,7 @@ Files on a record or on their way to it: the name, the size, how far it is, and 
 
 ```html narrow
 <ul class="s-files">
-  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#file"/></svg><span><b>invoice-2231.pdf</b><small>214 KB, added by Ishara Mendis</small></span><button class="s-icbtn" type="button" aria-label="Remove invoice-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></li>
+  <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#file"/></svg><span><b>quote-2231.pdf</b><small>214 KB, added by Mei Chen</small></span><button class="s-icbtn" type="button" aria-label="Remove quote-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></li>
   <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#file"/></svg><span><b>statement-november.pdf</b><small>1.2 of 3.4 MB</small></span><button class="s-icbtn" type="button" aria-label="Stop statement-november.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button><div class="s-meter" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Sending statement-november.pdf"><i style="--f:35"></i></div></li>
   <li data-state="bad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span><b>photo.heic</b><small>This kind of file cannot be opened. Send a PDF, PNG or JPG.</small></span><button class="s-icbtn" type="button" aria-label="Remove photo.heic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></li>
 </ul>
@@ -1121,8 +1121,8 @@ Photographs that belong to a record, small, in the order they came. Pressing one
 
 ```html
 <ul class="s-pics">
-  <li><button type="button" aria-label="Open front-bumper.jpg"><img src="invoice-2231-1.svg" alt=""></button><span>front-bumper.jpg</span></li>
-  <li><button type="button" aria-label="Open lamp.jpg"><img src="invoice-2231-1.svg" alt=""></button><span>lamp.jpg</span></li>
+  <li><button type="button" aria-label="Open front-bumper.jpg"><img src="quote-2231-1.svg" alt=""></button><span>front-bumper.jpg</span></li>
+  <li><button type="button" aria-label="Open lamp.jpg"><img src="quote-2231-1.svg" alt=""></button><span>lamp.jpg</span></li>
 </ul>
 ```
 
@@ -1134,8 +1134,8 @@ A file people must read to decide, shown where they decide. Its bar names it and
 
 ```html
 <div class="s-doc" style="--h:14rem">
-  <div class="s-doc-h"><b>invoice-2231.pdf</b><span class="s-muted">Page 1 of 2</span><button class="s-icbtn" type="button" aria-label="Download invoice-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#download"/></svg></button></div>
-  <div class="s-doc-b" tabindex="0" role="region" aria-label="invoice-2231.pdf, page 1"><img src="invoice-2231-1.svg" alt="Invoice 2231, page 1"></div>
+  <div class="s-doc-h"><b>quote-2231.pdf</b><span class="s-muted">Page 1 of 2</span><button class="s-icbtn" type="button" aria-label="Download quote-2231.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#download"/></svg></button></div>
+  <div class="s-doc-b" tabindex="0" role="region" aria-label="quote-2231.pdf, page 1"><img src="quote-2231-1.svg" alt="Quote 2231, page 1"></div>
 </div>
 ```
 
@@ -1154,7 +1154,7 @@ the reading moves into the form. The save bar is docked to the bottom.
     <nav class="s-index-strip" aria-label="Parts of the form"><ol><li><a href="#" aria-current="step"><span class="s-mark" data-s="now">1</span></a></li><li><a href="#"><span class="s-mark">2</span></a></li></ol><span class="s-index-strip-t">Definition</span><span class="s-index-strip-n">1 of 2</span></nav>
     <section class="s-card">
       <header class="s-head2"><div class="s-head2-row"><h2>Definition</h2></div><p class="s-card-desc">What the rule is called and where it applies.</p></header>
-      <div class="s-card-body"><div class="s-field"><label for="fp-n">Rule name</label><input class="s-input s-w-l" id="fp-n" value="Card testing burst"></div></div>
+      <div class="s-card-body"><div class="s-field"><label for="fp-n">Rule name</label><input class="s-input s-w-l" id="fp-n" value="Many requests at once"></div></div>
     </section>
     <div class="s-savebar"><span class="s-savebar-n"><b>Not saved yet.</b> Both parts are filled in.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Save rule</button></div>
   </div>
@@ -1195,7 +1195,7 @@ What happens to a record after it is saved, one line under each step.
 <ol class="s-path">
   <li><span class="s-mark" data-s="now">1</span><span class="s-path-t">Draft</span><span class="s-path-d">Saved into draft version 9.</span></li>
   <li><span class="s-mark">2</span><span class="s-path-t">Review</span><span class="s-path-d">A second person checks it.</span></li>
-  <li><span class="s-mark">3</span><span class="s-path-t">Published</span><span class="s-path-d">It runs on new payments.</span></li>
+  <li><span class="s-mark">3</span><span class="s-path-t">Published</span><span class="s-path-d">It runs on new requests.</span></li>
   <li><span class="s-mark">4</span><span class="s-path-t">Watched</span><span class="s-path-d">Its alerts are measured daily.</span></li>
 </ol>
 ```
@@ -1230,8 +1230,8 @@ it changes. A word that stands for a field takes the person to that field. It ca
 ```html
 <div class="s-readback">
   <h3>The rule reads</h3>
-  <p class="s-readback-t">When a transaction matches all of these: <span class="s-readback-v">at least 3 transactions on the account in the last five minutes</span>, and <span class="s-readback-v">the channel is card_ecom or card_pos</span> <span class="s-readback-todo">(one more is not finished)</span>. Then <span class="s-readback-v">send it to review</span>.</p>
-  <div class="s-readback-foot"><span>Last test: <b>4 of 4,326</b> payments in seven days</span><span>Saves into draft version 9</span></div>
+  <p class="s-readback-t">When a request matches all of these: <span class="s-readback-v">at least 3 requests from the same person in the last hour</span>, and <span class="s-readback-v">the team is field_sales or support</span> <span class="s-readback-todo">(one more is not finished)</span>. Then <span class="s-readback-v">send it to review</span>.</p>
+  <div class="s-readback-foot"><span>Last test: <b>4 of 4,326</b> requests in seven days</span><span>Saves into draft version 9</span></div>
 </div>
 ```
 
@@ -1245,10 +1245,10 @@ the shell has `data-col="split"` and the window is 1100 px or wider, a sheet ove
 and the whole screen below 760 px, with Back.
 
 ```html frame
-<aside class="s-drawer" data-open="true" aria-label="ACC-004108">
-  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button">Back</button><h2 class="s-drawer-title" tabindex="-1">ACC-004108</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
-  <div class="s-drawer-body"><dl class="s-kv"><dt>Severity</dt><dd><span class="s-tag s-tag--bad">High</span></dd><dt>Amount</dt><dd>LKR 250,000</dd></dl></div>
-  <div class="s-drawer-foot"><button class="s-btn" type="button">Open alert</button></div>
+<aside class="s-drawer" data-open="true" aria-label="REQ-1047">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button">Back</button><h2 class="s-drawer-title" tabindex="-1">REQ-1047</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+  <div class="s-drawer-body"><dl class="s-kv"><dt>Priority</dt><dd><span class="s-tag s-tag--bad">High</span></dd><dt>Cost</dt><dd>USD 18,400</dd></dl></div>
+  <div class="s-drawer-foot"><button class="s-btn" type="button">Open request</button></div>
 </aside>
 ```
 
@@ -1265,7 +1265,7 @@ with `showModal()`, which holds the focus and closes on Escape. Its parts are 24
 ```html frame
 <dialog class="s-dialog" open>
   <div class="s-dialog-head"><h2>Delete this rule?</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
-  <p>New payments will no longer be checked against it. Alerts it already raised stay.</p>
+  <p>New requests will no longer be checked against it. Flags it already raised stay.</p>
   <div class="s-dialog-foot">
     <button class="s-btn s-btn3" type="button">Keep rule</button>
     <button class="s-btn s-btn--danger" type="button">Delete rule</button>
@@ -1307,9 +1307,9 @@ two lines. The line under a section title and a field's hint are not notes (C3).
 
 ```html
 <div class="s-stack s-stack--peer">
-  <div class="s-callout"><b class="s-callout-h">Figures run until midnight</b><div class="s-callout-b">Today's transfers appear tomorrow.</div></div>
-  <div class="s-callout s-callout--attention"><b class="s-callout-h">Two rules overlap</b><div class="s-callout-b">Both flag transfers above LKR 500,000.</div></div>
-  <div class="s-callout s-callout--danger"><b class="s-callout-h">The feed stopped at 06:40</b><div class="s-callout-b">Payments since then have not been checked.</div></div>
+  <div class="s-callout"><b class="s-callout-h">Figures run until midnight</b><div class="s-callout-b">Today's requests appear tomorrow.</div></div>
+  <div class="s-callout s-callout--attention"><b class="s-callout-h">Two rules overlap</b><div class="s-callout-b">Both flag requests above USD 5,000.</div></div>
+  <div class="s-callout s-callout--danger"><b class="s-callout-h">The feed stopped at 06:40</b><div class="s-callout-b">Requests since then have not been checked.</div></div>
 </div>
 ```
 
@@ -1321,7 +1321,7 @@ A whole list or page with nothing in it: says what would be here and offers the 
 fills it. An empty part of a form uses Empty part instead (L10).
 
 ```html
-<div class="s-empty"><b>No open alerts</b><span>New ones appear here as payments are flagged.</span><button class="s-btn s-btn3" type="button">See closed alerts</button></div>
+<div class="s-empty"><b>No flagged requests</b><span>New ones appear here as the rules flag them.</span><button class="s-btn s-btn3" type="button">See closed requests</button></div>
 ```
 
 ### Not allowed
@@ -1330,7 +1330,7 @@ A page or a part this person's role may not open: what it is, who may, and the w
 shows the data it hides, not even a count. When the message is the whole page (not allowed, not found, down for work) it is `s-empty s-empty--page` with an `h1`.
 
 ```html
-<div class="s-empty"><b>Only supervisors can see the audit log</b><span>Ask Anusha Fernando or another supervisor if you need an entry from it.</span><a class="s-btn s-btn3" href="#">Back to alerts</a></div>
+<div class="s-empty"><b>Only supervisors can see the audit log</b><span>Ask Sam Okafor or another supervisor if you need an entry from it.</span><a class="s-btn s-btn3" href="#">Back to requests</a></div>
 ```
 
 ### Loading
@@ -1382,7 +1382,7 @@ them when it is done. Until how far is known, the bar is `s-meter s-meter--wait`
 
 ```html narrow
 <div class="s-job">
-  <div class="s-job-h"><b>Reading settlement file</b><span>1,240 of 3,600 rows</span></div>
+  <div class="s-job-h"><b>Reading the import file</b><span>1,240 of 3,600 rows</span></div>
   <div class="s-meter" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Reading settlement file"><i style="--f:34"></i></div>
   <div class="s-job-f"><span>About 2 minutes left</span><button class="s-btn s-btn3" type="button">Stop</button></div>
 </div>
@@ -1439,7 +1439,7 @@ One line across the top of the whole product, for what is true on every page: a 
 ```html
 <div class="s-stack s-stack--tight">
   <div class="s-banner">Test system. Nothing here moves money.</div>
-  <div class="s-banner s-banner--attention" role="status">Payments stop for maintenance tonight, 23:00 to 01:00.</div>
+  <div class="s-banner s-banner--attention" role="status">Requests stop for maintenance tonight, 23:00 to 01:00.</div>
   <div class="s-banner s-banner--danger" role="alert">No connection. What you type is kept and sent when it returns.</div>
 </div>
 ```
@@ -1463,7 +1463,7 @@ The person is warned two minutes before, and one press keeps them in (S11). It i
 Only where the shape of what is coming has no room: in a small panel, at the end of a list being added to. A button has its own (`aria-busy`).
 
 ```html
-<div class="s-cluster s-cluster--tight" role="status"><span class="s-spinner" aria-hidden="true"></span>Looking up the account</div>
+<div class="s-cluster s-cluster--tight" role="status"><span class="s-spinner" aria-hidden="true"></span>Looking up the supplier</div>
 ```
 
 ### New
@@ -1483,8 +1483,8 @@ it wrote is saved, filed or sent until a person accepts it.
 
 ```html
 <div class="s-ai-draft">
-  <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Summary of this case</div>
-  <p class="s-ai-prose">Six transfers left the account within an hour of a login from a new device. Four went to accounts opened this month.</p>
+  <div class="s-ai-head2"><span class="s-tag s-tag--ai">AI draft</span>Summary of this request</div>
+  <p class="s-ai-prose">Six requests came from one person within an hour, all for the same new supplier. Four of them are over the team's budget.</p>
   <div class="s-cluster"><button class="s-btn s-btn3" type="button">Use this text</button><button class="s-btn s-btn3" type="button">Discard</button></div>
 </div>
 ```
@@ -1515,14 +1515,14 @@ Asking the assistant, and its answer. The question stands at the right on a tint
 
 ```html narrow
 <div class="s-chat">
-  <div class="s-chat-q"><p>Why was PAY-204418 held?</p></div>
+  <div class="s-chat-q"><p>Why does REQ-1051 wait?</p></div>
   <div class="s-chat-a">
     <span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Assistant</span></span>
-    <p>It is over the account's daily limit by LKR 1,250,000 <a class="s-ref" href="#src-1" aria-label="Source 1">1</a>. The payee was added today <a class="s-ref" href="#src-2" aria-label="Source 2">2</a>.</p>
-    <ul class="s-srcs"><li id="src-1"><span class="s-ref">1</span><a href="#">Daily limit, ACC-004108</a></li><li id="src-2"><span class="s-ref">2</span><a href="#">Payee record, Lanka Steel (Pvt) Ltd</a></li></ul>
+    <p>It is over the team's budget by USD 1,250 <a class="s-ref" href="#src-1" aria-label="Source 1">1</a>. The supplier was added today <a class="s-ref" href="#src-2" aria-label="Source 2">2</a>.</p>
+    <ul class="s-srcs"><li id="src-1"><span class="s-ref">1</span><a href="#">Budget, Field sales</a></li><li id="src-2"><span class="s-ref">2</span><a href="#">Supplier record, Harbour Supplies Ltd</a></li></ul>
     <div class="s-chat-acts"><button class="s-icbtn" type="button" aria-label="Copy the answer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button><button class="s-btn s-btn3" type="button">This is wrong</button></div>
   </div>
-  <form class="s-chat-in" onsubmit="return false"><textarea aria-label="Ask about this payment" rows="1" placeholder="Ask about this payment"></textarea><div><span class="s-hint">It can be wrong. Check what it cites.</span><button class="s-btn" type="submit">Ask</button></div></form>
+  <form class="s-chat-in" onsubmit="return false"><textarea aria-label="Ask about this request" rows="1" placeholder="Ask about this request"></textarea><div><span class="s-hint">It can be wrong. Check what it cites.</span><button class="s-btn" type="submit">Ask</button></div></form>
 </div>
 ```
 
@@ -1554,10 +1554,10 @@ the row (B5). The test fits the type of what is checked (B3).
       <li class="s-cb-row">
         <span class="s-cb-lead" aria-hidden="true">If</span>
         <div class="s-cb-box">
-          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 1, what it checks: transactions on the account in the last five minutes, proposed by the assistant"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Transactions on the account in the last five minutes</span><span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Proposed</span></span></button>
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 1, what it checks: requests from the same person in the last hour, proposed by the assistant"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Requests from the same person in the last hour</span><span class="s-ai-mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#spark"/></svg><span>Proposed</span></span></button>
           <div class="s-cb-test">
             <select class="s-select s-cb-op" aria-label="Condition 1, test"><option selected>Is at least</option><option>Is at most</option><option>Is more than</option><option>Is less than</option></select>
-            <div class="s-ctl s-cb-val"><input class="s-num" value="3" aria-label="Condition 1, value" aria-describedby="cb1-u"><span class="s-ctl-ad" id="cb1-u">transactions</span></div>
+            <div class="s-ctl s-cb-val"><input class="s-num" value="3" aria-label="Condition 1, value" aria-describedby="cb1-u"><span class="s-ctl-ad" id="cb1-u">requests</span></div>
           </div>
         </div>
         <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 1 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
@@ -1565,10 +1565,10 @@ the row (B5). The test fits the type of what is checked (B3).
       <li class="s-cb-row">
         <span class="s-cb-lead" aria-hidden="true">and</span>
         <div class="s-cb-box">
-          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 2, what it checks: channel"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">Channel</span></button>
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 2, what it checks: team"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">Channel</span></button>
           <div class="s-cb-test">
             <select class="s-select s-cb-op" aria-label="Condition 2, test"><option selected>Is one of</option><option>Is not one of</option></select>
-            <div class="s-ctl s-tagin s-cb-val"><span class="s-tok s-mono">card_ecom<button type="button" aria-label="Remove card_ecom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><span class="s-tok s-mono">card_pos<button type="button" aria-label="Remove card_pos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><input placeholder="Add a value" aria-label="Condition 2, values" role="combobox" aria-expanded="false"></div>
+            <div class="s-ctl s-tagin s-cb-val"><span class="s-tok s-mono">field_sales<button type="button" aria-label="Remove field_sales"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><span class="s-tok s-mono">support<button type="button" aria-label="Remove support"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></span><input placeholder="Add a value" aria-label="Condition 2, values" role="combobox" aria-expanded="false"></div>
           </div>
         </div>
         <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 2 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
@@ -1576,7 +1576,7 @@ the row (B5). The test fits the type of what is checked (B3).
       <li class="s-cb-row">
         <span class="s-cb-lead" aria-hidden="true">and</span>
         <div class="s-cb-box is-bool">
-          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 3, what it checks: SIM swap in 48 hours"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">SIM swap in 48 hours</span></button>
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 3, what it checks: supplier added this week"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-cb-name">Supplier added this week</span></button>
           <div class="s-cb-test">
             <span class="s-cb-is" aria-hidden="true">Is</span>
             <div class="s-cb-yn"><span class="s-viewsw" role="radiogroup" aria-label="Condition 3, value"><label class="s-viewsw-s"><input type="radio" name="cb3" value="yes" checked>Yes</label><label class="s-viewsw-s"><input type="radio" name="cb3" value="no">No</label></span></div>
@@ -1587,10 +1587,10 @@ the row (B5). The test fits the type of what is checked (B3).
       <li class="s-cb-row is-todo">
         <span class="s-cb-lead" aria-hidden="true">and</span>
         <div class="s-cb-box">
-          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 4, what it checks: distinct devices on the account in the last 24 hours" aria-describedby="cb4-need"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Distinct devices on the account in the last 24 hours</span></button>
+          <button class="s-select s-select--wrap s-cb-field" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Condition 4, what it checks: distinct suppliers for the team in the last 30 days" aria-describedby="cb4-need"><svg class="ico s-cb-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-cb-name">Distinct suppliers for the team in the last 30 days</span></button>
           <div class="s-cb-test">
             <select class="s-select s-cb-op" aria-label="Condition 4, test"><option selected>Is at least</option></select>
-            <div class="s-ctl s-cb-val"><input class="s-num" aria-label="Condition 4, value" aria-describedby="cb4-u cb4-need"><span class="s-ctl-ad" id="cb4-u">devices</span></div>
+            <div class="s-ctl s-cb-val"><input class="s-num" aria-label="Condition 4, value" aria-describedby="cb4-u cb4-need"><span class="s-ctl-ad" id="cb4-u">suppliers</span></div>
           </div>
         </div>
         <button class="s-icbtn s-cb-more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Condition 4 actions"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#more"/></svg></button>
@@ -1599,7 +1599,7 @@ the row (B5). The test fits the type of what is checked (B3).
     </ol>
     <button class="s-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#plus"/></svg><span>Add condition</span></button>
   </div>
-  <div class="s-cb-result"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flask"/></svg><span class="s-cb-result-t" role="status"><span class="s-cb-count">3 of 4 conditions finished.</span>Changed since the last test, which matched <b>4 of 4,326</b> payments in seven days.</span><a class="s-cb-result-a" href="#">Test again</a></div>
+  <div class="s-cb-result"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flask"/></svg><span class="s-cb-result-t" role="status"><span class="s-cb-count">3 of 4 conditions finished.</span>Changed since the last test, which matched <b>4 of 4,326</b> requests in seven days.</span><a class="s-cb-result-a" href="#">Test again</a></div>
 </div>
 ```
 
@@ -1648,18 +1648,18 @@ a sign for what it is, and its type on the right. The current one is marked Chos
     <div class="s-pick-nav" role="group" aria-label="Groups">
       <button class="s-pick-cat is-on" type="button">Used most here<span class="s-pick-n">13</span></button>
       <span class="s-pick-nh">Features</span>
-      <button class="s-pick-cat" type="button">Account<span class="s-pick-n">37</span></button>
-      <button class="s-pick-cat" type="button">Device<span class="s-pick-n">15</span></button>
-      <span class="s-pick-nh">On the payment</span>
-      <button class="s-pick-cat" type="button">Payment fields<span class="s-pick-n">19</span></button>
+      <button class="s-pick-cat" type="button">Requester<span class="s-pick-n">37</span></button>
+      <button class="s-pick-cat" type="button">Team<span class="s-pick-n">15</span></button>
+      <span class="s-pick-nh">On the request</span>
+      <button class="s-pick-cat" type="button">Request fields<span class="s-pick-n">19</span></button>
     </div>
     <ul class="s-pick-opts" id="pk-o" role="listbox">
-      <li class="s-pick-opt is-act" role="option" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Amount in LKR</span><span class="s-pick-r">event.amount_lkr</span></span><span class="s-pick-k">In 13 rules</span></li>
-      <li class="s-pick-opt is-cur" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Channel</span><span class="s-pick-r">event.channel</span></span><span class="s-pick-k">Chosen</span></li>
-      <li class="s-pick-opt" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-pick-t"><span class="s-pick-l">Transactions on the account in the last five minutes</span><span class="s-pick-r">feature.account_small_count_5m</span></span><span class="s-pick-k">Number</span></li>
+      <li class="s-pick-opt is-act" role="option" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Cost in USD</span><span class="s-pick-r">request.cost_usd</span></span><span class="s-pick-k">In 13 rules</span></li>
+      <li class="s-pick-opt is-cur" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg><span class="s-pick-t"><span class="s-pick-l">Team</span><span class="s-pick-r">request.team</span></span><span class="s-pick-k">Chosen</span></li>
+      <li class="s-pick-opt" role="option" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg><span class="s-pick-t"><span class="s-pick-l">Requests from the same person in the last hour</span><span class="s-pick-r">feature.requester_count_1h</span></span><span class="s-pick-k">Number</span></li>
     </ul>
   </div>
-  <div class="s-pick-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> choose</span><span><kbd>Esc</kbd> close</span><span class="s-pick-legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg>Feature</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg>Payment field</span></span></div>
+  <div class="s-pick-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> choose</span><span><kbd>Esc</kbd> close</span><span class="s-pick-legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#activity"/></svg>Feature</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#field"/></svg>Request field</span></span></div>
 </div>
 ```
 
@@ -1716,7 +1716,7 @@ An id a person may copy: shortened in a list, whole in its title and in the reco
 pointed at.
 
 ```html
-<span class="s-id" title="cas_01M9XA4YS8ET1FC76K7SVA0NQX"><span class="s-id-t">cas_01M9...0NQX</span><button class="s-icbtn s-id-copy" type="button" aria-label="Copy the case id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></span>
+<span class="s-id" title="req_01M9XA4YS8ET1FC76K7SVA0NQX"><span class="s-id-t">req_01M9...0NQX</span><button class="s-icbtn s-id-copy" type="button" aria-label="Copy the request id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></span>
 ```
 
 ### Meter
@@ -1729,7 +1729,7 @@ A share or a score as one bar, with the number in words beside it. `--f` on each
 <div class="s-stack s-stack--tight">
   <div class="s-cluster"><span>Reviewed</span><b>62%</b></div>
   <div class="s-meter s-meter--fill" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Reviewed"><i style="--f:62"></i></div>
-  <div class="s-meter" role="img" aria-label="Card 48%, transfer 30%, wallet 22%"><i style="--f:48"></i><i style="--f:30"></i><i style="--f:22"></i></div>
+  <div class="s-meter" role="img" aria-label="Purchases 48%, access 30%, travel 22%"><i style="--f:48"></i><i style="--f:30"></i><i style="--f:22"></i></div>
 </div>
 ```
 
@@ -1738,15 +1738,15 @@ A share or a score as one bar, with the number in words beside it. `--f` on each
 `charts.js` draws it from numbers, with the legend, the tooltip, the arrow keys and the table. Which chart, and when none, is in [Charts and figures](guides/CHARTS.md).
 
 ```text
-<section class="s-card"><header><div class="s-card-head"><h2>Payments by day</h2></div></header><div class="s-pad"><div id="by-day"></div></div></section>
+<section class="s-card"><header><div class="s-card-head"><h2>Requests by day</h2></div></header><div class="s-pad"><div id="by-day"></div></div></section>
 <script src="/design/charts.js"></script>
 <script>
   NovusChart(document.getElementById("by-day"), {
     type: "line",                       // line, bar, stack, rows or spark
-    title: "Payments by day",           // read aloud. The section's title is the one people see
+    title: "Requests by day",           // read aloud. The section's title is the one people see
     x: ["1 Dec", "2 Dec", "3 Dec"],
-    series: [{ name: "Released", values: [301, 322, 318] }, { name: "Held", values: [42, 51, null] }],
-    unit: "payments"
+    series: [{ name: "Approved", values: [301, 322, 318] }, { name: "Waiting", values: [42, 51, null] }],
+    unit: "requests"
   });
 </script>
 ```
@@ -1795,9 +1795,9 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 Amounts compared by name, drawn without a script. The longest is 100 and the others follow (`--f`).
 
 ```html narrow
-<ul class="s-hbars" aria-label="Payments on hold by reason">
-  <li><span>Over the daily limit</span><span><i style="--f:100"></i></span><b>46</b></li>
-  <li><span>Name does not match</span><span><i style="--f:61"></i></span><b>28</b></li>
+<ul class="s-hbars" aria-label="Requests waiting by reason">
+  <li><span>Over the budget</span><span><i style="--f:100"></i></span><b>46</b></li>
+  <li><span>Supplier not approved</span><span><i style="--f:61"></i></span><b>28</b></li>
   <li><span>Other</span><span><i data-tone="other" style="--f:20"></i></span><b>9</b></li>
 </ul>
 ```
@@ -1807,7 +1807,7 @@ Amounts compared by name, drawn without a script. The longest is 100 and the oth
 An amount in two directions, such as the hour and the day. One hue, from light to dark. The number is in the cell's `title` and for a screen reader.
 
 ```html
-<div class="s-scroll"><table class="s-heat"><caption class="s-sr">Payments held, by day and hour</caption>
+<div class="s-scroll"><table class="s-heat"><caption class="s-sr">Requests waiting, by day and hour</caption>
   <tr><td data-none></td><th scope="col">09</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr>
   <tr><th scope="row">Mon</th><td style="--f:10"><span class="s-sr">4</span></td><td style="--f:55"><span class="s-sr">21</span></td><td style="--f:90"><span class="s-sr">35</span></td><td style="--f:30"><span class="s-sr">12</span></td></tr>
   <tr><th scope="row">Tue</th><td style="--f:5"><span class="s-sr">2</span></td><td style="--f:40"><span class="s-sr">15</span></td><td style="--f:100"><span class="s-sr">39</span></td><td data-none><span class="s-sr">No data</span></td></tr>
@@ -1822,9 +1822,9 @@ where the record is now, and takes a state only when the entry was one (`data-to
 
 ```html
 <ol class="s-timeline">
-  <li data-tone="now"><time>15 Dec 2026, 09:40</time><b>Sent to a second person</b><p>Nuwan Perera</p></li>
-  <li data-tone="ai"><time>15 Dec 2026, 09:31</time><b>Summary drafted by the assistant</b><p>Accepted by Nuwan Perera</p></li>
-  <li><time>15 Dec 2026, 07:12</time><b>Assigned</b><p>Assigned to Nuwan Perera by the queue</p></li>
+  <li data-tone="now"><time>15 Dec 2026, 09:40</time><b>Sent to a second person</b><p>Alex Morgan</p></li>
+  <li data-tone="ai"><time>15 Dec 2026, 09:31</time><b>Summary drafted by the assistant</b><p>Accepted by Alex Morgan</p></li>
+  <li><time>15 Dec 2026, 07:12</time><b>Assigned</b><p>Assigned to Alex Morgan by the queue</p></li>
 </ol>
 ```
 
@@ -1835,8 +1835,8 @@ A record's own changes as rows, with the audit entries for the same thing under 
 ```html
 <div class="s-activity">
   <ol class="s-activity-l">
-    <li class="s-activity-i"><span class="s-activity-w">15 Dec, 09:40</span><span class="s-activity-who">Nuwan Perera</span><span>Asked for this rule to go live</span></li>
-    <li class="s-activity-i"><span class="s-activity-w">14 Dec, 16:05</span><span class="s-activity-who">Nuwan Perera</span><span>Changed the limit to 3 transactions</span><span class="s-activity-why">After the seven-day test.</span></li>
+    <li class="s-activity-i"><span class="s-activity-w">15 Dec, 09:40</span><span class="s-activity-who">Alex Morgan</span><span>Asked for this rule to go live</span></li>
+    <li class="s-activity-i"><span class="s-activity-w">14 Dec, 16:05</span><span class="s-activity-who">Alex Morgan</span><span>Changed the limit to 3 requests</span><span class="s-activity-why">After the seven-day test.</span></li>
   </ol>
 </div>
 ```
@@ -1870,9 +1870,9 @@ first, with a way to the full list.
     <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>3</span></div>
     <div class="s-tray-b">
       <div class="s-tray-sec-h"><span>To approve</span></div>
-      <a class="s-tray-row" href="#"><span class="s-tray-row-t">Rule: card testing burst</span><span class="s-tray-row-m">Nuwan Perera, 2 hours ago</span></a>
-      <div class="s-tray-sec-h"><span>Your cases</span></div>
-      <a class="s-tray-row" href="#"><span class="s-tray-row-t">CASE-2041, mule ring</span><span class="s-tray-row-m">Due today, 17:00</span></a>
+      <a class="s-tray-row" href="#"><span class="s-tray-row-t">Rule: many requests at once</span><span class="s-tray-row-m">Alex Morgan, 2 hours ago</span></a>
+      <div class="s-tray-sec-h"><span>Your requests</span></div>
+      <a class="s-tray-row" href="#"><span class="s-tray-row-t">REQ-1051, new laptops</span><span class="s-tray-row-m">Due today, 17:00</span></a>
     </div>
     <div class="s-tray-f"><a href="#">Open your work</a></div>
   </div>
@@ -1885,8 +1885,8 @@ Who is signed in, where, and the few settings that are theirs: theme, clearer ed
 
 ```html frame still
 <div class="s-menu-pop">
-  <div class="s-menu-id"><span class="s-av">NP</span><span class="s-menu-idt"><span class="who">Nuwan Perera</span><span class="s-menu-role">Analyst</span></span></div>
-  <dl class="s-menu-kv"><dt>Bank</dt><dd>Lanka Trust Bank</dd></dl>
+  <div class="s-menu-id"><span class="s-av">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Reviewer</span></span></div>
+  <dl class="s-menu-kv"><dt>Company</dt><dd>Example Ltd</dd></dl>
   <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="pm-t" checked>Light</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Dark</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Device</label></span></div>
   <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch"></label>
   <button class="s-btn s-btn3 s-menu-act" type="button">Sign out</button>
@@ -1901,13 +1901,13 @@ Enter opens.
 
 ```html frame still
 <dialog class="s-cmd" open aria-label="Search">
-  <div class="s-cmd-q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><input class="s-cmd-in" aria-label="Search screens and records" value="2041"><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-cmd-q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><input class="s-cmd-in" aria-label="Search screens and records" value="104"><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
   <div class="s-cmd-list" role="listbox" aria-label="Results">
-    <div role="group" aria-labelledby="cmd-g-cases"><div class="s-cmd-g" id="cmd-g-cases">Cases</div>
-      <button class="s-cmd-i on" type="button" role="option" aria-selected="true"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#case"/></svg></span><span class="s-cmd-l"><span>CASE-<mark>2041</mark></span><span class="s-cmd-s">Mule ring, Nuwan Perera</span></span><span class="s-cmd-h"><kbd>Enter</kbd></span></button>
+    <div role="group" aria-labelledby="cmd-g-req"><div class="s-cmd-g" id="cmd-g-req">Requests</div>
+      <button class="s-cmd-i on" type="button" role="option" aria-selected="true"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-cmd-l"><span>REQ-<mark>104</mark>7</span><span class="s-cmd-s">A new supplier, Alex Morgan</span></span><span class="s-cmd-h"><kbd>Enter</kbd></span></button>
     </div>
-    <div role="group" aria-labelledby="cmd-g-pay"><div class="s-cmd-g" id="cmd-g-pay">Payments</div>
-      <button class="s-cmd-i" type="button" role="option" aria-selected="false"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#transfer"/></svg></span><span class="s-cmd-l"><span>PAY-<mark>2041</mark>87</span><span class="s-cmd-s">LKR 5,400,000.00 to Lanka Steel, held over the daily limit since this morning and waiting for a second officer</span></span></button>
+    <div role="group" aria-labelledby="cmd-g-ord"><div class="s-cmd-g" id="cmd-g-ord">Orders</div>
+      <button class="s-cmd-i" type="button" role="option" aria-selected="false"><span class="s-cmd-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#package"/></svg></span><span class="s-cmd-l"><span>ORD-<mark>104</mark>87</span><span class="s-cmd-s">USD 18,400.00 to Harbour Supplies Ltd, over the team's budget since this morning and waiting for a second approver</span></span></button>
     </div>
   </div>
   <div class="s-cmd-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Esc</kbd> close</span></div>

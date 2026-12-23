@@ -3,6 +3,24 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.7.1, 23 December 2026
+
+Every example is of no particular trade or country. They were a bank's payments in one country's money; now they are a company's requests, teams
+and approvals. The home page says what is new in 1.7, and the build stops when it names another version (W11, W14).
+
+- Components, guides, finished pages, public pages, documents, the PDFs and the Office files: requests such as REQ-1051, suppliers, teams and offices
+  in place of payments, payees, branches and cities. The people have names from many places. Money, where it is the point, is in US dollars as
+  W11 writes it, and the rest counts requests, days or hours.
+- W11 writes money as "USD 6,250.00". W14 names no country: words in most languages are longer than in English, and some scripts are taller.
+- A quote stands where the invoice stood: `quote-2231-1.svg`. The cover captions and the sign-in examples name no trade.
+- The menu example is Requests, Budgets and Suppliers; the way back goes from a team's budget to Teams.
+- The landing page's pictures are taken again from the new list and record.
+- The home page's "New in" still said 1.6, and so did the first line of the components, the design language and the source files. They say 1.7.
+  `tools/version.mjs` keeps them in step; `npm test` and the build stop when they do not.
+- `npm test` keeps the examples neutral: it stops on one country's money, a city of the old examples or a payment.
+- The example public pages and documents on the site began with their template's head, before `<!doctype html>`: it showed as text at the top
+  and the browser drew them in quirks mode. The head is gone from the copy, and a test holds every page to `<!doctype html>` first (Q19).
+
 ## 1.7.0, 22 December 2026
 
 The browser's own look is gone from every control. Movement and waiting have rules that a test holds them to. The kit is two light files, and a new

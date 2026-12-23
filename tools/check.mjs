@@ -222,7 +222,7 @@ function checkWords(raw, path, charsOnly) {
   for (const [at, s] of strings) {
     for (const [re, fix] of PHRASES) for (const m of s.matchAll(re)) add(at + m.index, "W8", `"${m[0]}"`, fix, s);
     for (const one of s.split(/(?<=[.?!])\s+/)) { const n = one.trim().split(/\s+/).length; if (n > 20 && !/["'`]\s*[+,;:)]|[+(]\s*["'`]/.test(one) && /[a-z] [a-z]/.test(one)) add(at, "W2", `a sentence of ${n} words`, "20 at most: make it two", one); }
-    if (/(?<![\w.(])[a-z]+\(s\)(?!\w)/.test(s)) add(at, "W11", "a plural in brackets", "the number's own form: 1 payment, 2 payments", s);
+    if (/(?<![\w.(])[a-z]+\(s\)(?!\w)/.test(s)) add(at, "W11", "a plural in brackets", "the number's own form: 1 request, 2 requests", s);
     if (/[a-z]!(\s|$)/.test(s)) add(at, "W9", "an exclamation mark", "a full stop, or nothing", s);
   }
   for (const [re, place, most, letters] of /documents\.css/.test(raw) ? PLACES.filter(p => !/title$/.test(p[1])) : PLACES) for (const m of text.matchAll(re)) {
