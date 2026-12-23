@@ -16,8 +16,12 @@ The three gaps 1.9.0 left open. Real screen readers now hear the kit on every pu
   the answer the arrows reach, a result said once, and a part that says its state and the state it changes to. What each reader said
   is kept with the run (Y13).
 - What the first runs found, now repaired: a toast was a status put in with its words already in it, which not every reader hears.
-  A status now waits in the page, in the open dialog when there is one, and takes the words a moment later. `NovusKit.announce(words)`
-  does it for a product (Y8). The count of search results was said before the focus moved back to its menu, and the reader cut it off.
+  `kit.js` now puts a polite and an urgent status in the page when it starts, and in a dialog it opens, and gives them the words a
+  moment later: VoiceOver missed one made the moment it spoke. `NovusKit.announce(words)` does it for a product (Y8). A toast's own
+  markup has no `role` now, so it is not said twice.
+- `.s-view>:empty` hid an empty status as well, and a status that is not drawn is never heard: the count of search results was lost.
+  A live region now stays drawn while it waits. The count also waits until the focus is back on its menu, so it is not cut off.
+- VoiceOver and NVDA decide the run. Orca on a hosted Linux runner misses most focus moves, so what it hears is kept, not held.
 - The [Conformance report](guides/ACR.md) says who listened, with what and when, and what is still to do: JAWS, TalkBack, VoiceOver
   on an iPhone, and people who use these tools every day.
 
