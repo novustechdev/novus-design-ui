@@ -22,8 +22,10 @@ const tabTo = async (page, reader, target) => {
     const before = stops[stops.indexOf(el) - 1];
     if (before) before.focus(); else { document.body.tabIndex = -1; document.body.focus(); }
   });
-  await page.waitForTimeout(300);
-  return heard(reader, () => page.keyboard.press("Tab"));
+  // VoiceOver may still be saying the quiet stop: let it finish, and keep all it says from the Tab on.
+  await page.waitForTimeout(900);
+  const from = (await reader.spokenPhraseLog()).length, one = await heard(reader, () => page.keyboard.press("Tab"));
+  return [one, ...(await reader.spokenPhraseLog()).slice(from)].join(" | ");
 };
 const keep = async (info, reader) => {
   const log = await reader.spokenPhraseLog();
