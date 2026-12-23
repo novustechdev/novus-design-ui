@@ -97,6 +97,16 @@ reach a screen. Where a system publishes no rule, the cell says so.
 `appearance: base-select`, which lets a page style the browser's own list, is in Chrome 135 and Safari 27 but not yet in Firefox, so a drawn list is still
 the only way to the same look everywhere. When Firefox has it, the kit can draw less.
 
+### Fields and people
+
+| Part | What they do | Ours |
+|---|---|---|
+| Date range | one field, ready periods such as "Last 7 days" and two months: Cloudscape. Two months: Polaris. One field with a start and an end: Spectrum. Two fields over one month: Carbon. Two date fields: GOV.UK, Lightning | one field, the ready periods first, two months on a wide screen and one on a phone ([Date range](../COMPONENTS.md#date-range), F11) |
+| Time zone | a select of zones beside the time: Carbon. None in most systems | a combobox of cities with today's offset, the person's own first ([Time zone](../COMPONENTS.md#time-zone), F12) |
+| Workspace | seldom a part. In the header: Polaris, in the person's menu; Carbon's header panel is for products, not workspaces | at the top of the menu, under the product's name, with the person's role in each ([Workspace switcher](../COMPONENTS.md#workspace-switcher), M25) |
+| Mention | a list at the caret after @: Atlassian, Primer | the same, with the combobox's keys, and the whole name as one piece ([Mention](../COMPONENTS.md#mention)) |
+| Formatted text | a full editor: Atlassian, Lightning. Markdown with a bar: Primer. Plain text only: GOV.UK, Carbon, Polaris | five marks on a bar of real buttons, plain HTML, and a product's own editor in the same classes ([Formatted text](../COMPONENTS.md#formatted-text), F13) |
+
 ### Movement
 
 | System | Lengths | Easing | Under reduce motion |

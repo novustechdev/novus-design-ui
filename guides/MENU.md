@@ -116,11 +116,18 @@ thing Tab reaches on the page is the link that jumps past it.
 a child, a tab or not needed. A new row takes a decision, and is written down.
 
 **M15. What is not in the menu.** The person's own settings and sign out are in their menu in the header. Help, notices and search are in the
-header. Other Novus products are behind the product switcher. Links to other sites are on the page that needs them.
+header. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to
+other sites are on the page that needs them.
 
 **M16. A role changes what is shown, not where it stands.** A row a person may not open is left out, and a family with no child left goes too.
 The rows that stay keep their order. Somebody who follows an old link to a closed page gets "Not allowed" with who may open it, not a
 blank page. An address never changes when a screen moves in the menu.
+
+**M25. The workspace stands at the top of the menu.** A person who works in more than one organisation, or workspace, sees its name under
+the product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The
+header keeps the product switcher on its left and the person on its right, so a workspace is never there, and never a row of the menu.
+Each workspace is a link with the person's role in it, and the page that opens is the same screen in that workspace. The
+[workspace switcher](../COMPONENTS.md#workspace-switcher) draws it.
 
 ## The other ways around
 

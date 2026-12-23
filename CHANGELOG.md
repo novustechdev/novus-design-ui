@@ -3,6 +3,27 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## Unreleased: fields and people
+
+Five parts for fields and people: a period, a time zone, the workspace, a mention and formatted text (F11 to F13, M25).
+
+- Date range (`s-cal--range` on the Date's month): one field for a period, typed as "1 12 2026 to 31 12 2026" or picked on two months, one on a
+  phone, beside ready periods such as "Last 7 days" (`s-cal-q`, `data-period`). The days between are marked as they are chosen. It keeps the
+  Date's keys, the W3C's for a date picker dialog, and Page Up and Page Down now take Shift for a year. It writes `data-from` and `data-to` (F11).
+- Time zone (`data-zones` on `s-combo`): every zone the browser knows, by its city, its name and today's offset, the person's own first (F12).
+- Workspace switcher (`s-ws`): the organisation a person works in, under the product's name at the top of the menu, with their role in each.
+  Folded, it is the workspace's mark (M25). It is not the product switcher.
+- Mention (`data-mention`, `s-at`): @ in a note opens the people who may read it, with the combobox's keys, and puts in their name as one piece.
+  Notes on a record shows one.
+- Formatted text (`s-rich`, `s-rich-bar`, `s-rich-b`, `s-rich-link`, `s-rich-v`): bold, italic, a list, a numbered list and a link, on a toolbar
+  with the W3C's keys and Ctrl or Cmd with B, I and K. The text stays plain HTML and a paste keeps only those marks. A product may use its own
+  editor library in the same classes (F13).
+- `fields.js`, optional beside `kit.js`, gives formatted text, mentions and time zones their behaviour, so a page without them loads none of it
+  (N3). Its budget is 5 KB (N1). `NovusKit.offer` opens the kit's list at the caret of a product's own field.
+- Three icons: `bold`, `italic` and `list-numbered`.
+- Choosing a control, Date, Time and short formats, Long text, Product switcher and Notes on a record point to the new parts. Each has its
+  names in other kits and a row in the comparison.
+
 ## 1.7.1, 23 December 2026
 
 Every example is of no particular trade or country. They were a bank's payments in one country's money; now they are a company's requests, teams

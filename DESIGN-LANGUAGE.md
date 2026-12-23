@@ -293,6 +293,18 @@ the person tries to save; then it is a mistake, in red.
 segmented control switches a view at once. Inside a condition or a sentence it may also hold a saved
 answer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.
 
+**F11. A period is one field.** Its two days are typed or picked in one place, never in two date fields
+that can disagree. The periods most people want, such as "Last 7 days", are offered first and take one
+press. The calendar shows two months on a wide screen and one on a phone, and the days between are marked.
+
+**F12. A time zone is chosen by a city.** People know where they are, not their offset. Each zone shows a
+city, its name and today's offset, and the person's own comes first. Never a list of offsets alone, and
+never a time without its zone when people work in more than one.
+
+**F13. Formatted text takes five marks.** Bold, italic, a list, a numbered list and a link, with a mention
+in a note. Nothing that changes the product's look: no colour, size, font, heading or underline. What is
+pasted keeps its words and only the marks the field offers, and the text stays plain HTML.
+
 ## 7. Consistency
 
 **C1. One value, one control.** A value is set in one place on a page. Anywhere else it is shown, it is

@@ -30,6 +30,8 @@ columns	Acts	Choose columns	table layout
 expand	Acts	Make larger	fullscreen maximise
 collapse	Acts	Make smaller	minimise
 print	Acts	Print	paper
+bold	Acts	Bold, a mark in formatted text	strong format editor text
+italic	Acts	Italic, a mark in formatted text	emphasis format editor text
 link	Acts	A link, linked records	chain url connect
 external	Acts	Opens another site	new window link out
 eye	Acts	Show	view visible password
@@ -83,6 +85,7 @@ qr	Money	A QR code	scan pay
 contactless	Money	Tap to pay	nfc wireless
 percent	Money	A rate, a fee	interest discount
 list	Data	A list	rows items
+list-numbered	Data	A numbered list	ordered numbers steps format
 table	Data	A table	rows columns data
 chart-bar	Data	A chart	graph report analytics
 chart-line	Data	Change over time	trend graph

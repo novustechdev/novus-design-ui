@@ -14,10 +14,11 @@ second-hand laptop as on the one it was built on.
 | `kit.min.js`, the behaviour | 12 KB | 10.5 KB |
 | Geist and Geist Mono | 2 files, 60 KB | 52 KB |
 | `icons.svg`, every icon | 5 KB | 3 KB |
+| `fields.js`, formatted text, mentions and time zones | 5 KB | |
 | A product's own stylesheet and script for its first screen | 100 KB | |
 | The first view of a public page, with its picture | 500 KB (Q20) | |
 
-`tests/kit.test.mjs` fails a build whose `kit.css` or `kit.min.js` is over its budget. A part that would push the kit over is taken out of it, or
+`tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or `fields.js` is over its budget. A part that would push the kit over is taken out of it, or
 written smaller, before it is added. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.
 
 **N2. One stylesheet and one script.** A page loads `kit.css`, then the product's own stylesheet; then `kit.min.js` and the product's own script,
@@ -32,7 +33,7 @@ both with `defer`. Nothing is loaded with `@import`, because each import waits f
 <script src="/app.js" defer></script>
 ```
 
-**N3. Only what the screen uses.** `charts.js` only on a page with a chart, `public.css` only on a public page, `documents.css` only for paper.
+**N3. Only what the screen uses.** `charts.js` only on a page with a chart, `fields.js` only on a page with formatted text, a mention or a time zone, `public.css` only on a public page, `documents.css` only for paper.
 A long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.
 
 **N4. Two fonts, there before they are needed.** Geist and Geist Mono, each one variable file in woff2 that holds every weight. Geist is

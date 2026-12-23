@@ -125,6 +125,7 @@
 .ref-demo :is(.s-tray,.s-apps-panel){max-width:100%}
 .ref-demo .s-app{height:24rem}
 .ref-demo--frame .s-app{height:19rem}
+.ref-demo--frame:has(.s-ws),.ref-demo--frame:has(.s-ws) .s-app{height:25rem}
 .ref-demo--tall{height:41rem}
 .ref-demo--tall .s-app{height:41rem}
 .ref-demo--narrow>*{max-width:34rem}

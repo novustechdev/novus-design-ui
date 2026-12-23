@@ -41,5 +41,10 @@
  "Take a new version": "upgrade update npm changelog",
  "File field": "file input upload attach attachment browse choose file picker trigger",
  "Loading bar": "progress bar linear indeterminate top loader nprogress route navigation busy",
- "What the browser would draw": "scrollbar scrollbars scroll selection autofill caret progress meter mark highlight native"
+ "What the browser would draw": "scrollbar scrollbars scroll selection autofill caret progress meter mark highlight native",
+ "Date range": "daterange range period from to start end between datepicker calendar last 7 days",
+ "Time zone": "timezone tz zone utc gmt offset city intl",
+ "Workspace switcher": "workspace organisation organization org account tenant team switch change company",
+ "Formatted text": "rich text richtext editor wysiwyg bold italic list link markdown tiptap lexical prosemirror quill",
+ "Mention": "mentions at tag person people notify note comment"
 }
