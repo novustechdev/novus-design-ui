@@ -528,6 +528,13 @@ th[aria-sort] .s-sort .ico{color:var(--accent-text)}
   border:0;border-radius:var(--radius-sm);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .s-edit .ico{flex:0 0 auto;width:.875rem;height:.875rem;color:var(--text-muted)}
 .s-edit:hover{background:var(--bg-muted)}
+.s-edit[hidden]{display:none}
+/* In a cell, the field takes the cell, and what became of the value stands under it: Saving, Saved, or why not (U19). */
+.s-tbl td>.s-input{width:100%;min-width:var(--nt-w-xs);max-width:var(--nt-w-m)}
+.s-tbl td>.s-input.s-num{max-width:var(--nt-w-s);margin-inline-start:auto;text-align:right}
+.s-tbl .s-num>.s-edit-say{justify-content:flex-end}
+.s-edit-say{flex-basis:100%;margin:0;font-size:var(--text-xs);line-height:var(--lh-xs)}
+.s-edit-say:not(.s-field__error){color:var(--text-secondary)}
 
 /* A person: initials, name and what they are. Several together overlap, and the rest are counted. */
 .s-person{display:inline-flex;align-items:center;gap:var(--gap-tight);min-width:0}
@@ -568,8 +575,35 @@ th[aria-sort] .s-sort .ico{color:var(--accent-text)}
   .s-beside{grid-template-columns:21rem minmax(0,1fr)}
   .s-beside-l{position:sticky;top:0;max-height:calc(100dvh - var(--nt-hdr) - var(--space-7));overflow-y:auto}
 }
-@container s-main (max-width:62rem){.s-beside:has(.s-beside-r) .s-beside-l{display:none}}
+@container s-main (width<62rem){.s-beside:has(.s-beside-r) .s-beside-l{display:none}}
 .s-beside .s-rows-i[aria-current]{background:var(--accent-subtle)}
+/* The edge between them, which a person moves (U7). Its dots say it can be taken; it is blue while it moves. Under 62rem
+   the record takes the page, so there is no edge. */
+.s-beside-sep{display:none}
+@container s-main (min-width:62rem){
+  .s-beside:has(>.s-beside-sep){grid-template-columns:minmax(0,var(--beside-l,21rem)) var(--gap-field) minmax(0,1fr);column-gap:0}
+  .s-beside-sep{position:relative;display:flex;justify-content:center;align-self:stretch;padding-top:var(--pad-section);
+    border-radius:var(--radius-sm);color:var(--text-muted);cursor:col-resize;touch-action:none}
+  .s-beside-sep::before{content:"";position:absolute;inset-block:0;inset-inline-start:calc(50% - var(--line-focus) / 2);border-inline-start:var(--line-focus) solid transparent}
+  .s-beside-sep>.ico{position:sticky;top:var(--pad-section);padding-block:var(--space-1);background:var(--bg)}
+  .s-beside-sep:is(:hover,[data-moving]){color:var(--text)}
+  .s-beside-sep:is(:hover,[data-moving])::before{border-inline-start-color:var(--accent)}
+  .s-beside-sep:focus-visible{outline:var(--line-focus) solid var(--accent-text);outline-offset:calc(var(--line-focus) * -1)}
+}
+
+/* A colour an admin chooses: a few swatches, and the code the form sends, which colour.js checks (T3, T4). The chosen
+   swatch has a ring as well as its code in the field, so it is never told by colour alone. */
+.s-colour{--c:transparent}
+.s-swatches{display:flex;flex-wrap:wrap;gap:var(--gap-tight)}
+.s-swatch{display:grid;place-items:center;width:var(--nt-ctl-sm);height:var(--nt-ctl-sm);cursor:pointer}
+.s-swatch>input,.s-swatch>input:checked{width:calc(var(--nt-ctl-sm) - var(--space-2));height:calc(var(--nt-ctl-sm) - var(--space-2));border:0;
+  border-radius:var(--radius-pill);background:var(--c);box-shadow:inset 0 0 0 var(--line) var(--border-strong)}
+.s-swatch>input:checked{box-shadow:inset 0 0 0 var(--line) var(--border-strong),0 0 0 var(--line-focus) var(--surface),0 0 0 calc(var(--line-focus) * 2) var(--text)}
+.s-swatch>input:focus-visible{outline:var(--line-focus) solid var(--accent-text);outline-offset:calc(var(--line-focus) * 3)}
+.s-swatch>input:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
+.s-colour-well{flex:0 0 auto;width:var(--space-5);height:var(--space-5);border-radius:var(--radius-sm);background:var(--c);
+  box-shadow:inset 0 0 0 var(--line) var(--border-strong)}
+
 
 /* A document shown inside the product: its bar, and the paper. */
 .s-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:var(--gap-peer);margin:0;padding:0;list-style:none}

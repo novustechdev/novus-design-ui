@@ -27,6 +27,8 @@ npx novus-design-kit theme --accent "#0F766E" --name novabranch --out src/accent
 
 Load the file after `patterns.css`. It sets light and dark, and has checked 110 pairs of colours. If the colour you gave is too light for white text, it is made darker until it can be read.
 
+An admin who chooses the colour in the product itself uses the [colour picker](../COMPONENTS.md#colour-picker), which runs the same check as the command, from `colour.js` (U20).
+
 **T4. An accent must not mean something already.** Green means done, amber means waiting, red means danger and violet means a model. The command refuses a colour near one of them. Blue, teal, cyan, navy, magenta and brown
 are free. If the brand is red, the mark is red and the buttons stay blue.
 
@@ -88,7 +90,7 @@ is either another component, or the kit should change for everyone.
 
 ## What a person may set
 
-**T9. Four settings, kept on the device.** The theme: light, dark or as the device. Clearer edges. The menu folded or open. The columns of a table. Nothing else: no font size, because the browser has it, and no colours.
+**T9. Four settings, kept on the device.** The theme: light, dark or as the device. Clearer edges. The menu folded or open. How a list is laid out: the columns of a table, their widths, and the width of a list beside its record. Nothing else: no font size, because the browser has it, and no colours.
 
 ```html
 <div class="s-cluster">

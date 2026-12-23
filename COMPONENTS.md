@@ -288,6 +288,7 @@ Choose the control by the answer (F10).
 | One of five or more, or a list the organisation defines | Dropdown |
 | One file, or a few, as part of a form | File field |
 | Many files, or files as the page's main act | File drop |
+| A colour others will see, chosen by an admin | Colour picker: a few swatches, and its code |
 | One of many, or one that can be new | Combobox: type to narrow, a description on each |
 | Several from a list | Checkboxes up to about six; values in a field beyond that |
 | On or off, saved with the form | Checkbox |
@@ -445,6 +446,30 @@ One value on a record that people change often. Pressing it turns it into its fi
 
 - For one value at a time. Three or more on one record are an Edit page, and anything a second person must approve is never edited in place (U4).
 
+In a table, a value people change in passing, such as the owner of each request, is edited in its cell. Enter or F2 opens its field,
+Enter saves, Escape puts the old value back, and Tab saves and opens the next value in the table. Leaving the field saves it too. What
+became of it stands under it, in words (U19).
+
+```html
+<section class="s-card"><div class="s-scroll"><table class="s-tbl" id="ve-requests">
+  <thead><tr><th>Request</th><th>Owner</th><th class="s-num">Limit, USD</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#">REQ-1061</a></td><td data-label="Owner"><button class="s-edit" type="button" data-edit="Owner of REQ-1061" aria-label="Change the owner of REQ-1061, Priya Shah">Priya Shah<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td><td class="s-num" data-label="Limit, USD"><button class="s-edit" type="button" data-edit="Limit in USD of REQ-1061" data-required data-error="Enter a limit in USD." aria-label="Change the limit of REQ-1061, 5,000.00">5,000.00<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td></tr>
+    <tr><td><a href="#">REQ-1062</a></td><td data-label="Owner"><button class="s-edit" type="button" data-edit="Owner of REQ-1062" aria-label="Change the owner of REQ-1062, Daniel Ruiz">Daniel Ruiz<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td><td class="s-num" data-label="Limit, USD"><button class="s-edit" type="button" data-edit="Limit in USD of REQ-1062" data-required data-error="Enter a limit in USD." aria-label="Change the limit of REQ-1062, 2,500.00">2,500.00<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td></tr>
+    <tr><td><a href="#">REQ-1063</a></td><td data-label="Owner"><button class="s-edit" type="button" data-edit="Owner of REQ-1063" aria-label="Change the owner of REQ-1063, Mei Chen">Mei Chen<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td><td class="s-num" data-label="Limit, USD"><button class="s-edit" type="button" data-edit="Limit in USD of REQ-1063" data-required data-error="Enter a limit in USD." aria-label="Change the limit of REQ-1063, 750.00">750.00<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#edit"/></svg></button></td></tr>
+  </tbody>
+</table></div></section>
+```
+
+- `data-edit` names the field for a screen reader: "Owner of REQ-1061". The button's `aria-label` ends with the value, after a comma, and
+  `tables.js` keeps it true.
+- `data-required` refuses an empty value with the words in `data-error`, under the field, which keeps its red edge until it is right.
+  A listener may set `detail.value` to the way the product writes it, such as 4,200.00 for 4200.
+- The product hears `novus:edit` on the button, with `detail.value` and `detail.before`. `detail.wait(promise)` says Saving while it runs,
+  then Saved. A promise refused with words shows them under the value, and the next press opens the field with what was typed (U2).
+- Saved goes after 4 seconds. Saving, Saved and a refusal are said to a screen reader as they come (Y8).
+- Only for a value one person decides. On a phone the row is a card, and the value is edited where it stands in it.
+
 ### Dropdown
 
 Five or more fixed answers, or a list the organisation defines. For two to four, show them as radio
@@ -582,6 +607,69 @@ chooser, a file dropped on it is taken, and it says which file was chosen, in th
 - Once sent, the file stands under the field as a row of [Files](#files), with its size and a way to
   take it away. A mistake says what to send instead.
 - Many files, or files as the main act of the page, are a [file drop](#file-drop).
+
+### Colour picker
+
+For an admin choosing a colour that other people will see: the product's main colour, or a label's. A few swatches, and the colour's code,
+which is the answer the form sends. A colour that would not work is refused, and the field says why (T3, T4).
+
+```html narrow
+<fieldset class="s-fieldset s-colour" data-colour="accent">
+  <legend>Main colour</legend>
+  <div class="s-stack">
+    <div class="s-swatches">
+      <label class="s-swatch" style="--c:#0E70B3"><input type="radio" name="cp-main" value="#0E70B3"><span class="s-sr">Blue</span></label>
+      <label class="s-swatch" style="--c:#1D4ED8"><input type="radio" name="cp-main" value="#1D4ED8"><span class="s-sr">Royal blue</span></label>
+      <label class="s-swatch" style="--c:#1E3A8A"><input type="radio" name="cp-main" value="#1E3A8A"><span class="s-sr">Navy</span></label>
+      <label class="s-swatch" style="--c:#0F766E"><input type="radio" name="cp-main" value="#0F766E" checked><span class="s-sr">Teal</span></label>
+      <label class="s-swatch" style="--c:#0E7490"><input type="radio" name="cp-main" value="#0E7490"><span class="s-sr">Cyan</span></label>
+      <label class="s-swatch" style="--c:#475569"><input type="radio" name="cp-main" value="#475569"><span class="s-sr">Slate</span></label>
+      <label class="s-swatch" style="--c:#BE185D"><input type="radio" name="cp-main" value="#BE185D"><span class="s-sr">Magenta</span></label>
+      <label class="s-swatch" style="--c:#DB2777"><input type="radio" name="cp-main" value="#DB2777"><span class="s-sr">Pink</span></label>
+    </div>
+    <div class="s-field">
+      <div class="s-field-q"><label for="cp-main-code">Colour code</label><p class="s-hint" id="cp-main-code-h">Buttons, links and the chosen row take it.</p></div>
+      <div class="s-ctl s-w-s"><span class="s-colour-well" aria-hidden="true"></span><input id="cp-main-code" class="s-mono" value="#0F766E" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="cp-main-code-h cp-main-code-e"></div>
+      <p class="s-field__error" id="cp-main-code-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span></span></p>
+    </div>
+  </div>
+</fieldset>
+```
+
+```html narrow
+<fieldset class="s-fieldset s-colour" data-colour="label">
+  <legend>Colour of the label</legend>
+  <div class="s-stack">
+    <div class="s-swatches">
+      <label class="s-swatch" style="--c:#3B82C4"><input type="radio" name="cp-label" value="#3B82C4"><span class="s-sr">Blue</span></label>
+      <label class="s-swatch" style="--c:#13897F"><input type="radio" name="cp-label" value="#13897F" checked><span class="s-sr">Teal</span></label>
+      <label class="s-swatch" style="--c:#3A8A3F"><input type="radio" name="cp-label" value="#3A8A3F"><span class="s-sr">Green</span></label>
+      <label class="s-swatch" style="--c:#B7791F"><input type="radio" name="cp-label" value="#B7791F"><span class="s-sr">Amber</span></label>
+      <label class="s-swatch" style="--c:#D9622B"><input type="radio" name="cp-label" value="#D9622B"><span class="s-sr">Orange</span></label>
+      <label class="s-swatch" style="--c:#D64545"><input type="radio" name="cp-label" value="#D64545"><span class="s-sr">Red</span></label>
+      <label class="s-swatch" style="--c:#C2418A"><input type="radio" name="cp-label" value="#C2418A"><span class="s-sr">Magenta</span></label>
+      <label class="s-swatch" style="--c:#7A8899"><input type="radio" name="cp-label" value="#7A8899"><span class="s-sr">Grey</span></label>
+    </div>
+    <div class="s-field">
+      <div class="s-field-q"><label for="cp-label-code">Colour code</label><p class="s-hint" id="cp-label-code-h">A dot of it stands beside the label's name.</p></div>
+      <div class="s-ctl s-w-s"><span class="s-colour-well" aria-hidden="true"></span><input id="cp-label-code" class="s-mono" value="#13897F" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="cp-label-code-h cp-label-code-e"></div>
+      <p class="s-field__error" id="cp-label-code-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span></span></p>
+    </div>
+  </div>
+</fieldset>
+```
+
+- `data-colour="accent"` checks a main colour as `npx novus-design-kit theme` does, with the same code: it refuses one near green, amber,
+  red or violet, one that is nearly grey, and one whose family cannot be read in both themes (T4). `data-colour="label"` checks that a
+  label's colour stands 3 to 1 on a section in both themes, so its dot can be seen. A label's name says what it is, never its colour alone.
+- `colour.js` does it. Load it on the page that has one: `<script src="/design/colour.js" defer></script>`. It checks when a swatch is
+  chosen and when the field is left, then on every key while the mistake shows (F9). It adds the # and writes three digits as six.
+- The code field holds the answer. It sends `input` and `change`, and carries `aria-invalid="true"` while the colour is refused. The product
+  checks it again when it saves, with `NovusColour.accent()` or `NovusColour.label()`.
+- Offer six to ten swatches that pass, each named for a screen reader. The arrows move between them, as between radio buttons. The chosen
+  one has a ring as well as its code in the field, so it is never told by colour alone.
+- Not the browser's colour well, whose window is different in every browser (C10), and not for a person's own look: people choose light,
+  dark and clearer edges, never a colour (T9).
 
 ### Checkbox
 
@@ -853,6 +941,29 @@ For working down a pile on a wide window: the list stays, and each record opens 
 </div>
 ```
 
+A person may move the edge between the two, to read longer rows or a wider record. They drag it, or go to it and use the arrows, and it
+is kept for them (U7).
+
+```html
+<div class="s-beside">
+  <section class="s-card s-beside-l" id="lb-list" aria-label="Waiting requests"><ul class="s-rows">
+    <li><a class="s-rows-i" href="#" aria-current="true"><span class="s-rows-m"><span class="s-rows-t">REQ-1051</span><span class="s-rows-s">Over the team's budget</span></span><span class="s-rows-e">17:00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">REQ-1049</span><span class="s-rows-s">Supplier not approved</span></span><span class="s-rows-e">17:00</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">REQ-1044</span><span class="s-rows-s">Six requests in an hour</span></span><span class="s-rows-e">Tomorrow</span></a></li>
+  </ul></section>
+  <div class="s-beside-sep" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the list" aria-controls="lb-list" aria-valuenow="30" aria-valuemin="20" aria-valuemax="50"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#drag"/></svg></div>
+  <section class="s-card s-beside-r"><header><div class="s-card-head"><h2>REQ-1051</h2><span class="s-tag s-tag--wait">Waiting</span></div></header><div class="s-card-body"><p>Over the team's budget by USD 1,250.00.</p></div></section>
+</div>
+```
+
+- `s-beside-sep` stands between the two, with `aria-controls` naming the list, and its place as a share of the whole width, 0 to 100:
+  `aria-valuenow`, and the least and most the list may take in `aria-valuemin` and `aria-valuemax`.
+- The keys are the W3C's for a window splitter: Left and Right move it by 2, Home and End to the least and the most, and Enter makes the
+  list as narrow as it may be, then puts it back. A press picks it up and the next press puts it down, for a person who cannot drag (Y10).
+  A double press puts it back as it was made. `tables.js` moves it, keeps `aria-valuenow` true, and keeps the place in this browser, by
+  the list's id.
+- Under 62rem the record takes the page, so there is no edge.
+
 ## 5. Data
 
 ### Table
@@ -890,6 +1001,8 @@ phone layout shows beside the value.
 - No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.
 - `s-tbl--dense` has 36 px rows, for people who compare all day (U10).
 - An empty cell is empty. No dash and no "N/A" (W11).
+- A list people work in all day may let each person choose its [columns](#columns-a-person-chooses) and their [widths](#column-widths), open a row's
+  [details](#row-details) under it, and change a value [in its cell](#value-edited-in-place). `tables.js` does these.
 
 ### Parts of a table
 
@@ -906,6 +1019,99 @@ A total under its column, rows under a small heading, a first column that stays 
   <tfoot><tr><td class="s-col-pin">Total</td><td class="s-num" data-label="Requests">508</td><td class="s-num" data-label="Cost">USD 203,145.00</td><td></td></tr></tfoot>
 </table></div></section>
 ```
+
+### Columns a person chooses
+
+A list people use all day lets each of them hide the columns they do not need. The Columns menu stands on the section's
+title line, and the choice is kept for that person (U7).
+
+```html
+<section class="s-card">
+  <header>
+    <div class="s-card-head"><h2>Requests</h2></div>
+    <div class="s-card-acts"><div class="s-more">
+      <button class="s-btn s-btn3" type="button" aria-haspopup="menu" aria-expanded="false" data-pop="cc-cols"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#columns"/></svg>Columns</button>
+      <div class="s-more-menu" id="cc-cols" role="menu" aria-label="Columns shown" data-cols="cc-requests" hidden>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Request</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="owner">Owner</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="team">Team</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="cost">Cost</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="false" data-col="raised">Raised</button>
+      </div>
+    </div></div>
+  </header>
+  <div class="s-scroll">
+    <table class="s-tbl" id="cc-requests">
+      <thead><tr><th>Request</th><th data-col="owner">Owner</th><th data-col="team">Team</th><th class="s-num" data-col="cost">Cost</th><th data-col="raised">Raised</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">REQ-1047</a></td><td data-label="Owner">Alex Morgan</td><td data-label="Team">Field sales</td><td class="s-num" data-label="Cost">USD 18,400.00</td><td data-label="Raised">18 Dec</td></tr>
+        <tr><td><a href="#">REQ-1053</a></td><td data-label="Owner">Mei Chen</td><td data-label="Team">Support</td><td class="s-num" data-label="Cost">USD 845.00</td><td data-label="Raised">17 Dec</td></tr>
+        <tr><td><a href="#">REQ-1058</a></td><td data-label="Owner">Daniel Ruiz</td><td data-label="Team">Facilities</td><td class="s-num" data-label="Cost">USD 2,300.00</td><td data-label="Raised">16 Dec</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+```
+
+- `data-cols` on the menu names the table's `id`, and `data-col` names a column, on its item and on its head. Write the menu as it opens the
+  first time: an item with `aria-checked="false"` starts hidden.
+- The first column names the row, so it always stays: its item is ticked and `aria-disabled="true"`.
+- Each item is a `menuitemcheckbox` (Menu of actions). Space or Enter ticks it and the menu stays open; Escape closes it.
+- `tables.js` hides the column's cells, the rows that arrive later too, and keeps the choice in this browser, by the table's id. Load it after
+  `kit.min.js`: `<script src="/design/tables.js" defer></script>`. A product with its own script keeps the choice for the person, not in the address.
+- Offer only columns somebody needs. Eight shown is still the limit (Table).
+
+### Column widths
+
+A person makes a column wider to read a long reason, or narrower to see more. They drag the edge of its head, or go to
+the edge and use the arrows. The widths are kept for that person (U7).
+
+```html
+<section class="s-card"><div class="s-scroll">
+  <table class="s-tbl" id="cw-requests" data-resize>
+    <thead><tr><th>Request</th><th>Reason</th><th>Owner</th><th class="s-num">Cost</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">REQ-1051</a></td><td data-label="Reason">Over the team's budget for the quarter</td><td data-label="Owner">Mei Chen</td><td class="s-num" data-label="Cost">USD 6,250.00</td></tr>
+      <tr><td><a href="#">REQ-1049</a></td><td data-label="Reason">Supplier not approved yet</td><td data-label="Owner">Priya Shah</td><td class="s-num" data-label="Cost">USD 1,120.00</td></tr>
+      <tr><td><a href="#">REQ-1044</a></td><td data-label="Reason">Six requests from one person in an hour</td><td data-label="Owner">Alex Morgan</td><td class="s-num" data-label="Cost">USD 940.00</td></tr>
+    </tbody>
+  </table>
+</div></section>
+```
+
+- `data-resize` and an `id` on the table. `tables.js` puts an edge at the end of each head:
+  `<span class="s-colsize" role="separator" aria-orientation="vertical" tabindex="0">`, named "Width of Reason", with its width in
+  `aria-valuenow` and its least and most in `aria-valuemin` and `aria-valuemax`. A product that draws its own table writes the same.
+- The keys are the W3C's for a window splitter: Left and Right move the edge by 16 px, Home makes the column as narrow as it may be,
+  End as wide as the section. Without dragging, a press on the edge picks it up and the next press puts it down there (Y10); Escape
+  puts it back. A double press puts the column back as it was made.
+- A column is never narrower than 7rem (`--nt-w-xs`) or its longest word, and its words wrap, never cut. The last column takes what is
+  left, so it has no edge, and the column of ticks has none either.
+- The edge shows when the head is pointed at, and is blue while it moves. On a phone the table is cards, and there are no edges.
+- A table that is too wide needs fewer columns (Columns a person chooses, `s-col-low`), not narrower ones.
+
+### Row details
+
+A row that opens to show more under it: what a person needs to decide from the list, without leaving it. The button in
+its first cell opens and closes it; the name beside the button still opens the record.
+
+```html
+<section class="s-card"><div class="s-scroll"><table class="s-tbl">
+  <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>Priority</th></tr></thead>
+  <tbody>
+    <tr><td><div class="s-cluster s-cluster--tight"><button class="s-icbtn s-expand-b" type="button" aria-expanded="true" aria-controls="rd-1047" aria-label="Details of REQ-1047"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button><a href="#">REQ-1047</a></div></td><td data-label="Reason">New supplier, then a large order</td><td class="s-num" data-label="Cost">USD 18,400.00</td><td data-label="Priority"><span class="s-tag s-tag--bad">High</span></td></tr>
+    <tr class="s-expand" id="rd-1047"><td colspan="4"><dl class="s-kv"><dt>Requester</dt><dd>Alex Morgan</dd><dt>Supplier</dt><dd>Added today by Daniel Ruiz</dd><dt>Earlier orders</dt><dd>None from this supplier</dd></dl></td></tr>
+    <tr><td><div class="s-cluster s-cluster--tight"><button class="s-icbtn s-expand-b" type="button" aria-expanded="false" aria-controls="rd-1053" aria-label="Details of REQ-1053"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-right"/></svg></button><a href="#">REQ-1053</a></div></td><td data-label="Reason">Six requests in an hour</td><td class="s-num" data-label="Cost">USD 845.00</td><td data-label="Priority"><span class="s-tag s-tag--wait">Medium</span></td></tr>
+    <tr class="s-expand" id="rd-1053" hidden><td colspan="4"><dl class="s-kv"><dt>Requester</dt><dd>Priya Shah</dd><dt>Requests today</dt><dd>6, all under USD 200.00</dd></dl></td></tr>
+  </tbody>
+</table></div></section>
+```
+
+- The button is `s-expand-b` with `aria-expanded` and `aria-controls`, which names the row of details, and a name that says whose details. Enter or
+  Space opens and closes it, as the W3C's disclosure does. `kit.js` turns the chevron and shows the row; a product's own script sets the same two.
+- The row of details is `s-expand`, with one cell that spans every column. It holds facts, a few rows or a note: never a form, and never a second table.
+- It is not a row that opens: a row with `tabindex="0"` opens the record or the drawer, and does not also open in place. One of the two in a list.
+- On a phone the details are the end of the row's card.
 
 ### What changed
 
@@ -2029,11 +2235,16 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Chat, copilot | [Conversation](#conversation) |
 | Comments | [Notes on a record](#notes-on-a-record) |
 | Chart.js, graph, histogram | [Chart](#chart), drawn by `charts.js` |
+| Color picker, color input, swatch picker | [Colour picker](#colour-picker) |
+| Column chooser, column picker, column visibility, column management | [Columns a person chooses](#columns-a-person-chooses) |
+| Column resizing, resizable columns | [Column widths](#column-widths) |
 | Data grid | [Table](#table) |
 | Date picker, calendar | [Date](#date) |
 | Description list, property list, key value, details list | [Facts](#facts) |
 | Divider | nothing: sections are separated by space (E2) |
 | Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
+| Editable cell, inline edit, cell editing | [Value edited in place](#value-edited-in-place) |
+| Expandable row, row expansion, detail row | [Row details](#row-details) |
 | File input, file picker, file trigger | [File field](#file-field) |
 | Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
 | KPI, metric, stat | [Figures](#figures) |
@@ -2054,6 +2265,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Skeleton, placeholder, shimmer | [Loading](#loading) |
 | Rating, stars | none. Ask in words |
 | Snackbar | [Toast](#toast) |
+| Split view, splitter, resizable panes, split panel | [List beside the record](#list-beside-the-record) |
 | Stepper, wizard | [Steps](#steps) for something done once, [Form page](#form-page) for daily work |
 | Textarea, multiline | [Long text](#long-text) |
 | Timeline, activity log | [History](#history) |

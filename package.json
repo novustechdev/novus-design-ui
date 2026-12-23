@@ -30,6 +30,8 @@
     "kit.js",
     "kit.min.js",
     "charts.js",
+    "tables.js",
+    "colour.js",
     "design.json",
     "tokens.json",
     "llms.txt",

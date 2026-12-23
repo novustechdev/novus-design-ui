@@ -83,6 +83,11 @@ attributes. `kit.js` is short and shows what each one does; `kit.min.js` is the 
 - In another language, give `kit.js` its words once with `NovusKit.words({...})`, from the same file as the product's own (W15). It writes dates and
   numbers in the language of `<html lang>`, and reads it again each time, so a product that changes the language changes `lang` (W16).
   `NovusKit.number()` and `NovusKit.amount()` write the product's own figures the same way.
+- `tables.js` is for a product without a framework. In one, the component keeps the hidden columns, the widths and the place of an edge for the person,
+  and renders the same classes and `aria-` attributes: `s-colsize` and `s-beside-sep` with `role="separator"`, `s-expand-b` with `aria-expanded`.
+  With `tables.js`, a cell edited in place sends `novus:edit` with `detail.value`, `detail.before` and `detail.wait(promise)`.
+- The colour picker's check is `NovusColour.accent(hex)` and `NovusColour.label(hex)` from `colour.js`, the same the `theme` command runs. Each
+  gives `problems`, a list of words, empty when the colour may be used.
 - It sets up the menu when the page appears. If your own code holds the menu instead, begin with `data-rail="closed"` under 1100 px, or a phone starts with the menu open.
 
 ## Tailwind 4

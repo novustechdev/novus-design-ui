@@ -32,7 +32,8 @@ both with `defer`. Nothing is loaded with `@import`, because each import waits f
 <script src="/app.js" defer></script>
 ```
 
-**N3. Only what the screen uses.** `charts.js` only on a page with a chart, `public.css` only on a public page, `documents.css` only for paper.
+**N3. Only what the screen uses.** `charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,
+`colour.js` only beside a colour picker, `public.css` only on a public page, `documents.css` only for paper.
 A long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.
 
 **N4. Two fonts, there before they are needed.** Geist and Geist Mono, each one variable file in woff2 that holds every weight. Geist is

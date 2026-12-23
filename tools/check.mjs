@@ -3,12 +3,13 @@
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { dirname, join, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import "../colour.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
 const CLASSES = new Set([...design.classes]), ICONS = new Set(design.icons.map(i => i.name)), ATTRS = new Set(design.attributes);
 const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables]);
-const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js"]);
+const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };
@@ -278,21 +279,8 @@ export function checkPaths(paths, options = {}) {
 const squeeze = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
 
 /* ---- Contrast. */
-export function ratio(a, b) {
-  const l = hex => { const p = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * p[0] + .7152 * p[1] + .0722 * p[2]; };
-  const [x, y] = [l(a), l(b)]; return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
-}
-export const PAIRS = [
-  ...["text", "text-secondary", "text-muted"].flatMap(i => ["bg", "surface", "bg-subtle", "bg-muted", "field"].map(g => [i, g, 4.5])),
-  ...["success", "warning", "danger", "info"].flatMap(r => [[r + "-text", r + "-subtle", 4.5], [r + "-text", "surface", 4.5]]),
-  ["text-on-accent", "accent", 4.5], ["text-on-accent", "accent-hover", 4.5], ["text-on-accent", "accent-active", 4.5], ["text-on-accent", "danger", 4.5], ["text-on-accent", "danger-hover", 4.5], ["accent-text", "surface", 4.5], ["accent-text", "bg", 4.5], ["accent-text", "accent-subtle", 4.5],
-  ["accent", "surface", 3], ["rail-text", "rail", 4.5], ["rail-ink", "rail", 4.5], ["rail-ink", "rail-on", 4.5], ["rail-text", "rail-hover", 4.5], ["rail-mark", "rail", 4.5], ["ai-badge-ink", "ai-badge-wash", 4.5], ["ai-ink", "ai-wash", 4.5], ["ai-ink", "surface", 4.5], ["ai-edge", "surface", 3],
-  ["control-edge", "surface", 3], ["control-edge", "bg", 3], ["control-edge", "field", 3], ["chip-ink", "chip", 4.5], ["chip-x", "chip", 3], ["chip-edge", "field", 2], ["chip-edge", "field-filled", 2], ["on-success", "success", 3], ["bg", "text", 4.5],
-  ...[1, 2, 3, 4].map(n => ["chart-" + n + "-edge", "surface", 3]), ["chart-1", "surface", 3], ["chart-2", "surface", 3], ["chart-other", "surface", 3],
-  ["warning", "chart-4", 1.3], ["rail-accent", "rail", 4.5], ...[1, 2, 3, 4].map(n => ["rail-chart-" + n, "rail", 3])];
-export function contrast(over = {}) {
-  const low = [], get = (t, theme) => over[theme]?.["--" + t] ?? (x => x && (x[theme] ?? x.value))(design.tokens.find(x => x.name === "--" + t));
-  let n = 0;
-  for (const theme of ["light", "dark"]) for (const [ink, ground, floor] of PAIRS) { const a = get(ink, theme), b = get(ground, theme); if (!/^#[0-9a-f]{6}$/i.test(a || "") || !/^#[0-9a-f]{6}$/i.test(b || "")) { low.push(`${theme}: --${ink} or --${ground} is not a plain colour`); continue; } n++; const r = ratio(a, b); if (r < floor) low.push(`${theme}: --${ink} on --${ground} is ${r.toFixed(2)}, needs ${floor}`); }
-  return { pairs: n, low };
-}
+/* The pairs and the arithmetic are in colour.js, which the Colour field on a page runs too. */
+const COLOUR = globalThis.NovusColour;
+export const ratio = COLOUR.ratio, PAIRS = COLOUR.PAIRS;
+export const token = (t, theme) => (x => x && (x[theme] ?? x.value))(design.tokens.find(x => x.name === "--" + t));
+export function contrast(over = {}) { return COLOUR.contrast((t, theme) => over[theme]?.["--" + t] ?? token(t, theme)); }

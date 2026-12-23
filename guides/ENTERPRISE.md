@@ -95,6 +95,17 @@ can be made longer, signing in needs no puzzle, dragging has another way.
 
 **U18. First days.** No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.
 
+## Changing in place
+
+**U19. A value changed where it stands says what became of it.** Under the value itself: Saving while it goes, Saved once it is kept, or what did not
+happen and what to do. Not only in a toast at the far side of the screen, and never a Save button for the whole list. A value that was refused opens
+again with what was typed (U2). A value a second person approves is never changed in place (U4). [Value edited in place](../COMPONENTS.md#value-edited-in-place) does it in a table.
+
+**U20. A colour people choose is checked where they choose it.** An admin who sets the main colour or a label's colour sees at once whether it will
+work, and why not, in words. A main colour near a state or a model's violet is refused (T4), and so is one that cannot be read. A label's colour
+must stand 3 to 1 on a section in both themes, and its name still says what it is. The [colour picker](../COMPONENTS.md#colour-picker) and
+`npx novus-design-kit theme` share one check, so they always agree.
+
 ## Rights, notices, files, connection
 
 The screens most products share are in [Example screens](SCREENS.md#screens-most-products-need). These are the rules behind them.
