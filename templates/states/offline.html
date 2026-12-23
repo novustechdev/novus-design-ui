@@ -1,0 +1,15 @@
+title: Requests
+says: Offline. One banner across the top of every page says since when, and what happens to what is typed. The page keeps what it showed, with its time (U24).
+---
+<div class="s-banner s-banner--danger" role="alert">No connection since 10:42. What you type is kept and sent when it returns.</div>
+<div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Requests</h1></div><div class="s-subtitle">Updated 10:42</div></div><div class="s-pg-actions"><button class="s-btn s-btn3" type="button">Export</button><button class="s-btn" type="button">Create request</button></div></div>
+<section class="s-card" aria-label="Requests waiting">
+  <div class="s-scroll s-scroll--page">
+    <table class="s-tbl">
+      <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th class="s-col-low">Owner</th><th aria-sort="ascending"><button class="s-sort" type="button">Due{{i:chevron-down}}</button></th></tr></thead>
+      <tbody>
+{{rows}}
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+title: Import requests
+nav: list.html
+says: Import, step 2 of 3. Each column of the file is matched to a field, by its name where it can be. A column it cannot match says so where it is.
+---
+<div class="s-pg-head"><div class="s-pg-head-main"><nav class="s-crumbs" aria-label="Back to"><ol><li><a href="list.html">Requests</a></li></ol></nav><div class="s-h1-row"><h1 class="s-h1">Import requests</h1></div></div></div>
+<div class="s-formpage">
+<div class="s-formpage-main">
+<ol class="s-steps" aria-label="Steps of the import">
+  <li><span class="s-mark" data-s="done">{{i:check}}</span>File<span class="s-sr">, done</span></li>
+  <li aria-current="step"><span class="s-mark" data-s="now">2</span>Columns<span class="s-sr">, you are here</span></li>
+  <li><span class="s-mark">3</span>Check<span class="s-sr">, to do</span></li>
+</ol>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Columns</h2></div><p class="s-card-desc">Which field of a request each column of requests-december.csv fills.</p></header>
+  <div class="s-scroll">
+    <table class="s-tbl">
+      <thead><tr><th>Column</th><th>First row</th><th>Fills</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Title</th><td data-label="First row">New laptops for Field sales</td><td data-label="Fills"><select class="s-select" id="c1" aria-label="What the column Title fills"><option>Leave it out</option><option selected>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Amount</th><td data-label="First row">6250.00</td><td data-label="Fills"><select class="s-select" id="c2" aria-label="What the column Amount fills"><option>Leave it out</option><option>What</option><option selected>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Currency</th><td data-label="First row">USD</td><td data-label="Fills"><select class="s-select" id="c3" aria-label="What the column Currency fills"><option>Leave it out</option><option>What</option><option>Cost</option><option selected>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Team name</th><td data-label="First row">Field sales</td><td data-label="Fills"><select class="s-select" id="c4" aria-label="What the column Team name fills"><option>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option selected>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Site</th><td data-label="First row">North office</td><td data-label="Fills"><div class="s-field s-field--error"><select class="s-select" id="c5" aria-label="What the column Site fills" aria-invalid="true" aria-describedby="c5-e"><option value="" selected>Choose a field</option><option>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select><p class="s-field__error" id="c5-e">{{i:alert}}<span>Choose a field, or leave it out.</span></p></div></td></tr>
+        <tr><th scope="row">Supplier</th><td data-label="First row">Harbour Supplies Ltd</td><td data-label="Fills"><select class="s-select" id="c6" aria-label="What the column Supplier fills"><option>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option selected>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Needed by</th><td data-label="First row">15/01/2027</td><td data-label="Fills"><select class="s-select" id="c7" aria-label="What the column Needed by fills"><option>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option selected>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Internal id</th><td data-label="First row">88213</td><td data-label="Fills"><select class="s-select" id="c8" aria-label="What the column Internal id fills"><option selected>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option>Note</option></select></td></tr>
+        <tr><th scope="row">Notes</th><td data-label="First row">Two quotes attached</td><td data-label="Fills"><select class="s-select" id="c9" aria-label="What the column Notes fills"><option>Leave it out</option><option>What</option><option>Cost</option><option>Currency</option><option>Team</option><option>Office</option><option>Supplier</option><option>Due date</option><option>Requester</option><option selected>Note</option></select></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="s-savebar"><span class="s-savebar-n"><b>1 column to match.</b> Site does not fill a field yet.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Check the rows</button></div>
+</div>
+</div>

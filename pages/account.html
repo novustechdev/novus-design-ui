@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Account. A person's own name, email, password, two-step sign-in, signed-in devices, language and time zone, from their menu (M15). Each row acts at once; a new password asks for the one it replaces. From novus-design-kit: change the words and the rows, keep the order. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your settings - novasample</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Before the first paint, so the page never flashes in the wrong theme. */
+(function(d,s){try{var t=s.getItem("novus.theme"),e=s.getItem("novus.edges");if(t)d.setAttribute("data-theme",t);if(e)d.setAttribute("data-edges",e)}catch(x){}}(document.documentElement,localStorage));
+</script>
+<link rel="stylesheet" href="/design/kit.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the page</a>
+<div class="s-app" data-rail="open">
+  <!-- The menu. Keep only the rows this product has (M2), and the product's own name and mark. -->
+  <nav class="s-nav" aria-label="Main">
+    <div class="s-nav-head">
+      <a class="s-logo" href="dashboard.html" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a>
+      <button class="s-icbtn" type="button" data-nav-toggle aria-label="Close the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button>
+    </div>
+    <div class="s-nav-list">
+      <ul class="s-navl">
+        <li><a class="s-navlink" href="dashboard.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#dashboard"/></svg></span><span class="s-navlink-t">Dashboard</span></a></li>
+      </ul>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-work">Work</span>
+        <ul class="s-navl" aria-labelledby="nav-work">
+          <li><a class="s-navlink" href="list.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">Requests</span><span class="s-badge-n" aria-label="12 waiting">12</span></a></li>
+          <li><a class="s-navlink" href="approve.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#audit"/></svg></span><span class="s-navlink-t">Approvals</span><span class="s-badge-n" data-late aria-label="3, one is late">3</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flag"/></svg></span><span class="s-navlink-t">Flagged</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-who">Company</span>
+        <ul class="s-navl" aria-labelledby="nav-who">
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#package"/></svg></span><span class="s-navlink-t">Suppliers</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-org"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#building"/></svg></span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-org">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Teams</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Offices</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">People</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-money">Money</span>
+        <ul class="s-navl" aria-labelledby="nav-money">
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-budgets"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chart-bar"/></svg></span><span class="s-navlink-t">Budgets</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-budgets">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Cost centres</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Overspend</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Forecasts</span></a></li>
+            </ul>
+          </li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#report"/></svg></span><span class="s-navlink-t">Reports</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-setup">Set-up</span>
+        <ul class="s-navl" aria-labelledby="nav-setup">
+          <li><a class="s-navlink" href="form.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#sliders"/></svg></span><span class="s-navlink-t">Limits</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-access"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#key"/></svg></span><span class="s-navlink-t">Access</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-access">
+              <li><a class="s-navlink" href="roles.html"><span class="s-navlink-t">Roles</span></a></li>
+              <li><a class="s-navlink" href="audit.html"><span class="s-navlink-t">Audit log</span></a></li>
+              <li><a class="s-navlink" href="settings.html"><span class="s-navlink-t">Settings</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="s-navscrim"></div>
+  <header class="s-hdr">
+    <button class="s-icbtn s-navtoggle" type="button" data-nav-toggle aria-expanded="true" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
+    <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
+    <div class="s-hdr-sp">
+      <button class="s-icbtn" type="button" aria-label="Help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
+      <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
+      <div class="s-more">
+        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
+        <div class="s-menu-pop" id="who" hidden>
+          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
+          <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
+          <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
+          <a class="s-btn s-btn3 s-menu-act" href="account.html">Your settings</a>
+          <a class="s-btn s-btn3 s-menu-act" href="signed-out.html">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- The page. Its zones stand in this order (P1). Leave out what it does not need. -->
+  <main class="s-main" id="main" tabindex="0"><div class="s-view">
+<div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Your settings</h1></div></div></div>
+<nav class="s-tabs" aria-label="Parts of your settings"><ul class="s-tabs-list"><li class="s-tab-i"><a class="s-tab s-tab-on" href="account.html" aria-current="page"><span>Account</span></a></li><li class="s-tab-i"><a class="s-tab" href="notifications.html"><span>Notifications</span></a></li></ul></nav>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Name and email</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Name</b><span>Alex Morgan</span></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your name">Edit</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Email</b><span>alex.morgan@example.com</span><p class="s-hint">Notices go here. A new address is checked by a link.</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Edit your email">Edit</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Sign-in</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Password</b><p class="s-hint">Changed 4 Nov 2026</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" data-open="pw">Change password</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Two-step sign-in</b><p class="s-hint">A code from the app on your phone, after the password.</p></div><div class="s-set-a"><span class="s-tag s-tag--good">On</span><button class="s-btn s-btn3" type="button">Change phone</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Signed in on</h2><button class="s-btn s-btn3" type="button" data-toast="2 devices are signed out">Sign out the others</button></div><p class="s-card-desc">A device you do not know? Sign it out, then change your password.</p></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><b>Chrome on Windows</b><p class="s-hint">Now</p></div><div class="s-set-a"><span class="s-tag">This device</span></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Safari on iPhone</b><p class="s-hint">Last used today, 08:12</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Sign out Safari on iPhone" data-toast="Safari on iPhone is signed out">Sign out</button></div></div>
+    <div class="s-set-i"><div class="s-set-q"><b>Edge on Windows</b><p class="s-hint">Last used 16 Dec 2026, 18:05</p></div><div class="s-set-a"><button class="s-btn s-btn3" type="button" aria-label="Sign out Edge on Windows" data-toast="Edge on Windows is signed out">Sign out</button></div></div>
+  </div>
+</section>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>Language and time</h2></div></header>
+  <div class="s-set">
+    <div class="s-set-i"><div class="s-set-q"><label for="lang">Language</label></div><div class="s-set-a"><select class="s-select s-w-m" id="lang"><option selected>English</option><option lang="de">Deutsch</option><option lang="es">Español</option><option lang="fr">Français</option></select></div></div>
+    <div class="s-set-i"><div class="s-set-q"><label for="tz">Time zone</label><p class="s-hint" id="tz-h">Every time in the product is shown in it.</p></div><div class="s-set-a"><select class="s-select s-w-m" id="tz" aria-describedby="tz-h"><option selected>The company's, UTC+1</option><option>UTC-5</option><option>UTC</option><option>UTC+2</option><option>UTC+8</option></select></div></div>
+  </div>
+</section>
+  </div></main>
+<dialog class="s-dialog" id="pw" aria-labelledby="pw-h">
+  <div class="s-dialog-head"><h2 id="pw-h">Change your password</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-field"><label for="pw-now">Password now</label><input class="s-input" id="pw-now" type="password" autocomplete="current-password" autofocus></div>
+  <div class="s-field"><div class="s-field-q"><label for="pw-new">New password</label><p class="s-hint" id="pw-new-h">At least 12 characters. A short sentence is easy to remember.</p></div><input class="s-input" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-h"></div>
+  <p>Your other devices are signed out.</p>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-close data-toast="Password changed">Change password</button></div>
+</dialog>
+</div>
+<script src="/design/kit.min.js" defer></script>
+</body>
+</html>

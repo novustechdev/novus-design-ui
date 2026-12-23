@@ -3,6 +3,28 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## Unreleased: screens
+
+The screens most products need are drawn once, from the components there are, with four rules behind them (U21 to U24). Each is in
+[Example screens](guides/SCREENS.md#screens-most-products-need), in both themes and at both widths, and `novus add` copies it.
+
+- Roles: `roles`. One table of what each role allows and who holds it, open to everybody, so a person without a right finds who has it (U21, U13).
+- Import a file: `import`, `import-columns`, `import-check`, `import-running`. File, columns, check and importing, in steps. Nothing is written
+  before the check; each row with a mistake says what to change; the import is long work that can be left (U22, U1).
+- Audit log: `audit`, `audit-entry`. Who did what and when, at the exact time, with filters and export. A row opens its entry, with What changed
+  (U5, W11).
+- Your settings: `account`, `notifications`. Name, email, password, two-step sign-in, signed-in devices and language and time; and for each kind
+  of event, in the product and by email, at once, in a daily summary or never. Work that waits for the person always reaches them (U23, M15).
+- Search results: `search`, `search-none`. Grouped by kind, the matched words marked, filters by kind and time, and what to do when nothing
+  matches (W7, U7).
+- Offline: `offline`, `offline-back`, two states. A banner over the page that is open, not a page of its own; on return, a toast says what was
+  sent (U24, U2).
+- U21 to U24 in [Everyday use](guides/ENTERPRISE.md): rights come with a role; an import checks before it writes; people choose how they are
+  told, not whether; a lost connection is said once and the page stays.
+- The example menu: Roles and Audit log open their screens, and the person menu has Your settings (M15).
+- A screen template may start with a banner, which stands before the app, and may end with a drawer or a dialog, which stands after the page.
+  A drawer there opens over the list as a sheet.
+
 ## 1.8.0, 23 December 2026
 
 The best of the old Novus design and the new one. Charts, slides and dashboards take more colour, in a fixed stack, and the documents keep

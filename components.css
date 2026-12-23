@@ -1197,7 +1197,7 @@ dialog.s-dialog>*{margin:0}
     width:min(24rem,92vw);box-shadow:var(--shadow-3)}
 }
 @media (max-width:760px){
-  .s-app[data-drawer="open"] .s-drawer{inset:0;width:auto}
+  .s-app[data-drawer="open"] .s-drawer,.s-app:not([data-col="split"],[data-col="stack"])[data-drawer="open"] .s-drawer,.s-drawer[data-open="true"]{inset:0;width:auto}
   .s-drawer-back{display:inline-flex}
   .s-drawer-head .s-icbtn{display:none}
 }
@@ -1250,7 +1250,7 @@ dialog.s-dialog>*{margin:0}
   .s-who-n,.s-who-ch{display:none}
 }
 @media (max-width:1100px){
-  .s-app,.s-app[data-rail="closed"]{grid-template-columns:minmax(0,1fr)}
+  .s-app,.s-app[data-rail="closed"],.s-app[data-col="split"],.s-app[data-col="split"][data-rail="closed"]{grid-template-columns:minmax(0,1fr)}
   .s-hdr,.s-main{grid-column:1}
   .s-hdr .s-brand{display:flex}
   .s-scope-tr,.s-scope-sep{display:none}
@@ -1299,7 +1299,7 @@ dialog.s-dialog>*{margin:0}
   .s-figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-peer)}
   .s-figure,.s-figure-a{padding:var(--space-4)}
   .s-tbl thead{display:none}
-  .s-tbl,.s-tbl :is(tbody,tr){display:block}
+  .s-tbl,.s-tbl :is(tbody,tfoot,tr){display:block}
   .s-tbl tr{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border)}
   .s-tbl tr:last-child{border-bottom:0}
   .s-tbl td,.s-tbl td:is(:first-child,:last-child){display:flex;flex-wrap:wrap;

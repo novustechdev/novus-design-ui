@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Import a file, step 1 of 3: upload. Something done once is a form with steps. It says what the file holds, and earlier imports stay in sight. From novus-design-kit: change the words and the rows, keep the order. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import requests - novasample</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Before the first paint, so the page never flashes in the wrong theme. */
+(function(d,s){try{var t=s.getItem("novus.theme"),e=s.getItem("novus.edges");if(t)d.setAttribute("data-theme",t);if(e)d.setAttribute("data-edges",e)}catch(x){}}(document.documentElement,localStorage));
+</script>
+<link rel="stylesheet" href="/design/kit.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the page</a>
+<div class="s-app" data-rail="open">
+  <!-- The menu. Keep only the rows this product has (M2), and the product's own name and mark. -->
+  <nav class="s-nav" aria-label="Main">
+    <div class="s-nav-head">
+      <a class="s-logo" href="dashboard.html" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a>
+      <button class="s-icbtn" type="button" data-nav-toggle aria-label="Close the menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button>
+    </div>
+    <div class="s-nav-list">
+      <ul class="s-navl">
+        <li><a class="s-navlink" href="dashboard.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#dashboard"/></svg></span><span class="s-navlink-t">Dashboard</span></a></li>
+      </ul>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-work">Work</span>
+        <ul class="s-navl" aria-labelledby="nav-work">
+          <li><a class="s-navlink" href="list.html" aria-current="page"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">Requests</span><span class="s-badge-n" aria-label="12 waiting">12</span></a></li>
+          <li><a class="s-navlink" href="approve.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#audit"/></svg></span><span class="s-navlink-t">Approvals</span><span class="s-badge-n" data-late aria-label="3, one is late">3</span></a></li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#flag"/></svg></span><span class="s-navlink-t">Flagged</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-who">Company</span>
+        <ul class="s-navl" aria-labelledby="nav-who">
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#package"/></svg></span><span class="s-navlink-t">Suppliers</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-org"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#building"/></svg></span><span class="s-navlink-t">Organisation</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-org">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Teams</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Offices</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">People</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-money">Money</span>
+        <ul class="s-navl" aria-labelledby="nav-money">
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-budgets"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chart-bar"/></svg></span><span class="s-navlink-t">Budgets</span><span class="s-badge-n">2</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-budgets">
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Cost centres</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Overspend</span><span class="s-badge-n">2</span></a></li>
+              <li><a class="s-navlink" href="#"><span class="s-navlink-t">Forecasts</span></a></li>
+            </ul>
+          </li>
+          <li><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#report"/></svg></span><span class="s-navlink-t">Reports</span></a></li>
+        </ul>
+      </div>
+      <div class="s-navgroup"><span class="s-navhead" id="nav-setup">Set-up</span>
+        <ul class="s-navl" aria-labelledby="nav-setup">
+          <li><a class="s-navlink" href="form.html"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#sliders"/></svg></span><span class="s-navlink-t">Limits</span></a></li>
+          <li class="s-navp">
+            <button class="s-navlink" type="button" aria-expanded="false" aria-controls="nav-access"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#key"/></svg></span><span class="s-navlink-t">Access</span><svg class="ico s-navlink-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+            <ul class="s-navsub" id="nav-access">
+              <li><a class="s-navlink" href="roles.html"><span class="s-navlink-t">Roles</span></a></li>
+              <li><a class="s-navlink" href="audit.html"><span class="s-navlink-t">Audit log</span></a></li>
+              <li><a class="s-navlink" href="settings.html"><span class="s-navlink-t">Settings</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="s-navscrim"></div>
+  <header class="s-hdr">
+    <button class="s-icbtn s-navtoggle" type="button" data-nav-toggle aria-expanded="true" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
+    <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
+    <div class="s-hdr-sp">
+      <button class="s-icbtn" type="button" aria-label="Help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
+      <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
+      <div class="s-more">
+        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
+        <div class="s-menu-pop" id="who" hidden>
+          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
+          <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
+          <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
+          <a class="s-btn s-btn3 s-menu-act" href="account.html">Your settings</a>
+          <a class="s-btn s-btn3 s-menu-act" href="signed-out.html">Sign out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- The page. Its zones stand in this order (P1). Leave out what it does not need. -->
+  <main class="s-main" id="main" tabindex="0"><div class="s-view">
+<div class="s-pg-head"><div class="s-pg-head-main"><nav class="s-crumbs" aria-label="Back to"><ol><li><a href="list.html">Requests</a></li></ol></nav><div class="s-h1-row"><h1 class="s-h1">Import requests</h1></div></div></div>
+<div class="s-formpage">
+<div class="s-formpage-main">
+<ol class="s-steps" aria-label="Steps of the import">
+  <li aria-current="step"><span class="s-mark" data-s="now">1</span>File<span class="s-sr">, you are here</span></li>
+  <li><span class="s-mark">2</span>Columns<span class="s-sr">, to do</span></li>
+  <li><span class="s-mark">3</span>Check<span class="s-sr">, to do</span></li>
+</ol>
+<section class="s-card">
+  <header class="s-head2"><div class="s-head2-row"><h2>File</h2></div><p class="s-card-desc">One request in each row, under a row of column names.</p></header>
+  <div class="s-card-body">
+    <label class="s-drop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#upload"/></svg><span class="s-drop-t">Drop a file here, or choose one</span><span class="s-muted">CSV or Excel, up to 50 MB</span><input type="file" class="s-sr" accept=".csv,.xlsx"></label>
+    <p><a href="#">A file to start from, CSV, 2 KB</a></p>
+  </div>
+</section>
+<section class="s-card">
+  <header><div class="s-card-head"><h2>Earlier imports</h2><div class="s-card-meta"><span class="s-count">3</span></div></div></header>
+  <ul class="s-rows">
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">requests-november.csv</span><span class="s-rows-s">By Mei Chen, 2 Dec 2026</span></span><span class="s-rows-e">2,904 requests</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">requests-october.csv</span><span class="s-rows-s">By Alex Morgan, 4 Nov 2026, 14 rows left out</span></span><span class="s-rows-e">3,118 requests</span></a></li>
+    <li><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">requests-september.csv</span><span class="s-rows-s">By Mei Chen, 3 Oct 2026</span></span><span class="s-rows-e">2,577 requests</span></a></li>
+  </ul>
+</section>
+<div class="s-savebar"><span class="s-savebar-n"><b>Step 1 of 3.</b> Choose a file to go on.</span><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Match the columns</button></div>
+</div>
+</div>
+  </div></main>
+
+</div>
+<script src="/design/kit.min.js" defer></script>
+</body>
+</html>
