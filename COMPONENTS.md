@@ -1747,13 +1747,17 @@ with `showModal()`, which holds the focus and closes on Escape. Its parts are 24
 
 One line that confirms what a person just did. It goes away by itself, back down the edge it came
 from (`s-out`), so it never carries an error somebody has to act on, or the only copy of anything.
-Give it `role="status"`. `s-toast-bad` says that the act just done did not
-happen and needs nothing more, such as "Not assigned: somebody else took it". A failure that needs a fix
-stays on the page as an error.
+Show it with `NovusKit.toast("Alert assigned to you")`, or `data-toast` on a button. `kit.js` has a
+screen reader say it once, by a status that waits in the page (Y8), so the toast itself is not a status.
+`s-toast-bad` says that the act just done did not happen and needs nothing more, such as "Not assigned:
+somebody else took it"; it is said as an alert. A failure that needs a fix stays on the page as an error.
 
 ```html frame
-<div class="s-toast" role="status">Alert assigned to you</div>
+<div class="s-toast">Alert assigned to you</div>
 ```
+
+- Anything else a person should hear without moving, such as how many results a filter left, is said
+  with `NovusKit.announce(words)`, or by a status written in the page before its words arrive.
 
 ### Selection bar
 

@@ -46,7 +46,8 @@ jobs:
       matrix:
         include:
           - reader: VoiceOver
-            os: macos-15
+            # Intel: GitHub's Apple-chip Macs were too few to take the job on 23 Dec 2026.
+            os: macos-15-intel
             browser: webkit
             wrap: ""
           - reader: NVDA
