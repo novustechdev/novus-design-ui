@@ -24,7 +24,9 @@ const tabTo = async (page, reader, target) => {
   });
   // VoiceOver may still be saying the quiet stop: let it finish, and keep all it says from the Tab on.
   await page.waitForTimeout(900);
-  const from = (await reader.spokenPhraseLog()).length, one = await heard(reader, () => page.keyboard.press("Tab"));
+  // Safari's engine skips a link on Tab; a person there holds Option, as here.
+  const key = page.context().browser().browserType().name() === "webkit" ? "Alt+Tab" : "Tab";
+  const from = (await reader.spokenPhraseLog()).length, one = await heard(reader, () => page.keyboard.press(key));
   return [one, ...(await reader.spokenPhraseLog()).slice(from)].join(" | ");
 };
 const keep = async (info, reader) => {
