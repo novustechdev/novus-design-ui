@@ -974,6 +974,7 @@ menus fold into one Filters button with a count, and the search stays (P6).
   from their `data-set`, and follows them as they change. A screen reader says it with the word. No script does it.
 - More than four questions: keep the four most used and put the rest behind "More filters"
   (`s-fmore`).
+- A list with [named views](#named-views) has its Views menu first, before the search.
 - Keep the filters in the address, so a filtered list can be shared and the back button works.
 - A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.
 - Filled is only for a search and a toolbar filter. A field in a form is never filled.
@@ -997,6 +998,76 @@ menus fold into one Filters button with a count, and the search stays (P6).
   <header><div class="s-card-head"><h2 id="g-file">Files</h2><div class="s-card-meta"><span class="s-count">1</span></div></div></header>
   <ul class="s-rows"><li data-age="1"><a class="s-rows-i" href="#"><span class="s-rows-m"><span class="s-rows-t">quote-2231.pdf</span></span></a></li></ul>
 </section>
+```
+
+### Named views
+
+A list's filters kept under a name, so a person opens the same rows in one press (U7). One Views menu holds them: the views
+of the person's role first, then the person's own. It is the first part of the [filter bar](#filter-bar), before the search,
+because it sets the others. It is a filter menu, so it needs no script of its own.
+
+```html
+<div class="s-filterbar">
+  <details class="s-filterbar-g s-fsel">
+    <summary><span class="s-filterbar-l">View</span><span class="s-fsel-v">Waiting for me</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c">
+      <div role="group" aria-labelledby="nv-role"><span class="s-opt-h" id="nv-role">For approvers</span>
+        <a class="s-more-i" href="#" aria-current="true">Waiting for me</a>
+        <a class="s-more-i" href="#" aria-current="false">Late</a>
+        <a class="s-more-i" href="#" aria-current="false">All requests</a>
+      </div>
+      <div role="group" aria-labelledby="nv-mine"><span class="s-opt-h" id="nv-mine">Yours</span>
+        <a class="s-more-i" href="#" aria-current="false">Over USD 10,000</a>
+        <a class="s-more-i" href="#" aria-current="false">Harbour Supplies Ltd</a>
+      </div>
+      <hr class="s-more-sep">
+      <button class="s-more-i" type="button" data-open="nv-save">Save as a view</button>
+    </div>
+  </details>
+  <div class="s-filterbar-search">
+    <label class="s-sr" for="nv-q">Search requests</label>
+    <input class="s-input" id="nv-q" type="search" placeholder="Request, team or supplier">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
+  </div>
+</div>
+<dialog class="s-dialog" id="nv-save" aria-labelledby="nv-save-h">
+  <div class="s-dialog-head"><h2 id="nv-save-h">Name this view</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-field"><div class="s-field-q"><label for="nv-name">Name</label><p class="s-hint" id="nv-name-h">It keeps these filters, the order and the columns.</p></div><input class="s-input" id="nv-name" required aria-describedby="nv-name-h" autofocus><p class="s-field__error" id="nv-name-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Enter a name for the view.</span></p></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-check data-close data-toast="View saved">Save view</button></div>
+</dialog>
+```
+
+- Each view is a link with its filters in the address, so Back works and a colleague opens the same rows. The open one is
+  `aria-current="true"` and ticked; the others say `aria-current="false"`, so they keep the tick's room.
+- The views of a role are set up for it (R6). A person sees no view of a page they may not open, and the order never changes
+  with use (M16). A person's own come under them, in the order they were saved.
+- Save as a view asks one thing in a [dialog](#dialog): its name. The view keeps the filters, the order and the columns in sight,
+  and opens under Yours. A person renames or deletes their views in their own settings.
+- A list whose views are few and fixed shows them as [tabs](#tabs), and has no Views menu. Never both for the same rows.
+- Escape closes the menu, and Tab moves through it, as through any filter menu.
+- Past about fifteen views, a search stands at the top of the menu (P1). `data-find` on it narrows the views as it is typed,
+  and a group with none left goes. Once typing stops, a status says how many are left. `filters.js` does it, on that page only.
+
+```html
+<div class="s-filterbar">
+  <details class="s-filterbar-g s-fsel">
+    <summary><span class="s-filterbar-l">View</span><span class="s-fsel-v">Late</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c">
+      <label class="s-sr" for="nv-find">Find a view</label>
+      <input class="s-input" id="nv-find" type="search" placeholder="Find a view" data-find>
+      <div role="group" aria-labelledby="nv-role2"><span class="s-opt-h" id="nv-role2">For supervisors</span>
+        <a class="s-more-i" href="#" aria-current="false">Waiting for me</a>
+        <a class="s-more-i" href="#" aria-current="true">Late</a>
+        <a class="s-more-i" href="#" aria-current="false">Over a limit</a>
+      </div>
+      <div role="group" aria-labelledby="nv-mine2"><span class="s-opt-h" id="nv-mine2">Yours</span>
+        <a class="s-more-i" href="#" aria-current="false">Field sales, this month</a>
+        <a class="s-more-i" href="#" aria-current="false">North office, late</a>
+      </div>
+      <p class="s-opt-none" data-none hidden>No view is called that.</p>
+    </div>
+  </details>
+</div>
 ```
 
 ### Chip
@@ -1027,16 +1098,21 @@ The parts of one page. One row on a page and never two. Each tab is a link with 
 </nav>
 ```
 
-- Two to seven tabs, one or two words each. No icons in them.
+- Two to six tabs, one or two words each (M20, W2). No icons in them. Past six, join two, or make one a child in the menu (M2).
+- The first tab holds what most people come for, and the page opens on it.
+- What people compare stands on one tab, never split across two. Views of the same rows, such as a table or a chart, are a
+  [segmented control](#segmented-control) inside the tab, not more tabs.
 - A count stands in a tab only when it tells somebody where the work is.
 - On a narrow window the row scrolls sideways, the side that hides more fades, and the open tab is in sight. `kit.js` does it (M20).
+- The keys are the browser's for links: Tab reaches each tab, Enter opens it.
 
 ### Segmented control
 
-Two to four ways of looking at the same thing, switched at once: it stands in the page head or on a
-section's title line, 36 px tall. Inside a condition or a sentence it may hold a saved answer of two
-or three single words, such as All or Any, Yes or No; it is then built from radio buttons, so it is
-read as a choice (F10).
+Two to four ways of looking at the same rows, switched at once: table or chart, by day or by week, mine
+or all (M20). It stands on a section's title line, or inside a tab, 36 px tall. It stands in the page head
+only on a page without tabs. Views that answer different questions are tabs, not this. Inside a condition
+or a sentence it may hold a saved answer of two or three single words, such as All or Any, Yes or No; it is
+then built from radio buttons, so it is read as a choice (F10).
 
 ```html
 <div class="s-cluster">
@@ -1051,7 +1127,8 @@ read as a choice (F10).
 </div>
 ```
 
-- When a tab needs a second choice inside it, use this and not another row of tabs.
+- When a tab needs a second choice inside it, use this and not another row of tabs. Never beside the tabs in the page
+  head: `check` finds it there (M20).
 - A control built from buttons gives the chosen one `aria-checked="true"` (or `aria-pressed`), keeps
   only it in the tab order, and moves with the arrows, Home and End.
 
@@ -1182,6 +1259,34 @@ The pages of a long list, at the right of its foot, with the count at the left. 
 - On a phone only the page you are on is left, between the two arrows.
 - Not shown for one page. "Show more" instead only where nobody needs to come back to a place in the list, such as a history.
 
+### Show all
+
+A few rows of a longer list, then the way to all of them (R5), such as a record's earlier requests. The link names the list
+and its count. It opens the list's own page, filtered to these rows, so Back returns here.
+
+```html
+<section class="s-card">
+  <header><div class="s-card-head"><h2>Earlier requests</h2></div><div class="s-card-acts"><a class="s-btn s-btn3" href="#">Show all 14</a></div></header>
+  <div class="s-scroll"><table class="s-tbl">
+    <thead><tr><th>Request</th><th>Sent</th><th class="s-num">Cost</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">REQ-1024</a></td><td data-label="Sent">2 Dec 2026</td><td class="s-num" data-label="Cost">USD 4,100.00</td></tr>
+      <tr><td><a href="#">REQ-1019</a></td><td data-label="Sent">18 Nov 2026</td><td class="s-num" data-label="Cost">USD 964.00</td></tr>
+      <tr><td><a href="#">REQ-1012</a></td><td data-label="Sent">7 Nov 2026</td><td class="s-num" data-label="Cost">USD 381.50</td></tr>
+    </tbody>
+  </table></div>
+</section>
+```
+
+- One name everywhere: Show all and the count of the whole list, "Show all 14". Where the count already stands beside the
+  title, "Show all requests". Never See all, View all or More (C5).
+- It is an outlined link on the section's title line, at the right (P2). With no room, it goes under the title.
+- Up to ten rows in a record, before it (SCREENS). A dashboard shows the rows that are due, and no more.
+- It goes to a page. It never makes the section longer in place: that is a list's pages, or Show more in a history (Pages of
+  a list).
+- The address of the list it opens carries the filter, such as `requests.html?supplier=harbour`, so the same rows are there (U7).
+- Not shown when every row is already in sight.
+
 ### Previous and next
 
 On a record opened from a list: the one before and the one after, in the order of that list, and where this one is (U6).
@@ -1269,7 +1374,7 @@ phone layout shows beside the value, or says with it on a small card.
 - `s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.
 - Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.
 - No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.
-- `s-tbl--dense` has 36 px rows, for people who compare all day (U10).
+- `s-tbl--dense` has 36 px rows, for people who compare all day, chosen by each person in the Columns menu ([Compact rows](#compact-rows), U10).
 - An empty cell is empty. No dash and no "N/A" (W11).
 - A list people work in all day may let each person choose its [columns](#columns-a-person-chooses) and their [widths](#column-widths), open a row's
   [details](#row-details) under it, and change a value [in its cell](#value-edited-in-place). `tables.js` does these.
@@ -1330,6 +1435,49 @@ title line, and the choice is kept for that person (U7).
 - `tables.js` hides the column's cells, the rows that arrive later too, and keeps the choice in this browser, by the table's id. Load it after
   `kit.min.js`: `<script src="/design/tables.js" defer></script>`. A product with its own script keeps the choice for the person, not in the address.
 - Offer only columns somebody needs. Eight shown is still the limit (Table).
+- The same menu holds the person's choice of [compact rows](#compact-rows), after a line.
+
+### Compact rows
+
+Rows of 36 px instead of 52, for a person who compares rows all day (U10). The choice is the person's, in the list's Columns
+menu, after its columns, and it is kept for them. Everybody starts roomy. The type stays 14 px in both.
+
+```html
+<section class="s-card">
+  <header>
+    <div class="s-card-head"><h2>Requests</h2></div>
+    <div class="s-card-acts"><div class="s-more">
+      <button class="s-btn s-btn3" type="button" aria-haspopup="menu" aria-expanded="false" data-pop="dn-cols"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#columns"/></svg>Columns</button>
+      <div class="s-more-menu" id="dn-cols" role="menu" aria-label="Columns and rows" data-cols="dn-requests" hidden>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Request</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="owner">Owner</button>
+        <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="cost">Cost</button>
+        <hr class="s-more-sep">
+        <div role="group" aria-labelledby="dn-rows"><span class="s-opt-h" id="dn-rows">Rows</span>
+          <button class="s-more-i" type="button" role="menuitemradio" aria-checked="true" data-dense="false">Roomy</button>
+          <button class="s-more-i" type="button" role="menuitemradio" aria-checked="false" data-dense="true">Compact</button>
+        </div>
+      </div>
+    </div></div>
+  </header>
+  <div class="s-scroll">
+    <table class="s-tbl" id="dn-requests">
+      <thead><tr><th>Request</th><th data-col="owner">Owner</th><th class="s-num" data-col="cost">Cost</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">REQ-1047</a></td><td data-label="Owner">Alex Morgan</td><td class="s-num" data-label="Cost">USD 18,400.00</td></tr>
+        <tr><td><a href="#">REQ-1053</a></td><td data-label="Owner">Mei Chen</td><td class="s-num" data-label="Cost">USD 845.00</td></tr>
+        <tr><td><a href="#">REQ-1058</a></td><td data-label="Owner">Daniel Ruiz</td><td class="s-num" data-label="Cost">USD 2,300.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+```
+
+- Rows is a group of two `menuitemradio`, Roomy and Compact, with `data-dense="false"` and `"true"`. The arrows reach them as any
+  item of the menu, Space or Enter chooses one, and the menu stays open.
+- `tables.js` puts `s-tbl--dense` on the table, ticks the choice and keeps it in this browser with the table's columns, by its
+  id. A product with its own script keeps it for the person, not in the address (U7).
+- Never compact to make a busy page fit: cut it in the order of R5. On a phone the table is cards, and the choice does nothing.
 
 ### Column widths
 
@@ -1490,9 +1638,9 @@ facts stand in a column on the right.
 
 ### Gate
 
-A step a record waits at for a person: what it waits for, the note the step wrote, and the one or two
-buttons this person may use next. When this person may not act, the sentence naming who may stands
-in their place. It is drawn on a record and in the drawer beside a list.
+A step a record waits at for a person: what it waits for, the note the step wrote, and the outcomes
+this person may choose next, two to four of them (U25). When this person may not act, the sentence naming
+who may stands in their place. It is drawn on a record and in the drawer beside a list.
 
 ```html
 <div class="s-gate">
@@ -1504,6 +1652,13 @@ in their place. It is drawn on a record and in the drawer beside a list.
 
 - Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead:
   "Sam Okafor or another supervisor approves this."
+- Each outcome is a button that names it. A second person's decision keeps Approve and Send back (U4). A fifth outcome, the
+  rarest, goes in More: `check` finds more than four (U25).
+- In a judgement with no usual answer the outcomes weigh the same: none solid, none focused first. In a queue each
+  shows its key (`s-key`, U8).
+- An outcome that ends the record without its act, such as Decline, asks for one reason in a [dialog](#dialog). One that cannot be
+  undone asks first (U3), and stands apart (P5).
+- Every way into the record, such as the work tray or a drawer, shows the same gate. Then the next one opens (U6).
 
 ### Journey line
 
@@ -1743,10 +1898,47 @@ and the whole screen below 760 px, with Back.
   when the script is not there.
 - Over the page, the rest of the page is inert while the drawer is open, so the focus and a screen reader stay in it. Beside the
   list, in a split view, the list stays in use.
+- A drawer for every page, such as the [Help panel](#help-panel), stands after `s-app`, in the body. `kit.js` then marks the
+  body, and the drawer is always a sheet over the page.
 - The product fills the drawer with the row's record before it opens, or opens it with the row's words and fills the rest as they
   arrive (U1).
 - Its solid button may show beside the page's, because it acts on the row, not on the page (C2).
-- Never put a form with more than three fields in a drawer.
+- It holds what decides the next step, and no more (P16): the facts, the reasons, one table of five rows at most, one note and its
+  acts. It may end in one closed [disclosure](#disclosure) for raw data, with nothing closed inside it. No tabs, and no form of more
+  than three fields. More than that is the record's own page, behind its button.
+- A drawer never opens a drawer or a dialog. Something that needs another step opens the record's page.
+
+### Help panel
+
+The help of one page, behind the help sign in the header, one press away on every page (U18). A [drawer](#drawer) over the page.
+It holds what the page is for in one sentence, its keys, its words and a link to the guide, in 150 words at most. The `?` key
+opens it at its keys (U8).
+
+```html frame
+<aside class="s-drawer s-help" id="help-ex" data-open="true" aria-labelledby="help-ex-h">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button" data-close>Back</button><h2 class="s-drawer-title" id="help-ex-h" tabindex="-1">Help</h2><button class="s-icbtn" type="button" aria-label="Close help" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+  <div class="s-drawer-body"><div class="s-stack">
+    <p>The requests your teams sent that wait for a decision, the first due at the top.</p>
+    <div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+      <dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the request in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+    <div class="s-stack s-stack--tight"><h3>Words</h3>
+      <dl class="s-kv"><dt>Waiting</dt><dd>It needs a decision from you or your team.</dd><dt>Owner</dt><dd>Who decides it. Nobody yet means anyone may take it.</dd></dl></div>
+    <p><a href="#">Guide to requests</a></p>
+  </div></div>
+</aside>
+```
+
+- It stands after `s-app`, as the last thing in the body, with `id="help"`. The help sign opens it:
+  `<button class="s-icbtn" type="button" aria-label="Help" aria-controls="help" aria-keyshortcuts="?" data-open="help">`. Every
+  finished page has one (`templates/shell.html`), filled from `templates/help.html`.
+- `kit.js` opens it as it opens any drawer. The focus goes to its title, and the page under it waits inert. Back, Close and
+  Escape close it and give the focus back. `?` opens it with the focus on the heading marked `data-keys` and `tabindex="-1"`,
+  unless the focus is in a field, a dialog or another drawer. Close is named "Close help", so it is not mistaken for a drawer's
+  Close.
+- At 1440 px it is a sheet over the right of the page, and the whole screen below 760 px, with Back.
+- List only the keys that work on that page. A word is one the page uses and a person may not know, said in one line.
+- Nothing a person must know before an act stands only here: that goes beside the act, in one line (R4).
+- The guide is the product's own, in the same tab. No tour, no video and no second help sign.
 
 ### Dialog
 
@@ -1766,6 +1958,38 @@ with `showModal()`, which holds the focus and closes on Escape. Its parts are 24
 
 - The title asks the question, and the buttons repeat the verb. Never "Are you sure?" with "Yes".
 - Do not confirm an act that is easily undone. Do it and show a toast.
+- One question (P16): no table, tabs or steps, three fields at most, and two acts in its foot. A list of up to five names is not a
+  table. A dialog never opens a dialog. Work that needs more is a page.
+- Never a dialog that only asks to be read, with one OK, Got it or Close (U26). That is a [toast](#toast), or a [note](#note) on
+  the page.
+
+An outcome that ends a record without its act, such as Decline, asks for one reason (U25). The reasons are a fixed list, six at
+most: up to four are radio buttons, five or more a [dropdown](#dropdown) (F10). A note is asked only where the next person, a
+policy or the law needs it, and has no hard limit.
+
+```html frame
+<dialog class="s-dialog" open aria-labelledby="dc-h">
+  <div class="s-dialog-head"><h2 id="dc-h">Decline REQ-1047?</h2><button class="s-icbtn" type="button" aria-label="Close" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <fieldset class="s-fieldset">
+    <legend>Why</legend>
+    <div class="s-radios">
+      <label class="s-check"><input class="s-dot-i" type="radio" name="dc-why" required><span class="s-check-t">Not in the budget</span></label>
+      <label class="s-check"><input class="s-dot-i" type="radio" name="dc-why"><span class="s-check-t">Supplier not approved</span></label>
+      <label class="s-check"><input class="s-dot-i" type="radio" name="dc-why"><span class="s-check-t">Asked for twice</span></label>
+      <label class="s-check"><input class="s-dot-i" type="radio" name="dc-why"><span class="s-check-t">Something else</span></label>
+    </div>
+  </fieldset>
+  <div class="s-field"><div class="s-field-q"><label for="dc-note">Note for the requester</label><p class="s-hint" id="dc-note-h">Daniel Ruiz sees this on the request.</p></div><textarea class="s-input" id="dc-note" aria-describedby="dc-note-h"></textarea></div>
+  <div class="s-dialog-foot">
+    <button class="s-btn s-btn3" type="button" data-close>Keep request</button>
+    <button class="s-btn" type="button" data-close data-toast="Declined. Daniel Ruiz is told">Decline request</button>
+  </div>
+</dialog>
+```
+
+- The reason is required, and the note is not, unless the reason is Something else. The product checks both before it declines (F9).
+- The reasons are the same in the history and in the reports, so they can be counted later.
+- Decline stands apart from the solid button of the record (P5), and the dialog's button says the same verb (W4).
 
 ### Toast
 
@@ -1816,7 +2040,7 @@ Only when something has crossed a line: late, over a limit, stopped. At most two
 ```html
 <div class="s-grid s-g2">
   <a class="s-callout s-callout--danger" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#clock"/></svg></span><b class="s-callout-h">REQ-1047 is 40 minutes late</b><span class="s-callout-b">Supplier is not approved yet. USD 18,400.00.</span></a>
-  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#warning"/></svg></span><b class="s-callout-h">Field sales is over its budget by USD 1,250</b><span class="s-callout-b">Two requests wait on it.</span></a>
+  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#warning"/></svg></span><b class="s-callout-h">Field sales is over its budget</b><span class="s-callout-b">USD 1,250 over, so two requests wait.</span></a>
 </div>
 ```
 
@@ -1908,8 +2132,9 @@ What happened, what to do, and the reference to quote. Never a bare code and nev
 
 ### Steps
 
-A process somebody goes through once, such as loading a file. The marks are the index's marks. A form
-people use often is one page with an index, not steps (L8).
+A process somebody goes through once, such as loading a file, in three to eight steps. The marks are the
+index's marks. A form people use often is one page with an index, not steps (L8). First cut the fields
+nobody needs; two steps left are one page.
 
 ```html
 <ol class="s-steps">
@@ -1918,6 +2143,8 @@ people use often is one page with an index, not steps (L8).
   <li><span class="s-mark">3</span>Check</li>
 </ol>
 ```
+
+- `check` finds steps fewer than three or more than eight (L8). The step a person is on is `aria-current="step"`.
 
 ### Disclosure
 
@@ -1939,7 +2166,7 @@ when a keyboard is in use.
 
 ### Banner
 
-One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious.
+One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious (U26). The three kinds stand together here only to show them.
 
 ```html
 <div class="s-stack s-stack--tight">
@@ -1950,6 +2177,8 @@ One line across the top of the whole product, for what is true on every page: a 
 ```
 
 - It is the first child of the body, before `s-app`. What concerns one page is a note on that page.
+- When a second one is true, the more serious stays and the other waits until it goes. `check` finds two banners on a page
+  that says its kind (U26).
 
 ### Session about to end
 
@@ -2531,6 +2760,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Data grid | [Table](#table) |
 | Date picker, calendar | [Date](#date) |
 | Date range picker, period picker | [Date range](#date-range) |
+| Density, row height, compact mode, display density | [Compact rows](#compact-rows) |
 | Description list, property list, key value, details list | [Facts](#facts) |
 | Divider | nothing: sections are separated by space (E2) |
 | Dropzone, uploader | [File drop](#file-drop) and [Files](#files) |
@@ -2538,6 +2768,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Expandable row, row expansion, detail row | [Row details](#row-details) |
 | File input, file picker, file trigger | [File field](#file-field) |
 | Gallery, photos, thumbnails, image list | [Pictures](#pictures) |
+| Help drawer, help centre, keyboard shortcuts, shortcut sheet | [Help panel](#help-panel) |
 | KPI, metric, stat | [Figures](#figures) |
 | Mentions, @mention, tag a person | [Mention](#mention) |
 | Loader | [Loading](#loading), [Spinner](#spinner), [Long work](#long-work) |
@@ -2549,6 +2780,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Offcanvas, side sheet | [Drawer](#drawer) |
 | Pagination | [Pages of a list](#pages-of-a-list) |
 | Pill | [Tag](#tag), or [Chip](#chip) in a filter |
+| Saved views, saved filters, saved searches, list views, variant management | [Named views](#named-views) |
 | RTL, right to left, i18n, localisation, locale, translation | `lang` and `dir` on the page, and the table of the kit's own words: W15 to W17 |
 | Rich text editor, WYSIWYG, text editor | [Formatted text](#formatted-text) |
 | Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
@@ -2564,6 +2796,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Time zone picker, time zone select | [Time zone](#time-zone) |
 | Timeline, activity log | [History](#history) |
 | Toggle | [Switch](#switch) |
+| View all, see all | [Show all](#show-all) |
 
 **None of these, on purpose:** a carousel, a floating action button, a mega menu, a tour with balloons, a ticker, a counter that runs up, a background video, a card that flips,
 a menu that opens on pointing, an endless list, a captcha puzzle.

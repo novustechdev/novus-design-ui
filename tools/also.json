@@ -59,5 +59,9 @@
  "Workspace switcher": "workspace organisation organization org account tenant team switch change company",
  "Formatted text": "rich text richtext editor wysiwyg bold italic list link markdown tiptap lexical prosemirror quill",
  "Mention": "mentions at tag person people notify note comment",
- "Checking a form": "validation form validation error message error summary required inline error invalid"
+ "Checking a form": "validation form validation error message error summary required inline error invalid",
+ "Help panel": "help shortcuts keys keyboard glossary guide question mark",
+ "Show all": "view all see all more link full list",
+ "Named views": "saved views filters presets variants list views",
+ "Compact rows": "density dense compact row height comfortable roomy"
 }
