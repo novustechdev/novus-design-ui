@@ -937,7 +937,8 @@ Turn it on with `data-edges="clear"` on `<html>`. The button at the top of this 
 
 One line above a list: a search, then one menu for each question. The search and the menus are
 filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its
-question and its answer together, and turns blue when it is narrowing the list.
+question and its answer together, and turns blue when it is narrowing the list. On a phone the
+menus fold into one Filters button with a count, and the search stays (P6).
 
 ```html
 <div class="s-filterbar">
@@ -946,6 +947,7 @@ question and its answer together, and turns blue when it is narrowing the list.
     <input class="s-input" id="f-q" type="search" placeholder="Request, person or supplier">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
   </div>
+  <details class="s-ffold"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#filter"/></svg>Filters<span class="s-ffold-n"></span></summary></details>
   <details class="s-filterbar-g s-fsel" data-set="true">
     <summary><span class="s-filterbar-l">Status</span><span class="s-fsel-v">Open</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
     <div class="s-filterbar-c">
@@ -967,6 +969,9 @@ question and its answer together, and turns blue when it is narrowing the list.
 
 - Set `data-set="true"` while the menu is narrowing the list, and `"false"` on its "Any" answer.
 - Close an open menu when somebody picks, clicks elsewhere or presses Escape.
+- `s-ffold` stands after the search and before the menus, with nothing in it but its summary. It shows only on a phone,
+  beside the search, and opens the menus one to a line. `s-ffold-n` stays empty: it shows how many menus narrow the list,
+  from their `data-set`, and follows them as they change. A screen reader says it with the word. No script does it.
 - More than four questions: keep the four most used and put the rest behind "More filters"
   (`s-fmore`).
 - Keep the filters in the address, so a filtered list can be shared and the back button works.
@@ -1232,7 +1237,7 @@ is kept for them (U7).
 
 The first column identifies the row and opens it. Six columns is comfortable and eight is the limit.
 Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the
-phone layout shows beside the value.
+phone layout shows beside the value, or says with it on a small card.
 
 ```html
 <section class="s-card">
@@ -1256,8 +1261,11 @@ phone layout shows beside the value.
 - `s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go
   by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.
 - `tabindex="0"` on a row makes it a row that opens. Enter opens the record and Space the drawer.
+- On a phone a row that opens is a small card (P14). Its name and its state, the cell with an `s-tag`, stand on the first line,
+  and the other values follow, three lines at most. Choose the columns so they fit, and mark the rest `s-col-low`. A row that does
+  not open, such as a table of controls, keeps every value beside its column's name.
 - `s-col-low`, on the head and on every cell of a column, lets that column step aside when the list
-  is narrow.
+  is narrow, and on a phone. The drawer and the record still show it.
 - `s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.
 - Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.
 - No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.

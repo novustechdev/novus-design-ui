@@ -627,6 +627,8 @@ th[aria-sort] .s-sort .ico{color:var(--accent-text)}
 .s-banner a{color:inherit;font-weight:var(--weight-medium);text-decoration:underline}
 body:has(>.s-banner){display:flex;flex-direction:column;height:100dvh}
 body:has(>.s-banner)>.s-app{flex:1 1 auto;height:auto;min-height:0}
+/* Two lines on a phone: the banner keeps its height, and the app takes what is left. */
+body>.s-banner{flex-shrink:0}
 
 /* Waiting, in a place too small for the shape of what is coming. */
 .s-spinner{display:inline-block;width:1rem;height:1rem;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;animation:s-spin .8s linear infinite}

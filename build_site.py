@@ -609,6 +609,11 @@ def read_screens():
                 # An open drawer: a sheet over the list (Drawer).
                 page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
+            # The page says its kind on s-view, so add writes it and the checks measure the page by it (R1).
+            if "page" in meta:
+                if meta["page"] not in ("list", "record", "decision", "dashboard", "form", "settings", "sign-in"):
+                    problems.append(f"{path.name}: page: {meta['page']} is not one of the seven kinds (R1)")
+                page = page.replace('<div class="s-view">', f'<div class="s-view" data-page="{meta["page"]}">', 1)
             # An optional script the screen uses (N3) comes after kit.min.js, as a product loads it.
             for extra in meta.get("scripts", "").split():
                 page = page.replace('<script src="/design/kit.min.js" defer></script>', f'<script src="/design/kit.min.js" defer></script>\n<script src="/design/{extra}" defer></script>', 1)

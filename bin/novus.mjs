@@ -27,7 +27,7 @@ const HELP = `novus-design-kit ${design.version}
   show <name> [--jsx]           one component with its markup, one rule (C2), one token (--gap-peer), one page (list),
                                 one class (s-sel), one guide (charts), one script (charts.js)
   list <what>                   components, rules, tokens, icons, pages, guides, classes
-  add <page> [file]             put a finished page into this product: list, record, form, settings, approve, dashboard,
+  add <page> [file]             put a finished page into this product: list, record, form, settings, decision, dashboard,
                                 sign-in, empty, error and more. A file that ends in .tsx, .jsx, .vue or .svelte is written for that
   check <paths>                 say what is not in the kit, and what to write instead
        [--json] [--look] [--words] [--chars] [--github]
@@ -88,7 +88,8 @@ function init() {
 
 /* ---- add */
 function add() {
-  const [name = "", file] = words, pages = design.templates, t = pages.find(x => x.name === name || basename(x.file) === name);
+  // A page says its kind in data-page (R1), so the kind is a name too: decision is the approve page.
+  const [asked = "", file] = words, name = { decision: "approve" }[asked] || asked, pages = design.templates, t = pages.find(x => x.name === name || basename(x.file) === name);
   if (!t) stop(`${name ? `There is no page called ${name}.` : "Name a page."} ${near(name || "", pages.map(x => x.name)) ? `Did you mean ${near(name, pages.map(x => x.name))}?` : ""}\n${pages.map(x => `  ${x.name.padEnd(18)}${x.about}`).join("\n")}`);
   const out = file || join(existsSync("public") && /html$/.test(t.file) ? "public" : ".", basename(t.file)); if (existsSync(out) && !flags.force) stop(`${out} is already there. Name another file, or add --force.`);
   mkdirSync(dirname(resolve(out)), { recursive: true });

@@ -2702,14 +2702,15 @@
   {
    "name": "Filter bar",
    "section": "Fields",
-   "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list.",
+   "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list. On a phone the menus fold into one Filters button with a count, and the search stays (P6).",
    "markup": [
-    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>",
+    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-ffold\"><summary><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#filter\"/></svg>Filters<span class=\"s-ffold-n\"></span></summary></details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>",
     "<div class=\"s-filterbar\" data-sift=\"main\">\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Kind</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\" data-show=\"\">Any</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\" data-show=\"files\">Files</button></div>\n  </details>\n</div>\n<p class=\"s-sr\" role=\"status\" data-said></p>\n<section class=\"s-card\" aria-labelledby=\"g-file\" data-kind=\"files\">\n  <header><div class=\"s-card-head\"><h2 id=\"g-file\">Files</h2><div class=\"s-card-meta\"><span class=\"s-count\">1</span></div></div></header>\n  <ul class=\"s-rows\"><li data-age=\"1\"><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">quote-2231.pdf</span></span></a></li></ul>\n</section>"
    ],
    "rules": [
     "Set `data-set=\"true\"` while the menu is narrowing the list, and `\"false\"` on its \"Any\" answer.",
     "Close an open menu when somebody picks, clicks elsewhere or presses Escape.",
+    "`s-ffold` stands after the search and before the menus, with nothing in it but its summary. It shows only on a phone, beside the search, and opens the menus one to a line. `s-ffold-n` stays empty: it shows how many menus narrow the list, from their `data-set`, and follows them as they change. A screen reader says it with the word. No script does it.",
     "More than four questions: keep the four most used and put the rest behind \"More filters\" (`s-fmore`).",
     "Keep the filters in the address, so a filtered list can be shared and the back button works.",
     "A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.",
@@ -2721,6 +2722,8 @@
     "s-filterbar-search",
     "s-sr",
     "s-input",
+    "s-ffold",
+    "s-ffold-n",
     "s-filterbar-g",
     "s-fsel",
     "s-filterbar-l",
@@ -2737,6 +2740,7 @@
     "s-rows-t"
    ],
    "codes": [
+    "P6",
     "N3"
    ],
    "also": [],
@@ -3122,7 +3126,7 @@
   {
    "name": "Table",
    "section": "Data",
-   "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value.",
+   "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value, or says with it on a small card.",
    "markup": [
     "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Flagged</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Request</th><th>Reason</th><th class=\"s-num\">Cost</th><th>Priority</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">New supplier, then a large order</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Suppliers</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Reason\">Six requests in an hour</td><td class=\"s-num\" data-label=\"Cost\">USD 845</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Purchases</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">26 to 50 of 128</span><nav class=\"s-pager\" aria-label=\"Pages\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button><a class=\"s-pager-i\" href=\"#\">1</a><a class=\"s-pager-i\" href=\"#\" aria-current=\"page\">2</a><a class=\"s-pager-i\" href=\"#\">3</a><span class=\"s-pager-gap\" aria-hidden=\"true\">...</span><a class=\"s-pager-i\" href=\"#\">6</a><button class=\"s-icbtn\" type=\"button\" aria-label=\"Next page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button></nav></div>\n</section>"
    ],
@@ -3131,7 +3135,8 @@
     "To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class=\"s-sel\" scope=\"col\"><input type=\"checkbox\" aria-label=\"Choose every row shown\"></th>` and each row `<td class=\"s-sel\"><input type=\"checkbox\" aria-label=\"Choose REQ-1047\"></td>`.",
     "`s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.",
     "`tabindex=\"0\"` on a row makes it a row that opens. Enter opens the record and Space the drawer.",
-    "`s-col-low`, on the head and on every cell of a column, lets that column step aside when the list is narrow.",
+    "On a phone a row that opens is a small card (P14). Its name and its state, the cell with an `s-tag`, stand on the first line, and the other values follow, three lines at most. Choose the columns so they fit, and mark the rest `s-col-low`. A row that does not open, such as a table of controls, keeps every value beside its column's name.",
+    "`s-col-low`, on the head and on every cell of a column, lets that column step aside when the list is narrow, and on a phone. The drawer and the record still show it.",
     "`s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.",
     "Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.",
     "No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.",
@@ -3158,6 +3163,7 @@
     "s-pager-gap"
    ],
    "codes": [
+    "P14",
     "U10",
     "W11"
    ],
@@ -8179,6 +8185,8 @@
   "s-err-h",
   "s-expand",
   "s-expand-b",
+  "s-ffold",
+  "s-ffold-n",
   "s-field",
   "s-field--error",
   "s-field-l",
@@ -8682,6 +8690,7 @@
   "data-offset",
   "data-open",
   "data-own",
+  "data-page",
   "data-paused",
   "data-period",
   "data-pop",
