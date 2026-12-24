@@ -42,7 +42,7 @@
   },
   "L8": {
    "title": "A long form is one page with an index",
-   "text": "Not a wizard: the people who use it use it often. The index\nstands beside the form on a desktop and becomes a strip of marks at the top on a phone.",
+   "text": "First cut what is not needed: a field nobody reads, a value\nthe product knows, a default nearly always right. Then, for work people do often, one page with an index, not\na wizard. Steps only for what is done once or rarely, three to eight of them. The index stands beside the form\non a desktop and becomes a strip of marks at the top on a phone. `check` finds steps of fewer than three or more\nthan eight.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "L9": {
@@ -137,7 +137,7 @@
   },
   "F10": {
    "title": "Choose the control by the answer",
-   "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.",
+   "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.\n`check` finds more than four radio buttons in one group: from five, a dropdown.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "F11": {
@@ -157,7 +157,7 @@
   },
   "C1": {
    "title": "One value, one control",
-   "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set.",
+   "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set. Across the product, each list, count, setting and decision has\none home (R6).",
    "file": "DESIGN-LANGUAGE.md"
   },
   "C2": {
@@ -167,7 +167,7 @@
   },
   "C3": {
    "title": "Each kind of help has one look",
-   "text": "The line under a section title says what it is for. A hint says how\nto answer one field. A note (`s-callout`) says something true that changes what the reader does. A\ntooltip names an unlabelled thing. None of them explains how the screen works.",
+   "text": "The line under a section title says what it is for. A hint says how\nto answer one field. A note (`s-callout`) says something true that changes what the reader does. A\ntooltip names an unlabelled thing. None of them explains how the screen works (W8).",
    "file": "DESIGN-LANGUAGE.md"
   },
   "C4": {
@@ -337,7 +337,7 @@
   },
   "K6": {
    "title": "It says what it did not see",
-   "text": "The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so.",
+   "text": "The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so. It also gives what `look` found over the page's budget (R2, R3, P6).",
    "file": "guides/ASSISTANTS.md"
   },
   "K7": {
@@ -359,6 +359,46 @@
    "title": "The kit's files are not touched",
    "text": "A change goes into the product's own stylesheet, or into the kit itself, by the way in [Versions and changes](GOVERNANCE.md).",
    "file": "guides/ASSISTANTS.md"
+  },
+  "R1": {
+   "title": "One page, one kind, one job",
+   "text": "Every screen is one of seven kinds, and does that kind's job only\n([Example screens](SCREENS.md)). The kinds are list, record, decision, dashboard, form, settings and sign-in.\n\nA page may say its kind in `data-page`, on `s-view`, or on `main` where there is no `s-view`. `add` writes it. Without it, the\nchecks tell the kind from the page's parts. A page for one of its states keeps the kind it stands in. A page that is only a\nmessage, whose one part is `s-empty` or `s-err`, is held to R3 alone.\n\nA part that does a second job is a tab, a drawer or a page of its own. A list beside the record is a record, and its list counts\nas one part. A search a person builds is a list. Its filter row may hold a condition builder. Its result is a table or a chart,\none at a time (M20).\n\n`check` finds a `data-page` that is not one of the seven. `look` names the kind it measured, and what told it.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R2": {
+   "title": "Each kind holds a few parts",
+   "text": "More than this, and the page is cut in the order of R5. On a record or a settings page, the\nnumbers are for each tab.\n\n| Kind | Sections | Tables | Charts | Saved fields | Notes |\n|---|---|---|---|---|---|\n| List | one, or one for each group of results | one | none, unless it is the table's other view (M20) | none outside the filter row | two |\n| Record, each tab | six, with the facts column | two, and four in the whole record, each of ten rows, then Show all ([Example screens](SCREENS.md)) | two, on a later tab; the first may hold a small trend that shows the state | one, for a note | one |\n| Decision | four | one: what changes | none | none: a reason is asked in the dialog | one |\n| Dashboard | four, after the figures | one: the rows due today | three | none | two |\n| Form | three, of two to six fields (P10); more with an index (L8) | one | none | what its sections hold | one |\n| Settings, each tab | six, and fifteen rows in all; more rows go to tabs ([Example screens](SCREENS.md)) | one | none | one a row | one |\n\nSign-in follows S6 and S8. On every kind, ten acts on the face at most. An act is a button, a button link or the head of a\ndisclosure. A segmented control, the filter row and the row of figures each count once. Plain links, tabs, pages, and what sits\nin a row, a field or a chart's menu do not count. A saved field is a control whose value is kept, outside a table. A switch that\nonly changes what is shown is not one.\n\nA chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for. A list\nholds its table or chart, and one builder as its filter, behind More filters. A record holds two charts, on a later tab. A\ndashboard holds its charts. A form or a settings page holds one builder or one editor. Elsewhere a builder shows its reading\n(B7) and links to its set-up page (R6). A record tab that holds one table and nothing else is measured as a list.\n\n`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R3": {
+   "title": "Each kind has a length",
+   "text": "A screen is the window's height, with the header. A page past its length is cut in the order of\nR5. What the first screen holds is in P6.\n\n| Kind | At 1440 by 900 | At 390 by 844 |\n|---|---|---|\n| List | opens at 25 rows a page, the person's choice kept ([Example screens](SCREENS.md)), and nothing after the foot | the same |\n| Record, each tab | two screens | three |\n| Decision | one and a half | two |\n| Dashboard | one and a half | three |\n| Form | two, three with an index | three, five with an index |\n| Settings, each tab | two | three |\n| A page that is only a message, of any kind | one | one |\n| Sign-in | one ([Sign-in](SIGN-IN.md)) | one |\n\nOn a decision, rows of what changes past the tenth do not count. The approver sees every change, and the bar stays in sight\n(P6). Lengths are measured in English. The sample data fills each list to its page and each record table to its cap. A print\nview or a report draft is a document ([Documents](DOCUMENTS.md)), not a screen.\n\n`look` measures each kind at both widths, with every tab pressed.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R4": {
+   "title": "Everything stays one press away",
+   "text": "Every feature stays in the product, and what a page does not show is one press away.\nThat is a tab, a drawer, More, Show all, or a disclosure at the end. A disclosure never holds the page's own state, its reasons,\na required field or its solid button.\n\nWhat a person must know before an act stands beside it, in one line. It says, for example, that the act cannot be undone, or\nthat a second person checks it. That line is not help, and W2's page prose does not count it. What the first screen holds is P6.\nThe face is chosen for the role, and stays where it is (M16).\n\n`check` and `look` find the page's state, a reason, a required field or the solid button inside a disclosure.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R5": {
+   "title": "A busy page is cut in this order",
+   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out what nobody acts on: a figure nobody opens, a column nobody reads, a line that repeats the title.\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R6": {
+   "title": "Everything has one home",
+   "text": "Each list, count, setting and decision has one page that owns it. Other pages show its count or\nits reading, with a link to that page. They never hold a second copy with its own filters or fields. A kind of thing has one\nrow, one drawer and one record, wherever it shows.\n\nRules and limits are set on their set-up page, at the end of the menu (M5). A record links to the rule that made it. A daily\npage may offer one act that starts a set-up change, such as Add an exception. It opens filled in, in a dialog of three fields or\non the set-up page, and comes back. The views a role opens on are set-up. A person saves their own views from the list (U7). C1\nsays the same for one page.\n\n`look --budget` finds a figure or a list title that stands on two pages. A person decides, because two pages may use one word\nfor two things.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R7": {
+   "title": "A count over budget only falls",
+   "text": "A product keeps the counts that `look --budget` takes in `novus-budget.json`, beside its\ncode. A page over its kind's budget may stay while it is worked on. A count over the budget may fall, never rise. Under the\nbudget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count\nrises only with a reason written in the file, which review reads.\n\n`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R8": {
+   "title": "A cut never costs a top task a press",
+   "text": "Each role names its three most frequent tasks. The product scripts them, and\ncounts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a\npage moves, about five people of that role try them.\n\nThe product's own browser test runs the scripts, and `look --budget` keeps their presses, which may fall and never rise (R7).",
+   "file": "guides/BUDGETS.md"
   },
   "G1": {
    "title": "The question chooses the chart",
@@ -715,6 +755,11 @@
    "text": "Who, what, when, from which value to which. It stands in the record's history in plain words, not only in\na log for auditors. Looking at something sensitive is also written down, and the page says that it is.",
    "file": "guides/ENTERPRISE.md"
   },
+  "U25": {
+   "title": "A record closes with two to four outcomes",
+   "text": "A record a person works through to close ends with two to four outcomes. They\nstand in its gate, on its title line, or in the bar of a decision. Each is a button that names it. In a queue, each shows its key\n(U8). A second person's decision keeps Approve and Send back (U4). An outcome that ends the record without its act, such as\nDecline, asks for one reason. The reasons are a fixed list, six at most for each outcome. Up to four are radio buttons, and more a\ndropdown (F10). A note is asked where the next person, the product's policy or the law needs it. It has no hard limit. In a\njudgement with no usual answer, the outcomes weigh the same: none solid, none focused first. An outcome that cannot be undone asks\nfirst (U3), and stands apart from the solid button (P5). The bar stands with what changes and what it would do. Every other way\nin, such as the tray or a drawer, shows the same summary and bar. Then the next one opens (U6). `check` and `look` find more than\nfour outcomes.",
+   "file": "guides/ENTERPRISE.md"
+  },
   "U6": {
    "title": "From one to the next without going back",
    "text": "After a decision the next one opens, and a line says what became of the last, with Undo. A record opened from a list\nhas Previous and Next, in the order of that list. On a window over 1,100 px the list can stay beside it.",
@@ -722,12 +767,12 @@
   },
   "U7": {
    "title": "The page remembers",
-   "text": "The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the\nrows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.",
+   "text": "The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the\nrows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.\nA person may save a filtered list as a named view, under the role's views, in one Views menu. Past about fifteen views, the menu has a search (P1).\nThe views a role opens on are set-up (R6), shown as M16 says.",
    "file": "guides/ENTERPRISE.md"
   },
   "U8": {
    "title": "Keys for what is done a hundred times a day",
-   "text": "Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One more for each of the two or three acts of\na queue, shown on the button. Never a key that decides something by itself without a way back, and never one that a browser or a screen reader already uses.",
+   "text": "Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One for each outcome of\na queue, four at most (U25), shown on the button. The key `?` opens the Help panel at its keys (U18). Never a key that decides something by itself without a way\nback, and never one that a browser or a screen reader already uses.",
    "file": "guides/ENTERPRISE.md"
   },
   "U9": {
@@ -737,7 +782,12 @@
   },
   "U10": {
    "title": "Two densities, and the choice is the person's",
-   "text": "Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept\nfor the person, and the roomy one is where everybody starts.",
+   "text": "Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept\nfor the person, and the roomy one is where everybody starts. The switch is in the list's Columns menu.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U26": {
+   "title": "Repeats are one row, and one message interrupts at a time",
+   "text": "The same alert, failure or request raised again is one row. It\nshows a count and the time of the last. One banner and one toast at a time, the most serious first. No dialog only asks to be\nread: that is a toast, or a note on the page. `check` finds two banners on a page that says its kind (R1). `look` also finds two\ntoasts in sight, and a dialog that only asks to be read.",
    "file": "guides/ENTERPRISE.md"
   },
   "U11": {
@@ -777,7 +827,7 @@
   },
   "U18": {
    "title": "First days",
-   "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.",
+   "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign in the header, one press\naway. It opens the Help panel, a drawer. It holds what the page is for in one sentence, its keys, its words and a link to the guide, in 150 words at most. The key\n`?` opens it at its keys (U8). A getting-started list shows only to the person who sets up. It is kept for that person, and closes for good. A new thing is shown\nonce, where it is, and closes for good. What a person must know before an act is never only in help (R4).",
    "file": "guides/ENTERPRISE.md"
   },
   "U19": {
@@ -961,8 +1011,8 @@
    "file": "guides/MENU.md"
   },
   "M16": {
-   "title": "A role changes what is shown, not where it stands",
-   "text": "A row a person may not open is left out, and a family with no child left goes too.\nThe rows that stay keep their order. Somebody who follows an old link to a closed page gets \"Not allowed\" with who may open it, not a\nblank page. An address never changes when a screen moves in the menu.",
+   "title": "A role changes what is shown, not where it stands, and use changes nothing",
+   "text": "A menu row or a tab a person may not open is\nleft out. A family with no child left goes too. What stays keeps its order. Nothing moves because of what a person used last. No\nmenu reorders itself, and no act climbs out of More. People may arrange their own columns and views (U7). The product never does\nit for them. An act a person may not use follows U13. Somebody who follows an old link to a closed page gets \"Not allowed\" with\nwho may open it, not a blank page. An address never changes when a screen moves in the menu.",
    "file": "guides/MENU.md"
   },
   "M25": {
@@ -987,7 +1037,7 @@
   },
   "M20": {
    "title": "Tabs that do not fit still show they are there",
-   "text": "Two to seven tabs, one or two words each, in one row. On a narrow window the row\nscrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the page opens. `kit.js` does this.\nNever a second row and never a menu of more tabs.",
+   "text": "Two to six tabs, in one row, each named as W2 says. The first tab holds\nwhat most people come for. What people compare stands on one tab, never split across two. A segmented control shows the same rows\nanother way: table or chart, by day or by week, mine or all. Views that answer different questions are tabs. A page with tabs has\nno segmented control in its head. One may stand on a section's title line.\n\nOn a narrow window the row scrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the\npage opens. `kit.js` does this. Never a second row and never a menu of more tabs. `check` finds more than six tabs, a second row,\nand a segmented control in the head of a page with tabs.",
    "file": "guides/MENU.md"
   },
   "M21": {
@@ -1107,7 +1157,7 @@
   },
   "P4": {
    "title": "How many",
-   "text": "More than these, and the rest go behind More.\n\n| Where | At most |\n|---|---|\n| The title's line | one solid, two outlined, More |\n| A section's title line | two outlined |\n| The end of a row | one act, and its menu |\n| A dialog, a save bar | two |\n| The bar for ticked rows | three, and More |",
+   "text": "More than these, and the rest go behind More.\n\n| Where | At most |\n|---|---|\n| The title's line | one solid, two outlined, More |\n| A section's title line | two outlined |\n| The end of a row | one act, and its menu |\n| A save bar on a form, a dialog | two |\n| The outcomes of a record or a decision, in its gate, title line or bar | four (U25) |\n| The bar for ticked rows | three, and More |\n\nMore holds two acts or more. When only one would go there, the last outlined act goes with it. `check` and `look` count the acts\nin each place, on a page that says its kind (R1).",
    "file": "guides/PLACEMENT.md"
   },
   "P5": {
@@ -1117,7 +1167,7 @@
   },
   "P6": {
    "title": "The first row of a list starts within 420 px of the top",
-   "text": ", on a window of 1440 by 900, so at least eight rows are seen without\nscrolling. That is the header, the title, one row of filters, and either tabs or figures. Not both. On a record, the state, what\nit waits for and the reasons are inside the first screenful.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs, or | 72 px |\n| Figures | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nWhen something does not fit in 420 px, remove in this order: the line under the title, the figures (they belong on the dashboard),\na filter nobody uses.",
+   "text": ", on a window of 1440 by 900. So at least eight rows are seen, or all\nof them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of\nfilters, and either tabs or figures. Not both.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs, or | 72 px |\n| Figures | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nOn a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a\ncount, and the search stays. A row is a small card (P14).\n\nAt 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On\na decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the\nrecord's state and next act, the decision's who asked and its bar, the dashboard's figures.\n\nWhen something does not fit, cut in the order of R5. On a list, that is the line under the title first, then the figures. `look`\nmeasures each kind at both widths.",
    "file": "guides/PLACEMENT.md"
   },
   "P7": {
@@ -1157,7 +1207,7 @@
   },
   "P14": {
    "title": "The order on a phone is the same order",
-   "text": "One column, the zones of P1 from top to bottom, nothing moved ahead of the title. The two\nbuttons of a bar share its width. A table's row becomes a small card with its name on top. Anything hidden at this width can\nstill be reached in one press.",
+   "text": "One column, the zones of P1 from top to bottom, nothing moved ahead of the title. The two\nbuttons of a bar share its width. A list's row that opens a record or a drawer becomes a small card. Its name and its state are on\nthe first line, three lines at most. A column marked `s-col-low` steps aside, as it does on a narrow window. The drawer and the\nrecord still show it. A table of controls keeps every control. Anything hidden at this width can still be reached in one press.",
    "file": "guides/PLACEMENT.md"
   },
   "P15": {
@@ -1167,7 +1217,7 @@
   },
   "P16": {
    "title": "Choose the place by how long a person stays there",
-   "text": "| They need | Open it |\n|---|---|\n| To know what an unlabelled thing is | a tooltip |\n| To look at a row while going down the list, and go on | a drawer beside the list |\n| To answer one question before anything else | a dialog |\n| To change up to three values of a row | the drawer, or the dialog |\n| To work on it, change more, or send someone its address | its own page |\n| To compare two or more | its own page, side by side |\n\nA drawer never opens a drawer, and a dialog never opens a dialog. Work that needs a second layer is a page.",
+   "text": "| They need | Open it |\n|---|---|\n| To know what an unlabelled thing is | a tooltip |\n| To look at a row while going down the list, and go on | a drawer beside the list |\n| To answer one question before anything else | a dialog |\n| To change up to three values of a row | the drawer, or the dialog |\n| To work on it, change more, or send someone its address | its own page |\n| To compare two or more | its own page, side by side |\n\nA drawer never opens a drawer, and a dialog never opens a dialog. Nothing closed opens something closed. A drawer holds what\ndecides the next step. That is the facts, the reasons, one table of five rows at most, one note and its acts. It may end in one\ndisclosure for raw data, with nothing closed inside it. More than that is the record's page. A dialog asks one question: no table,\ntabs or steps, three fields at most and two acts (P4). A list of up to five names is not a table. A Tree and the filter menus are\nnot disclosures here. Work that needs more is a page.\n\n`check` and `look` find a disclosure inside another, tabs or a table in a dialog, and a drawer or a dialog that holds more.",
    "file": "guides/PLACEMENT.md"
   },
   "Q1": {
@@ -1362,12 +1412,12 @@
   },
   "W2": {
    "title": "Every text has a length",
-   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Requests |\n| A page title | 3 words, 30 characters | Requests |\n| The line under it | 12 words | Requests your teams sent, and who decides each |\n| A section title | 5 words | Why it waits |\n| The line under a section title | 12 words | How much a team may spend before a request waits. |\n| A tab, a column head, a tag | 3 words | Waiting |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Approvers see this on every request it flags. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the team's budget |\n| A sentence anywhere | 20 words | |",
+   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Requests |\n| A page title | 3 words, 30 characters | Requests |\n| The line under it | 12 words | Requests your teams sent, and who decides each |\n| A section title | 5 words | Why it waits |\n| The line under a section title | 12 words | How much a team may spend before a request waits. |\n| A tab | 2 words | Waiting |\n| A column head, a tag | 3 words | Waiting |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Approvers see this on every request it flags. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |\n| A paragraph on a product screen | 2 sentences; a model's summary 3 (W13) | |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the team's budget |\n| A sentence anywhere | 20 words | |\n| The prose of a product screen: lines under titles, notes and paragraphs | 80 words | |\n\nHints, mistakes and the lines of settings rows keep their own caps, and are not in the 80. `check` counts the words and sentences\nof each text in the markup, and `look` the prose of the page in sight. No cell of a table is checked: data never is.",
    "file": "guides/WORDS.md"
   },
   "W3": {
    "title": "One idea in a sentence, the important word first",
-   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor approves it\", not \"It will be approved by a supervisor\". Now, not the future: \"This removes 214\nrequests\".",
+   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor approves it\", not \"It will be approved by a supervisor\". Now, not the future: \"This removes 214\nrequests\". `check` finds a sentence that starts There is, There are or Note that: start with the thing.",
    "file": "guides/WORDS.md"
   },
   "W4": {
@@ -1392,12 +1442,12 @@
   },
   "W8": {
    "title": "Words that are not used",
-   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate | say what it does |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| It is important to note that | nothing |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: approver, reviewer, requester |",
+   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate, showcase, foster, boast | say what it does |\n| serves as, stands as | is |\n| a wide range of, a variety of | the number, or nothing |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| In summary, In conclusion, Overall, at the start of a sentence | nothing: the last line is not a summary |\n| It is important to note that, It is worth noting | leave it out |\n| Here you can, Welcome to, Use this page to, On this page you can, This page shows, This page lets, This page helps | leave it out: the page's help says it (U18) |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: approver, reviewer, requester |\n\n`check` finds these in any file, and the words that open a sentence only at its start. The list is read again once a year\n([Versions and changes](GOVERNANCE.md)).",
    "file": "guides/WORDS.md"
   },
   "W9": {
    "title": "Only characters people type",
-   "text": "Letters, digits, and `. , : ; ? ! ' \" ( ) - / % & + =` and the sign of a currency. A text that holds any of these\nwas pasted or written by a machine, and is cleaned:\n\n| Not this | This |\n|---|---|\n| A long dash in a sentence | a full stop, a comma, or \"to\" between two numbers |\n| Curly quotes | straight quotes |\n| The single character for three dots | nothing. \"Loading\", not \"Loading\" with dots |\n| A middle dot between facts | a comma, or two labels with two values |\n| An arrow in text, such as \"Set-up to Limits\" drawn with arrows | `>` in a path, \"to\" in a sentence |\n| An emoji, a tick or a star as a character | an icon from the set, or nothing |\n| A space that cannot be seen | an ordinary space, or none |\n| Two spaces, two exclamation marks, one exclamation mark | one space, a full stop |\n| Bold in the middle of a sentence | plain, unless it is the one value that matters |\n\nAnd the habits that give machine writing away even in plain characters: three things in a row where one would do, a heading over every two\nlines, the same point made again at the end, \"not only this but also that\", a question that answers itself, a sentence that says how good\nthe product is. Cut them.",
+   "text": "Letters, digits, and `. , : ; ? ! ' \" ( ) - / % & + =` and the sign of a currency. A text that holds any of these\nwas pasted or written by a machine, and is cleaned:\n\n| Not this | This |\n|---|---|\n| A long dash in a sentence | a full stop, a comma, or \"to\" between two numbers |\n| Curly quotes | straight quotes |\n| The single character for three dots | nothing. \"Loading\", not \"Loading\" with dots |\n| A middle dot between facts | a comma, or two labels with two values |\n| An arrow in text, such as \"Set-up to Limits\" drawn with arrows | `>` in a path, \"to\" in a sentence |\n| An emoji, a tick or a star as a character | an icon from the set, or nothing |\n| A space that cannot be seen | an ordinary space, or none |\n| Two spaces, two exclamation marks, one exclamation mark | one space, a full stop |\n| Bold in the middle of a sentence | plain, unless it is the one value that matters |\n\nAnd the habits that give machine writing away even in plain characters: three things in a row where one would do, a heading over every two\nlines, the same point made again at the end, \"not only this but also that\", a question that answers itself, a sentence that says how good\nthe product is. Cut them. `check` finds \"not only\" and \"but also\" in one sentence: say both. Three things in a row and reading grades\nare not checked.",
    "file": "guides/WORDS.md"
   },
   "W10": {
@@ -1417,7 +1467,7 @@
   },
   "W13": {
    "title": "A model's text obeys the same lengths",
-   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 requests and 2 notes\". When it is cut, it is cut at the end of a sentence.",
+   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 requests and 2 notes\". When it is cut, it is cut at the end of a sentence.\n`look` finds a summary of more than three sentences, or a list of more than five points.",
    "file": "guides/WORDS.md"
   },
   "W14": {

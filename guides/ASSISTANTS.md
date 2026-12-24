@@ -47,7 +47,7 @@ An assistant on the web, with no command line, reads these addresses:
 
 **K5. The checker decides.** Work is not shown until `check` finds nothing. It is not silenced: `novus-ok` on a line is a person's decision, with the reason beside it.
 
-**K6. It says what it did not see.** The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so.
+**K6. It says what it did not see.** The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so. It also gives what `look` found over the page's budget (R2, R3, P6).
 
 **K7. Nothing that was not asked for.** No extra figure, tip, chart, banner or button. Each one is something a person has to read every day.
 

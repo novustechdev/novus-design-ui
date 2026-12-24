@@ -119,9 +119,11 @@ a child, a tab or not needed. A new row takes a decision, and is written down.
 header. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to
 other sites are on the page that needs them.
 
-**M16. A role changes what is shown, not where it stands.** A row a person may not open is left out, and a family with no child left goes too.
-The rows that stay keep their order. Somebody who follows an old link to a closed page gets "Not allowed" with who may open it, not a
-blank page. An address never changes when a screen moves in the menu.
+**M16. A role changes what is shown, not where it stands, and use changes nothing.** A menu row or a tab a person may not open is
+left out. A family with no child left goes too. What stays keeps its order. Nothing moves because of what a person used last. No
+menu reorders itself, and no act climbs out of More. People may arrange their own columns and views (U7). The product never does
+it for them. An act a person may not use follows U13. Somebody who follows an old link to a closed page gets "Not allowed" with
+who may open it, not a blank page. An address never changes when a screen moves in the menu.
 
 **M25. The workspace stands at the top of the menu.** A person who works in more than one organisation, or workspace, sees its name under
 the product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The
@@ -160,9 +162,14 @@ whole name stays in the markup for a screen reader. On a phone only the nearest 
 **M19. The way back returns to the list as it was left.** Its link carries the list's filters, order and page (U7), so it does what the
 browser's Back would do. A drawer and a dialog have no way back: they close, with their button or with Escape.
 
-**M20. Tabs that do not fit still show they are there.** Two to seven tabs, one or two words each, in one row. On a narrow window the row
-scrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the page opens. `kit.js` does this.
-Never a second row and never a menu of more tabs.
+**M20. Tabs that do not fit still show they are there.** Two to six tabs, in one row, each named as W2 says. The first tab holds
+what most people come for. What people compare stands on one tab, never split across two. A segmented control shows the same rows
+another way: table or chart, by day or by week, mine or all. Views that answer different questions are tabs. A page with tabs has
+no segmented control in its head. One may stand on a section's title line.
+
+On a narrow window the row scrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the
+page opens. `kit.js` does this. Never a second row and never a menu of more tabs. `check` finds more than six tabs, a second row,
+and a segmented control in the head of a page with tabs.
 
 **M21. A place to go is a link.** Every page, record and file a person can open is an `<a href>` with its own address. Then Ctrl and the
 middle button open it in a new tab, its address can be copied, and Back returns. A row or a tile that opens something holds a link, and the

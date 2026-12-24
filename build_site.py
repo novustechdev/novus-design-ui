@@ -68,6 +68,7 @@ SECTIONS = [
         ("Screens", [
             ("placement", "Order and placement", [("guides/PLACEMENT.md", None)], "What stands where, and in which order"),
             ("screens", "Example screens", [("guides/SCREENS.md", None)], "Each kind of page, drawn and explained"),
+            ("budgets", "How much a page holds", [("guides/BUDGETS.md", None)], "Its parts, its length, and the order to cut"),
             ("menu", "Navigation", [("guides/MENU.md", None)], "The menu, the way back, tabs, links"),
             ("sign-in", "Sign-in and its cover", [("guides/SIGN-IN.md", None)], "The card, the moving art, every state"),
             ("use", "Everyday use", [("guides/ENTERPRISE.md", None)], "Waiting, undo, approval, queues, failures")]),
@@ -200,7 +201,7 @@ def inline(text, here=""):
             problems.append(f"{here}: the rule {m.group(0)} is written nowhere")
             return m.group(0)
         return hold(f'<a class="ref-code-a" href="{CODES[m.group(0)]}">{m.group(0)}</a>')
-    text = re.sub(r"\b[BCDEFGIKLMPQSTUVWY]\d{1,2}\b", code, text)
+    text = re.sub(r"\b[BCDEFGIKLMPQRSTUVWY]\d{1,2}\b", code, text)
     while "\0" in text:
         text = re.sub(r"\0(\d+)\0", lambda m: held[int(m.group(1))], text)
     return text
@@ -320,7 +321,7 @@ def markdown(text, here):
                 words.append(lines[i])
                 i += 1
             words = " ".join(words)
-            rule = re.match(r"\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ", words)
+            rule = re.match(r"\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ", words)
             mark = f' id="{rule.group(1)}" class="doc-rule"' if rule else ""
             body = inline(words, here)
             if rule:
@@ -998,7 +999,7 @@ def main():
             for words in re.findall(r"(?m)^#{2,4} (.+)$", re.sub(r"(?ms)^```.*?^```", "", text)):
                 mark = slug(re.sub(r"^\d+\. ", "", words))
                 HEADS.setdefault((file, mark), f"{s}.html#{mark}")
-            for code in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ", text):
+            for code in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ", text):
                 if code in CODES:
                     problems.append(f"{src}: the rule {code} is written twice")
                 CODES[code] = f"{s}.html#{code}"
@@ -1053,7 +1054,7 @@ def main():
         search.append([t, where if kind != "part" else f"Components, {group}", f"{s}.html", "component" if kind == "part" else "page"])
         if kind != "part":
             search += [[re.sub("`", "", w), t, f"{s}.html#{mark}", "heading"] for lvl, mark, w in heads if lvl < 4]
-        for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
+        for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
             search.append([f"{code} {w}", t, f"{s}.html#{code}", "rule"])
     for name, screen in SCREENS.items():
         check_classes(f"screen {name}", screen["page"], known)

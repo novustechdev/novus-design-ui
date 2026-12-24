@@ -175,6 +175,11 @@
   "about": "Each kind of page, drawn and explained"
  },
  {
+  "slug": "budgets",
+  "title": "How much a page holds",
+  "about": "Its parts, its length, and the order to cut"
+ },
+ {
   "slug": "menu",
   "title": "Navigation",
   "about": "The menu, the way back, tabs, links"

@@ -51,6 +51,7 @@ Rules for an assistant, in short. The whole contract is at https://ui-kit.novust
 - [Patterns](https://ui-kit.novustech.dev/patterns.md): Whole screens, what stands where on them, and the moments every product has.
 - [Order and placement](https://ui-kit.novustech.dev/placement.md): What stands where, and in which order
 - [Example screens](https://ui-kit.novustech.dev/screens.md): Each kind of page, drawn and explained
+- [How much a page holds](https://ui-kit.novustech.dev/budgets.md): Its parts, its length, and the order to cut
 - [Navigation](https://ui-kit.novustech.dev/menu.md): The menu, the way back, tabs, links
 - [Sign-in and its cover](https://ui-kit.novustech.dev/sign-in.md): The card, the moving art, every state
 - [Everyday use](https://ui-kit.novustech.dev/use.md): Waiting, undo, approval, queues, failures

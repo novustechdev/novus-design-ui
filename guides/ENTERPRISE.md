@@ -48,6 +48,16 @@ can be taken back by the one who asked until it is answered. A change that arriv
 **U5. Everything leaves a trace, and people can read it.** Who, what, when, from which value to which. It stands in the record's history in plain words, not only in
 a log for auditors. Looking at something sensitive is also written down, and the page says that it is.
 
+**U25. A record closes with two to four outcomes.** A record a person works through to close ends with two to four outcomes. They
+stand in its gate, on its title line, or in the bar of a decision. Each is a button that names it. In a queue, each shows its key
+(U8). A second person's decision keeps Approve and Send back (U4). An outcome that ends the record without its act, such as
+Decline, asks for one reason. The reasons are a fixed list, six at most for each outcome. Up to four are radio buttons, and more a
+dropdown (F10). A note is asked where the next person, the product's policy or the law needs it. It has no hard limit. In a
+judgement with no usual answer, the outcomes weigh the same: none solid, none focused first. An outcome that cannot be undone asks
+first (U3), and stands apart from the solid button (P5). The bar stands with what changes and what it would do. Every other way
+in, such as the tray or a drawer, shows the same summary and bar. Then the next one opens (U6). `check` and `look` find more than
+four outcomes.
+
 ## Working down a pile
 
 **U6. From one to the next without going back.** After a decision the next one opens, and a line says what became of the last, with Undo. A record opened from a list
@@ -55,15 +65,23 @@ has Previous and Next, in the order of that list. On a window over 1,100 px the 
 
 **U7. The page remembers.** The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the
 rows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.
+A person may save a filtered list as a named view, under the role's views, in one Views menu. Past about fifteen views, the menu has a search (P1).
+The views a role opens on are set-up (R6), shown as M16 says.
 
-**U8. Keys for what is done a hundred times a day.** Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One more for each of the two or three acts of
-a queue, shown on the button. Never a key that decides something by itself without a way back, and never one that a browser or a screen reader already uses.
+**U8. Keys for what is done a hundred times a day.** Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One for each outcome of
+a queue, four at most (U25), shown on the button. The key `?` opens the Help panel at its keys (U18). Never a key that decides something by itself without a way
+back, and never one that a browser or a screen reader already uses.
 
 **U9. Many at once, carefully.** The bar says how many are ticked and adds up their amount. It offers only what can be done to all of them, and says which it skipped and
 why: "9 released. 3 were not: they need a second person." One that failed never undoes the others without saying so.
 
 **U10. Two densities, and the choice is the person's.** Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept
-for the person, and the roomy one is where everybody starts.
+for the person, and the roomy one is where everybody starts. The switch is in the list's Columns menu.
+
+**U26. Repeats are one row, and one message interrupts at a time.** The same alert, failure or request raised again is one row. It
+shows a count and the time of the last. One banner and one toast at a time, the most serious first. No dialog only asks to be
+read: that is a toast, or a note on the page. `check` finds two banners on a page that says its kind (R1). `look` also finds two
+toasts in sight, and a dialog that only asks to be read.
 
 ## Trust
 
@@ -93,7 +111,10 @@ and nothing jumps while it loads, for three people out of four.
 **U17. WCAG 2.2 level AA, tested with people who need it.** What section 10 of the design language lists, and: help is in the same place on every page, what was already typed is not asked for again, a time limit
 can be made longer, signing in needs no puzzle, dragging has another way.
 
-**U18. First days.** No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.
+**U18. First days.** No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign in the header, one press
+away. It opens the Help panel, a drawer. It holds what the page is for in one sentence, its keys, its words and a link to the guide, in 150 words at most. The key
+`?` opens it at its keys (U8). A getting-started list shows only to the person who sets up. It is kept for that person, and closes for good. A new thing is shown
+once, where it is, and closes for good. What a person must know before an act is never only in help (R4).
 
 ## Changing in place
 

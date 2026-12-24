@@ -38,7 +38,11 @@ npx novus-design-kit check src
 - run: npm ci
 - run: npx novus-design-kit doctor
 - run: npx novus-design-kit check src --github
+- run: npx novus-design-kit look --budget
 ```
+
+`look --budget` draws each page and holds it to its kind's budget. What is over the budget is kept in `novus-budget.json`, and may
+fall but never rise ([How much a page holds](BUDGETS.md), R7).
 
 ## Change the kit
 
@@ -52,7 +56,8 @@ npx novus-design-kit check src
 
 ## Who decides
 
-The maintainers of the repository decide. A question about a rule is answered by making the rule's words better, not in a chat. A product may be different from the kit for a while if it says so in its own `CLAUDE.md`, with the reason and a date.
+The maintainers of the repository decide. A question about a rule is answered by making the rule's words better, not in a chat. Once a
+year they read W8's list of words again, against how machine writing sounds that year. A product may be different from the kit for a while if it says so in its own `CLAUDE.md`, with the reason and a date.
 
 ## What must not be in it
 

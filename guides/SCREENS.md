@@ -12,7 +12,8 @@ A screen is one of seven kinds. Find what the person came to do, and copy that s
 | Set how the product behaves | Settings | the name and the effect of each row |
 | Get in | Sign-in | one button |
 
-A screen that answers two of these is two screens. A wizard is not a kind: work that people do every day is one form with an index
+A screen does one kind's job only (R1). What each kind holds and how long it is are R2 and R3, in
+[How much a page holds](BUDGETS.md). A wizard is not a kind: work that people do every day is one form with an index
 (L8), and something done once, such as loading a file, is a form with steps.
 
 ## List
@@ -23,6 +24,7 @@ A screen that answers two of these is two screens. A wizard is not a kind: work 
 - Open with the pile that needs work, already filtered, not with everything. The tab or the filter says so.
 - A row opens the record. Where people glance at many, it opens the drawer first (P16).
 - 25 rows a page to start with, and the choice is kept. Pages, not endless scrolling: people say "it was on page 3", and the foot can be reached.
+- On a phone a row is a small card, with its name and its state on the first line (P14).
 - Ticking a row brings the bar of acts. The tick in the head ticks this page only, and the bar offers the rest: "All 12 waiting".
   Changing a filter, the order or the page clears the ticks.
 - Two answers to one filter widen the list, and two filters narrow it. "Clear filters" stands after the last one when any is on.
@@ -38,6 +40,8 @@ A screen that answers two of these is two screens. A wizard is not a kind: work 
 - Why comes before what. Then the thing itself, then what it is linked to, then history, then raw data (P7).
 - Four or more kinds of evidence become tabs. The state, the acts and the facts stay above and beside every tab.
 - A table inside a record shows up to ten rows and "Show all 46", which opens the list, filtered.
+- A record a person works through to close ends with two to four outcomes. One that ends it without its act asks for a reason
+  from a fixed list (U25).
 
 ## Decision
 
@@ -49,7 +53,7 @@ A second person answers for what the first one did, so this screen shows what wi
 - Now and after, side by side, only the values that differ, with a way to see every value. What was removed is struck through and
   what is new is marked, so it can be read without colour.
 - What it would do, where that can be measured, with the days it was measured over.
-- The two answers are in the bar at the foot and stay in sight. Send back always asks what has to change.
+- The two answers are in the bar at the foot and stay in sight (U25). Send back always asks what has to change (U4).
 - The person who asked never gets these buttons (U4).
 - If it changed since it was opened, the bar says so and the answer is held until it is read again.
 
@@ -59,6 +63,7 @@ A second person answers for what the first one did, so this screen shows what wi
 
 - At most four figures. Each one says what it is compared with and opens the list behind it. A number nobody acts on is left out.
 - Then the few rows that are due today, then charts (P11). A dashboard that only shows charts is a report.
+- The figures and the rows due today are in the first screen (P6). The rows end with "Show all" and their count (R5).
 - One choice of days for the whole page, at the right end of the title's line, and the time it was last updated.
 - Bars to compare, a line for change over time, a bar in parts for a share. No pie, no dial, no 3D, no two scales.
 - What a person sees first depends on their role. Choose it for them. Do not give them an empty board to arrange.
@@ -149,7 +154,7 @@ Each of these is one of the seven kinds, drawn once so that no product draws it 
 <!-- show: screen search search-none -->
 
 - The header's search finds as it is typed (Command menu). Enter opens this page with every result.
-- Results are grouped by kind, the best match first in each, with the words that matched marked. A group shows a few and "See all
+- Results are grouped by kind, the best match first in each, with the words that matched marked. A group shows a few and "Show all
   requests", which opens that list with the same words (U7).
 - The filters narrow by kind and by time, at once, and a status says how many are left. The words stay in the search before them.
   `data-sift` on the filter bar does it on the page: `data-show` and `data-days` on the chips, `data-kind` on a group, `data-age` on a row.
