@@ -78,7 +78,7 @@
     <button class="s-icbtn s-navtoggle" type="button" data-nav-toggle aria-expanded="true" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
     <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
     <div class="s-hdr-sp">
-      <button class="s-icbtn" type="button" aria-label="Help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
+      <button class="s-icbtn" type="button" aria-label="Help" aria-controls="help" aria-keyshortcuts="?" data-open="help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
       <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
       <div class="s-more">
         <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
@@ -118,6 +118,18 @@
   <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Cancel</button><button class="s-btn" type="button" data-close data-toast="Sent back to Mei Chen">Send back</button></div>
 </dialog>
 </div>
+<!-- The Help panel (U18): what this page is for, its keys and its words, 150 words at most. The help sign opens it, and ? opens it at its keys. -->
+<aside class="s-drawer s-help" id="help" aria-labelledby="help-h">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button" data-close>Back</button><h2 class="s-drawer-title" id="help-h" tabindex="-1">Help</h2><button class="s-icbtn" type="button" aria-label="Close help" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+  <div class="s-drawer-body"><div class="s-stack">
+<p>A change to a limit that waits for you, with what it changes and why.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Tab</kbd></dt><dd>Move to Send back and Approve change</dd><dt><kbd>Esc</kbd></dt><dd>Close the dialog, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Limit</dt><dd>How much one request may cost before it waits.</dd><dt>Send back</dt><dd>The change goes back to who asked, with what has to change.</dd><dt>Second person</dt><dd>Someone other than who asked approves a change.</dd></dl></div>
+<p><a href="#">Guide to approving a change</a></p>
+  </div></div>
+</aside>
 <script src="/design/kit.min.js" defer></script>
 </body>
 </html>

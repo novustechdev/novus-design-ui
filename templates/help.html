@@ -1,0 +1,115 @@
+<!-- What the Help panel of each screen holds (U18). The build puts it in the shell's panel, in templates/shell.html, for the
+     screens a part names after "help:". Each part is what the page is for in one sentence, its keys, its words and a link to
+     the guide, 150 words at most: the build counts them. A key that is listed works on the page. -->
+
+<!-- help: list empty error loading no-match offline offline-back -->
+<p>The requests your teams sent that wait for a decision, the first due at the top.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the request in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Waiting</dt><dd>It needs a decision from you or your team.</dd><dt>Owner</dt><dd>Who decides it. Nobody yet means anyone may take it.</dd><dt>Due</dt><dd>When it has to be decided by.</dd></dl></div>
+<p><a href="#">Guide to requests</a></p>
+
+<!-- help: record -->
+<p>One request: why it waits, what it is, and what happened to it so far.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Up</kbd> <kbd>Down</kbd></dt><dd>Move through the More menu</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, a dialog or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Second person</dt><dd>Above USD 5,000, a supervisor approves it too.</dd><dt>Send back</dt><dd>It goes back to the requester, and cannot be undone.</dd><dt>Owner</dt><dd>Who decides it now.</dd></dl></div>
+<p><a href="#">Guide to deciding a request</a></p>
+
+<!-- help: approve -->
+<p>A change to a limit that waits for you, with what it changes and why.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Tab</kbd></dt><dd>Move to Send back and Approve change</dd><dt><kbd>Esc</kbd></dt><dd>Close the dialog, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Limit</dt><dd>How much one request may cost before it waits.</dd><dt>Send back</dt><dd>The change goes back to who asked, with what has to change.</dd><dt>Second person</dt><dd>Someone other than who asked approves a change.</dd></dl></div>
+<p><a href="#">Guide to approving a change</a></p>
+
+<!-- help: audit audit-entry -->
+<p>Every change in the product, who made it and when. Nobody can edit an entry.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the entry in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close the entry, a menu or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Entry</dt><dd>One change, with who made it, when and from where.</dd><dt>The product</dt><dd>A change made by a rule or the queue, not a person.</dd><dt>Covered</dt><dd>A value shown in part, such as the last digits of a phone number.</dd></dl></div>
+<p><a href="#">Guide to the audit log</a></p>
+
+<!-- help: dashboard -->
+<p>What needs you now and what is due today, then how the day goes.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the figure or the request in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Waiting</dt><dd>It needs a decision from you or your team.</dd><dt>Late</dt><dd>Past the time it was due.</dd><dt>Over budget</dt><dd>A team asked for more than its budget has left.</dd></dl></div>
+<p><a href="#">Guide to the dashboard</a></p>
+
+<!-- help: form -->
+<p>A new limit: how much one request may cost before a person checks it.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Tab</kbd></dt><dd>Go to the next field</dd><dt>Arrows</dt><dd>Move through the days of the calendar</dd><dt><kbd>Esc</kbd></dt><dd>Close the calendar, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Limit</dt><dd>The most one request may cost before it waits.</dd><dt>Wait</dt><dd>The request stops until a supervisor approves it or sends it back.</dd><dt>Applies to</dt><dd>One team, or every team in an office.</dd></dl></div>
+<p><a href="#">Guide to limits</a></p>
+
+<!-- help: import import-columns import-check import-running -->
+<p>Requests from a file, in three steps. Nothing is written until the last one.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Tab</kbd></dt><dd>Go to the next part of the step</dd><dt><kbd>Up</kbd> <kbd>Down</kbd></dt><dd>Choose the field a column fills</dd><dt><kbd>Esc</kbd></dt><dd>Close a list, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Reference</dt><dd>The id of a request already here. A row with one changes that request.</dd><dt>Left out</dt><dd>A row with a mistake. It is not imported until it is changed.</dd><dt>CSV</dt><dd>A file of values with commas between them.</dd></dl></div>
+<p><a href="#">Guide to importing</a></p>
+
+<!-- help: roles -->
+<p>What each role allows, and who holds it. Only administrators change roles.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Tab</kbd></dt><dd>Go to the next link or button</dd><dt><kbd>Esc</kbd></dt><dd>Close this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Role</dt><dd>What a person may do in the product.</dd><dt>Supervisor</dt><dd>Approves requests above USD 5,000, and opens the audit log.</dd><dt>Administrator</dt><dd>Gives people roles and changes the set-up.</dd></dl></div>
+<p><a href="#">Guide to roles</a></p>
+
+<!-- help: settings -->
+<p>Settings for everyone in the organisation, grouped by what they change.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Space</kbd></dt><dd>Turn a switch on or off</dd><dt><kbd>Up</kbd> <kbd>Down</kbd></dt><dd>Choose from a list</dd><dt><kbd>Esc</kbd></dt><dd>Close a list, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Cut-off time</dt><dd>After it, a request is due the next working day.</dd><dt>Second person</dt><dd>Above a limit, someone else approves too.</dd><dt>Identity provider</dt><dd>The service people sign in with.</dd></dl></div>
+<p><a href="#">Guide to settings</a></p>
+
+<!-- help: account -->
+<p>Your own name, email, sign-in, devices, language and time zone.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the change in focus</dd><dt><kbd>Up</kbd> <kbd>Down</kbd></dt><dd>Choose a language or a time zone</dd><dt><kbd>Esc</kbd></dt><dd>Close a dialog without saving, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Two-step sign-in</dt><dd>A code from your phone, after the password.</dd><dt>Time zone</dt><dd>Every time in the product is shown in it.</dd></dl></div>
+<p><a href="#">Guide to your settings</a></p>
+
+<!-- help: notifications -->
+<p>What you are told about, in the product and by email.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Space</kbd></dt><dd>Turn a switch on or off</dd><dt><kbd>Up</kbd> <kbd>Down</kbd></dt><dd>Choose how often you are told</dd><dt><kbd>Esc</kbd></dt><dd>Close a list, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Daily summary</dt><dd>One email each working day with what happened. None on a quiet day.</dd><dt>Always</dt><dd>Work that waits for you is always shown in the product.</dd></dl></div>
+<p><a href="#">Guide to notifications</a></p>
+
+<!-- help: search search-none -->
+<p>Everything that holds the words you searched for, grouped by kind.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the result in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a filter menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Kind</dt><dd>Requests, suppliers, files or people.</dd><dt>Period</dt><dd>When it last changed.</dd></dl></div>
+<p><a href="#">Guide to search</a></p>
+
+<!-- help: not-found -->
+<p>An address that leads nowhere, and the way back to the dashboard.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Go back to the dashboard</dd><dt><kbd>Esc</kbd></dt><dd>Close this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Removed</dt><dd>A record that was deleted. Its old address leads here.</dd></dl></div>
+<p><a href="#">Guide to finding a request</a></p>
+
+<!-- help: not-allowed -->
+<p>Who may open the audit log, and who to ask for an entry from it.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Go back to the dashboard</dd><dt><kbd>Esc</kbd></dt><dd>Close this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Supervisor</dt><dd>Approves requests above USD 5,000, and opens the audit log.</dd></dl></div>
+<p><a href="#">Guide to roles</a></p>

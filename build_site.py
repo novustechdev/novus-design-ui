@@ -587,7 +587,20 @@ def bars():
     return out
 
 
+def read_help():
+    """What the Help panel of each screen holds, from templates/help.html (U18): 150 words at most, and every screen in the shell has one."""
+    helps = {}
+    for names, body in re.findall(r"<!-- help: ([\w -]+?) -->\n(.*?)(?=\n<!-- help:|\Z)", (HERE / "templates/help.html").read_text(), re.S):
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        if words > 150:
+            problems.append(f"help.html: the help of {names} has {words} words, and 150 is the most (U18)")
+        for name in names.split():
+            helps[name] = body.strip()
+    return helps
+
+
 def read_screens():
+    helps = read_help()
     folders = [("pages", "shell.html"), ("states", "shell.html"), ("signin", "signin.html")]
     for folder, shell in folders:
         for path in sorted((HERE / "templates" / folder).glob("*.html")):
@@ -609,6 +622,10 @@ def read_screens():
                 # An open drawer: a sheet over the list (Drawer).
                 page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
+            if "{{help}}" in page:
+                if path.stem not in helps:
+                    problems.append(f"{path.name}: templates/help.html has no help for it (U18)")
+                page = page.replace("{{help}}", helps.get(path.stem, ""))
             # An optional script the screen uses (N3) comes after kit.min.js, as a product loads it.
             for extra in meta.get("scripts", "").split():
                 page = page.replace('<script src="/design/kit.min.js" defer></script>', f'<script src="/design/kit.min.js" defer></script>\n<script src="/design/{extra}" defer></script>', 1)

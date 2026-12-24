@@ -110,10 +110,6 @@
     all("[data-nav-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", String(state === "open")); });
     if (remember && wide()) write("rail", state);
   }
-  function parentOf(button) { return button.parentElement; }
-  function rememberOpen() {
-    write("nav", all(".s-nav .s-navp>.s-navlink[aria-expanded=true]").map(function (b) { return b.getAttribute("aria-controls"); }).join(" "));
-  }
   function folded() { var shell = app(); return !!shell && wide() && shell.getAttribute("data-rail") === "closed"; }
   function closeFly(item) { item.classList.remove("is-fly"); item.firstElementChild.setAttribute("aria-expanded", String(item.dataset.open === "true")); }
   function openFly(item) {
@@ -132,7 +128,7 @@
     rail(wide() ? (read("rail") || shell.getAttribute("data-rail") || "open") : "closed");
     var saved = (read("nav") || "").split(" ");
     all(".s-nav .s-navp>.s-navlink[aria-controls]").forEach(function (button) {
-      var here = parentOf(button).querySelector('.s-navsub [aria-current="page"]');
+      var here = button.parentElement.querySelector('.s-navsub [aria-current="page"]');
       if (here || saved.indexOf(button.getAttribute("aria-controls")) > -1) button.setAttribute("aria-expanded", "true");
     });
     var current = shell.querySelector('.s-nav [aria-current="page"]');
@@ -146,7 +142,7 @@
   }
   /* ---- Tabs that do not fit (M20). The row scrolls, the side that hides more fades, and the open tab is
      in sight when the page opens. The row is scrolled, not the page. ---- */
-  var seenTabs = new WeakSet(), tabSizes = typeof ResizeObserver === "function" ? new ResizeObserver(function (items) { items.forEach(function (i) { tabEdges(i.target); }); }) : null;
+  var seenTabs = new WeakSet(), tabSizes = new ResizeObserver(function (items) { items.forEach(function (i) { tabEdges(i.target); }); });
   function tabEdges(list) {
     var most = list.scrollWidth - list.clientWidth, at = Math.abs(list.scrollLeft);
     if (most < 2) { list.removeAttribute("data-more"); return; }
@@ -163,7 +159,7 @@
         if (tab.right > box.right || tab.left < box.left) list.scrollLeft += tab.left - box.left - (box.width - tab.width) / 2;
       }
       tabEdges(list);
-      if (tabSizes) tabSizes.observe(list);
+      tabSizes.observe(list);
     });
   }
   var placing = 0;
@@ -591,7 +587,7 @@
   function keySelect(event, box) {
     var select = owner.get(box), key = event.key, alt = event.altKey, isOpen = !!picked && picked.box === box;
     if (!select || box.getAttribute("aria-disabled") === "true" || event.ctrlKey || event.metaKey) return;
-    var letter = key.length === 1 && key !== " " ? key : key === " " && now() - typedAt < 600 ? " " : "";
+    var letter = key.length === 1 && key !== " " ? key : key === " " && Date.now() - typedAt < 600 ? " " : "";
     if (!isOpen) {
       if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].indexOf(key) > -1 && !letter) {
         event.preventDefault();
@@ -701,7 +697,6 @@
     else if (key === "Escape") { event.preventDefault(); event.stopPropagation(); closeSelect(); }
     else if (key === "Tab") closeSelect();
   }
-  function now() { return Date.now(); }
   /* NovusKit.offer(field, list, words, pick, box): a field that is not a combobox, such as a text with mentions, opens the
      kit's list too. The rows of list that hold words show, the first is marked, the list stands under box (the field when
      left out, or anything with getBoundingClientRect, such as the caret), and the combobox's keys move it while the field has
@@ -776,7 +771,7 @@
     event.preventDefault();
     var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), files = event.dataTransfer.files;
     if (!input || input.disabled || !files.length) return;
-    if (!input.multiple && files.length > 1 && global.DataTransfer) { var one = new DataTransfer(); one.items.add(files[0]); files = one.files; }
+    if (!input.multiple && files.length > 1) { var one = new DataTransfer(); one.items.add(files[0]); files = one.files; }
     input.files = files;
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -786,7 +781,6 @@
      one stays in sight, NovusKit.wait(false) when it is there. The bar shows only after --wait and, once shown,
      stays at least as long, so it never flashes. The second argument is the region: s-main when left out. ---- */
   var waits = new WeakMap();
-  function waitMs() { return parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300; }
   function wait(on, where) {
     var region = where || doc.querySelector(".s-main") || doc.body, was = waits.get(region);
     if (on) {
@@ -797,13 +791,13 @@
       bar.setAttribute("aria-label", typeof on === "string" ? on : say("loading"));
       region.insertBefore(bar, region.firstChild);
       region.setAttribute("aria-busy", "true");
-      waits.set(region, { bar: bar, at: now() });
+      waits.set(region, { bar: bar, at: Date.now() });
       return;
     }
     if (!was) return;
     waits.delete(region);
     region.removeAttribute("aria-busy");
-    var gone = now() - was.at, ms = waitMs();
+    var gone = Date.now() - was.at, ms = parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300;
     if (gone < ms) { was.bar.remove(); return; } // it was never seen
     setTimeout(function () {
       was.bar.dataset.done = "";
@@ -848,14 +842,15 @@
   }, true);
 
   /* ---- A drawer (Y3): data-open with its id, on a row's link or button, opens it beside the list or over it, and the focus goes to its
-     title. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to the first thing that opens
-     it when it was open from the start. Over the page, the rest of the page waits inert. ---- */
-  function drawer(box, from) {
+     title, or to "to" when it is given. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to
+     the first thing that opens it when it was open from the start. Over the page, the rest of the page waits inert. A drawer after
+     the shell, such as the Help panel, marks the body, and the whole shell waits. ---- */
+  function drawer(box, from, to) {
     var home = box.closest(".s-app") || doc.body, back = box.from || doc.querySelector('[data-open="' + box.id + '"]') || doc.body;
     home.setAttribute("data-drawer", from ? "open" : "closed");
     all(":scope>*", home).forEach(function (part) { part.inert = !!from && !part.contains(box) && getComputedStyle(box).position === "fixed"; });
     if (from) box.from = from;
-    (from ? box.querySelector(".s-drawer-title") : back).focus();
+    (from ? to || box.querySelector(".s-drawer-title") : back).focus();
   }
 
   /* ---- One listener for each kind of act. ---- */
@@ -883,10 +878,11 @@
     if ((hit = at("[data-nav-toggle]"))) { rail(app().getAttribute("data-rail") === "open" ? "closed" : "open", true); return; }
     if (at(".s-navscrim")) { rail("closed"); return; }
     if ((hit = at(".s-nav .s-navp>.s-navlink[aria-expanded]"))) {
-      var item = parentOf(hit);
+      var item = hit.parentElement;
       if (folded()) { if (item.classList.contains("is-fly")) closeFly(item); else openFly(item); return; }
       hit.setAttribute("aria-expanded", String(hit.getAttribute("aria-expanded") !== "true"));
-      rememberOpen();
+      // The families left open are kept for the next page.
+      write("nav", all(".s-nav .s-navp>.s-navlink[aria-expanded=true]").map(function (b) { return b.getAttribute("aria-controls"); }).join(" "));
       return;
     }
     if (!at(".s-navp.is-fly")) all(".s-navp.is-fly").forEach(closeFly);
@@ -1014,7 +1010,7 @@
   });
 
   doc.addEventListener("keydown", function (event) {
-    var key = event.key, active = doc.activeElement, day_ = active && active.closest && active.closest(".s-cal-d");
+    var key = event.key, active = doc.activeElement, day_ = active.closest(".s-cal-d");
     if (active && owner.has(active)) { keySelect(event, active); return; }
     if (active && combos.has(active)) { keyCombo(event, active); return; }
     // A list a product's own field offered (NovusKit.offer) moves with the combobox's keys while that field has the focus.
@@ -1046,7 +1042,10 @@
       if (to) { event.preventDefault(); focusDay(day_.closest(".s-cal"), to); }
       return;
     }
-    var list = active && active.closest && active.closest('[role="menu"]');
+    // ? opens the Help panel at its keys, but not in a field, a dialog or another drawer (U8, U18).
+    var help = key === "?" && !active.closest("input,textarea,select,dialog,.s-drawer,[contenteditable]") && doc.querySelector(".s-help");
+    if (help) { drawer(help, active, help.querySelector("[data-keys]")); return; }
+    var list = active.closest('[role="menu"]');
     if (list && ["ArrowDown", "ArrowUp", "Home", "End"].indexOf(key) > -1) {
       var items = all('[role^="menuitem"]:not([disabled])', list), i = items.indexOf(active);
       event.preventDefault();
@@ -1093,7 +1092,7 @@
   // A part has run its last. When it was the last one moving, the cover rests.
   doc.addEventListener("animationend", function (event) {
     var el = event.target, hero = el.closest && el.matches(MOVING) && el.closest(".s-hero");
-    if (!hero || !hero.getAnimations) return;
+    if (!hero) return;
     var moving = hero.getAnimations({ subtree: true }).some(function (a) {
       var part = a.effect && a.effect.target;
       return a.playState !== "finished" && part && part.matches && part.matches(MOVING);
@@ -1119,7 +1118,7 @@
       if (later) return;
       later = requestAnimationFrame(function () { later = 0; if (all(".s-tabs-list").some(function (l) { return !seenTabs.has(l); })) startTabs(); sweep(); });
     }).observe(doc.body, { childList: true, subtree: true });
-    if (doc.fonts) doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
+    doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
     paintChoices();
     all(".s-range>input").forEach(ranged);
     if (doc.readyState === "complete") oneVersion(); else global.addEventListener("load", oneVersion);

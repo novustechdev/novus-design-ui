@@ -210,3 +210,13 @@ test("the examples are of no particular trade or country", () => {
   const found = files.flatMap(f => readFileSync(join(ROOT, f), "utf8").split("\n").map((line, i) => words.test(line) ? `${f}:${i + 1}: ${line.trim().slice(0, 80)}` : null).filter(Boolean));
   assert.deepEqual(found, [], "an example names one trade or country");
 });
+test("every finished page with the header has its Help panel, of 150 words at most, and ? finds its keys (U18, U8)", () => {
+  const shell = readdirSync(join(ROOT, "pages")).filter(f => readFileSync(join(ROOT, "pages", f), "utf8").includes('class="s-hdr"'));
+  assert.ok(shell.length >= 20, `${shell.length} pages with the header`);
+  for (const f of shell) {
+    const page = readFileSync(join(ROOT, "pages", f), "utf8"), help = (page.match(/<aside class="s-drawer s-help" id="help"[\s\S]*?<\/aside>/) || [""])[0];
+    assert.ok(help, `${f} has no Help panel`); assert.match(page, /aria-label="Help" aria-controls="help"[^>]*data-open="help"/, `${f}: the help sign opens nothing`);
+    const words = help.replace(/<header[\s\S]*?<\/header>/, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    assert.ok(words > 20 && words <= 150, `${f}: its help has ${words} words`); assert.match(help, /<h3 data-keys tabindex="-1">/, `${f}: ? has no keys to open at`);
+  }
+});
