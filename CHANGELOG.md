@@ -47,7 +47,8 @@ words it has, and checks hold every page to them. Every feature stays in the pro
 - `look --budget` draws every page in one browser at both widths, and keeps what is over the budget in `novus-budget.json`, beside
   the product's code. `--write` keeps lower counts, and `--why` gives the reason a count rose. `--storage-state` reaches pages
   behind a sign-in, and `--tasks` holds the presses of each top task. It says a figure or a list title that stands on two pages,
-  for a person to decide (R6, R7, R8). `check` and the edit hook pass over a page the file keeps while no count rises.
+  for a person to decide (R6, R7, R8). On a page the file keeps, `check` and the edit hook pass over a count while it does not
+  rise. The other findings still stand.
 - The audit holds every screen to its budget at 1440 and 390, in light. The behaviour test shows one toast at a time, and the Help
   panel.
 
@@ -60,17 +61,18 @@ words it has, and checks hold every page to them. Every feature stays in the pro
   audit-entry, search and search-none. A row that opens is a small card, its name and state on the first line, and `s-col-low`
   steps aside on a phone too. Rows in the first screen at 390: list 4, was 1; audit and audit-entry 4, was 2; offline and
   offline-back 5, was 2 (P6, P14). The comment in `components.css` that said every value is on the card says what is.
-- Record: Send back asks What has to change, as approve does (U4, U25).
+- Record and approve: Send back asks What has to change, and does not send until it is written (U4, U25).
+- List: the Columns menu, last in the filter row, chooses Roomy or Compact rows. On a phone it folds behind Filters (U10).
 - Account and import-check: the line under a section title is 12 words. Dashboard: the note's title is 6 words, and so is the
   Note example's (W2).
-- Search says Show all requests, and the dashboard Show all 12 waiting, not See all (R5, C5).
+- The dashboard says Show all 12 waiting, not See all. Search shows every match, so it needs no Show all (R5, C5).
 - The offline banner keeps its height when it wraps on a phone, so the header no longer cuts it (U24).
 
 ### New parts
 
 - [Help panel](COMPONENTS.md#help-panel): the header's help sign opens it, a drawer with what the page is for, its keys, its words
-  and a link to the guide, 150 words at most. `?` opens it at its keys (U18, U8). Every finished screen has one, and the build stops
-  when one is missing or longer.
+  and a link to the guide, 150 words at most. `?` opens it at its keys (U18, U8). A press outside closes it and gives the focus
+  back. Every finished screen has one, and the build stops when one is missing or longer.
 - [Show all](COMPONENTS.md#show-all): a few rows, then Show all with the count, one name everywhere (R5, C5).
 - [Named views](COMPONENTS.md#named-views): the role's views, then the person's own, Save as a view, and a search past about
   fifteen, `data-find` in `filters.js` (U7).
@@ -82,8 +84,8 @@ words it has, and checks hold every page to them. Every feature stays in the pro
 
 ### Still within 14 KB
 
-- The `?` key cost 75 bytes, paid for in `kit.js`, so `kit.min.js` stays within its 14 KB (N1). The Filters button and the phone
-  card are CSS.
+- The `?` key is paid for by comments the minifier kept, so `kit.min.js` is smaller than in 1.11 and within its 14 KB (N1). The
+  Filters button and the phone card are CSS.
 
 ## 1.11.0, 24 December 2026
 
