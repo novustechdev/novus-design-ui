@@ -2299,13 +2299,14 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 - Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where
   a person needs it, never on every one.
 - Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen
-  reader. A screen reader says the plot as "Requests by day, chart", then the sentence and its keys. Left and Right move
-  the focus through the values, Home and End go to the first and the last, and Escape goes back to the plot. Every reader says
-  the value the focus reaches, "1 Dec: Done 301 requests, Waiting 42 requests", and the ring goes round the plot. A pointer
-  moving over the chart says nothing (G9, Y1, Y8).
-- The plot is a list of its values, said as a chart, as the month of a date is a grid of its days: so NVDA and JAWS give it the
-  arrow keys without being asked to, and VoiceOver says each value. Its words are in the kit's table, so `NovusKit.words()`
-  translates them, and its numbers follow the page's language (W15, W16).
+  reader. Tab reaches the value last reached, the first at the start, and a screen reader says "Requests by day, chart" and that
+  value, "1 Dec: Done 301 requests, Waiting 42 requests", then the sentence and its keys. Left and Right move the focus through
+  the values, Home and End go to the first and the last, and every reader says the value the focus reaches. The ring goes round
+  the plot. A pointer moving over the chart says nothing (G9, Y1, Y8).
+- The values are one row of a grid, said as a chart and hidden from sight, as the month of a date is a grid of its days: so
+  NVDA and JAWS give it the arrow keys without being asked to, and VoiceOver names the chart as the focus comes in. The picture
+  is not a stop. Its words are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's
+  language (W15, W16).
 - The four series were checked for colour blindness in both themes: neighbours stay apart for the
   three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map
   cannot be told apart reliably: fold into Other or draw one small chart per series.

@@ -121,7 +121,7 @@ script. Copy the files again with `npx novus-design-kit init`. The rest works di
 | A drawer opens from its row with `data-open`, and Back, Close and Escape close it with `data-close` (Y3) | a script of your own that opens the drawer: keep it, or give the row `data-open` and the buttons `data-close` |
 | The day chosen in a month is `aria-selected` on its cell, and "selected" in the day's name | a rule of your own on `.s-cal-d[aria-selected]`: write `[aria-selected="true"]>.s-cal-d` |
 | A combobox says how many answers are left once typing stops (Y8) | a count of your own said by a live region: remove it, or keep the kit's |
-| A chart's plot is a list of its values said as a chart, the arrows move the focus between them, and its words are in the kit's table (G9, Y1, W15) | a test of your own that read `role="group"` on `s-chart-plot`, the tooltip as a status, or its English words |
+| A chart's values are a row of a grid said as a chart, Tab reaches a value and the arrows move the focus between them; the plot is not a stop; its words are in the kit's table (G9, Y1, W15) | a test of your own that focused `s-chart-plot`, read `role="group"` on it, read the tooltip as a status, or its English words |
 | A heading the focus is moved to, with `tabindex="-1"`, has no ring (Y3) | nothing |
 | `hidden` hides every part of the kit, also one whose class gave it a display before | something you hid with `hidden` that still showed, and that you meant to show: take `hidden` off |
 

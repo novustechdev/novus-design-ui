@@ -168,13 +168,15 @@ test("a drawer takes the focus to its title, and gives it back to its row (2.4.3
 
 test("a chart says its name and what it shows, and the value the arrows reach (1.1.1, 4.1.2, 4.1.3)", async ({ page, screenReader }, info) => {
   await ready(page, screenReader, "charts.html");
-  const named = await tabTo(page, screenReader, page.locator('[data-chart="line"] .s-chart-plot'));
-  const first = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowRight"), 800);
+  const named = await tabTo(page, screenReader, page.locator('[data-chart="line"] [role=grid] td[tabindex="0"]'));
+  const next = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowRight"), 800);
   const last = await hearAfter(page, screenReader, () => page.keyboard.press("End"), 800);
   await keep(info, screenReader);
   hears(named, "Requests by day");
-  hears(first, "1 Dec");
-  hears(first, "301");
+  hears(named, "1 Dec");
+  hears(named, "301");
+  hears(next, "2 Dec");
+  hears(next, "322");
   hears(last, "12 Dec");
   hears(last, "396");
 });

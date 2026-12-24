@@ -29,7 +29,7 @@ await it("a slider says its number", async () => { await p.locator("#rg-1").focu
 await go("tree.html");
 await it("a tree opens and closes", async () => { const b = p.locator(".s-tree-i", { hasText: "Head office" }); await b.click(); assert.equal(await b.getAttribute("aria-expanded"), "true"); assert.ok(await p.locator(".s-tree-i", { hasText: "Finance" }).isVisible()); await b.click(); assert.ok(!await p.locator(".s-tree-i", { hasText: "Finance" }).isVisible()); });
 await go("charts.html");
-await it("a chart has a table, a sentence and arrow keys", async () => { const c = p.locator("[data-chart=line]"); assert.ok(await c.locator("svg").count()); await c.locator("[tabindex]").first().focus(); await p.keyboard.press("ArrowRight"); assert.ok((await c.locator(".s-chart-tip:visible, [role=status]").count()) > 0, "no words at the point"); const t = c.locator("summary", { hasText: /table/i }); await t.click(); assert.ok(await c.locator("table").isVisible()); });
+await it("a chart has a table, a sentence and arrow keys", async () => { const c = p.locator("[data-chart=line]"); assert.ok(await c.locator("svg").count()); await c.locator("[role=grid] td[tabindex='0']").focus(); await p.keyboard.press("ArrowRight"); assert.match(await eye(() => document.activeElement.matches("[data-chart=line] [role=grid] td") ? document.activeElement.textContent : ""), /^2 Dec: /, "no words at the point"); const t = c.locator("summary", { hasText: /table/i }); await t.click(); assert.ok(await c.locator("table.s-tbl").isVisible()); });
 await go("motion.html");
 await it("every moment can be played", async () => { const n = await p.locator("[data-play]").count(); assert.ok(n >= 9); for (let i = 0; i < n; i++) { await p.locator("[data-play]").nth(i).click(); await p.waitForTimeout(60); if (await eye(() => !!document.querySelector("dialog[open]"))) await p.keyboard.press("Escape"); } assert.ok(await p.locator(".s-toast").count()); });
 await it("a toast offers Undo, and Undo is done once", async () => { await eye(() => { window.undone = 0; NovusKit.toast("Request approved", { undo: () => window.undone++ }); }); await p.locator(".s-toast button", { hasText: "Undo" }).click(); assert.equal(await eye(() => window.undone), 1); });
@@ -455,20 +455,22 @@ await it("a drawer opens from its row with the focus on its title, holds the pag
 });
 await go("charts.html");
 await it("a chart is said as a chart with what it shows, and the arrows move the focus from value to value (G9, Y1, Y8)", async () => {
-  const plot = p.locator("[data-chart=line] .s-chart-plot"), at = () => eye(() => { const a = document.activeElement; return a.getAttribute("role") === "option" ? a.textContent : a.className; });
-  assert.deepEqual(await plot.evaluate(e => [e.getAttribute("role"), e.getAttribute("aria-roledescription"), e.getAttribute("aria-label"), e.tabIndex]), ["listbox", "chart", "Requests by day", 0]);
-  assert.match(await plot.evaluate(e => document.getElementById(e.getAttribute("aria-describedby")).textContent), /^Done: highest 402 requests at 11 Dec/);
-  assert.equal(await plot.evaluate(e => [...e.children].filter(c => !["option"].includes(c.getAttribute("role")) && c.getAttribute("aria-hidden") !== "true").length), 0, "the list holds something other than its values");
-  assert.equal(await eye(() => document.querySelectorAll("[data-chart] [role=status]").length), 0);
+  const plot = p.locator("[data-chart=line] .s-chart-plot"), grid = plot.locator("[role=grid]"), at = () => eye(() => { const a = document.activeElement; return a.matches("[role=grid] td") ? a.textContent : a.tagName; });
+  assert.deepEqual(await grid.evaluate(e => [e.getAttribute("aria-roledescription"), e.getAttribute("aria-label"), [...e.querySelectorAll("td")].filter(td => td.tabIndex === 0).length]), ["chart", "Requests by day", 1]);
+  assert.match(await grid.evaluate(e => document.getElementById(e.getAttribute("aria-describedby")).textContent), /^Done: highest 402 requests at 11 Dec/);
+  assert.equal(await eye(() => document.querySelectorAll("[data-chart] [role=status], .s-chart-plot[tabindex]").length), 0);
   await plot.scrollIntoViewIfNeeded(); const box = await plot.boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(80);
-  assert.equal(await eye(() => document.activeElement.getAttribute("role")), null, "a pointer moves the focus");
-  await p.mouse.move(0, 0); await plot.focus(); await p.keyboard.press("ArrowRight"); assert.equal(await at(), "1 Dec: Done 301 requests, Waiting 42 requests");
+  assert.equal(await at(), "BODY", "a pointer moves the focus");
+  await p.mouse.move(0, 0);
+  await p.locator("[data-chart=line] [role=grid] td[tabindex='0']").evaluate(td => { const all = [...document.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")].filter(e => e.tabIndex >= 0 && e.getClientRects().length); all[all.indexOf(td) - 1].focus(); });
+  await p.keyboard.press("Tab"); assert.equal(await at(), "1 Dec: Done 301 requests, Waiting 42 requests", "Tab does not reach the first value");
   assert.equal(await plot.evaluate(e => getComputedStyle(e).outlineStyle), "solid", "no ring round the plot on a value");
   assert.equal(await eye(() => !document.querySelector("[data-chart=line] .s-tip").hidden), true, "the tip does not show the value");
   await p.keyboard.press("ArrowLeft"); assert.match(await at(), /^1 Dec: /, "Left goes past the first value");
+  await p.keyboard.press("ArrowRight"); assert.match(await at(), /^2 Dec: /);
   await p.keyboard.press("End"); assert.match(await at(), /^12 Dec: /); await p.keyboard.press("Home"); assert.match(await at(), /^1 Dec: /);
-  await p.keyboard.press("Escape"); assert.equal(await at(), "s-chart-plot");
-  await p.keyboard.press("Tab"); assert.notEqual(await eye(() => document.activeElement.getAttribute("role")), "option", "Tab stays in the chart");
+  await p.keyboard.press("End"); await p.keyboard.press("Tab"); assert.notEqual(await eye(() => document.activeElement.matches("[data-chart=line] td")), true, "Tab stays in the chart");
+  await p.keyboard.press("Shift+Tab"); assert.match(await at(), /^12 Dec: /, "Tab back does not come to the value last reached");
 });
 await go("screens/list.html");
 await it("hidden hides every part of the kit, whatever display the part gives itself", async () => {

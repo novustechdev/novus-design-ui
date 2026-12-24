@@ -114,10 +114,11 @@
       var legend = make("ul", { "class": "s-legend" }, fig);
       o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(o, s) + ";box-shadow:inset 0 0 0 1px " + edge(o, s) }, li); li.appendChild(document.createTextNode(s.name)); });
     }
-    // The plot is named by its title and described by its sentence and its keys. The picture is not read again (G9). It is a list
-    // of its values, said as a chart: Tab reaches it, and the arrows move the focus from value to value, as in the month of a date,
-    // so every reader says the value the focus reaches, and NVDA and JAWS give it the arrows without being asked to (Y1).
-    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "listbox", "aria-orientation": "horizontal", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id, style: "position:relative;min-height:0" }, fig);
+    // The picture is not read (G9). Its values are a row of a grid said as a chart, named by its title and described by its sentence
+    // and its keys, as the month of a date is a grid of its days: Tab reaches the value last reached, the arrows move the focus
+    // from value to value, every reader says the chart's name as the focus comes in and each value it reaches, and NVDA and JAWS
+    // give it the arrows without being asked to (Y1).
+    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", style: "position:relative;min-height:0" }, fig);
     make("p", { "class": "s-sr", id: id }, fig, sentence(o, true) + " " + word("chartKeys"));
     var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", "aria-hidden": "true" }, box);
     marks.forEach(function (m) {
@@ -170,7 +171,8 @@
 
     // The tooltip is for the eye; a value the focus reaches says itself, and a pointer moving over the chart says nothing (Y8).
     var tip = make("div", { "class": "s-tip", "aria-hidden": "true", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
-    var values = o.x.map(function (at, i) { return make("div", { "class": "s-sr", role: "option", tabindex: "-1" }, box, at + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[i], o.unit); }).join(", ")); });
+    var row = make("tr", {}, make("table", { "class": "s-sr", role: "grid", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id }, box));
+    var values = o.x.map(function (at, i) { return make("td", { tabindex: i ? "-1" : "0" }, row, at + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[i], o.unit); }).join(", ")); });
     function point(i) {
       now = Math.max(0, Math.min(o.x.length - 1, i));
       tip.replaceChildren(make("b", {}, null, o.x[now]));
@@ -188,9 +190,10 @@
     box.addEventListener("keydown", function (e) {
       // The arrows go the way they point (Y12): the chart is drawn left to right in every language, so Right is the next value.
       var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key], last = o.x.length - 1, on = values.indexOf(e.target), to = by ? (on < 0 ? (by > 0 ? 0 : last) : Math.max(0, Math.min(last, on + by))) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
-      if (to > -1) { e.preventDefault(); values[to].focus(); point(to); }
-      if (e.key === "Escape" && on > -1) { box.focus(); off(); }
+      if (to > -1) { e.preventDefault(); values[to].focus(); }
+      if (e.key === "Escape") off();
     });
+    box.addEventListener("focusin", function (e) { var i = values.indexOf(e.target); if (i < 0) return; values.forEach(function (v) { v.tabIndex = v === e.target ? 0 : -1; }); point(i); });
     fig.appendChild(table(o));
     el.replaceChildren(fig);
     if (!el.novusWidth) {
