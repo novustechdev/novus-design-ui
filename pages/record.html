@@ -93,7 +93,7 @@
     </div>
   </header>
   <!-- The page. Its zones stand in this order (P1). Leave out what it does not need. -->
-  <main class="s-main" id="main" tabindex="0"><div class="s-view">
+  <main class="s-main" id="main" tabindex="0"><div class="s-view" data-page="record">
 <div class="s-record">
   <nav class="s-crumbs" aria-label="Back to"><ol><li><a href="list.html">Requests</a></li></ol></nav>
   <header class="s-record-head">
@@ -149,6 +149,7 @@
 <dialog class="s-dialog" id="return" aria-labelledby="return-h">
   <div class="s-dialog-head"><h2 id="return-h">Send this request back?</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
   <p>REQ-1051 goes back to Daniel Ruiz today, and Field sales is told. It cannot be undone.</p>
+  <div class="s-field"><div class="s-field-q"><label for="return-note">What has to change</label><p class="s-hint" id="return-note-h">Daniel Ruiz sees this on the request.</p></div><textarea class="s-input" id="return-note" aria-describedby="return-note-h" autofocus></textarea></div>
   <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep it waiting</button><button class="s-btn s-btn--danger" type="button" data-close data-toast="Sent back to Daniel Ruiz">Send back</button></div>
 </dialog>
 </div>
