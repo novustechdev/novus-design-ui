@@ -1,9 +1,10 @@
 /* The checker. It reads stylesheets, markup and scripts, and says what is not in the kit, with what to write instead.
    Everything it knows comes from design.json, so it cannot know a class the kit does not have. */
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
-import { dirname, join, extname, basename } from "node:path";
+import { dirname, join, extname, basename, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import "../colour.js";
+import { VOID, tags, listOf, parse, elements, textOf, has, up, budget, keptFor, rose, KINDS } from "./budget.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
@@ -103,22 +104,7 @@ function checkCss(raw, known) {
 }
 
 /* ---- 2. Markup, in pages and in scripts. */
-const VOID = new Set("area base br col embed hr img input link meta source track wbr path line rect circle ellipse polyline polygon use".split(" "));
-const HTML = new Set("a button input select datalist textarea table dialog label img iframe html main h1 h2 section nav ul ol li td th tr thead tbody tfoot form details summary link script use svg div span header footer aside article p b i small strong em video audio source meta head body title".split(" "));
-/* Tags with their attributes. Braces and quotes are followed, so `{a > b}` and arrow functions do not end a tag. */
-function* tags(text) {
-  const re = /<(\/?)([a-zA-Z][\w-]*)/g; let m;
-  while ((m = re.exec(text))) {
-    if (!HTML.has(m[2])) continue;
-    let i = re.lastIndex, quote = "", depth = 0;
-    for (; i < text.length; i++) { const c = text[i]; if (quote) { if (c === quote) quote = ""; } else if (c === '"' || c === "'" || c === "`") quote = c; else if (c === "{") depth++; else if (c === "}") depth--; else if (c === ">" && depth <= 0) break; else if (c === "<" && depth <= 0) break; }
-    const inner = text.slice(re.lastIndex, i), attrs = {};
-    for (const a of inner.matchAll(/([@:]?[a-zA-Z][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^\s"'>{]+))?/g)) attrs[a[1]] = a[2] === undefined ? "" : /^["']/.test(a[2]) ? a[2].slice(1, -1) : a[2];
-    yield { close: !!m[1], tag: m[2], attrs, at: m.index, end: i + 1, self: inner.trimEnd().endsWith("/") };
-    re.lastIndex = i;
-  }
-}
-const listOf = v => (v === undefined ? "" : v.startsWith("{") ? [...v.matchAll(/["'`]([^"'`]*)["'`]/g)].map(m => m[1]).join(" ") : v).split(/\s+/).filter(Boolean);
+/* The tag walk and the page's tree are in budget.mjs, which counts what a page holds (R2). */
 function checkMarkup(text, path, known) {
   const hits = [], page = /\.html?$/.test(path), add = (at, code, what, fix, sample) => hits.push({ at, code, what, fix, sample });
   const unknown = (word, at) => {
@@ -162,6 +148,8 @@ function checkMarkup(text, path, known) {
     }
     // The menu's colour and the cover's light are chosen from short lists (T10, T11).
     if (a["data-menu"] !== undefined && !["navy", "deep", "white", "pale"].includes(a["data-menu"])) add(t.at, "T10", `a menu colour the kit does not have: ${a["data-menu"]}`, 'data-menu="deep", "white" or "pale" on <html>, or nothing for navy', "data-menu");
+    // A page says its kind with one of seven words, or not at all (R1). A value a template fills is its own.
+    if (a["data-page"] !== undefined && !/[{$]|<%/.test(a["data-page"]) && !KINDS.includes(a["data-page"])) add(t.at, "R1", `a kind of page the kit does not have: ${a["data-page"] || "nothing"}`, "data-page on s-view: list, record, decision, dashboard, form, settings or sign-in", `data-page="${a["data-page"]}"`);
     if (a["data-light"] !== undefined && !["blue", "orange", "gold", "green", "white"].includes(a["data-light"])) add(t.at, "T11", `a cover light the kit does not have: ${a["data-light"]}`, 'data-light="orange", "gold", "green" or "white" on <html>, or nothing for light blue', "data-light");
     if (["div", "span", "li", "td", "p", "section", "article", "img"].includes(t.tag) && Object.keys(a).some(k => /^(onclick|onClick|@click|v-on:click)$/.test(k)) && a.role === undefined && a.tabindex === undefined && a.tabIndex === undefined) add(t.at, "M21", `a press on a ${t.tag} that neither the keyboard nor a new tab can reach`, "a link if it goes somewhere, a button if it does something", "<" + t.tag + ">");
     // The logo is the file as it is drawn, with Technologies under the word (D6).
@@ -194,7 +182,7 @@ function checkMarkup(text, path, known) {
     if (whole && !/<title[\s>]/i.test(text)) add(0, "N9", "a page without a title", "<title>The page - The product</title>", "<title>");
     if (whole && !/name=["']viewport["']/i.test(text)) add(0, "N9", "a page without a viewport", '<meta name="viewport" content="width=device-width, initial-scale=1">', "viewport");
     if (solid.length > 1) for (const [at, words] of solid.slice(1)) add(at, "C2", "a second solid button on the page", "add s-btn3: solid is for the one thing the page is for", words.slice(0, 40));
-    if (tabs.length > 1) add(tabs[1], "P4", "a second row of tabs on the page", "a segmented control, or another page", "s-tabs-list");
+    if (tabs.length > 1) add(tabs[1], "M20", "a second row of tabs on the page", "one row of six at most: join them, or make one a page of its own", "s-tabs-list");
     // A filter bar that narrows the page needs its optional script on a page that loads the kit's (N3).
     const sift = text.search(/\bdata-sift=/);
     if (sift > -1 && /<script[^>]*kit(\.min)?\.js/.test(text) && !/<script[^>]*filters\.js/.test(text)) add(sift, "N3", "a filter bar with data-sift, and no filters.js", '<script src="/design/filters.js" defer></script> after kit.min.js', "data-sift");
@@ -211,12 +199,21 @@ const CHARS = [[/[\u2012-\u2015]|&[mn]dash;|\\u201[2-5]/g, "W9", "a long dash", 
   [/[\u2190-\u21FF\u27A1]|&[lr]arr;|\\u2(?:19[0-9a-f]|1[a-f][0-9a-f])/gi, "W9", "an arrow", "an icon, or words"], [/[\u{1F000}-\u{1FAFF}\u2600-\u27A0\u27A2-\u27BF\u2B00-\u2BFF]/gu, "W9", "an emoji or a sign", "an icon from the set"], [/[\u00A0\u2000-\u200F\u2028-\u202F\u2060\uFEFF]|&nbsp;/g, "W9", "a space that cannot be seen", "a plain space"]];
 const PHRASES = [["please|kindly", "leave it out"], ["sorry|apologi[sz]e|oops|uh-oh|whoops", "say what to do"], ["invalid|illegal value", "say what to enter"], ["successfully", "leave it out"], ["utili[sz]e[sd]?|leverag(?:e|es|ing)", "use"], ["prior to", "before"], ["in order to", "to"], ["subsequently", "then"],
   ["seamless(?:ly)?|effortless(?:ly)?|cutting-edge|world-class|state-of-the-art|robust|empower(?:s|ing)?|streamlin(?:e|es|ed|ing)|elevate[sd]?|delve[sd]?|holistic|supercharge[sd]?|unlock(?:s|ing)? the", "say what it does"], ["moreover|furthermore|additionally", "start the sentence"],
-  ["it is important to note(?: that)?|please note(?: that)?", "leave it out"], ["e\\.g\\.|i\\.e\\.", "for example, that is"], ["etc\\.?", "stop the list"], ["and/or", "or"], ["something went wrong|an? (?:unexpected |unknown )?error (?:has )?occurred", "say what did not happen"], ["are you sure", "ask about the act itself"], ["click here|click on|tap on", "choose, open or press"], ["lorem ipsum|john doe|jane doe|acme", "real words, as this product would say them"]]
+  ["it is important to note(?: that)?|please note(?: that)?", "leave it out"], ["e\\.g\\.|i\\.e\\.", "for example, that is"], ["etc\\.?", "stop the list"], ["and/or", "or"], ["something went wrong|an? (?:unexpected |unknown )?error (?:has )?occurred", "say what did not happen"], ["are you sure", "ask about the act itself"], ["click here|click on|click the|click to|tap on", "choose, open or press"], ["lorem ipsum|john doe|jane doe|acme", "real words, as this product would say them"],
+  ["showcas(?:e|es|ed|ing)|foster(?:s|ed|ing)?|boast(?:s|ed|ing)?|enhanc(?:e|es|ing)", "say what it does"], ["serves as|stands as", "is"], ["a wide range of|a variety of", "the number, or nothing"], ["powerful|comprehensive|crucial|pivotal|vital", "nothing"],
+  ["it is worth noting(?: that)?", "leave it out"], ["the user(?= (?:can|will|should|must|needs)(?![\\w-]))", "the person: approver, reviewer, requester"]]
   .map(([p, fix]) => [new RegExp(`(?<![\\w-])(?:${p})(?![\\w-])`, "gi"), fix]);
 const PLACES = [[/<h1\b[^>]*>([^<>{}$]+)<\/h1>/g, "a page title", 3, 30], [/<h2\b[^>]*>([^<>{}$]+)<\/h2>/g, "a section title", 5, 40], [/<(?:button|a)\b[^>]*class="[^"]*\bs-btn3?\b[^"]*"[^>]*>(?:<svg.*?<\/svg>)?([^<>{}$]+)</g, "a button", 4, 28],
   [/class="[^"]*\bs-navlink-t\b[^"]*"[^>]*>([^<>{}$]+)</g, "a row of the menu", 2, 18], [/class="[^"]*\bs-tag\b[^"]*"[^>]*>([^<>{}$]+)</g, "a tag", 3, 24], [/<label\b[^>]*>([^<>{}$]+)</g, "a label", 5, 40], [/<th\b(?![^>]*scope="row)[^>]*>([^<>{}$]+)<\/th>/g, "a column head", 3, 24],
   [/class="[^"]*\bs-hint\b[^"]*"[^>]*>([^<>{}$]+)</g, "a hint", 12, 90], [/class="[^"]*\bs-subtitle\b[^"]*"[^>]*>([^<>{}$]+)</g, "the line under a title", 12, 90], [/class="[^"]*\bs-toast\b[^"]*"[^>]*>([^<>{}$]+)</g, "a toast", 6, 48]];
-function checkWords(raw, path, charsOnly) {
+/* Words that open a sentence are found only there, at the start of a text or after a full stop (W3, W8). */
+const opens = p => new RegExp(`(?:^|[.?!]\\s+)\\s*["']?(${p})(?![\\w-])`, "gi");
+const OPENERS = [[opens("there is|there are|note that"), "W3"], [opens("in summary,|in conclusion,|overall,"), "W8", "nothing: the last line is not a summary"],
+  [opens("here you can|welcome to|use this page to|on this page you can|this page (?:shows|lets|helps)"), "W8", "leave it out: the page's help says it (U18)", "help"]];
+/* Data, people's own words and a model's text are never checked by the rules that read sentences (W3, W9, W10). */
+const DATA = n => ["td", "pre", "code"].includes(n.tag) || has(n, "s-rows", "s-activity", "s-timeline", "s-tree", "s-legend", "s-chat-q", "s-ai-prose", "s-ai-draft");
+const within = (ranges, at) => ranges.some(([a, b]) => at >= a && at < b);
+function checkWords(raw, path, charsOnly, tree) {
   const ext = extname(path), hits = [], add = (at, code, what, fix, sample) => hits.push({ at, code, what, fix, sample: sample.replace(/\s+/g, " ").trim().slice(0, 70) });
   let text = raw;
   if (ext === ".md") text = raw.replace(/```[\s\S]*?```|`[^`\n]*`/g, blank);
@@ -230,8 +227,14 @@ function checkWords(raw, path, charsOnly) {
   const strings = [];
   if (ext !== ".json") { for (const m of text.matchAll(/>([^<>{}]*[A-Za-z][^<>{}]*)</g)) strings.push([m.index + 1, m[1]]); for (const m of text.matchAll(/\b(?:aria-label|title|placeholder|alt)="([^"{}$]+)"/g)) strings.push([m.index, m[1]]); }
   if (!/html?$/.test(ext)) for (const m of text.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'/g)) { const s = m[1] ?? m[2]; if (/[A-Za-z]{2,} [A-Za-z]{2,}/.test(s) && !/[<>={};]|^\s*\.|\/\w+\//.test(s)) strings.push([m.index + 1, s]); }
+  const range = test => (tree ? elements(tree).filter(test).map(n => [n.end, n.close]) : []), data = range(DATA), help = range(n => has(n, "s-help")), empty = range(n => has(n, "s-empty"));
   for (const [at, s] of strings) {
     for (const [re, fix] of PHRASES) for (const m of s.matchAll(re)) add(at + m.index, "W8", `"${m[0]}"`, fix, s);
+    if (!within(data, at)) {
+      for (const [re, code, fix, skip] of OPENERS) for (const m of s.matchAll(re)) if (!(skip && within(help, at)))
+        add(at + m.index, code, code === "W3" ? `a sentence that starts "${m[1]}"` : `"${m[1]}"`, fix || (within(empty, at) ? "what will be here, and the act that fills it (W7)" : "start with the thing: 12 requests wait"), s);
+      for (const m of s.matchAll(/(?<![\w-])not only(?![\w-])[^.?!]{0,200}?(?<![\w-])but also(?![\w-])/gi)) add(at + m.index, "W9", '"not only ... but also"', "say both: X and Y", s);
+    }
     for (const one of s.split(/(?<=[.?!])\s+/)) { const n = one.trim().split(/\s+/).length; if (n > 20 && !/["'`]\s*[+,;:)]|[+(]\s*["'`]/.test(one) && /[a-z] [a-z]/.test(one)) add(at, "W2", `a sentence of ${n} words`, "20 at most: make it two", one); }
     if (/(?<![\w.(])[a-z]+\(s\)(?!\w)/.test(s)) add(at, "W11", "a plural in brackets", "the number's own form: 1 request, 2 requests", s);
     if (/[a-z]!(\s|$)/.test(s)) add(at, "W9", "an exclamation mark", "a full stop, or nothing", s);
@@ -244,6 +247,51 @@ function checkWords(raw, path, charsOnly) {
   return hits;
 }
 
+/* ---- 4. What the tree of the markup shows: the length of a tab, a note and a mistake (W2), steps (L8) and radio buttons (F10). */
+const fixedWords = t => t.toLowerCase().replace(/[.?!\s]+$/, "").replace(/\s+/g, " ").trim();
+// The words S9 fixes for sign-in, in every product, are not cut.
+const S9 = new Set((design.rules.S9?.text || "").split("\n").filter(l => /^\|/.test(l)).map(l => (l.split("|")[2] || "").trim()).filter(c => c && !/^(It says|-+)$/.test(c))
+  .flatMap(c => c.split(" / ")).flatMap(c => [c, ...c.split(/(?<=[.?!])\s+/)]).map(fixedWords));
+const fixedS9 = t => S9.has(fixedWords(t)) || t.split(/(?<=[.?!])\s+/).every(x => S9.has(fixedWords(x)));
+// A sentence holds two words of letters: "Reference 7f3a-21c9" is not one.
+export const sentences = t => t.split(/(?<=[.?!])\s+/).filter(x => x.split(/\s+/).filter(w => /^[A-Za-z]+(?:['-][A-Za-z]+)*[,;:.?!]?$/.test(w)).length >= 2).length;
+const TEXTS = [["s-card-desc", "the line under a section title", 12, 2], ["s-field__error", "a mistake under a field", 10, 2], ["s-callout-h", "the title of a note", 6, 0], ["s-callout-b", "a note", 0, 2],
+  ["s-info-tip", "a tooltip", 12, 0], ["s-subtitle", "the line under a title", 0, 2], ["s-hint", "a hint", 0, 2]];
+function checkTree(tree, raw) {
+  const hits = [], add = (at, code, what, fix, sample) => hits.push({ at, code, what, fix, sample: sample.replace(/\s+/g, " ").trim().slice(0, 70) }), all = elements(tree);
+  const words = t => t.replace(/\{\{i:[\w-]+\}\}/g, "").replace(/\s+/g, " ").trim(), skip = t => !t || /[{}$]/.test(t);
+  if (!/documents\.css|\bs-pub\b/.test(raw)) for (const n of all) {
+    if (up(n, p => DATA(p) || p.tag === "td" || has(p, "s-help"))) continue;
+    const texts = TEXTS.filter(([c]) => has(n, c)).map(([, place, most, says]) => [place, most, says]);
+    if (has(n, "s-tab")) texts.push(["a tab", 2, 0]);
+    if (n.tag === "p" && !texts.length && up(n, p => p.tag === "dialog" || has(p, "s-dialog"))) texts.push(["a dialog's paragraph", 0, 2]);
+    for (const [place, most, says] of texts) {
+      const first = place === "a tab" && n.kids.find(k => typeof k !== "string" && k.tag === "span" && !has(k, "s-tab-n"));
+      const t = words(first ? textOf(first) : n.kids.map(k => (typeof k === "string" ? k : has(k, "s-tab-n") ? "" : textOf(k))).join(""));
+      if (skip(t) || fixedS9(t)) continue;
+      const n1 = t.split(" ").length, n2 = says && sentences(t);
+      if (most && n1 > most) add(n.at, "W2", `${place} of ${n1} words`, `${most} at most`, t);
+      if (says && n2 > says) add(n.at, "W2", `${place} of ${n2} sentences`, `${says} at most`, t);
+    }
+  }
+  for (const n of all.filter(n => n.tag === "ol" && has(n, "s-steps"))) {
+    const items = n.kids.filter(k => typeof k !== "string" && k.tag === "li"), made = n.kids.some(k => typeof k === "string" && /[{}]/.test(k)) || items.some(k => Object.keys(k.attrs).some(a => /^(v-for|x-for|\*ngFor|:key|key)$/.test(a)));
+    if (!made && (items.length < 3 || items.length > 8)) add(n.at, "L8", `a form with ${items.length} steps`, items.length < 3 ? "one page: steps are 3 to 8" : "3 to 8: cut what is not needed first, or one page with an index", "s-steps");
+  }
+  const groups = new Map();
+  // A colour is chosen from swatches, which are radio buttons underneath (Choosing a control).
+  for (const n of all) if (n.tag === "input" && n.attrs.type === "radio" && n.attrs.name && !/[{$]|<%/.test(n.attrs.name) && !up(n, p => has(p, "s-colour", "s-swatch"))) groups.set(n.attrs.name, [...(groups.get(n.attrs.name) || []), n]);
+  for (const [name, list] of groups) if (list.length > 4) add(list[0].at, "F10", `${list.length} radio buttons`, "a dropdown, from five (Choosing a control)", `name="${name}"`);
+  return hits;
+}
+/* A whole page that says its kind is counted (R2) and read as a whole (R4, P4, P16, M20, U25, U26). Its findings stand at the line
+   of data-page, where novus-ok passes them. A document and a public page are not screens. */
+function checkPage(tree, raw) {
+  if (!/<html\b/i.test(raw) || /documents\.css|\bs-pub\b|class="[^"]*\bdoc-/.test(raw)) return [];
+  const r = budget(tree); if (r.from !== "data-page") return [];
+  return r.found.map(f => ({ ...f, at: r.at, whole: true, sample: raw.slice(f.at, raw.indexOf(">", f.at) + 1).slice(0, 60) }));
+}
+
 /* ---- Files. */
 const MARKUP = new Set([".html", ".htm", ".js", ".mjs", ".ts", ".jsx", ".tsx", ".vue", ".svelte", ".razor", ".cshtml", ".astro"]), WORDS = new Set([...MARKUP, ".json", ".md", ".ftl"]);
 const SKIP = /(^|[\\/])(node_modules|dist|build|\.git|vendor|fixtures|__pycache__|\.next|coverage|bin|obj)([\\/]|$)/;
@@ -254,22 +302,23 @@ function* walk(path) {
 }
 /* A line with novus-ok in a comment is passed over. It should say why. */
 export function checkText(raw, path, { known = new Set(TOKENS), only = null } = {}) {
-  const ext = extname(path), hits = [], lines = raw.split("\n");
+  const ext = extname(path), hits = [], lines = raw.split("\n"), tree = MARKUP.has(ext) ? parse(raw, !/\.(m?js|ts)$/.test(ext)) : null;
   if (ext === ".css" || ext === ".scss") hits.push(...checkCss(raw, known));
   if (MARKUP.has(ext)) {
     const bare = raw.replace(/<!--[\s\S]*?-->/g, blank);
-    hits.push(...checkMarkup(bare, path, known));
+    hits.push(...checkMarkup(bare, path, known), ...checkTree(tree, raw));
+    if (/\.html?$/.test(ext)) hits.push(...checkPage(tree, raw));
     for (const m of bare.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) hits.push(...checkCss(m[1], known).map(h => ({ ...h, at: h.at + m.index + m[0].indexOf(m[1]) })));
   }
-  if (WORDS.has(ext)) hits.push(...checkWords(raw, path, only === "chars"));
+  if (WORDS.has(ext)) hits.push(...checkWords(raw, path, only === "chars", tree));
   const seen = new Set();
-  return hits.map(h => ({ line: lineOf(raw, h.at), code: h.code, what: h.what, fix: h.fix, sample: h.sample || "", rule: design.rules[h.code]?.title }))
+  return hits.map(h => ({ line: lineOf(raw, h.at), code: h.code, what: h.what, fix: h.fix, sample: h.sample || "", rule: design.rules[h.code]?.title, ...(h.whole ? { whole: true } : {}) }))
     .filter(h => !/(novus|text)-ok/.test(lines[h.line - 1] || "") && !(h.line > 1 && /(novus|text)-ok-next/.test(lines[h.line - 2] || "")))
     .filter(h => (only === "words" || only === "chars" ? /^W/ : only === "look" ? /^[^W]/ : /./).test(h.code))
     .filter(h => { const k = h.line + h.code + h.what + h.sample; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.line - b.line);
 }
 export function checkPaths(paths, options = {}) {
-  const files = [...new Set(paths.flatMap(p => [...walk(p)]))], known = new Set(TOKENS), out = [];
+  const files = [...new Set(paths.flatMap(p => [...walk(p)]))], known = new Set(TOKENS), out = [], budgets = new Map(); let passed = 0;
   // A product's own classes and variables are known once its stylesheets say them.
   for (const f of files) if (/\.(css|scss|vue|svelte|html)$/.test(f)) { const t = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); for (const m of t.matchAll(/(--[\w-]+)\s*:/g)) known.add(m[1]); if (/css$/.test(f)) for (const m of t.matchAll(/\.(s-[\w-]+)/g)) known.add("." + m[1]); }
   for (const f of files) if (/\.([jt]sx?|mjs|vue|svelte)$/.test(f)) for (const m of readFileSync(f, "utf8").matchAll(/["'`](--[a-z][\w-]*)["'`]/g)) known.add(m[1]);
@@ -280,9 +329,26 @@ export function checkPaths(paths, options = {}) {
       if (squeeze(raw) !== squeeze(readFileSync(join(ROOT, name), "utf8"))) out.push({ file: f, line: 1, code: "COPY", what: `this copy of ${name} is not the kit's ${design.version}`, fix: "npx novus-design-kit init copies it again. Never edit a copy", sample: name });
       continue;
     }
-    for (const h of checkText(raw, f, { ...options, known })) out.push({ file: f, ...h });
+    let hits = checkText(raw, f, { ...options, known });
+    // A page that novus-budget.json keeps may stay over its budget while no count rises (R7).
+    const keep = hits.some(h => h.whole) && kept(f, budgets);
+    if (keep) {
+      const r = budget(raw), now = rose(r.counts, r.as, keep), line = hits.find(h => h.whole).line;
+      if (now === false) { hits = hits.filter(h => !h.whole); passed++; }
+      else if (now) hits.push({ line, code: "R7", what: `${r.kind}: ${now.now} ${now.name}, ${now.was < 0 ? `${now.most} allowed` : `${now.was} kept`}`, fix: `${now.most} at most: take out what is new (R5), or keep it with a reason: npx novus-design-kit look --budget --write --why`, sample: "novus-budget.json", rule: design.rules.R7?.title, whole: true });
+    }
+    for (const h of hits) out.push({ file: f, ...h });
   }
-  return { files: files.length, found: out };
+  return { files: files.length, found: out, passed };
+}
+/* novus-budget.json is beside the product's code: in the folder of the file, or the nearest above it. */
+function kept(file, budgets) {
+  for (let dir = dirname(resolve(file)), last = ""; dir !== last; last = dir, dir = dirname(dir)) {
+    if (!budgets.has(dir)) budgets.set(dir, existsSync(join(dir, "novus-budget.json")) ? (() => { try { return JSON.parse(readFileSync(join(dir, "novus-budget.json"), "utf8")); } catch { return null; } })() : undefined);
+    const json = budgets.get(dir); if (json !== undefined) { const k = json && keptFor(json, relative(dir, resolve(file))); return k && k.length ? k : null; }
+    if (existsSync(join(dir, ".git"))) return null;
+  }
+  return null;
 }
 const squeeze = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, "");
 

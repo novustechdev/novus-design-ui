@@ -44,6 +44,7 @@ export function show(name, { jsx: asJsx = false, whole = false } = {}) {
   if (/^guides\/|\.md$/.test(q) && guide(q)) return readFileSync(join(ROOT, guide(q)), "utf8");
   const MARKUP = { "charts.js": "show Chart, show guides/CHARTS.md", "tables.js": "show Columns a person chooses, show Column widths, show Value edited in place, show List beside the record",
     "colour.js": "show Colour picker, show guides/CUSTOMISE.md", "fields.js": "show Formatted text, show Mention, show Time zone", "filters.js": "show Filter bar" };
+  if (/^(tools\/)?budget\.mjs$/.test(q)) return readFileSync(join(ROOT, "tools/budget.mjs"), "utf8").match(/\/\*([\s\S]*?)\*\//)[1].trim().replace(/^ {2,3}/gm, "");
   if (SCRIPTS.includes(q)) return `${q}, at /design/${q}. Load it once, at the end of the body: <script src="/design/${q}"></script>\n\n${readFileSync(join(ROOT, q), "utf8").match(/\/\*([\s\S]*?)\*\//)[1].trim().replace(/^ {2,3}/gm, "")}${MARKUP[q] ? "\n\nIts markup and rules: " + MARKUP[q] : ""}`;
   const named = design.components.some(x => low(x.name) === q), token = design.tokens.find(t => t.name === q || !named && t.name === "--" + q); if (token) return `${token.name}  (${token.group})\n${token.light ? `light ${token.light}, dark ${token.dark}` : token.value}${token.use ? "\n" + token.use : ""}`;
   const t = design.templates.find(x => x.name === q);

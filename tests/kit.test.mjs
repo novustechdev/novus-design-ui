@@ -5,7 +5,8 @@ import { execFileSync, spawnSync, spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkText, contrast, design, ROOT, ratio } from "../tools/check.mjs";
+import { checkText, checkPaths, contrast, design, ROOT, ratio, sentences } from "../tools/check.mjs";
+import { budget } from "../tools/budget.mjs";
 import { find, show } from "../tools/lookup.mjs";
 import { theme } from "../tools/theme.mjs";
 import { minCss, minJs } from "../tools/bundle.mjs";
@@ -37,7 +38,8 @@ test("novus-ok passes one line and no other", () => {
   assert.equal(codes(".x{gap:10px} /* novus-ok */\n.y{gap:10px}", "a.css").length, 1);
 });
 test("every example in the guides and every finished page is clean", () => {
-  for (const c of design.components) for (const m of c.markup) assert.deepEqual(checkText(m, "part.html").filter(h => !["C2", "F4", "Y7", "P4"].includes(h.code)).map(h => `${h.line} ${h.what} ${h.sample}`), [], c.name);
+  // An example shows one part, so how many stand in a row of acts or of tabs is the page's to say (P4, M20).
+  for (const c of design.components) for (const m of c.markup) assert.deepEqual(checkText(m, "part.html").filter(h => !["C2", "F4", "Y7", "P4", "M20"].includes(h.code)).map(h => `${h.line} ${h.what} ${h.sample}`), [], c.name);
   for (const f of readdirSync(join(ROOT, "pages"))) assert.deepEqual(checkText(readFileSync(join(ROOT, "pages", f), "utf8"), f).map(h => `${h.line} ${h.what} ${h.sample}`), [], f);
   for (const f of readdirSync(join(ROOT, "pages"))) assert.doesNotMatch(readFileSync(join(ROOT, "pages", f), "utf8"), /\{\{/, f);
 });
@@ -209,4 +211,137 @@ test("the examples are of no particular trade or country", () => {
   const files = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(f => /\.(md|html|css|js|mjs|py|svg|txt|json)$/.test(f) && !made.test(f));
   const found = files.flatMap(f => readFileSync(join(ROOT, f), "utf8").split("\n").map((line, i) => words.test(line) ? `${f}:${i + 1}: ${line.trim().slice(0, 80)}` : null).filter(Boolean));
   assert.deepEqual(found, [], "an example names one trade or country");
+});
+
+
+/* ---- How much a page holds (R1 to R7, P4, P16, M20, U25, U26), and the words that read like a machine (W2, W3, W8, W9), L8 and F10. */
+const screen = (kind, body, after = "") => `<!doctype html><html lang="en"><head><title>Requests - novasample</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div class="s-app"><main class="s-main" id="main"><div class="s-view"${kind ? ` data-page="${kind}"` : ""}><div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Requests</h1><span class="s-tag s-tag--wait">Waiting</span></div></div></div>
+${body}</div></main>${after}</div></body></html>`;
+const card = (inner = "") => `<section class="s-card"><header><div class="s-card-head"><h2>Why it waits</h2></div></header><div class="s-pad">${inner}<p>Over the team's budget.</p></div></section>`;
+const table = rows => `<div class="s-scroll"><table class="s-tbl"><thead><tr><th>Request</th></tr></thead><tbody>${Array.from({ length: rows }, (_, i) => `<tr><td data-label="Request"><a href="/r/${i}">REQ-10${i}</a></td></tr>`).join("")}</tbody></table></div>`;
+const btns = (n, solid = false) => Array.from({ length: n }, (_, i) => `<button class="s-btn${solid && !i ? "" : " s-btn3"}" type="button">Act ${i + 1}</button>`).join("");
+const more = items => `<div class="s-more"><button class="s-btn s-btn3" type="button" data-pop="m" aria-haspopup="menu" aria-expanded="false">More</button><div class="s-more-menu" id="m" role="menu" hidden>${Array.from({ length: items }, (_, i) => `<button class="s-more-i" type="button" role="menuitem">Item ${i + 1}</button>`).join("")}</div></div>`;
+const found = (html, code, file = "a.html") => checkText(html, file).filter(h => h.code === code);
+test("a page says its kind with one of seven words, or not at all (R1)", () => {
+  assert.equal(found(screen("lists", card()), "R1").length, 1);
+  assert.match(found(screen("approve", card()), "R1")[0].fix, /list, record, decision, dashboard, form, settings or sign-in/);
+  for (const kind of ["list", "record", "decision", "dashboard", "form", "settings", "sign-in", ""]) assert.deepEqual(found(screen(kind, card()), "R1"), [], kind);
+  assert.deepEqual(found('export const V = ({ k }) => <div className="s-view" data-page={k}></div>;', "R1", "a.tsx"), []);
+  assert.deepEqual(found('<div class="s-view" data-page="<%= kind %>"></div>', "R1"), []);
+  assert.deepEqual(design.attributes.includes("data-page"), true, "the kit reads data-page");
+});
+test("each kind holds a few parts, counted on a page that says its kind (R2)", () => {
+  const two = screen("list", `<section class="s-card">${table(3)}</section><section class="s-card">${table(3)}</section>`);
+  assert.match(found(two, "R2").map(h => h.what).join(), /a list page with 2 tables/); assert.match(found(two, "R2").find(h => /tables/.test(h.what)).fix, /Show all/);
+  assert.deepEqual(found(screen("list", `<section class="s-card">${table(3)}</section>`), "R2"), [], "one table");
+  assert.deepEqual(found(two.replace(' data-page="list"', ""), "R2"), [], "a page that says no kind is not counted");
+  assert.match(found(screen("list", `<section class="s-card">${table(3)}<div class="s-chart"><svg role="img" aria-label="Requests by day"></svg></div></section>`), "R2")[0].what, /a chart on a list page/);
+  assert.match(found(screen("record", Array.from({ length: 7 }, () => card()).join("")), "R2")[0].what, /7 sections on a record tab/);
+  assert.deepEqual(found(screen("record", Array.from({ length: 6 }, () => card()).join("")), "R2"), []);
+  assert.match(found(screen("dashboard", card(btns(11))), "R2")[0].what, /11 acts on the face of a dashboard/);
+  assert.deepEqual(found(screen("dashboard", card(btns(10))), "R2"), []);
+  const builder = '<div class="s-cb" role="group" aria-label="Rule"><div class="s-cb-row">Amount is over 5,000</div></div>';
+  assert.match(found(screen("record", card(builder)), "R2")[0].what, /a condition builder on a record/);
+  assert.deepEqual(found(screen("form", card(builder)), "R2"), [], "a form holds one builder");
+  assert.deepEqual(found(screen("list", `<div class="s-filterbar"><details class="s-fmore"><summary>More filters</summary>${builder}</details></div><section class="s-card">${table(3)}</section>`), "R2"), [], "a list's filter may be a builder");
+  assert.deepEqual(found(screen("list", '<div class="s-empty"><h2>No requests yet</h2></div>'), "R2"), [], "a page that is only a message is held to R3 alone");
+  const r = budget(screen("", '<div class="s-record"><section class="s-card"></section></div>'));
+  assert.equal(r.kind, "record"); assert.equal(r.from, "s-record"); assert.equal(budget(screen("list", "")).from, "data-page");
+  const line = found(two, "R2")[0].line; assert.match(two.split("\n")[line - 1], /data-page/, "a whole-page finding stands at the line of data-page");
+  assert.deepEqual(found(two.replace(' data-page="list"', ' data-page="list" title="novus-ok: two tables until May"'), "R2"), [], "novus-ok on that line passes it");
+});
+test("a disclosure never holds the state, a reason, a required field or the solid button (R4)", () => {
+  assert.match(found(screen("record", `${card()}<details class="s-det"><summary>Acts</summary><button class="s-btn" type="button">Approve request</button></details>`), "R4")[0].what, /the solid button/);
+  assert.match(found(screen("record", `<details class="s-det"><summary>Why</summary><div class="s-rc"><span>Over the team's budget</span></div></details>`), "R4")[0].what, /a reason/);
+  assert.deepEqual(found(screen("record", `${card()}<details class="s-det"><summary>Technical detail</summary><p class="s-muted">Rule set 14.</p></details>`), "R4"), []);
+});
+test("how many acts stand in each place, and More holds two or more (P4)", () => {
+  const head = acts => screen("list", `<div class="s-pg-actions">${acts}</div><section class="s-card">${table(2)}</section>`);
+  assert.match(found(head(btns(4, true) + more(2)), "P4")[0].what, /4 acts on the title line besides More/);
+  assert.deepEqual(found(head(btns(3, true) + more(2)), "P4"), []);
+  assert.match(found(head(btns(2, true) + more(1)), "P4")[0].what, /More holds one act/);
+  assert.match(found(screen("list", '<section class="s-card"><div class="s-scroll"><table class="s-tbl"><tbody><tr><td data-label="Request">REQ-1</td><td class="s-end">' + btns(2) + "</td></tr></tbody></table></div></section>"), "P4")[0].what, /2 acts at the end of a row/);
+  assert.match(found(screen("form", card(), `<dialog class="s-dialog" aria-label="Send back"><div class="s-dialog-foot">${btns(3, true)}</div></dialog>`), "P4")[0].what, /3 acts in a dialog's foot/);
+});
+test("one step: a drawer and a dialog hold little, and nothing closed opens something closed (P16)", () => {
+  const dialog = inner => screen("record", card(), `<dialog class="s-dialog" aria-label="Send back">${inner}<div class="s-dialog-foot">${btns(2, true)}</div></dialog>`);
+  assert.match(found(dialog(table(2)), "P16")[0].what, /a dialog with a table/);
+  const fields = n => Array.from({ length: n }, (_, i) => `<div class="s-field"><label for="f${i}">Field ${i}</label><input class="s-input" id="f${i}"></div>`).join("");
+  assert.match(found(dialog(fields(4)), "P16")[0].what, /a dialog with 4 fields/);
+  assert.deepEqual(found(dialog(fields(3)), "P16"), []);
+  const drawer = inner => screen("list", `<section class="s-card">${table(2)}</section>`, `<aside class="s-drawer" aria-label="REQ-1"><div class="s-drawer-body">${inner}</div></aside>`);
+  const det = (inside = "") => `<details class="s-det"><summary>Raw data</summary><p class="s-muted">Rule set 14.</p>${inside}</details>`;
+  assert.match(found(drawer(det() + det()), "P16")[0].what, /a disclosure inside a drawer/);
+  assert.deepEqual(found(drawer(`<p>Over the team's budget.</p>${det()}`), "P16"), [], "it may end in one disclosure");
+  assert.match(found(drawer(table(8)), "P16")[0].what, /a table of 8 rows/);
+  assert.match(found(screen("record", card(det(det()))), "P16")[0].what, /a disclosure inside a disclosure/);
+});
+test("six tabs at most, one row, and no segmented control beside them (M20)", () => {
+  const tabs = n => `<nav class="s-tabs" aria-label="Parts"><ul class="s-tabs-list">${Array.from({ length: n }, (_, i) => `<li class="s-tab-i"><a class="s-tab" href="#t${i}"><span>Part ${i + 1}</span></a></li>`).join("")}</ul></nav>`;
+  assert.match(found(screen("record", tabs(7) + card()), "M20")[0].what, /7 tabs/);
+  assert.deepEqual(found(screen("record", tabs(6) + card()), "M20"), []);
+  const sw = '<span class="s-viewsw" role="radiogroup" aria-label="Show"><label class="s-viewsw-s"><input type="radio" name="v" checked>Table</label><label class="s-viewsw-s"><input type="radio" name="v">Chart</label></span>';
+  assert.match(found(screen("record", tabs(3) + card()).replace('<div class="s-pg-head-main">', `<div class="s-pg-head-main">${sw}`), "M20")[0].what, /a segmented control beside the tabs/);
+  assert.deepEqual(found(screen("record", tabs(3) + `<section class="s-card"><header><div class="s-card-head"><h2>Spend</h2>${sw}</div></header></section>`), "M20"), [], "on a section's title line");
+  assert.match(found(`<main>${tabs(2)}${tabs(2)}</main>`, "M20")[0].what, /a second row of tabs/, "on any page");
+});
+test("a record closes with four outcomes at most (U25), and one banner at a time (U26)", () => {
+  const gate = n => screen("record", `<div class="s-gate"><b>Needs a second person</b><div class="s-gate-acts">${btns(n)}<button class="s-icbtn" type="button" aria-label="Copy the link"></button></div></div>`);
+  assert.equal(found(gate(5), "U25")[0].what, "5 outcomes"); assert.deepEqual(found(gate(4), "U25"), []);
+  assert.match(found(screen("decision", card(), `<div class="s-savebar">${btns(5, true)}</div>`), "U25")[0].fix, /4 at most/);
+  const banners = second => screen("list", `<section class="s-card">${table(2)}</section>`).replace("<body>", `<body><div class="s-banner">Test system.</div><div class="s-banner s-banner--attention"${second}>Requests stop tonight.</div>`);
+  assert.equal(found(banners(""), "U26")[0].what, "2 banners"); assert.deepEqual(found(banners(" hidden"), "U26"), []);
+});
+test("a tab, a note, a mistake and a dialog keep their length (W2)", () => {
+  const w2 = (html, file) => found(html, "W2", file).map(h => h.what);
+  assert.deepEqual(w2('<a class="s-tab" href="#"><span>Waiting for approval</span><span class="s-tab-n">4</span></a>'), ["a tab of 3 words"]);
+  assert.deepEqual(w2('<a class="s-tab" href="#"><span>Waiting now</span><span class="s-tab-n">46</span></a>'), []);
+  assert.deepEqual(w2('<p class="s-card-desc">How much a team may spend before a request waits for a second person.</p>'), ["the line under a section title of 14 words"]);
+  assert.deepEqual(w2('<p class="s-field__error">Enter an amount above zero and below the limit of your team.</p>'), ["a mistake under a field of 12 words"]);
+  assert.deepEqual(w2('<b class="s-callout-h">Field sales is over its budget by USD 1,250</b>'), ["the title of a note of 9 words"]);
+  assert.deepEqual(w2('<span class="s-info-tip" role="tooltip">Points from every rule that fired, plus the points of the rules that did not.</span>'), ["a tooltip of 15 words"]);
+  assert.deepEqual(w2('<span class="s-callout-b">Two requests wait. The budget closes on 31 Dec. Ask the team lead.</span>'), ["a note of 3 sentences"]);
+  assert.deepEqual(w2('<dialog class="s-dialog" aria-label="Send back"><p>It goes back. Mei Chen sees it. Nothing is lost.</p></dialog>'), ["a dialog's paragraph of 3 sentences"]);
+  assert.deepEqual(w2('<p class="s-field__error">The file did not load. Try again. Reference 7f3a-21c9</p>'), [], "a reference is not a sentence"); assert.equal(sentences("Reference 7f3a-21c9"), 0);
+  assert.deepEqual(w2('<table class="s-tbl"><tbody><tr><td><p class="s-card-desc">A cell is data and is never checked, however long it is.</p></td></tr></tbody></table>'), []);
+  assert.deepEqual(w2('<div class="s-callout s-callout--danger" role="alert"><b class="s-callout-h">The username or password is not right</b></div>'), [], "S9's fixed words");
+  assert.deepEqual(w2('<link rel="stylesheet" href="documents.css"><b class="s-callout-h">Field sales is over its budget by USD 1,250</b>'), [], "a document");
+});
+test("a sentence starts with the thing, and the words of a machine are found (W3, W8, W9)", () => {
+  const w = (html, code) => found(html, code).map(h => h.what);
+  assert.deepEqual(w("<p>There are 12 requests waiting.</p>", "W3"), ['a sentence that starts "There are"']);
+  assert.deepEqual(w("<p>Saved. Note that it runs tonight.</p>", "W3"), ['a sentence that starts "Note that"']);
+  assert.match(found('<div class="s-empty"><p>There is nothing here yet.</p></div>', "W3")[0].fix, /W7/);
+  assert.deepEqual(w("<p>12 requests wait. Where there is a limit, it shows.</p>", "W3"), []);
+  assert.deepEqual(w('<table class="s-tbl"><tbody><tr><td>There are two quotes</td></tr></tbody></table>', "W3"), [], "data is never checked");
+  for (const [text, word] of [["It showcases each request.", "showcases"], ["The list serves as a queue.", "serves as"], ["A wide range of reports.", "A wide range of"], ["Saved. Overall, it went well.", "Overall,"],
+    ["This page shows each request.", "This page shows"], ["Welcome to Requests.", "Welcome to"], ["Then the user can approve it.", "the user"], ["Click the row to open it.", "Click the"], ["It enhances the list.", "enhances"], ["A crucial step.", "crucial"], ["A powerful search.", "powerful"], ["It is worth noting that it waits.", "It is worth noting that"]])
+    assert.ok(w(`<p>${text}</p>`, "W8").includes(`"${word}"`), `${word} in ${text}: ${w(`<p>${text}</p>`, "W8")}`);
+  for (const text of ["It was enhanced last year.", "The overall amount is USD 400.", "A list of requests.", "The user name is kept."]) assert.deepEqual(w(`<p>${text}</p>`, "W8"), [], text);
+  assert.deepEqual(w('<aside class="s-help"><p>This page shows what waits for you.</p></aside>', "W8"), [], "the help says what a page is for");
+  assert.deepEqual(w("<p>It is not only fast but also safe.</p>", "W9"), ['"not only ... but also"']);
+  assert.deepEqual(w("<p>It is not only fast. Some say it is but also late.</p>", "W9"), []);
+});
+test("steps are three to eight (L8), and five answers are a dropdown (F10)", () => {
+  const steps = n => `<ol class="s-steps">${Array.from({ length: n }, (_, i) => `<li><span class="s-mark">${i + 1}</span>Step ${i + 1}</li>`).join("")}</ol>`;
+  assert.equal(found(steps(2), "L8")[0].what, "a form with 2 steps"); assert.match(found(steps(9), "L8")[0].fix, /3 to 8/);
+  assert.deepEqual(found(steps(3), "L8"), []); assert.deepEqual(found(steps(8), "L8"), []);
+  assert.deepEqual(found('export const S = ({ all }) => <ol className="s-steps">{all.map(s => <li key={s}>{s}</li>)}</ol>;', "L8", "a.tsx"), [], "steps a script makes");
+  const radios = n => `<fieldset class="s-fieldset"><legend>Team</legend>${Array.from({ length: n }, (_, i) => `<label class="s-check"><input type="radio" name="team" value="${i}">Team ${i + 1}</label>`).join("")}</fieldset>`;
+  assert.equal(found(radios(5), "F10")[0].what, "5 radio buttons"); assert.match(found(radios(6), "F10")[0].fix, /dropdown/);
+  assert.deepEqual(found(radios(4), "F10"), []);
+  assert.deepEqual(found(`<fieldset class="s-fieldset s-colour"><legend>Main colour</legend>${radios(6)}</fieldset>`, "F10"), [], "a colour picker's swatches");
+});
+test("a page novus-budget.json keeps may stay over its budget while no count rises (R7)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "novus-")), f = join(dir, "public/requests.html"); mkdirSync(join(dir, "public"));
+  const page = n => screen("list", Array.from({ length: n }, () => `<section class="s-card">${table(2)}</section>`).join(""));
+  writeFileSync(f, page(2)); const over = checkPaths([f]).found.filter(h => h.whole); assert.ok(over.some(h => h.code === "R2"), "two tables on a list");
+  writeFileSync(join(dir, "novus-budget.json"), JSON.stringify({ pages: { "public/requests.html": { kind: "list", counts: { sections: 2, tables: 2 }, why: "the second table moves in May" } } }));
+  let r = checkPaths([f]); assert.deepEqual(r.found.filter(h => h.whole), []); assert.equal(r.passed, 1);
+  const hook = () => spawnSync("node", [BIN, "hook"], { input: JSON.stringify({ tool_input: { file_path: f } }), encoding: "utf8" });
+  assert.equal(hook().status, 0, hook().stderr);
+  writeFileSync(f, page(3)); r = checkPaths([f]);
+  assert.ok(r.found.some(h => h.code === "R7" && /list: 3 sections, 2 kept/.test(h.what)), JSON.stringify(r.found)); assert.ok(r.found.some(h => h.code === "R2"));
+  assert.equal(hook().status, 2); assert.match(hook().stderr, /R7/);
+  assert.equal(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).exports["./budget"], "./tools/budget.mjs", "a product imports the counter"); assert.match(show("budget.mjs"), /novus-budget\.json/);
 });
