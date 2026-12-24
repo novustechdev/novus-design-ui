@@ -171,7 +171,8 @@
 
     // The tooltip is for the eye; a value the focus reaches says itself, and a pointer moving over the chart says nothing (Y8).
     var tip = make("div", { "class": "s-tip", "aria-hidden": "true", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
-    var row = make("tr", {}, make("table", { "class": "s-sr", role: "grid", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id }, box));
+    // A table does not clip itself, so a box that does holds it out of sight.
+    var row = make("tr", {}, make("table", { role: "grid", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id }, make("div", { "class": "s-sr" }, box)));
     var values = o.x.map(function (at, i) { return make("td", { tabindex: i ? "-1" : "0" }, row, at + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[i], o.unit); }).join(", ")); });
     function point(i) {
       now = Math.max(0, Math.min(o.x.length - 1, i));
