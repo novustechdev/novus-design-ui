@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkText, checkPaths, contrast, design, ROOT, ratio, sentences } from "../tools/check.mjs";
 import { budget } from "../tools/budget.mjs";
-import { judge, SIGHT } from "../tools/look.mjs";
+import { judge, SIGHT, wholeRecord } from "../tools/look.mjs";
 import { find, show } from "../tools/lookup.mjs";
 import { theme } from "../tools/theme.mjs";
 import { minCss, minJs } from "../tools/bundle.mjs";
@@ -304,6 +304,7 @@ test("a tab, a note, a mistake and a dialog keep their length (W2)", () => {
   assert.deepEqual(w2('<span class="s-callout-b">Two requests wait. The budget closes on 31 Dec. Ask the team lead.</span>'), ["a note of 3 sentences"]);
   assert.deepEqual(w2('<dialog class="s-dialog" aria-label="Send back"><p>It goes back. Mei Chen sees it. Nothing is lost.</p></dialog>'), ["a dialog's paragraph of 3 sentences"]);
   assert.deepEqual(w2('<p class="s-field__error">The file did not load. Try again. Reference 7f3a-21c9</p>'), [], "a reference is not a sentence"); assert.equal(sentences("Reference 7f3a-21c9"), 0);
+  for (const t of ["Sent by Example Inc. on 3 May. Due in 5 days.", "Spend vs. budget is approx. USD 400. Ask the lead.", "Enter a No. that is on the invoice. It has 8 digits."]) assert.equal(sentences(t), 2, t);
   assert.deepEqual(w2('<table class="s-tbl"><tbody><tr><td><p class="s-card-desc">A cell is data and is never checked, however long it is.</p></td></tr></tbody></table>'), []);
   assert.deepEqual(w2('<div class="s-callout s-callout--danger" role="alert"><b class="s-callout-h">The username or password is not right</b></div>'), [], "S9's fixed words");
   assert.deepEqual(w2('<link rel="stylesheet" href="documents.css"><b class="s-callout-h">Field sales is over its budget by USD 1,250</b>'), [], "a document");
@@ -321,6 +322,9 @@ test("a sentence starts with the thing, and the words of a machine are found (W3
   for (const text of ["It was enhanced last year.", "The overall amount is USD 400.", "A list of requests.", "The user name is kept."]) assert.deepEqual(w(`<p>${text}</p>`, "W8"), [], text);
   assert.deepEqual(w('<aside class="s-help"><p>This page shows what waits for you.</p></aside>', "W8"), [], "the help says what a page is for");
   assert.deepEqual(w("<p>It is not only fast but also safe.</p>", "W9"), ['"not only ... but also"']);
+  assert.deepEqual(w('<table class="s-tbl"><tbody><tr><td>Sam Foster</td><td>Vital Supplies Ltd</td><td>The user can edit</td></tr></tbody></table>', "W8"), [], "data");
+  assert.deepEqual(w("<p>Owner: Sam Foster</p>", "W8"), [], "a name"); assert.deepEqual(w('<div class="s-chat-q">Is this crucial?</div><div class="s-ai-prose">A comprehensive answer.</div>', "W8"), [], "people's words and a model's");
+  assert.deepEqual(w("<p>It fosters trust.</p>", "W8"), ['"fosters"']);
   assert.deepEqual(w("<p>It is not only fast. Some say it is but also late.</p>", "W9"), []);
 });
 test("steps are three to eight (L8), and five answers are a dropdown (F10)", () => {
@@ -333,12 +337,83 @@ test("steps are three to eight (L8), and five answers are a dropdown (F10)", () 
   assert.deepEqual(found(radios(4), "F10"), []);
   assert.deepEqual(found(`<fieldset class="s-fieldset s-colour"><legend>Main colour</legend>${radios(6)}</fieldset>`, "F10"), [], "a colour picker's swatches");
 });
+test("data-page is read where R1 puts it, and the kind is told from the parts in its order (R1)", () => {
+  assert.deepEqual(found('<nav class="s-pager" aria-label="Pages"><button class="s-btn s-btn3" type="button" data-page="2">2</button></nav>', "R1"), [], "a pager's button");
+  const pager = screen("", `<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="q">Search</label><input class="s-input" id="q" type="search"></div></div><section class="s-card">${table(2)}</section><nav class="s-pager" aria-label="Pages"><button class="s-btn s-btn3" type="button" data-page="2">2</button></nav>`);
+  assert.equal(budget(pager).from, "s-filterbar", "a pager's data-page is not the page's kind");
+  assert.deepEqual(found('<!doctype html><html lang="en"><head><title>Report</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="documents.css"></head><body><main class="doc-page" data-page="report"><h1>Report</h1></main></body></html>', "R1"), [], "a document");
+  assert.deepEqual(found('<div class="s-view" data-page="@Model.Kind"></div>', "R1", "a.cshtml"), [], "a value Razor fills");
+  const figures = '<div class="s-figures"><a class="s-figure" href="#"><span class="s-figure-k">Waiting</span><span class="s-figure-v">12</span></a></div>';
+  assert.equal(budget(screen("", `${figures}<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="q">Search</label><input class="s-input" id="q" type="search"></div></div><section class="s-card">${table(2)}</section>`)).kind, "list", "a list with figures above it");
+  assert.equal(budget(screen("", `${figures}<section class="s-card">${table(2)}</section>`)).kind, "dashboard", "figures with no filter row");
+  assert.equal(budget(screen("", `${figures}<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="q">Search</label><input class="s-input" id="q" type="search"></div></div><div class="s-chart" role="img" aria-label="Trend"></div>`)).kind, "dashboard", "figures and a chart, with a filter row");
+  assert.equal(budget(screen("", '<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="q">Search</label><input class="s-input" id="q" type="search"></div></div><section class="s-card"><ul class="s-rows"><li>REQ-1</li></ul></section>')).kind, "list", "a filter row tells a list");
+});
+test("what each kind holds, more of it (R2)", () => {
+  const notes = n => Array.from({ length: n }, () => '<div class="s-callout s-callout--attention"><b class="s-callout-h">Over its budget</b></div>').join("");
+  assert.match(found(screen("record", notes(2) + card()), "R2")[0].what, /2 notes on a record tab/);
+  const field = i => `<div class="s-field"><label for="n${i}">Note ${i}</label><input class="s-input" id="n${i}"></div>`;
+  assert.match(found(screen("list", `<section class="s-card">${table(2)}${field(1)}</section>`), "R2")[0].what, /1 saved field on a list page/);
+  const rows = n => `<section class="s-card"><ul class="s-set">${Array.from({ length: n }, (_, i) => `<li class="s-set-i"><span class="s-set-t">Row ${i}</span></li>`).join("")}</ul></section>`;
+  assert.match(found(screen("settings", rows(16)), "R2")[0].what, /16 settings rows on a settings tab/); assert.deepEqual(found(screen("settings", rows(15)), "R2"), []);
+  const builder = '<div class="s-cb" role="group" aria-label="Rule"><div class="s-cb-row">Amount is over 5,000</div></div>', editor = '<div class="s-rich" contenteditable="true" aria-label="Note"></div>';
+  assert.match(found(screen("form", card(builder) + card(editor)), "R2")[0].what, /2 builders and editors on a form/);
+  // A record tab of one table is a list, beside the facts column too: 25 rows are a list's, not a record's.
+  const facts = '<aside class="s-record-props" aria-label="Facts"><dl class="s-kv"><dt>Owner</dt><dd>Mei Chen</dd></dl></aside>';
+  for (const side of ["", facts]) { const r = budget(screen("record", `<section class="s-card">${table(25)}</section>${side}`)); assert.equal(r.as, "list", side ? "with the facts column" : "alone"); assert.deepEqual(r.found.filter(f => f.code === "R2"), []); }
+  // A sparkline in a figure and an icon with a name are not charts.
+  const spark = '<div class="s-figures"><div class="s-figure"><span class="s-figure-k">Waiting</span><svg class="s-spark" role="img" aria-label="Up"></svg></div></div>';
+  assert.equal(budget(screen("dashboard", spark + card())).counts.charts, 0);
+  assert.deepEqual(found(screen("list", `<section class="s-card">${table(2)}<svg class="ico" role="img" aria-label="Late"></svg></section>`), "R2"), [], "an icon");
+  assert.match(found(screen("list", `<section class="s-card"><div class="s-scroll"><table class="s-tbl"><tbody><tr><td data-label="Request">REQ-1</td><td class="s-end"><div class="s-more"><button class="s-icbtn" type="button" aria-label="More for REQ-1" data-pop="r1" aria-haspopup="menu" aria-expanded="false"></button><div class="s-more-menu" id="r1" role="menu" hidden><button class="s-more-i" type="button" role="menuitem">Copy</button></div></div></td></tr></tbody></table></div></section>`), "P4")[0].what, /More holds one act/, "a row's menu");
+});
+test("a whole record holds four tables, over its tabs (R2)", () => {
+  const tab = (n, t) => ({ width: 1440, kind: "record", at: "1440 light", tab: t, counts: { tables: n }, found: [] }), states = [tab(2), tab(2, "History"), tab(2, "Files")];
+  assert.equal(wholeRecord(states)[0][0].what, "a record with 6 tables"); assert.equal(states[2].counts.allTables, 6); assert.match(states[0].found[0].fix, /4 at most/);
+  assert.deepEqual(wholeRecord([tab(2), tab(2, "History")]), []);
+});
+test("a disclosure never holds the state or a required field, and a list of checks is not the state (R4)", () => {
+  assert.match(found(screen("record", `${card()}<details class="s-det"><summary>State</summary><div class="s-h1-row"><span class="s-tag s-tag--wait">Waiting</span></div></details>`), "R4")[0].what, /the page's state/);
+  assert.match(found(screen("record", `${card()}<details class="s-det"><summary>Why</summary><div class="s-field"><label for="w">Why</label><input class="s-input" id="w" required></div></details>`), "R4")[0].what, /a required field/);
+  assert.deepEqual(found(screen("record", `<div class="s-gate"><b>Needs a second person</b><details class="s-det"><summary>Checks</summary><span class="s-tag">Passed</span></details></div>${card()}`), "R4"), []);
+});
+test("a split button counts once, and a section's title line is its head, its acts and its title row (P4)", () => {
+  const split = '<div class="s-btns"><button class="s-btn" type="button">Approve</button><button class="s-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Other ways to approve"></button></div>';
+  const head = acts => screen("list", `<div class="s-pg-actions">${acts}</div><section class="s-card">${table(2)}</section>`);
+  assert.deepEqual(found(head(btns(2) + split + more(2)), "P4"), [], "Export, Print, a split button and More");
+  assert.match(found(head(btns(3) + split + more(2)), "P4")[0].what, /4 acts on the title line besides More/);
+  for (const line of [b => `<header><div class="s-card-head"><h2>Spend</h2></div><div class="s-card-acts">${b}</div></header>`, b => `<header class="s-head2"><div class="s-head2-row"><h2>Spend</h2>${b}</div></header>`]) {
+    assert.match(found(screen("settings", `<section class="s-card">${line(btns(3))}</section>`), "P4")[0].what, /3 acts on a section's title line/);
+    assert.deepEqual(found(screen("settings", `<section class="s-card">${line(btns(2))}</section>`), "P4"), []);
+  }
+  assert.match(found(screen("form", card(), `<div class="s-savebar">${btns(3, true)}</div>`), "P4")[0].what, /3 acts in the save bar/);
+  assert.match(found(screen("list", `<div class="s-selbar">${btns(4, true)}</div><section class="s-card">${table(2)}</section>`), "P4")[0].what, /4 acts on the bar for ticked rows/);
+  assert.match(found(screen("record", `<div class="s-record-acts">${btns(5, true)}</div>${card()}`), "U25")[0].what, /5 outcomes/);
+});
+test("one step: more of what a drawer and a dialog may not hold (P16)", () => {
+  const tabs = '<nav class="s-tabs" aria-label="Parts"><ul class="s-tabs-list"><li class="s-tab-i"><a class="s-tab" href="#a"><span>One</span></a></li><li class="s-tab-i"><a class="s-tab" href="#b"><span>Two</span></a></li></ul></nav>';
+  const dialog = inner => screen("record", card(), `<dialog class="s-dialog" aria-label="Send back">${inner}<div class="s-dialog-foot">${btns(2, true)}</div></dialog>`);
+  const drawer = inner => screen("list", `<section class="s-card">${table(2)}</section>`, `<aside class="s-drawer" aria-label="REQ-1"><div class="s-drawer-body">${inner}</div></aside>`);
+  const fields = n => Array.from({ length: n }, (_, i) => `<div class="s-field"><label for="d${i}">Field ${i}</label><input class="s-input" id="d${i}"></div>`).join("");
+  const note = '<div class="s-callout"><b class="s-callout-h">Over its budget</b></div>', det = '<details class="s-det"><summary>Raw data</summary><p>Rule 14.</p></details>';
+  const chart = '<div class="s-chart"><details class="s-det"><summary>Show as a table</summary><table class="s-tbl"><tbody><tr><td>1</td></tr></tbody></table></details></div>';
+  const what = html => found(html, "P16").map(h => h.what);
+  assert.deepEqual(what(dialog(tabs)), ["a dialog with tabs"]); assert.deepEqual(what(dialog('<ol class="s-steps"><li>One</li><li>Two</li><li>Three</li></ol>')), ["a dialog with steps"]);
+  assert.deepEqual(what(dialog(det)), ["a disclosure inside a dialog"]); assert.deepEqual(what(dialog(chart)), [], "a chart's own table");
+  assert.deepEqual(what(drawer(tabs)), ["tabs in a drawer"]); assert.deepEqual(what(drawer(table(2) + table(2))), ["a drawer with 2 tables"]);
+  assert.deepEqual(what(drawer(note + note)), ["a drawer with 2 notes"]); assert.deepEqual(what(drawer(fields(4))), ["a drawer with 4 fields"]);
+  assert.deepEqual(what(drawer(table(2) + chart)), [], "a chart's own table in a drawer");
+});
 test("a page novus-budget.json keeps may stay over its budget while no count rises (R7)", () => {
   const dir = mkdtempSync(join(tmpdir(), "novus-")), f = join(dir, "public/requests.html"); mkdirSync(join(dir, "public"));
   const page = n => screen("list", Array.from({ length: n }, () => `<section class="s-card">${table(2)}</section>`).join(""));
   writeFileSync(f, page(2)); const over = checkPaths([f]).found.filter(h => h.whole); assert.ok(over.some(h => h.code === "R2"), "two tables on a list");
   writeFileSync(join(dir, "novus-budget.json"), JSON.stringify({ pages: { "public/requests.html": { kind: "list", counts: { sections: 2, tables: 2 }, why: "the second table moves in May" } } }));
   let r = checkPaths([f]); assert.deepEqual(r.found.filter(h => h.whole), []); assert.equal(r.passed, 1);
+  // What is not a count is held on a kept page too: a solid button in a disclosure, a dialog with a table, two banners.
+  writeFileSync(f, page(2).replace("</main>", '<details class="s-det"><summary>More</summary><button class="s-btn" type="button">Approve</button></details></main><dialog class="s-dialog" aria-label="Look"><table class="s-tbl"><tbody><tr><td>1</td></tr></tbody></table></dialog>').replace("<body>", '<body><div class="s-banner">Test system.</div><div class="s-banner">Requests stop tonight.</div>'));
+  r = checkPaths([f]); assert.deepEqual(["R4", "P16", "U26"].filter(c => !r.found.some(h => h.code === c)), [], JSON.stringify(r.found.map(h => h.code))); assert.ok(!r.found.some(h => h.code === "R2"), "the counts are still passed over");
+  writeFileSync(f, page(2));
   const hook = () => spawnSync("node", [BIN, "hook"], { input: JSON.stringify({ tool_input: { file_path: f } }), encoding: "utf8" });
   assert.equal(hook().status, 0, hook().stderr);
   writeFileSync(f, page(3)); r = checkPaths([f]);

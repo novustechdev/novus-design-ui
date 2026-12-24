@@ -54,7 +54,8 @@ stand in its gate, on its title line, or in the bar of a decision. Each is a but
 Decline, asks for one reason. The reasons are a fixed list, six at most for each outcome. Up to four are radio buttons, and more a
 dropdown (F10). A note is asked where the next person, the product's policy or the law needs it. It has no hard limit. In a
 judgement with no usual answer, the outcomes weigh the same: none solid, none focused first. An outcome that cannot be undone asks
-first (U3), and stands apart from the solid button (P5). The bar stands with what changes and what it would do. Every other way
+first (U3), and stands apart from the solid button (P5): on a title line it is last in More, after a line, in red words. In a
+queue its key still works (U8). The bar stands with what changes and what it would do. Every other way
 in, such as the tray or a drawer, shows the same summary and bar. Then the next one opens (U6). `check` and `look` find more than
 four outcomes.
 

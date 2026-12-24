@@ -51,7 +51,7 @@
 .doc-facts dd{margin:0;font-weight:var(--weight-medium)}
 .doc-facts--list{flex-direction:column;gap:var(--gap-peer)}
 .doc-facts--list dd{display:flex;flex-wrap:wrap;gap:var(--gap-join) var(--gap-tight);font-weight:var(--weight-regular)}
-.doc-main :is(p,li,td,dd)>code,.doc-main .doc-also code{padding:1px var(--space-1);border-radius:var(--radius-sm);background:var(--bg-muted);font-family:var(--font-mono);font-size:max(.92em,var(--text-xs));overflow-wrap:anywhere}
+.doc-main :is(p,li,td,dd,td>span)>code,.doc-main .doc-also code{padding:1px var(--space-1);border-radius:var(--radius-sm);background:var(--bg-muted);font-family:var(--font-mono);font-size:max(.92em,var(--text-xs));overflow-wrap:anywhere}
 .doc-stamp a,.doc-main>:is(p,.doc-list) a,.doc-tbl a,.doc-facts a{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 .doc-stamp{padding-top:var(--gap-tight)}
 

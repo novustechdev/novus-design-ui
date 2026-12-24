@@ -146,11 +146,11 @@
   </div>
 </div>
   </div></main>
-<dialog class="s-dialog" id="return" aria-labelledby="return-h">
+<dialog class="s-dialog" id="return" aria-labelledby="return-h" aria-describedby="return-d">
   <div class="s-dialog-head"><h2 id="return-h">Send this request back?</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
-  <p>REQ-1051 goes back to Daniel Ruiz today, and Field sales is told. It cannot be undone.</p>
-  <div class="s-field"><div class="s-field-q"><label for="return-note">What has to change</label><p class="s-hint" id="return-note-h">Daniel Ruiz sees this on the request.</p></div><textarea class="s-input" id="return-note" aria-describedby="return-note-h" autofocus></textarea></div>
-  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep it waiting</button><button class="s-btn s-btn--danger" type="button" data-close data-toast="Sent back to Daniel Ruiz">Send back</button></div>
+  <p id="return-d">REQ-1051 goes back to Daniel Ruiz today, and Field sales is told. It cannot be undone.</p>
+  <div class="s-field"><div class="s-field-q"><label for="return-note">What has to change</label><p class="s-hint" id="return-note-h">Daniel Ruiz sees this on the request.</p></div><textarea class="s-input" id="return-note" required aria-describedby="return-note-h" autofocus></textarea><p class="s-field__error" id="return-note-e" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#alert"/></svg><span>Write what has to change.</span></p></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button" data-close>Keep it waiting</button><button class="s-btn s-btn--danger" type="button" data-check data-close data-toast="Sent back to Daniel Ruiz">Send back</button></div>
 </dialog>
 </div>
 <!-- The Help panel (U18): what this page is for, its keys and its words, 150 words at most. The help sign opens it, and ? opens it at its keys. -->

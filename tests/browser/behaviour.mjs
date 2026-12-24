@@ -22,6 +22,11 @@ await it("a product's menu colour is tried on a screen", async () => { await go(
 await go("screens/approve.html");
 await it("a dialog takes the focus, and Escape gives it back", async () => { await p.click(".s-main [data-open]"); assert.ok(await eye(() => !!document.activeElement.closest("dialog"))); await p.keyboard.press("Escape"); assert.ok(!await eye(() => !!document.querySelector("dialog[open]"))); });
 await it("a press beside a dialog closes it, unless something was typed", async () => { await p.click(".s-main [data-open]"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(!await eye(() => !!document.querySelector("dialog[open]")), "it stayed open"); const n = await eye(() => { const b = [...document.querySelectorAll("[data-open]")].find(x => document.getElementById(x.dataset.open)?.querySelector("textarea,input:not([type=checkbox]):not([type=radio])")); if (b) b.click(); return !!b; }); if (n) { await p.locator("dialog[open] textarea, dialog[open] input").first().fill("A reason"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(await eye(() => !!document.querySelector("dialog[open]")), "typed words were lost"); await p.keyboard.press("Escape"); } });
+await it("Send back asks what has to change, and stays open until it is written (U4)", async () => {
+  await p.click(".s-savebar [data-open=back]"); await p.click("#back .s-dialog-foot .s-btn:not(.s-btn3)"); await p.waitForTimeout(80);
+  assert.ok(await eye(() => document.querySelector("#back").open), "it closed with nothing written"); assert.ok(await eye(() => !document.querySelector("#note-e").hidden), "no mistake is shown"); assert.equal(await at(), "note");
+  await p.fill("#note", "Add the second quote."); await p.click("#back .s-dialog-foot .s-btn:not(.s-btn3)"); await p.waitForTimeout(80); assert.ok(!await eye(() => document.querySelector("#back").open), "it did not close");
+});
 await go("date.html");
 await it("a date is picked by key and tidied when typed", async () => { await p.click("[data-pop=f-from-cal]"); await p.waitForTimeout(150); await p.keyboard.press("ArrowRight"); await p.keyboard.press("Enter"); assert.match(await p.inputValue("#f-from"), /^\d{1,2} \w{3} \d{4}$/); await p.fill("#f-from", "14/03/26"); await p.keyboard.press("Tab"); assert.equal(await p.inputValue("#f-from"), "14 Mar 2026"); });
 await go("slider.html");
@@ -497,6 +502,8 @@ await it("the help sign opens the page's help, ? opens it at its keys, and Escap
   const words = await eye(() => document.querySelector(".s-help .s-drawer-body").innerText.split(/\s+/).filter(Boolean).length); assert.ok(words > 20 && words <= 150, `${words} words`);
   await p.keyboard.press("Escape"); await p.waitForTimeout(150);
   assert.equal(await shown(), "none"); assert.equal(await at(), "Help", "Escape does not give the focus back");
+  await p.click(".s-hdr [aria-label=Help]"); await p.waitForTimeout(150); assert.notEqual(await eye(() => getComputedStyle(document.body, "::after").backgroundColor), "rgba(0, 0, 0, 0)", "the page under it is not dimmed");
+  await p.mouse.click(300, 500); await p.waitForTimeout(150); assert.equal(await shown(), "none", "a press on the dim page does not close it"); assert.equal(await at(), "Help");
   await p.locator("#q").focus(); await p.keyboard.type("?"); assert.equal(await shown(), "none", "a ? typed in a field opened it"); await p.fill("#q", "");
   await p.locator(".s-tab").nth(1).focus(); await p.keyboard.press("?"); await p.waitForTimeout(150);
   assert.equal(await shown(), "flex"); assert.equal(await at(), "Keys", "? does not open it at its keys");
@@ -512,7 +519,7 @@ await it("rows are made compact in the Columns menu, and the choice is kept (U10
 });
 await go("named-views.html");
 await it("a search in a long Views menu narrows it, and says how many are left (U7, Y8)", async () => {
-  await p.locator(".doc-ex .s-fsel>summary").nth(1).click(); await p.locator("#nv-find").fill("late"); await p.waitForTimeout(900);
+  await p.locator(".doc-ex", { has: p.locator("#nv-find") }).locator(".s-fsel>summary").first().click(); await p.locator("#nv-find").fill("late"); await p.waitForTimeout(900);
   assert.deepEqual(await eye(() => [...document.querySelectorAll("#nv-find ~ [role=group] .s-more-i")].filter(a => a.getClientRects().length).map(a => a.textContent)), ["Late", "North office, late"]);
   assert.equal(await eye(() => [...document.querySelectorAll(".s-said[role=status]")].map(e => e.textContent).join("")), "2 results");
   await p.locator("#nv-find").fill("zzz"); assert.ok(await eye(() => !document.querySelector("[data-none]").hidden), "nothing says none is left");

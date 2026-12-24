@@ -113,7 +113,8 @@ function checkMarkup(text, path, known) {
     if (known.has("." + word) || CLASSES.has(word)) return;
     const m = meant(word), n = !m && near(word, CLASSES); add(at, "C1", `${word} is not a class of the kit`, m || (n ? `did you mean ${n}?` : `there is none. Run find "${word.replace(/^s-/, "").replace(/-/g, " ")}"`), word);
   };
-  const stack = [], ids = new Map(), labels = new Set(), need = [], places = new Set(), pub = /\bs-pub\b/.test(text); let h1 = 0, solid = [], tabs = [], whole = false;
+  // A document is not a screen: its pages are not the kinds of R1.
+  const stack = [], ids = new Map(), labels = new Set(), need = [], places = new Set(), pub = /\bs-pub\b/.test(text), doc = /documents\.css|class="[^"]*\bdoc-/.test(text); let h1 = 0, solid = [], tabs = [], whole = false;
   for (const t of tags(text)) {
     if (t.close) { const i = stack.map(x => x.tag).lastIndexOf(t.tag); if (i > -1) stack.length = i; continue; }
     const a = t.attrs, cls = listOf(a.class ?? a.className ?? a[":class"]), has = c => cls.includes(c), inside = c => stack.some(x => x.cls.includes(c)), named = a["aria-label"] !== undefined || a["aria-labelledby"] !== undefined || a[":aria-label"] !== undefined;
@@ -148,8 +149,9 @@ function checkMarkup(text, path, known) {
     }
     // The menu's colour and the cover's light are chosen from short lists (T10, T11).
     if (a["data-menu"] !== undefined && !["navy", "deep", "white", "pale"].includes(a["data-menu"])) add(t.at, "T10", `a menu colour the kit does not have: ${a["data-menu"]}`, 'data-menu="deep", "white" or "pale" on <html>, or nothing for navy', "data-menu");
-    // A page says its kind with one of seven words, or not at all (R1). A value a template fills is its own.
-    if (a["data-page"] !== undefined && !/[{$]|<%/.test(a["data-page"]) && !KINDS.includes(a["data-page"])) add(t.at, "R1", `a kind of page the kit does not have: ${a["data-page"] || "nothing"}`, "data-page on s-view: list, record, decision, dashboard, form, settings or sign-in", `data-page="${a["data-page"]}"`);
+    // A page says its kind with one of seven words, on s-view or main, or not at all (R1). A value a template fills is its own, and a
+    // data-page anywhere else, such as a pager's button, is not the page's.
+    if (a["data-page"] !== undefined && (has("s-view") || t.tag === "main") && !doc && !/[{$@]|<%/.test(a["data-page"]) && !KINDS.includes(a["data-page"])) add(t.at, "R1", `a kind of page the kit does not have: ${a["data-page"] || "nothing"}`, "data-page on s-view: list, record, decision, dashboard, form, settings or sign-in", `data-page="${a["data-page"]}"`);
     if (a["data-light"] !== undefined && !["blue", "orange", "gold", "green", "white"].includes(a["data-light"])) add(t.at, "T11", `a cover light the kit does not have: ${a["data-light"]}`, 'data-light="orange", "gold", "green" or "white" on <html>, or nothing for light blue', "data-light");
     if (["div", "span", "li", "td", "p", "section", "article", "img"].includes(t.tag) && Object.keys(a).some(k => /^(onclick|onClick|@click|v-on:click)$/.test(k)) && a.role === undefined && a.tabindex === undefined && a.tabIndex === undefined) add(t.at, "M21", `a press on a ${t.tag} that neither the keyboard nor a new tab can reach`, "a link if it goes somewhere, a button if it does something", "<" + t.tag + ">");
     // The logo is the file as it is drawn, with Technologies under the word (D6).
@@ -200,9 +202,13 @@ const CHARS = [[/[\u2012-\u2015]|&[mn]dash;|\\u201[2-5]/g, "W9", "a long dash", 
 const PHRASES = [["please|kindly", "leave it out"], ["sorry|apologi[sz]e|oops|uh-oh|whoops", "say what to do"], ["invalid|illegal value", "say what to enter"], ["successfully", "leave it out"], ["utili[sz]e[sd]?|leverag(?:e|es|ing)", "use"], ["prior to", "before"], ["in order to", "to"], ["subsequently", "then"],
   ["seamless(?:ly)?|effortless(?:ly)?|cutting-edge|world-class|state-of-the-art|robust|empower(?:s|ing)?|streamlin(?:e|es|ed|ing)|elevate[sd]?|delve[sd]?|holistic|supercharge[sd]?|unlock(?:s|ing)? the", "say what it does"], ["moreover|furthermore|additionally", "start the sentence"],
   ["it is important to note(?: that)?|please note(?: that)?", "leave it out"], ["e\\.g\\.|i\\.e\\.", "for example, that is"], ["etc\\.?", "stop the list"], ["and/or", "or"], ["something went wrong|an? (?:unexpected |unknown )?error (?:has )?occurred", "say what did not happen"], ["are you sure", "ask about the act itself"], ["click here|click on|click the|click to|tap on", "choose, open or press"], ["lorem ipsum|john doe|jane doe|acme", "real words, as this product would say them"],
-  ["showcas(?:e|es|ed|ing)|foster(?:s|ed|ing)?|boast(?:s|ed|ing)?|enhanc(?:e|es|ing)", "say what it does"], ["serves as|stands as", "is"], ["a wide range of|a variety of", "the number, or nothing"], ["powerful|comprehensive|crucial|pivotal|vital", "nothing"],
+  ].map(([p, fix]) => [new RegExp(`(?<![\\w-])(?:${p})(?![\\w-])`, "gi"), fix]);
+/* The words of a machine (W8). They are found outside data, people's own words and a model's text, as the openers are. A name,
+   such as Sam Foster or Vital Supplies, is not one: foster, boast and vital are found in lower case only. */
+const MACHINE = [["showcas(?:e|es|ed|ing)|enhanc(?:e|es|ing)", "say what it does"], ["foster(?:s|ed|ing)?|boast(?:s|ed|ing)?", "say what it does", "g"], ["serves as|stands as", "is"],
+  ["a wide range of|a variety of", "the number, or nothing"], ["powerful|comprehensive|crucial|pivotal", "nothing"], ["vital", "nothing", "g"],
   ["it is worth noting(?: that)?", "leave it out"], ["the user(?= (?:can|will|should|must|needs)(?![\\w-]))", "the person: approver, reviewer, requester"]]
-  .map(([p, fix]) => [new RegExp(`(?<![\\w-])(?:${p})(?![\\w-])`, "gi"), fix]);
+  .map(([p, fix, flags = "gi"]) => [new RegExp(`(?<![\\w-])(?:${p})(?![\\w-])`, flags), fix]);
 const PLACES = [[/<h1\b[^>]*>([^<>{}$]+)<\/h1>/g, "a page title", 3, 30], [/<h2\b[^>]*>([^<>{}$]+)<\/h2>/g, "a section title", 5, 40], [/<(?:button|a)\b[^>]*class="[^"]*\bs-btn3?\b[^"]*"[^>]*>(?:<svg.*?<\/svg>)?([^<>{}$]+)</g, "a button", 4, 28],
   [/class="[^"]*\bs-navlink-t\b[^"]*"[^>]*>([^<>{}$]+)</g, "a row of the menu", 2, 18], [/class="[^"]*\bs-tag\b[^"]*"[^>]*>([^<>{}$]+)</g, "a tag", 3, 24], [/<label\b[^>]*>([^<>{}$]+)</g, "a label", 5, 40], [/<th\b(?![^>]*scope="row)[^>]*>([^<>{}$]+)<\/th>/g, "a column head", 3, 24],
   [/class="[^"]*\bs-hint\b[^"]*"[^>]*>([^<>{}$]+)</g, "a hint", 12, 90], [/class="[^"]*\bs-subtitle\b[^"]*"[^>]*>([^<>{}$]+)</g, "the line under a title", 12, 90], [/class="[^"]*\bs-toast\b[^"]*"[^>]*>([^<>{}$]+)</g, "a toast", 6, 48]];
@@ -231,11 +237,12 @@ function checkWords(raw, path, charsOnly, tree) {
   for (const [at, s] of strings) {
     for (const [re, fix] of PHRASES) for (const m of s.matchAll(re)) add(at + m.index, "W8", `"${m[0]}"`, fix, s);
     if (!within(data, at)) {
+      for (const [re, fix] of MACHINE) for (const m of s.matchAll(re)) add(at + m.index, "W8", `"${m[0]}"`, fix, s);
       for (const [re, code, fix, skip] of OPENERS) for (const m of s.matchAll(re)) if (!(skip && within(help, at)))
         add(at + m.index, code, code === "W3" ? `a sentence that starts "${m[1]}"` : `"${m[1]}"`, fix || (within(empty, at) ? "what will be here, and the act that fills it (W7)" : "start with the thing: 12 requests wait"), s);
       for (const m of s.matchAll(/(?<![\w-])not only(?![\w-])[^.?!]{0,200}?(?<![\w-])but also(?![\w-])/gi)) add(at + m.index, "W9", '"not only ... but also"', "say both: X and Y", s);
     }
-    for (const one of s.split(/(?<=[.?!])\s+/)) { const n = one.trim().split(/\s+/).length; if (n > 20 && !/["'`]\s*[+,;:)]|[+(]\s*["'`]/.test(one) && /[a-z] [a-z]/.test(one)) add(at, "W2", `a sentence of ${n} words`, "20 at most: make it two", one); }
+    for (const one of sentenceList(s)) { const n = one.trim().split(/\s+/).length; if (n > 20 && !/["'`]\s*[+,;:)]|[+(]\s*["'`]/.test(one) && /[a-z] [a-z]/.test(one)) add(at, "W2", `a sentence of ${n} words`, "20 at most: make it two", one); }
     if (/(?<![\w.(])[a-z]+\(s\)(?!\w)/.test(s)) add(at, "W11", "a plural in brackets", "the number's own form: 1 request, 2 requests", s);
     if (/[a-z]!(\s|$)/.test(s)) add(at, "W9", "an exclamation mark", "a full stop, or nothing", s);
   }
@@ -253,8 +260,15 @@ const fixedWords = t => t.toLowerCase().replace(/[.?!\s]+$/, "").replace(/\s+/g,
 const S9 = new Set((design.rules.S9?.text || "").split("\n").filter(l => /^\|/.test(l)).map(l => (l.split("|")[2] || "").trim()).filter(c => c && !/^(It says|-+)$/.test(c))
   .flatMap(c => c.split(" / ")).flatMap(c => [c, ...c.split(/(?<=[.?!])\s+/)]).map(fixedWords));
 const fixedS9 = t => S9.has(fixedWords(t)) || t.split(/(?<=[.?!])\s+/).every(x => S9.has(fixedWords(x)));
-// A sentence holds two words of letters: "Reference 7f3a-21c9" is not one.
-export const sentences = t => t.split(/(?<=[.?!])\s+/).filter(x => x.split(/\s+/).filter(w => /^[A-Za-z]+(?:['-][A-Za-z]+)*[,;:.?!]?$/.test(w)).length >= 2).length;
+/* The sentences of a text. A sentence ends at a full stop, a question or an exclamation mark, before a word that starts with a capital
+   or a digit, and not after a short form such as Ltd. or approx. A sentence holds two words of letters: "Reference 7f3a-21c9" is not one. */
+const SHORT = /(?:^|[\s(])(?:Ltd|Inc|Co|Pte|Corp|No|vs|approx|Dr|Mr|Mrs|Ms|St|Jr)\.$/i;
+export function sentenceList(t) {
+  const out = []; let from = 0;
+  for (const m of t.matchAll(/[.?!]\s+(?=["'(]?[A-Z0-9])/g)) { const end = m.index + 1; if (t[m.index] === "." && SHORT.test(t.slice(from, end))) continue; out.push(t.slice(from, end)); from = m.index + m[0].length; }
+  out.push(t.slice(from)); return out.filter(x => x.trim());
+}
+export const sentences = t => sentenceList(t).filter(x => x.split(/\s+/).filter(w => /^[A-Za-z]+(?:['-][A-Za-z]+)*[,;:.?!]?$/.test(w)).length >= 2).length;
 const TEXTS = [["s-card-desc", "the line under a section title", 12, 2], ["s-field__error", "a mistake under a field", 10, 2], ["s-callout-h", "the title of a note", 6, 0], ["s-callout-b", "a note", 0, 2],
   ["s-info-tip", "a tooltip", 12, 0], ["s-subtitle", "the line under a title", 0, 2], ["s-hint", "a hint", 0, 2]];
 function checkTree(tree, raw) {
@@ -312,7 +326,7 @@ export function checkText(raw, path, { known = new Set(TOKENS), only = null } = 
   }
   if (WORDS.has(ext)) hits.push(...checkWords(raw, path, only === "chars", tree));
   const seen = new Set();
-  return hits.map(h => ({ line: lineOf(raw, h.at), code: h.code, what: h.what, fix: h.fix, sample: h.sample || "", rule: design.rules[h.code]?.title, ...(h.whole ? { whole: true } : {}) }))
+  return hits.map(h => ({ line: lineOf(raw, h.at), code: h.code, what: h.what, fix: h.fix, sample: h.sample || "", rule: design.rules[h.code]?.title, ...(h.whole ? { whole: true } : {}), ...(h.count ? { count: h.count } : {}) }))
     .filter(h => !/(novus|text)-ok/.test(lines[h.line - 1] || "") && !(h.line > 1 && /(novus|text)-ok-next/.test(lines[h.line - 2] || "")))
     .filter(h => (only === "words" || only === "chars" ? /^W/ : only === "look" ? /^[^W]/ : /./).test(h.code))
     .filter(h => { const k = h.line + h.code + h.what + h.sample; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.line - b.line);
@@ -330,11 +344,12 @@ export function checkPaths(paths, options = {}) {
       continue;
     }
     let hits = checkText(raw, f, { ...options, known });
-    // A page that novus-budget.json keeps may stay over its budget while no count rises (R7).
-    const keep = hits.some(h => h.whole) && kept(f, budgets);
+    // A page that novus-budget.json keeps may stay over its budget while no count rises (R7). Only the findings of a count are passed
+    // over: R4, P4, P16, U25, M20's segmented control and U26 are held on a kept page too.
+    const keep = hits.some(h => h.count) && kept(f, budgets);
     if (keep) {
-      const r = budget(raw), now = rose(r.counts, r.as, keep), line = hits.find(h => h.whole).line;
-      if (now === false) { hits = hits.filter(h => !h.whole); passed++; }
+      const r = budget(raw), now = rose(r.counts, r.as, keep), line = hits.find(h => h.count).line;
+      if (now === false) { hits = hits.filter(h => !h.count); passed++; }
       else if (now) hits.push({ line, code: "R7", what: `${r.kind}: ${now.now} ${now.name}, ${now.was < 0 ? `${now.most} allowed` : `${now.was} kept`}`, fix: `${now.name === "acts" ? "put it in More (P4)" : "cut in the order of R5"}, or keep it with a reason: npx novus-design-kit look --budget --write --why`, sample: "novus-budget.json", rule: design.rules.R7?.title, whole: true });
     }
     for (const h of hits) out.push({ file: f, ...h });

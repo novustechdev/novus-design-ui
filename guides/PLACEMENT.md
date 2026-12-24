@@ -60,7 +60,8 @@ eye and the pointer find it without reading the others.
 | The bar for ticked rows | three, and More |
 
 More holds two acts or more. When only one would go there, the last outlined act goes with it. `check` and `look` count the acts
-in each place, on a page that says its kind (R1).
+in each place, on a page that says its kind (R1). A split button and a segmented control count once each. A section's title line
+is its head with the acts beside it (`s-card-acts`), or the row of its title (`s-head2-row`).
 
 **P5. What cannot be undone stands apart.** It is last in the menu, after a line, in red words. It is never beside the solid button
 and never the solid button of a page. The red solid button exists only in the dialog that asks (U3).

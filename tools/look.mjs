@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { budget, ACTS, COUNTED, LIMITS, NAME, PLACE, rose } from "./budget.mjs";
+import { budget, capOf, COUNTED, NAME, PLACE, rose } from "./budget.mjs";
 import { sentences } from "./check.mjs";
 
 export function browserPath() {
@@ -61,7 +61,8 @@ function sight() {
   const words = t => (t || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean).length, text = e => (e ? e.textContent : "").replace(/\s+/g, " ").trim();
   const box = e => e.getBoundingClientRect(), px = n => Math.round(n);
   // The markup as drawn: a part the page does not draw is marked hidden, so the count passes over it, as it passes over [hidden].
-  const live = [...document.querySelectorAll("*")], copy = d.cloneNode(true), copies = [...copy.querySelectorAll("*")];
+  // live starts at <html>, so the copies start at the copy itself: copies[i] is the copy of live[i].
+  const live = [...document.querySelectorAll("*")], copy = d.cloneNode(true), copies = [copy, ...copy.querySelectorAll("*")];
   live.forEach((e, i) => { if (copies[i] && main.contains(e) && e !== main && e.parentElement && !e.closest("dialog,.s-dialog,.s-drawer,.s-menu-pop,.s-more-menu,details,template,[popover],.s-filterbar,svg") && drawn(e.parentElement) && !drawn(e)) copies[i].setAttribute("hidden", ""); });
   const html = "<!doctype html>" + copy.outerHTML;
   // The parts, from the top: what a person sees as one block.
@@ -140,7 +141,7 @@ const screensOf = (n, most) => { const r = Math.round(n * 10) / 10; return Strin
 /* Reads what sight() measured, at the width it was measured at, and says what is over the page's kind's budget. */
 export function judge(m, { kind: given } = {}) {
   if (!m || m.skip) return { skip: true, found: [] };
-  const b = budget(m.html, given ? { kind: given } : {}), found = b.found.map(({ code, what, fix }) => ({ code, what, fix, whole: true })), say = (code, what, fix) => found.push({ code, what, fix });
+  const b = budget(m.html, given ? { kind: given } : {}), found = b.found.map(({ code, what, fix, count }) => ({ code, what, fix, whole: true, ...(count ? { count } : {}) })), say = (code, what, fix) => found.push({ code, what, fix });
   const { kind, as, message } = b, wide = m.W >= 600, at = `at ${m.W} by ${m.H}`;
   if (!kind && !message && m.app) say("R1", "the kind is not clear", "data-page on s-view: list, record, decision, dashboard, form, settings or sign-in");
   // R3: the length, in screens, with 0.05 of a screen allowed.
@@ -182,6 +183,18 @@ export function judge(m, { kind: given } = {}) {
   if (m.toasts > 1) say("U26", `${m.toasts} toasts`, "one at a time: the most serious");
   for (const name of m.readOnly || []) say("U26", "a dialog that only asks to be read", "a toast, or a note on the page");
   return { kind, as, from: b.from || (message ? (/\bs-err\b/.test(m.html) ? "s-err" : "s-empty") : null), message, counts: b.counts, names: b.names, screens: Math.round(screens * 100) / 100, words: m.words, prose, owns: m.owns, url: m.url, found };
+}
+
+/* R2: a whole record holds four tables, over its tabs. The states of one look, at one width, that are a record are its tabs: each
+   keeps the sum in allTables, and the first says when it is over. */
+export function wholeRecord(states) {
+  const out = [], most = capOf("record").allTables;
+  for (const width of new Set(states.map(st => st.width))) {
+    const record = states.filter(st => st.width === width && st.kind === "record"), all = record.reduce((n, st) => n + (st.counts.tables || 0), 0);
+    for (const st of record) st.counts.allTables = all;
+    if (all > most) { const f = { code: "R2", what: `a record with ${all} tables`, fix: `${most} at most: move the rest to Show all (R5)`, whole: true, count: "allTables" }; record[0].found.push(f); out.push([f, record[0].at]); }
+  }
+  return out;
 }
 
 /* ---- The browser, through a pipe. One is opened for every page that is looked at together. */
@@ -247,6 +260,7 @@ export async function look(what, { widths = [1440, 390], themes = ["light", "dar
       await send("Target.closeTarget", { targetId });
     }
   } finally { if (own) await br.close(); server?.close(); }
+  for (const [f, at] of wholeRecord(states)) add(f, at);
   // An address the look served itself is named again by its file.
   const named = u => { if (!top || !u) return u; const p = new URL(u); return p.host === new URL(url).host ? join(top, decodeURIComponent(p.pathname)) + p.search : u; };
   for (const st of states) st.address = named(st.url);
@@ -254,60 +268,84 @@ export async function look(what, { widths = [1440, 390], themes = ["light", "dar
 }
 
 /* ---- look --budget: every page in one browser, at both widths, held to its kind's budget, and the counts kept in novus-budget.json,
-   beside the product's code (R7). A count over the budget may fall and never rise; it rises only with a reason, --why. Lengths, the
-   first screen and the prose are held to the budget itself. The presses of each top task, which the product's own browser test
-   counts and writes with --tasks, may fall and never rise (R8). A figure or a list title on two pages is said, for a person to decide (R6).
+   beside the product's code (R7). A count over the budget may fall and never rise; it rises only with a reason, --why. What is not a
+   count (R4, P4, P16, U25, a segmented control beside tabs, U26), lengths, the first screen and the prose are held to the budget
+   itself, on a kept page too. The presses of each top task, which the product's own browser test counts and writes with --tasks, may
+   fall and never rise (R8). A figure or a list title on two pages is said, for a person to decide (R6).
 
      { "look": ["public/list.html", "/requests/1062"], "origin": "http://localhost:5173",
        "pages": { "/requests/1062": { "kind": "record", "counts": { "sections": 8 }, "names": { "sections": [...] }, "why": "History moves to a tab in May" } },
+       "states": { "/requests?view=empty": "/requests" },
        "tasks": { "Approve a request": { "presses": 3, "pages": 2 } } }
 
-   A file is named from the folder of novus-budget.json, an address by its path. With --storage-state, a page is kept for that
-   state's role: "/requests as approver". */
+   A file is named from the folder of novus-budget.json, an address by its path, and an address given as /path is read on --origin.
+   A file's entry also keeps static, what the checker counts in the file, so the checker compares the file with the file (R7).
+   states names the page a state belongs to, when a state has an address of its own: R6 reads them as one page. With
+   --storage-state, a page is kept for that state's role: "/requests as approver". */
 export function budgetFile(from = process.cwd()) { for (let d = resolve(from); ; d = dirname(d)) { if (existsSync(join(d, "novus-budget.json"))) return join(d, "novus-budget.json"); if (dirname(d) === d) return join(resolve(from), "novus-budget.json"); } }
-const COUNT_NAMES = { sections: ["section", "sections"], tables: ["table", "tables"], charts: ["chart", "charts"], fields: ["saved field", "saved fields"], notes: ["note", "notes"], acts: ["act", "acts"], tabs: ["tab", "tabs"] };
+const COUNT_NAMES = { sections: ["section", "sections"], tables: ["table", "tables"], charts: ["chart", "charts"], fields: ["saved field", "saved fields"], notes: ["note", "notes"], acts: ["act", "acts"], tabs: ["tab", "tabs"],
+  rows: ["settings row", "settings rows"], allTables: ["table in the whole record", "tables in the whole record"] };
 const named = names => Object.fromEntries(Object.entries(names || {}).filter(([k, v]) => COUNT_NAMES[k] && v.length));
 const counted = (n, name) => `${n} ${COUNT_NAMES[name][n === 1 ? 0 : 1]}`;
+const only = counts => Object.fromEntries(Object.entries(counts || {}).filter(([k]) => COUNT_NAMES[k]));
+// The larger of two sets of counts, name by name.
+const larger = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, Math.max(a[k] ?? 0, b[k] ?? 0)]));
+// What is kept when --write runs: a count over the budget never rises past what was kept, unless --why says why.
+const ratchet = (now, was = {}, kind, why) => { const cap = capOf(kind); return Object.fromEntries(Object.entries(now).map(([k, n]) => [k, n > Math.max(was[k] ?? -1, cap[k] ?? Infinity) && !why ? was[k] : n])); };
 export async function lookBudget(addresses = [], { file = budgetFile(), write = false, why = "", storage = null, tasks = null, origin = null, out = null } = {}) {
   const dir = dirname(file), json = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}, role = storage ? basename(storage).replace(/\.[^.]*$/, "") : null;
   const keyOf = a => { if (/^https?:/.test(a)) { const u = new URL(a); return u.pathname + u.search; } return relative(dir, resolve(a)).replaceAll("\\", "/"); };
   const base = origin || json.origin, lost = !addresses.length && (json.look || []).find(a => a.startsWith("/") && !base);
   if (lost) throw new Error(`${lost} needs the address of the product: --origin http://localhost:5173`);
-  const asked = addresses.length ? addresses : (json.look || []).map(a => (a.startsWith("/") ? base.replace(/\/$/, "") + a : join(dir, a)));
+  // An address written /path is on the product's origin, unless it is a file on this machine.
+  const onOrigin = a => { if (!a.startsWith("/") || existsSync(a)) return a; if (!base) throw new Error(`${a} needs the address of the product: --origin http://localhost:5173`); return base.replace(/\/$/, "") + a; };
+  const given = addresses.map(onOrigin), asked = given.length ? given : (json.look || []).map(a => (a.startsWith("/") ? base.replace(/\/$/, "") + a : join(dir, a)));
   if (!asked.length) throw new Error("Name the pages: npx novus-design-kit look --budget public/list.html http://localhost:5173/requests. --write keeps them in novus-budget.json");
   const pages = Object.entries(Array.isArray(json.pages) ? Object.fromEntries(json.pages.map(e => [e.page || e.file, e])) : json.pages || {}), kept = Object.fromEntries(pages);
   const br = await openBrowser(), found = [], kept1 = [], measured = [], states = [], next = { ...kept };
+  // What the checker counts in a file, with no browser.
+  const fileCounts = address => { if (!address || /^https?:/.test(address)) return null; const f = address.replace(/[?#].*$/, ""); try { return only(budget(readFileSync(f, "utf8")).counts); } catch { return null; } };
   try {
     for (const a of asked) {
       const r = await look(a, { widths: [1440, 390], themes: ["light"], pictures: !!out, out, storage, browser: br });
       for (const f of r.found.filter(f => !f.whole && !f.code)) found.push({ page: a, ...f });
       states.push(...r.budget.map(st => ({ page: a, ...st })));
-      // Each state of the page, the page and each tab, is kept by its own address, with the larger count of the two widths.
+      // Each state of the page, the page and each tab, is kept by its own address, with the larger count of the two widths. What
+      // one address owns is what each of its tabs owns.
       const byKey = new Map();
-      for (const st of r.budget) { const key = keyOf(st.address || a) + (role ? ` as ${role}` : ""), was = byKey.get(key); byKey.set(key, was ? { ...was, counts: Object.fromEntries(Object.keys(st.counts).map(k => [k, Math.max(st.counts[k], was.counts[k])])), found: [...was.found, ...st.found.map(f => ({ ...f, at: st.at }))] } : { ...st, key, found: st.found.map(f => ({ ...f, at: st.at })) }); }
+      for (const st of r.budget) {
+        const key = keyOf(st.address || a) + (role ? ` as ${role}` : ""), was = byKey.get(key), at = st.found.map(f => ({ ...f, at: st.at }));
+        if (!was) { byKey.set(key, { ...st, key, found: at }); continue; }
+        const owns = { ...was.owns, figures: [...new Set([...(was.owns?.figures || []), ...(st.owns?.figures || [])])], lists: [...new Set([...(was.owns?.lists || []), ...(st.owns?.lists || [])])] };
+        byKey.set(key, { ...was, counts: larger(was.counts, st.counts), owns, message: was.message && st.message, found: [...was.found, ...at] });
+      }
       for (const st of byKey.values()) {
         measured.push({ page: a, ...st });
-        const over = st.found.filter(f => f.whole), held = st.found.filter(f => !f.whole), entry = kept[st.key];
+        // Only a count may be kept over the budget (R7). The rest is held on every page.
+        const over = st.found.filter(f => f.count), held = st.found.filter(f => !f.count), entry = kept[st.key], fixed = fileCounts(st.address);
         for (const f of held) found.push({ page: st.key, ...f });
         if (!over.length) { if (write) delete next[st.key]; continue; }
-        const counts = Object.fromEntries(Object.entries(st.counts).filter(([k]) => COUNT_NAMES[k]));
-        if (!entry) { if (write) { next[st.key] = { kind: st.kind, counts, names: named(st.names), ...(why ? { why } : {}) }; kept1.push(...over.map(f => ({ page: st.key, ...f }))); } else for (const f of over) found.push({ page: st.key, ...f, fix: `${f.fix}. Or keep the page while it is worked on: --write` }); continue; }
+        const counts = only(st.counts);
+        if (!entry) { if (write) { next[st.key] = { kind: st.kind, counts, ...(fixed ? { static: fixed } : {}), names: named(st.names), ...(why ? { why } : {}) }; kept1.push(...over.map(f => ({ page: st.key, ...f }))); } else for (const f of over) found.push({ page: st.key, ...f, fix: `${f.fix}. Or keep the page while it is worked on: --write` }); continue; }
         const up = rose(st.counts, st.as, [entry.counts || entry]);
         if (up) {
           const fresh = (st.names?.[up.name] || []).find(n => !(entry.names?.[up.name] || []).includes(n));
           if (!(write && why)) found.push({ page: st.key, code: "R7", what: `${st.kind}: ${counted(up.now, up.name)}, ${up.was < 0 ? `${up.most} allowed` : `${up.was} kept`}${fresh ? `: ${fresh} is new` : ""}`, fix: `${up.name === "acts" ? "put it in More (P4)" : "cut in the order of R5"}, or keep it with a reason: --write --why` });
         }
         kept1.push(...over.map(f => ({ page: st.key, ...f })));
-        if (write) {
-          const cap = { ...LIMITS[st.as], acts: ACTS, tabs: 6 }, was = entry.counts || entry;
-          next[st.key] = { ...entry, kind: st.kind, counts: Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, n > Math.max(was[k] ?? -1, cap[k] ?? Infinity) && !why ? was[k] : n])), names: named(st.names), ...(up && why ? { why } : {}) };
-        }
+        if (write) next[st.key] = { ...entry, kind: st.kind, counts: ratchet(counts, entry.counts || entry, st.as, why), ...(fixed ? { static: ratchet(fixed, entry.static, st.as, why) } : {}), names: named(st.names), ...(up && why ? { why } : {}) };
       }
     }
   } finally { await br.close(); }
-  // R6: a figure or a list title that stands on two pages. A person decides: two pages may use one word for two things.
-  const where = new Map();
-  for (const a of asked) { const own = new Set(measured.filter(m => m.page === a).flatMap(m => [...(m.owns?.figures || []), ...(m.owns?.lists || []), ...(m.as === "list" && m.owns?.title ? [m.owns.title] : [])])); for (const t of own) where.set(t.toLowerCase(), [...(where.get(t.toLowerCase()) || [t]), a]); }
+  // R6: a figure or a list title that stands on two pages. A page is its address, once, or the page states names for it. A page that is
+  // only a message owns nothing. A person decides: two pages may use one word for two things.
+  const home = key => { const [k, r] = key.split(" as "), o = (json.states || {})[k]; return o ? o + (r ? ` as ${r}` : "") : key; };
+  const where = new Map(), seen = new Set();
+  for (const m of measured) {
+    if (seen.has(m.key) || m.message) continue; seen.add(m.key);
+    const page = home(m.key), own = new Set([...(m.owns?.figures || []), ...(m.owns?.lists || []), ...(m.as === "list" && m.owns?.title ? [m.owns.title] : [])]);
+    for (const t of own) { const k = t.toLowerCase(), on = where.get(k) || [t]; if (!on.includes(page)) on.push(page); where.set(k, on); }
+  }
   const review = [...where.values()].filter(x => x.length > 2).map(([t, ...on]) => ({ code: "R6", what: `${t} on ${on.length} pages`, fix: "one page owns it: the others show its count and a link", pages: on }));
   // R8: the presses of each top task, as the product's own test counted them.
   const nextTasks = { ...(json.tasks || {}) };
@@ -317,8 +355,8 @@ export async function lookBudget(addresses = [], { file = budgetFile(), write = 
     if (write) nextTasks[task] = Object.fromEntries(Object.entries(now).map(([k, n]) => [k, was && typeof was[k] === "number" && n > was[k] && !why ? was[k] : n]));
   }
   if (write) {
-    const look1 = [...new Set([...(json.look || []), ...addresses.map(keyOf)])], hosts = addresses.filter(a => /^https?:/.test(a)).map(a => new URL(a).origin);
-    const data = { look: look1, ...(hosts[0] || json.origin ? { origin: hosts[0] || json.origin } : {}), pages: next, ...(Object.keys(nextTasks).length ? { tasks: nextTasks } : {}) };
+    const look1 = [...new Set([...(json.look || []), ...given.map(keyOf)])], hosts = given.filter(a => /^https?:/.test(a)).map(a => new URL(a).origin);
+    const data = { look: look1, ...(hosts[0] || json.origin ? { origin: hosts[0] || json.origin } : {}), pages: next, ...(json.states ? { states: json.states } : {}), ...(Object.keys(nextTasks).length ? { tasks: nextTasks } : {}) };
     writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
   }
   // One line for a finding, with the widths and tabs it stands at.

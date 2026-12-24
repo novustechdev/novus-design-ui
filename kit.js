@@ -69,7 +69,8 @@
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
-    try { if (value === null) localStorage.removeItem(KEY + name); else localStorage.setItem(KEY + name, value); } catch (e) { /* a private window */ }
+    // A private window may keep nothing.
+    try { if (value === null) localStorage.removeItem(KEY + name); else localStorage.setItem(KEY + name, value); } catch (e) { }
   }
   function all(selector, within) { return Array.prototype.slice.call((within || doc).querySelectorAll(selector)); }
   function wide() { return matchMedia("(min-width:1101px)").matches; }
@@ -142,7 +143,7 @@
   }
   /* ---- Tabs that do not fit (M20). The row scrolls, the side that hides more fades, and the open tab is
      in sight when the page opens. The row is scrolled, not the page. ---- */
-  var seenTabs = new WeakSet(), tabSizes = new ResizeObserver(function (items) { items.forEach(function (i) { tabEdges(i.target); }); });
+  var seenTabs = new WeakSet(), tabSizes = typeof ResizeObserver === "function" ? new ResizeObserver(function (items) { items.forEach(function (i) { tabEdges(i.target); }); }) : null;
   function tabEdges(list) {
     var most = list.scrollWidth - list.clientWidth, at = Math.abs(list.scrollLeft);
     if (most < 2) { list.removeAttribute("data-more"); return; }
@@ -159,7 +160,7 @@
         if (tab.right > box.right || tab.left < box.left) list.scrollLeft += tab.left - box.left - (box.width - tab.width) / 2;
       }
       tabEdges(list);
-      tabSizes.observe(list);
+      if (tabSizes) tabSizes.observe(list);
     });
   }
   var placing = 0;
@@ -536,7 +537,8 @@
     parts.box.setAttribute("aria-expanded", "true");
     picked = { select: select, box: parts.box, list: parts.list, key: parts.box };
     placeSelect();
-    if (picked) activate(select.selectedIndex); // a field off the screen closes its list at once
+    // A field off the screen closes its list at once.
+    if (picked) activate(select.selectedIndex);
   }
   function closeSelect(choose) {
     if (!picked) return;
@@ -752,7 +754,8 @@
   function dropOf(event) { var t = event.target; return t && t.closest ? t.closest(".s-drop,.s-file") : null; }
   ["dragenter", "dragover"].forEach(function (kind) {
     doc.addEventListener(kind, function (event) {
-      if (!withFiles(event) || event.defaultPrevented) return; // a target of the product's own took it
+      // A target of the product's own took it.
+      if (!withFiles(event) || event.defaultPrevented) return;
       event.preventDefault();
       var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), takes = !!input && !input.disabled;
       event.dataTransfer.dropEffect = takes ? "copy" : "none";
@@ -771,7 +774,7 @@
     event.preventDefault();
     var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), files = event.dataTransfer.files;
     if (!input || input.disabled || !files.length) return;
-    if (!input.multiple && files.length > 1) { var one = new DataTransfer(); one.items.add(files[0]); files = one.files; }
+    if (!input.multiple && files.length > 1 && global.DataTransfer) { var one = new DataTransfer(); one.items.add(files[0]); files = one.files; }
     input.files = files;
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -798,7 +801,8 @@
     waits.delete(region);
     region.removeAttribute("aria-busy");
     var gone = Date.now() - was.at, ms = parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300;
-    if (gone < ms) { was.bar.remove(); return; } // it was never seen
+    // It was never seen.
+    if (gone < ms) { was.bar.remove(); return; }
     setTimeout(function () {
       was.bar.dataset.done = "";
       setTimeout(function () { was.bar.remove(); }, 2 * ms);
@@ -844,7 +848,7 @@
   /* ---- A drawer (Y3): data-open with its id, on a row's link or button, opens it beside the list or over it, and the focus goes to its
      title, or to "to" when it is given. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to
      the first thing that opens it when it was open from the start. Over the page, the rest of the page waits inert. A drawer after
-     the shell, such as the Help panel, marks the body, and the whole shell waits. ---- */
+     the shell, such as the Help panel, marks the body, and the whole shell waits, dimmed. ---- */
   function drawer(box, from, to) {
     var home = box.closest(".s-app") || doc.body, back = box.from || doc.querySelector('[data-open="' + box.id + '"]') || doc.body;
     home.setAttribute("data-drawer", from ? "open" : "closed");
@@ -965,6 +969,8 @@
       if (hit.hasAttribute("data-toast")) toast(hit.getAttribute("data-toast"));
       return;
     }
+    // A press on the dim page beside a drawer after the shell, such as the Help panel, closes it.
+    if (event.target === doc.body && doc.body.getAttribute("data-drawer") === "open") { drawer(doc.querySelector("body>.s-drawer")); return; }
     // A press beside a dialog closes it, unless something was typed into it or it says data-keep.
     if (event.target.matches && event.target.matches("dialog[open]") && !event.target.hasAttribute("data-keep")) {
       var box = event.target.getBoundingClientRect(), typed = all("input,textarea,select", event.target).some(function (f) { return f.value !== f.defaultValue && f.type !== "checkbox" && f.type !== "radio" && f.tagName !== "SELECT"; });
@@ -1010,7 +1016,7 @@
   });
 
   doc.addEventListener("keydown", function (event) {
-    var key = event.key, active = doc.activeElement, day_ = active.closest(".s-cal-d");
+    var key = event.key, active = doc.activeElement, day_ = active && active.closest && active.closest(".s-cal-d");
     if (active && owner.has(active)) { keySelect(event, active); return; }
     if (active && combos.has(active)) { keyCombo(event, active); return; }
     // A list a product's own field offered (NovusKit.offer) moves with the combobox's keys while that field has the focus.
@@ -1043,9 +1049,9 @@
       return;
     }
     // ? opens the Help panel at its keys, but not in a field, a dialog or another drawer (U8, U18).
-    var help = key === "?" && !active.closest("input,textarea,select,dialog,.s-drawer,[contenteditable]") && doc.querySelector(".s-help");
+    var help = key === "?" && active && !active.closest("input,textarea,select,dialog,.s-drawer,[contenteditable]") && doc.querySelector(".s-help");
     if (help) { drawer(help, active, help.querySelector("[data-keys]")); return; }
-    var list = active.closest('[role="menu"]');
+    var list = active && active.closest && active.closest('[role="menu"]');
     if (list && ["ArrowDown", "ArrowUp", "Home", "End"].indexOf(key) > -1) {
       var items = all('[role^="menuitem"]:not([disabled])', list), i = items.indexOf(active);
       event.preventDefault();
@@ -1085,14 +1091,15 @@
   function coverAgain(hero) {
     hero.removeAttribute("data-rested");
     hero.setAttribute("data-again", "");
-    void hero.offsetWidth; // the parts lose their runs here, and take new ones when the mark goes
+    // The parts lose their runs here, and take new ones when the mark goes.
+    void hero.offsetWidth;
     hero.removeAttribute("data-again");
     coverSays(hero);
   }
   // A part has run its last. When it was the last one moving, the cover rests.
   doc.addEventListener("animationend", function (event) {
     var el = event.target, hero = el.closest && el.matches(MOVING) && el.closest(".s-hero");
-    if (!hero) return;
+    if (!hero || !hero.getAnimations) return;
     var moving = hero.getAnimations({ subtree: true }).some(function (a) {
       var part = a.effect && a.effect.target;
       return a.playState !== "finished" && part && part.matches && part.matches(MOVING);
@@ -1118,7 +1125,7 @@
       if (later) return;
       later = requestAnimationFrame(function () { later = 0; if (all(".s-tabs-list").some(function (l) { return !seenTabs.has(l); })) startTabs(); sweep(); });
     }).observe(doc.body, { childList: true, subtree: true });
-    doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
+    if (doc.fonts) doc.fonts.ready.then(function () { all(".s-tabs-list").forEach(tabEdges); });
     paintChoices();
     all(".s-range>input").forEach(ranged);
     if (doc.readyState === "complete") oneVersion(); else global.addEventListener("load", oneVersion);

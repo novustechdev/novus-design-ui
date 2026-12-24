@@ -4,6 +4,17 @@ A product with many features still has simple pages. Each page does one job, hol
 Everything else stays in the product, one press away. These rules are for product screens. Public pages follow Q1 and Q2, and
 slides D15.
 
+| Rule | In short | Checked by |
+|---|---|---|
+| R1 | one of seven kinds for each page, said in `data-page` | `check`, `look` |
+| R2 | a few parts for each kind, and ten acts on the face | `check`, `look` |
+| R3 | one to three screens, by kind and width | `look` |
+| R4 | the rest one press away, and nothing a person needs behind a disclosure | `check`, `look` |
+| R5 | a busy page is cut in this order | review |
+| R6 | one home for each list, count, setting and decision | `look --budget`, then a person |
+| R7 | a count over the budget only falls | `look --budget`, `check` |
+| R8 | a cut never costs a top task a press | the product's own test, then `look --budget` |
+
 ## How the numbers are set
 
 Where the evidence is moderate or better, a kit page that breaks the number moves. A number taken from the kit's own pages is
@@ -23,7 +34,9 @@ A part that does a second job is a tab, a drawer or a page of its own. A list be
 as one part. A search a person builds is a list. Its filter row may hold a condition builder. Its result is a table or a chart,
 one at a time (M20).
 
-`check` finds a `data-page` that is not one of the seven. `look` names the kind it measured, and what told it.
+`check` finds a `data-page` on `s-view` or `main` that is not one of the seven. A `data-page` anywhere else, such as on a pager's
+button, is not the page's. `look` names the kind it measured, and what told it. Figures with a filter row or pages, and no chart,
+tell a list.
 
 ## Its parts and its length
 
@@ -39,17 +52,19 @@ numbers are for each tab.
 | Form | three, of two to six fields (P10); more with an index (L8) | one | none | what its sections hold | one |
 | Settings, each tab | six, and fifteen rows in all; more rows go to tabs ([Example screens](SCREENS.md)) | one | none | one a row | one |
 
-Sign-in follows S6 and S8. On every kind, ten acts on the face at most. An act is a button, a button link or the head of a
-disclosure. A segmented control, the filter row and the row of figures each count once. Plain links, tabs, pages, and what sits
-in a row, a field or a chart's menu do not count. A saved field is a control whose value is kept, outside a table. A switch that
-only changes what is shown is not one.
+- Sign-in follows S6 and S8.
+- Ten acts on the face at most, on every kind. An act is a button, a button link or the head of a disclosure.
+- A segmented control, the filter row, the row of figures and a split button each count once. Plain links, tabs, pages, and
+  what sits in a row, a field or a chart's menu are not acts.
+- A saved field is a control whose value is kept, outside a table. A switch that only changes what is shown is not one.
+- A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for: a list
+  its table or chart, and one builder behind More filters; a record two charts, on a later tab; a dashboard its charts; a form
+  or a settings page one builder or one editor.
+- Elsewhere a builder shows its reading (B7) and links to its set-up page (R6).
+- A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab does not count.
 
-A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for. A list
-holds its table or chart, and one builder as its filter, behind More filters. A record holds two charts, on a later tab. A
-dashboard holds its charts. A form or a settings page holds one builder or one editor. Elsewhere a builder shows its reading
-(B7) and links to its set-up page (R6). A record tab that holds one table and nothing else is measured as a list.
-
-`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed.
+`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed. `look` also adds up the
+tables of a whole record, over its tabs.
 
 **R3. Each kind has a length.** A screen is the window's height, with the header. A page past its length is cut in the order of
 R5. What the first screen holds is in P6.
@@ -100,26 +115,50 @@ rest is called Show all, with its count: Show all 46 (C5).
 
 ## Across the product
 
-**R6. Everything has one home.** Each list, count, setting and decision has one page that owns it. Other pages show its count or
-its reading, with a link to that page. They never hold a second copy with its own filters or fields. A kind of thing has one
-row, one drawer and one record, wherever it shows.
+**R6. Everything has one home.** Each list, count, setting and decision has one page that owns it.
 
-Rules and limits are set on their set-up page, at the end of the menu (M5). A record links to the rule that made it. A daily
-page may offer one act that starts a set-up change, such as Add an exception. It opens filled in, in a dialog of three fields or
-on the set-up page, and comes back. The views a role opens on are set-up. A person saves their own views from the list (U7). C1
-says the same for one page.
+- Other pages show its count or its reading, with a link to that page. They never hold a second copy with its own filters or
+  fields.
+- A kind of thing has one row, one drawer and one record, wherever it shows.
+- Rules and limits are set on their set-up page, at the end of the menu (M5). A record links to the rule that made it.
+- A daily page may offer one act that starts a set-up change, such as Add an exception. It opens filled in, in a dialog of
+  three fields or on the set-up page, and comes back.
+- The views a role opens on are set-up. A person saves their own views from the list (U7). C1 says the same for one page.
 
 `look --budget` finds a figure or a list title that stands on two pages. A person decides, because two pages may use one word
-for two things.
+for two things. A state with an address of its own, such as an empty list, is named with its page under `states` in
+`novus-budget.json`, so it is not a second page.
+
+Add an exception, from a row of a daily list:
+
+1. The row's menu holds Add an exception, with the row's other acts (P4).
+2. A dialog opens, filled in from the row: the rule, and the date the exception ends. Three fields at most (P16).
+3. Add exception closes it. The toast says what was added, and the focus goes back to the row.
+4. The rule's set-up page lists the exception, and the record links to it.
+
+```html frame
+<dialog class="s-dialog" open aria-labelledby="exc-h">
+  <div class="s-dialog-head"><h2 id="exc-h">Add an exception for Example Ltd</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <p>Requests to Example Ltd skip this rule until the date below. The rule's page lists it.</p>
+  <div class="s-field"><label for="exc-rule">Rule</label><input class="s-input" id="exc-rule" value="Large order"></div>
+  <div class="s-field"><label for="exc-to">Until</label><input class="s-input s-w-s" id="exc-to" value="31 Jan 2027"></div>
+  <div class="s-dialog-foot"><button class="s-btn s-btn3" type="button">Cancel</button><button class="s-btn" type="button">Add exception</button></div>
+</dialog>
+```
 
 **R7. A count over budget only falls.** A product keeps the counts that `look --budget` takes in `novus-budget.json`, beside its
 code. A page over its kind's budget may stay while it is worked on. A count over the budget may fall, never rise. Under the
 budget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count
 rises only with a reason written in the file, which review reads.
 
+Only counts are kept. What is not a count is held on every page, kept or not, as lengths and prose are: a disclosure that holds
+what it must not (R4), too many acts in one place (P4), a drawer or a dialog that holds more than one step (P16), a fifth outcome
+(U25), a segmented control beside tabs (M20) and a second banner (U26).
+
 `look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget. `--write` keeps the
 counts, and lowers those that fell. A count rises only with `--write --why "the reason"`. `--storage-state` reaches pages behind a
-sign-in, and keeps them for that role.
+sign-in, and keeps them for that role. For a page that is a file, it also keeps what `check` counts in the file, under `static`,
+so `check` and the edit hook compare the file with the file.
 
 **R8. A cut never costs a top task a press.** Each role names its three most frequent tasks. The product scripts them, and
 counts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a
@@ -131,7 +170,47 @@ The product's own browser test runs the scripts, and writes the presses and page
 ## A busy record, cut
 
 REQ-1062 is a request from Daniel Ruiz to buy from Example Ltd. Its page grew one part at a time, and now runs 3.4 screens at
-1440 by 900. These are the steps of R5 that cut it. The cutting stops once it fits R2 and R3.
+1440 by 900. These are the steps of R5 that cut it. The cutting stops once it fits R2 and R3. Its parts, from the top, before
+and after:
+
+```html
+<div class="s-grid s-g2">
+  <section class="s-card" aria-labelledby="cut-before">
+    <header><div class="s-card-head"><h3 id="cut-before">Before</h3><div class="s-card-meta"><span class="s-tag s-tag--bad">3.4 screens</span></div></div></header>
+    <div class="s-pad"><dl class="s-kv">
+      <dt>Title line</dt><dd>7 buttons and More</dd>
+      <dt>Figures</dt><dd>4, that open nothing</dd>
+      <dt>Notes</dt><dd>Use this page to approve, and Needs a second person</dd>
+      <dt>Requester</dt><dd>a section</dd>
+      <dt>Supplier</dt><dd>a section</dd>
+      <dt>Why it waits</dt><dd>a section</dd>
+      <dt>Approvals</dt><dd>a table</dd>
+      <dt>Earlier requests</dt><dd>a table of 14 rows</dd>
+      <dt>Spend by month</dt><dd>a chart</dd>
+      <dt>Attachments</dt><dd>a section</dd>
+      <dt>Comments</dt><dd>a section</dd>
+      <dt>History</dt><dd>a table</dd>
+      <dt>Raw data</dt><dd>open</dd>
+      <dt>Facts column</dt><dd>2 facts</dd>
+    </dl></div>
+  </section>
+  <section class="s-card" aria-labelledby="cut-after">
+    <header><div class="s-card-head"><h3 id="cut-after">After</h3><div class="s-card-meta"><span class="s-tag s-tag--good">1.7 screens</span></div></div></header>
+    <div class="s-pad"><dl class="s-kv">
+      <dt>Title line</dt><dd>Approve request, Reassign and More</dd>
+      <dt>Tabs</dt><dd>Request, History</dd>
+      <dt>Note</dt><dd>Needs a second person</dd>
+      <dt>Why it waits</dt><dd>a section</dd>
+      <dt>Approvals</dt><dd>a table</dd>
+      <dt>Earlier requests</dt><dd>10 rows, then Show all 14</dd>
+      <dt>Attachments</dt><dd>a section</dd>
+      <dt>Comments</dt><dd>a section</dd>
+      <dt>Raw data</dt><dd>closed, at the end</dd>
+      <dt>Facts column</dt><dd>8 facts, with the requester and the supplier</dd>
+    </dl></div>
+  </section>
+</div>
+```
 
 1. **Take out what nobody acts on.** Four figures that open nothing go, and so does the line under the title that says its
    number again. The note "Use this page to approve or send back the request" goes too (W8).
@@ -142,8 +221,8 @@ REQ-1062 is a request from Daniel Ruiz to buy from Example Ltd. Its page grew on
 4. **Move a chart, and cap a table.** Spend by month is the team's, not this request's, so it goes to the dashboard, which owns
    it (R6). Earlier requests shows ten of its 14 rows, then Show all 14.
 
-The page fits now, so the cut stops before step 5. On the title line, seven buttons became Approve request, Send back, Reassign
-and More, which holds the other four (P4). The state, the note "Needs a second person", Why it waits and the acts are all in the
+The page fits now, so the cut stops before step 5. On the title line, seven buttons and More became Approve request, Reassign and
+More, which holds the other five (P4). Send back stays last in More, after a line and in red, because it cannot be undone (P5). The state, the note "Needs a second person", Why it waits and the acts are all in the
 first screen (P6).
 
 | | Before | After | At most |
@@ -152,7 +231,7 @@ first screen (P6).
 | Sections on the first tab | 11, with the facts column | 6, with the facts column | six (R2) |
 | Tables on the first tab | 3 | 2: Earlier requests, with Show all 14, and Approvals | two (R2) |
 | Charts | 1, on the first tab | none: on the dashboard | two, on a later tab (R2) |
-| Acts on the face | 13 | 7 | ten (R2) |
+| Acts on the face | 13 | 6 | ten (R2) |
 | Notes | 2 | 1 | one (R2) |
 | Length at 1440 by 900 | 3.4 screens | 1.7 | two (R3) |
 | Length at 390 by 844 | 6.2 screens | 2.8 | three (R3) |
@@ -172,8 +251,9 @@ back and to find one. The first, as a script counts it:
 | Approve request, on the title line | 1 | none |
 | In all | 3 | 2 |
 
-The cut above kept Approve request on the title line. The task takes 3 presses and 2 page changes, before and after (R8). Print
-moved into More and takes one press more. That is allowed: printing is not one of the role's three tasks.
+The cut above kept Approve request on the title line. The task takes 3 presses and 2 page changes, before and after (R8). Send
+back was last in More before the cut and after it, so the second task keeps its presses too. Print moved into More and takes one
+press more. That is allowed: printing is not one of the role's three tasks.
 
 ## Where the numbers come from
 

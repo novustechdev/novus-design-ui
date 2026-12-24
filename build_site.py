@@ -223,13 +223,21 @@ def address(link, here):
     return link
 
 
+def one(cell):
+    """On a phone a cell is a line, its column's name and its value. A value of words and a link, or of two elements, is held in
+    one span, so it stays together there (Table, in COMPONENTS)."""
+    bare = re.sub(r"<(\w+)[^>]*>.*?</\1>", "\0", cell)
+    parts = bare.count("\0") + (1 if bare.replace("\0", "").strip() else 0)
+    return f"<span>{cell}</span>" if "\0" in bare and parts > 1 else cell
+
+
 def table(lines, here):
     rows = [[c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))] for line in lines]
     head, body = rows[0], rows[2:]
     out = "".join(f"<th>{inline(c, here)}</th>" if c else "<td></td>" for c in head)
     out = f"<thead><tr>{out}</tr></thead><tbody>"
     for row in body:
-        out += "<tr>" + "".join(f'<td data-label="{html.escape(head[i])}">{inline(c, here)}</td>'
+        out += "<tr>" + "".join(f'<td data-label="{html.escape(head[i])}">{one(inline(c, here))}</td>'
                                 for i, c in enumerate(row)) + "</tr>"
     return f'<section class="s-card"><div class="s-scroll"><table class="s-tbl doc-tbl">{out}</tbody></table></div></section>'
 

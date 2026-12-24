@@ -129,11 +129,27 @@
     <summary><span class="s-filterbar-l">Owner</span><span class="s-fsel-v">Anyone</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
     <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Anyone</button><button class="s-chip" type="button" aria-pressed="false">Me</button><button class="s-chip" type="button" aria-pressed="false">Nobody yet</button></div>
   </details>
+  <div class="s-more">
+    <button class="s-btn s-btn3" type="button" aria-haspopup="menu" aria-expanded="false" data-pop="cols"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#columns"/></svg>Columns</button>
+    <div class="s-more-menu" id="cols" role="menu" aria-label="Columns and rows" data-cols="requests" hidden>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Request</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="reason">Reason</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="cost">Cost</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="state">State</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="owner">Owner</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="due">Due</button>
+      <hr class="s-more-sep">
+      <div role="group" aria-labelledby="cols-rows"><span class="s-opt-h" id="cols-rows">Rows</span>
+        <button class="s-more-i" type="button" role="menuitemradio" aria-checked="true" data-dense="false">Roomy</button>
+        <button class="s-more-i" type="button" role="menuitemradio" aria-checked="false" data-dense="true">Compact</button>
+      </div>
+    </div>
+  </div>
 </div>
 <section class="s-card" aria-label="Requests waiting">
   <div class="s-scroll s-scroll--page">
-    <table class="s-tbl">
-      <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th class="s-col-low">Owner</th><th aria-sort="ascending"><button class="s-sort" type="button">Due<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button></th></tr></thead>
+    <table class="s-tbl" id="requests">
+      <thead><tr><th>Request</th><th data-col="reason">Reason</th><th class="s-num" data-col="cost">Cost</th><th data-col="state">State</th><th class="s-col-low" data-col="owner">Owner</th><th aria-sort="ascending" data-col="due"><button class="s-sort" type="button">Due<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button></th></tr></thead>
       <tbody>
         <tr tabindex="0"><td><a href="record.html">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td class="s-num" data-label="Cost">USD 18,400.00</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 09:00</td></tr>
         <tr tabindex="0"><td><a href="record.html">REQ-1051</a></td><td data-label="Reason">Over the team's budget</td><td class="s-num" data-label="Cost">USD 6,250.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 17:00</td></tr>
@@ -168,5 +184,6 @@
   </div></div>
 </aside>
 <script src="/design/kit.min.js" defer></script>
+<script src="/design/tables.js" defer></script>
 </body>
 </html>

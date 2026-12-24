@@ -970,10 +970,38 @@ menus fold into one Filters button with a count, and the search stays (P6).
 - Set `data-set="true"` while the menu is narrowing the list, and `"false"` on its "Any" answer.
 - Close an open menu when somebody picks, clicks elsewhere or presses Escape.
 - `s-ffold` stands after the search and before the menus, with nothing in it but its summary. It shows only on a phone,
-  beside the search, and opens the menus one to a line. `s-ffold-n` stays empty: it shows how many menus narrow the list,
-  from their `data-set`, and follows them as they change. A screen reader says it with the word. No script does it.
+  beside the search, and opens the menus one to a line. `s-ffold-n` stays empty: it shows how many menus and field filters
+  narrow the list, from their `data-set`, in the bar and in More filters, and follows them as they change. While one narrows
+  the list, the button is blue. A screen reader says the count with the word. No script does it.
 - More than four questions: keep the four most used and put the rest behind "More filters"
-  (`s-fmore`).
+  (`s-fmore`). Its summary stands at the end of the bar, in blue words, and opens a line of the other menus and fields.
+
+```html
+<div class="s-filterbar">
+  <div class="s-filterbar-search">
+    <label class="s-sr" for="fm-q">Search</label>
+    <input class="s-input" id="fm-q" type="search" placeholder="Request, person or supplier">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
+  </div>
+  <details class="s-ffold"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#filter"/></svg>Filters<span class="s-ffold-n"></span></summary></details>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Status</span><span class="s-fsel-v">Any</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Any</button><button class="s-chip" type="button" aria-pressed="false">Open</button></div>
+  </details>
+  <details class="s-fmore" open><summary>More filters</summary>
+    <div class="s-fmore-b">
+      <details class="s-filterbar-g s-fsel" data-set="true">
+        <summary><span class="s-filterbar-l">Team</span><span class="s-fsel-v">Field sales</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+        <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="false">Any</button><button class="s-chip" type="button" aria-pressed="true">Field sales</button></div>
+      </details>
+      <div class="s-fpick" data-set="false"><label class="s-filterbar-l" for="fm-sent">Sent after</label><input class="s-input" id="fm-sent" placeholder="1 Dec 2026"></div>
+    </div>
+  </details>
+</div>
+```
+
+- A field filter (`s-fpick`) says `data-set="true"` while its value narrows the list, as a menu does, so the Filters button
+  counts it on a phone.
 - A list with [named views](#named-views) has its Views menu first, before the search.
 - Keep the filters in the address, so a filtered list can be shared and the back button works.
 - A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.
@@ -1029,6 +1057,11 @@ because it sets the others. It is a filter menu, so it needs no script of its ow
     <input class="s-input" id="nv-q" type="search" placeholder="Request, team or supplier">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
   </div>
+  <details class="s-ffold"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#filter"/></svg>Filters<span class="s-ffold-n"></span></summary></details>
+  <details class="s-filterbar-g s-fsel" data-set="false">
+    <summary><span class="s-filterbar-l">Owner</span><span class="s-fsel-v">Anyone</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></summary>
+    <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Anyone</button><button class="s-chip" type="button" aria-pressed="false">Me</button></div>
+  </details>
 </div>
 <dialog class="s-dialog" id="nv-save" aria-labelledby="nv-save-h">
   <div class="s-dialog-head"><h2 id="nv-save-h">Name this view</h2><button class="s-icbtn" type="button" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
@@ -1045,6 +1078,8 @@ because it sets the others. It is a filter menu, so it needs no script of its ow
   and opens under Yours. A person renames or deletes their views in their own settings.
 - A list whose views are few and fixed shows them as [tabs](#tabs), and has no Views menu. Never both for the same rows.
 - Escape closes the menu, and Tab moves through it, as through any filter menu.
+- On a phone the Views menu has a line of its own, and the search and the Filters button share the next, so the search keeps
+  its width (P6).
 - Past about fifteen views, a search stands at the top of the menu (P1). `data-find` on it narrows the views as it is typed,
   and a group with none left goes. Once typing stops, a status says how many are left. `filters.js` does it, on that page only.
 
@@ -1369,6 +1404,9 @@ phone layout shows beside the value, or says with it on a small card.
 - On a phone a row that opens is a small card (P14). Its name and its state, the cell with an `s-tag`, stand on the first line,
   and the other values follow, three lines at most. Choose the columns so they fit, and mark the rest `s-col-low`. A row that does
   not open, such as a table of controls, keeps every value beside its column's name.
+- On a phone each cell is one line, its column's name and its value. A value that mixes words with a link, a tag or a code is
+  one element, such as a `<span>`, so it stays together. On a small card the column the list is sorted by keeps its name in
+  sight, such as Due, from the head's `aria-sort`.
 - `s-col-low`, on the head and on every cell of a column, lets that column step aside when the list
   is narrow, and on a phone. The drawer and the record still show it.
 - `s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.
@@ -1477,7 +1515,10 @@ menu, after its columns, and it is kept for them. Everybody starts roomy. The ty
   item of the menu, Space or Enter chooses one, and the menu stays open.
 - `tables.js` puts `s-tbl--dense` on the table, ticks the choice and keeps it in this browser with the table's columns, by its
   id. A product with its own script keeps it for the person, not in the address (U7).
-- Never compact to make a busy page fit: cut it in the order of R5. On a phone the table is cards, and the choice does nothing.
+- Never compact to make a busy page fit: cut it in the order of R5. On a phone the table is cards, so the menu leaves Rows out
+  there.
+- In a list's filter row, the Columns menu stands last. On a phone it folds behind Filters with the menus. The list screen has
+  one (`add list`).
 
 ### Column widths
 
@@ -1899,7 +1940,7 @@ and the whole screen below 760 px, with Back.
 - Over the page, the rest of the page is inert while the drawer is open, so the focus and a screen reader stay in it. Beside the
   list, in a split view, the list stays in use.
 - A drawer for every page, such as the [Help panel](#help-panel), stands after `s-app`, in the body. `kit.js` then marks the
-  body, and the drawer is always a sheet over the page.
+  body, and the drawer is always a sheet over the page, which is dimmed. A press on the dim page closes it.
 - The product fills the drawer with the row's record before it opens, or opens it with the row's words and fills the rest as they
   arrive (U1).
 - Its solid button may show beside the page's, because it acts on the row, not on the page (C2).
@@ -1931,8 +1972,8 @@ opens it at its keys (U8).
 - It stands after `s-app`, as the last thing in the body, with `id="help"`. The help sign opens it:
   `<button class="s-icbtn" type="button" aria-label="Help" aria-controls="help" aria-keyshortcuts="?" data-open="help">`. Every
   finished page has one (`templates/shell.html`), filled from `templates/help.html`.
-- `kit.js` opens it as it opens any drawer. The focus goes to its title, and the page under it waits inert. Back, Close and
-  Escape close it and give the focus back. `?` opens it with the focus on the heading marked `data-keys` and `tabindex="-1"`,
+- `kit.js` opens it as it opens any drawer. The focus goes to its title, and the page under it waits inert and dimmed. Back,
+  Close, Escape and a press on the dim page close it and give the focus back. `?` opens it with the focus on the heading marked `data-keys` and `tabindex="-1"`,
   unless the focus is in a field, a dialog or another drawer. Close is named "Close help", so it is not mistaken for a drawer's
   Close.
 - At 1440 px it is a sheet over the right of the page, and the whole screen below 760 px, with Back.
