@@ -14,13 +14,14 @@ second-hand laptop as on the one it was built on.
 | `kit.min.js`, the behaviour, in every language | 14 KB | 12.9 KB |
 | Geist and Geist Mono | 2 files, 60 KB | 52 KB |
 | `icons.svg`, every icon | 5 KB | 3 KB |
-| `charts.js`, `tables.js`, `colour.js`, `fields.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB |
+| `charts.js`, `tables.js`, `colour.js`, `fields.js`, `filters.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB; `filters.js` 1.0 KB in 1.11.0 |
 | A product's own stylesheet and script for its first screen | 100 KB | |
 | The first view of a public page, with its picture | 500 KB (Q20) | |
 
 `tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or an optional script is over its budget. A part that would push the kit over is taken out of it, into
 an optional script, or written smaller, before it is added. In 1.9 the budget of `kit.min.js` grew from 12 to 14 KB, once, for the kit's words in every language,
-right to left and the period in the date field, which every screen with a date uses. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.
+right to left and the period in the date field, which every screen with a date uses. In 1.11 the drawer's behaviour came in and the
+narrowing of a filter bar went out, into `filters.js`, so the budget stayed 14 KB. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.
 
 **N2. One stylesheet and one script.** A page loads `kit.css`, then the product's own stylesheet; then `kit.min.js` and the product's own script,
 both with `defer`. Nothing is loaded with `@import`, because each import waits for the file before it. `tokens.css`, `components.css`,
@@ -35,7 +36,8 @@ both with `defer`. Nothing is loaded with `@import`, because each import waits f
 ```
 
 **N3. Only what the screen uses.** `charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,
-`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `public.css` only on a public page,
+`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `filters.js` only
+on a page whose filter bar narrows what is already on it, `public.css` only on a public page,
 `documents.css` only for paper.
 A long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.
 

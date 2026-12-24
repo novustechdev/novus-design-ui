@@ -1,4 +1,4 @@
-/* Novus design system 1.10, fields. Optional, beside kit.js. The behaviour of three fields few screens have, so a page
+/* Novus design system 1.11, fields. Optional, beside kit.js. The behaviour of three fields few screens have, so a page
    loads it only when it has one of them (N3): formatted text (s-rich), a mention in a note (data-mention) and the list of
    time zones (data-zones). Their markup and rules are in COMPONENTS.md. It loads nothing and sends nothing.
 

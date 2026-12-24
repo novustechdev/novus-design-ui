@@ -1,4 +1,4 @@
-/* The kit heard by a real screen reader (Y13; WCAG 1.3.1, 1.3.2, 3.3.1, 4.1.2, 4.1.3). Each test acts as a person
+/* The kit heard by a real screen reader (Y13; WCAG 1.1.1, 1.3.1, 1.3.2, 2.4.3, 3.3.1, 4.1.2, 4.1.3). Each test acts as a person
    does, by keys and by pointer, and holds what the reader said to what it must say, in words every reader uses.
    The focus moves by Tab, as a person moves it: a reader may not follow focus a script sets.
    What each reader said is kept in test-results/screen-readers, for the conformance report (guides/ACR.md). */
@@ -14,25 +14,38 @@ const ready = async (page, reader, path) => {
   await reader.navigateToWebContent();
   await reader.clearSpokenPhraseLog();
 };
-// The focus goes to what stands before the target, quietly, and Tab takes it on: what the reader says then is what a person hears.
-const tabTo = async (page, reader, target) => {
-  await target.evaluate(el => {
-    const stops = [...document.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")]
+// Until the reader has said nothing new for a second and a half, six seconds at most: a long hint, such as VoiceOver's on a link
+// in a table, is still being said after a short pause, and a focus moved while it is said may go unsaid.
+const hush = async (page, reader) => {
+  let n = -1;
+  for (let i = 0; i < 12; i++) { const m = (await reader.spokenPhraseLog()).length; if (m === n && i > 2) return; n = m; await page.waitForTimeout(500); }
+};
+// The focus goes to the stop before the target, or after it going back, quietly, and Tab takes it on: what the reader says then is
+// what a person hears.
+const tabTo = async (page, reader, target, back = false) => {
+  await target.evaluate((el, back) => {
+    const stops = [...document.querySelectorAll("a[href],button,input,select,textarea,summary,[tabindex]")]
       .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length && !e.closest("[inert],[hidden]"));
-    const before = stops[stops.indexOf(el) - 1];
-    if (before) before.focus(); else { document.body.tabIndex = -1; document.body.focus(); }
-  });
-  // VoiceOver may still be saying the quiet stop: let it finish, and keep all it says from the Tab on.
-  await page.waitForTimeout(900);
+    const near = stops[stops.indexOf(el) + (back ? 1 : -1)];
+    if (near) near.focus(); else { document.body.tabIndex = -1; document.body.focus(); }
+  }, back);
+  await hush(page, reader);
   // Safari's engine skips a link on Tab; a person there holds Option, as here.
-  const key = page.context().browser().browserType().name() === "webkit" ? "Alt+Tab" : "Tab";
+  const key = (page.context().browser().browserType().name() === "webkit" ? "Alt+" : "") + (back ? "Shift+Tab" : "Tab");
   const from = (await reader.spokenPhraseLog()).length, one = await heard(reader, () => page.keyboard.press(key));
+  await reader.capture(() => page.waitForTimeout(800), { capture: true });
   return [one, ...(await reader.spokenPhraseLog()).slice(from)].join(" | ");
 };
 const keep = async (info, reader) => {
   const log = await reader.spokenPhraseLog();
   console.log(`${reader.name} ${reader.version}: ${log.join(" | ")}`);
   await info.attach("heard", { contentType: "application/json", body: JSON.stringify({ reader: reader.name, version: reader.version, log }, null, 1) });
+};
+// What a reader says for an act and for a moment after it: the act's own words, and a status that arrives a little later.
+const hearAfter = async (page, reader, act, wait = 1000) => {
+  const from = (await reader.spokenPhraseLog()).length, one = await heard(reader, act);
+  await reader.capture(() => page.waitForTimeout(wait), { capture: true });
+  return [one, ...(await reader.spokenPhraseLog()).slice(from)].join(" | ");
 };
 const isOrca = reader => /orca/i.test(reader.name);
 // Readers say words their own way, "i Phone" for iPhone: what was heard is held to the words without spaces, marks or case.
@@ -114,4 +127,66 @@ test("a part says its state, and the state it changes to (4.1.2)", async ({ page
   expect(tab).toMatch(/current/i);
   expect(before).toMatch(was === "true" ? /expanded/i : /collapsed/i);
   expect(after).toMatch(was === "true" ? /collapsed/i : /expanded/i);
+});
+
+test("the combobox says how many answers are left, and the answer the arrows reach (4.1.2, 4.1.3)", async ({ page, screenReader }, info) => {
+  await ready(page, screenReader, "combobox.html");
+  const reached = await tabTo(page, screenReader, page.locator("#cb-live"));
+  const left = await hearAfter(page, screenReader, () => page.keyboard.type("fi"), 3000);
+  const next = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowDown"), 600);
+  await page.keyboard.press("Escape");
+  await keep(info, screenReader);
+  hears(reached, "Cost centre");
+  expect(reached).toMatch(/combo ?box|edit|entry|text/i);
+  hears(left, "3 results");
+  hears(next, "Field sales");
+});
+
+test("the month of a date says each day, the day chosen and the month it turns to (1.3.1, 4.1.2)", async ({ page, screenReader }, info) => {
+  await ready(page, screenReader, "screens/form.html");
+  const named = await tabTo(page, screenReader, page.locator(".s-date .s-ctl-btn").first());
+  const open = await hearAfter(page, screenReader, () => page.keyboard.press("Enter"), 800);
+  const next = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowRight"), 600);
+  const month = await hearAfter(page, screenReader, () => page.keyboard.press("PageDown"), 1200);
+  const back = await hearAfter(page, screenReader, () => page.keyboard.press("Escape"), 600);
+  await keep(info, screenReader);
+  hears(named, "Choose the date");
+  hears(open, "1 January 2027");
+  expect(open).toMatch(/selected/i);
+  hears(next, "Saturday");
+  hears(next, "2 January 2027");
+  hears(month, "February 2027");
+  hears(back, "Choose the date");
+});
+
+test("a drawer takes the focus to its title, and gives it back to its row (2.4.3, 4.1.2)", async ({ page, screenReader }, info) => {
+  await ready(page, screenReader, "screens/audit-entry.html");
+  const shut = await tabTo(page, screenReader, page.locator(".s-drawer [aria-label=Close]"));
+  const row = await hearAfter(page, screenReader, () => page.keyboard.press("Enter"), 800);
+  const opened = await hearAfter(page, screenReader, () => page.keyboard.press("Enter"), 800);
+  const back = await hearAfter(page, screenReader, () => page.keyboard.press("Escape"), 800);
+  await keep(info, screenReader);
+  hears(shut, "Close");
+  hears(row, "Today, 10:42");
+  hears(opened, "Changed a limit");
+  expect(opened).toMatch(/heading/i);
+  hears(back, "Today, 10:42");
+});
+
+test("a chart says its name and what it shows, and the value the arrows reach (1.1.1, 4.1.2, 4.1.3)", async ({ page, screenReader }, info) => {
+  await ready(page, screenReader, "charts.html");
+  const named = await tabTo(page, screenReader, page.locator('[data-chart="line"] [role=grid] td[tabindex="0"]'));
+  const next = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowRight"), 800);
+  const last = await hearAfter(page, screenReader, () => page.keyboard.press("End"), 800);
+  // Coming back from the next stop: Tab back reaches the value last reached.
+  const back = await tabTo(page, screenReader, page.locator('[data-chart="line"] [role=grid] td[tabindex="0"]'), true);
+  await keep(info, screenReader);
+  hears(back, "12 Dec");
+  hears(named, "Requests by day");
+  hears(named, "1 Dec");
+  hears(named, "301");
+  hears(next, "2 Dec");
+  hears(next, "322");
+  hears(last, "12 Dec");
+  hears(last, "396");
 });

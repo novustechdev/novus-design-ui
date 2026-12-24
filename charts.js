@@ -1,4 +1,4 @@
-/* Novus design system 1.10, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+/* Novus design system 1.11, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
    kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
 
      NovusChart(element, {
@@ -31,8 +31,17 @@
   function edge(o, s) { return s.tone ? ink(o, s) : "var(--chart-" + hue(o, s) + "-edge)"; }
   /* A bar with its small corner at the free end only (G6). */
   function bar(x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h)); return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "H" + (x + w - r) + "Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + r) + "V" + (y + h) + "Z"; }
-  function say(v, unit) { return v === null || v === undefined ? "No data" : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + (unit ? " " + unit : ""); }
-  function short(v) { return v >= 1e9 ? v / 1e9 + " bn" : v >= 1e6 ? v / 1e6 + " m" : v.toLocaleString("en-GB"); }
+  /* Its words and numbers are the page's (W15, W16): kit.js's table holds them, so NovusKit.words() changes them with the rest.
+     Without kit.js they are English. */
+  var made = 0, EN = { noData: "No data", chart: "chart", chartTable: "Show as a table", chartWhen: "When", chartTop: "{name}: highest {top} at {at}, last {last}.",
+    chartKeys: "Left and Right move through the values, Home and End go to the first and the last." };
+  function word(key, gaps) {
+    var kit = global.NovusKit, w = (kit && kit.words && kit.words()[key]) || EN[key];
+    return w.replace(/\{(\w+)\}/g, function (m, k) { return gaps && k in gaps ? gaps[k] : m; });
+  }
+  function num(v) { var kit = global.NovusKit; return kit && kit.number ? kit.number(v, { maximumFractionDigits: 2 }) : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }); }
+  function say(v, unit) { return v === null || v === undefined ? word("noData") : num(v) + (unit ? " " + unit : ""); }
+  function short(v) { return v >= 1e9 ? num(v / 1e9) + " bn" : v >= 1e6 ? num(v / 1e6) + " m" : num(v); }
 
   /* Round steps a person would choose: 1, 2 or 5 times a power of ten, three to five of them. */
   function steps(max) {
@@ -45,10 +54,10 @@
 
   function table(o) {
     var more = make("details", { "class": "s-det" }), wrap, t, row;
-    make("summary", {}, more, "Show as a table");
+    make("summary", {}, more, word("chartTable"));
     wrap = make("div", { "class": "s-scroll" }, more); t = make("table", { "class": "s-tbl s-tbl--dense" }, wrap);
     row = make("tr", {}, make("thead", {}, t));
-    make("th", {}, row, o.across || "When");
+    make("th", {}, row, o.across || word("chartWhen"));
     o.series.forEach(function (s) { make("th", { "class": "s-num" }, row, s.name); });
     var body = make("tbody", {}, t);
     o.x.forEach(function (x, i) {
@@ -60,10 +69,10 @@
   }
 
   /* What it shows in one sentence: where each series ends, and its highest point. */
-  function sentence(o) {
-    return o.title + ". " + o.series.map(function (s) {
+  function sentence(o, bare) {
+    return (bare ? "" : o.title + ". ") + o.series.map(function (s) {
       var known = s.values.filter(function (v) { return v !== null && v !== undefined; }), top = Math.max.apply(null, known), at = s.values.indexOf(top);
-      return s.name + ": highest " + say(top, o.unit) + " at " + o.x[at] + ", last " + say(known[known.length - 1], o.unit) + ".";
+      return word("chartTop", { name: s.name, top: say(top, o.unit), at: o.x[at], last: say(known[known.length - 1], o.unit) });
     }).join(" ");
   }
 
@@ -105,8 +114,13 @@
       var legend = make("ul", { "class": "s-legend" }, fig);
       o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(o, s) + ";box-shadow:inset 0 0 0 1px " + edge(o, s) }, li); li.appendChild(document.createTextNode(s.name)); });
     }
-    var box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "group", "aria-label": o.title + ". Left and Right move through the values.", style: "position:relative;min-height:0" }, fig);
-    var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", role: "img", "aria-label": sentence(o) }, box);
+    // The picture is not read (G9). Its values are a row of a grid said as a chart, named by its title and described by its sentence
+    // and its keys, as the month of a date is a grid of its days: Tab reaches the value last reached, the arrows move the focus
+    // from value to value, every reader says the chart's name as the focus comes in and each value it reaches, and NVDA and JAWS
+    // give it the arrows without being asked to (Y1).
+    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", style: "position:relative;min-height:0" }, fig);
+    make("p", { "class": "s-sr", id: id }, fig, sentence(o, true) + " " + word("chartKeys"));
+    var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", "aria-hidden": "true" }, box);
     marks.forEach(function (m) {
       make("line", { x1: left, x2: wide - right, y1: Y(m), y2: Y(m), style: "stroke:var(" + (m ? "--chart-grid" : "--chart-axis") + ")" }, svg);
       make("text", { x: left - 8, y: Y(m) + 4, "text-anchor": "end", style: "fill:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums" }, svg, short(m));
@@ -155,7 +169,11 @@
       make("text", { "class": "s-chart-target", x: best.end ? wide - right : left, y: best.y, "text-anchor": best.end ? "end" : "start", style: "fill:var(--text-secondary);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" }, svg, words);
     }
 
-    var tip = make("div", { "class": "s-tip", role: "status", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
+    // The tooltip is for the eye; a value the focus reaches says itself, and a pointer moving over the chart says nothing (Y8).
+    var tip = make("div", { "class": "s-tip", "aria-hidden": "true", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
+    // A table does not clip itself, so a box that does holds it out of sight.
+    var row = make("tr", {}, make("table", { role: "grid", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id }, make("div", { "class": "s-sr" }, box)));
+    var values = o.x.map(function (at, i) { return make("td", { tabindex: i ? "-1" : "0" }, row, at + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[i], o.unit); }).join(", ")); });
     function point(i) {
       now = Math.max(0, Math.min(o.x.length - 1, i));
       tip.replaceChildren(make("b", {}, null, o.x[now]));
@@ -168,12 +186,15 @@
     }
     function off() { tip.hidden = true; here.style.visibility = "hidden"; now = -1; }
     box.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * wide; point(bars ? Math.floor((x - left) / slot) : Math.round((x - left) / slot)); });
-    box.addEventListener("pointerleave", off);
-    box.addEventListener("blur", off);
+    box.addEventListener("pointerleave", function () { if (!box.contains(document.activeElement)) off(); });
+    box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget)) off(); });
     box.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); point(now < 0 ? (e.key === "ArrowRight" ? 0 : o.x.length - 1) : now + (e.key === "ArrowRight" ? 1 : -1)); }
+      // The arrows go the way they point (Y12): the chart is drawn left to right in every language, so Right is the next value.
+      var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key], last = o.x.length - 1, on = values.indexOf(e.target), to = by ? (on < 0 ? (by > 0 ? 0 : last) : Math.max(0, Math.min(last, on + by))) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
+      if (to > -1) { e.preventDefault(); values[to].focus(); }
       if (e.key === "Escape") off();
     });
+    box.addEventListener("focusin", function (e) { var i = values.indexOf(e.target); if (i < 0) return; values.forEach(function (v) { v.tabIndex = v === e.target ? 0 : -1; }); point(i); });
     fig.appendChild(table(o));
     el.replaceChildren(fig);
     if (!el.novusWidth) {

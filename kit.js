@@ -1,11 +1,11 @@
-/* Novus design system 1.10, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.11, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
    is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.10.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.11.0";
 
   /* ---- Every word kit.js shows (W15). English unless the product gives its own: NovusKit.words({ nextMonth: "..." }),
      or <script type="application/json" id="novus-words"> in the page. {count} is a number, written in the page's
@@ -31,7 +31,8 @@
     chooseLast: "Choose the last day",
     yourZone: "Your time zone, {zone}",
     found: { one: "{count} result", other: "{count} results" },
-    noneFound: "No results"
+    noneFound: "No results",
+    picked: "selected"
   }, wordsRead = false;
   function readWords() {
     var el = doc.getElementById("novus-words");
@@ -231,7 +232,7 @@
     field.dispatchEvent(new Event("input", { bubbles: true }));
     field.dispatchEvent(new Event("change", { bubbles: true }));
   }
-  var LONG = { day: "numeric", month: "long", year: "numeric" }, SHORT = { day: "numeric", month: "short", year: "numeric" }, NUMS = { day: "numeric", month: "numeric", year: "numeric" };
+  var LONG = { day: "numeric", month: "long", year: "numeric" }, DAY = { weekday: "long", day: "numeric", month: "long", year: "numeric" }, SHORT = { day: "numeric", month: "short", year: "numeric" }, NUMS = { day: "numeric", month: "numeric", year: "numeric" };
   function dateIn(how, date) { return intl("DateTimeFormat", how).format(date); }
   // Sunday is 0. Monday when the browser cannot say.
   function firstDay() {
@@ -300,7 +301,8 @@
   function markRange(panel, r) {
     all(".s-cal-d", panel).forEach(function (b) {
       var d = parseDate(b.getAttribute("data-day")), on = !!r && !b.classList.contains("is-out") && d >= r[0] && d <= r[1];
-      b.setAttribute("aria-selected", String(on));
+      if (on) b.parentElement.setAttribute("aria-selected", "true"); else b.parentElement.removeAttribute("aria-selected");
+      b.setAttribute("aria-label", dateIn(DAY, d) + (on ? ", " + say("picked") : ""));
       b.classList.toggle("is-in", on && !same(d, r[0]) && !same(d, r[1]));
     });
   }
@@ -323,7 +325,7 @@
           var date = day(start, w * 7 + d), out = date.getMonth() !== month.getMonth(), off = (min && date < min) || (max && date > max);
           rows += "<td>" + (out && range ? "" : '<button type="button" class="s-cal-d' + (out ? " is-out" : "") + '" data-day="' + writeDate(date) +
             '" tabindex="' + (same(date, at) ? "0" : "-1") + '"' + (same(date, today) ? ' aria-current="date"' : "") + (off ? " disabled" : "") +
-            ' aria-label="' + dateIn(LONG, date) + '">' + dateIn({ day: "numeric" }, date) + "</button>") + "</td>";
+            ">" + dateIn({ day: "numeric" }, date) + "</button>") + "</td>";
         }
         rows += "</tr>";
       }
@@ -845,26 +847,15 @@
     all("input,textarea", event.target).forEach(function (f) { if (f.type !== "checkbox" && f.type !== "radio") f.value = f.defaultValue; if (marked.has(f)) mark(f, false); });
   }, true);
 
-  /* ---- A filter bar with data-sift="<id>" narrows that part of the page, here and now. A chip with data-show keeps the
-     groups of that data-kind, "" keeps all; a chip with data-days keeps the rows whose data-age is that many days
-     or fewer. A group's s-count says how many of its rows are left and a group with none goes. [data-none] shows
-     when nothing is left, and [data-said], a status, says how many there are. ---- */
-  function sift(bar, quiet) {
-    var box = bar && doc.getElementById(bar.getAttribute("data-sift")), kind = "", days = Infinity, n = 0;
-    if (!box) return;
-    all(".s-chip[aria-pressed=true]", bar).forEach(function (c) {
-      if (c.hasAttribute("data-show")) kind = c.getAttribute("data-show");
-      if (c.hasAttribute("data-days")) days = Number(c.getAttribute("data-days")) || Infinity;
-    });
-    all("[data-kind]", box).forEach(function (g) {
-      var left = all("[data-age]", g).filter(function (r) { r.hidden = Number(r.getAttribute("data-age")) > days; return !r.hidden; }).length, count = g.querySelector(".s-count");
-      if (count) count.textContent = left;
-      g.hidden = !left || (!!kind && g.getAttribute("data-kind") !== kind);
-      if (!g.hidden) n += left;
-    });
-    all("[data-none]", box).forEach(function (e) { e.hidden = n > 0; });
-    // Said a moment later: the chip gives the focus back to its menu first, and what a reader says of the focus would cut it off.
-    if (!quiet) all("[data-said]", box).forEach(function (e) { var words = n ? say("found", { count: n }) : say("noneFound"); e.textContent = ""; setTimeout(function () { e.textContent = words; }, 300); });
+  /* ---- A drawer (Y3): data-open with its id, on a row's link or button, opens it beside the list or over it, and the focus goes to its
+     title. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to the first thing that opens
+     it when it was open from the start. Over the page, the rest of the page waits inert. ---- */
+  function drawer(box, from) {
+    var home = box.closest(".s-app") || doc.body, back = box.from || doc.querySelector('[data-open="' + box.id + '"]') || doc.body;
+    home.setAttribute("data-drawer", from ? "open" : "closed");
+    all(":scope>*", home).forEach(function (part) { part.inert = !!from && !part.contains(box) && getComputedStyle(box).position === "fixed"; });
+    if (from) box.from = from;
+    (from ? box.querySelector(".s-drawer-title") : back).focus();
   }
 
   /* ---- One listener for each kind of act. ---- */
@@ -950,7 +941,6 @@
       var value = menu.querySelector(".s-fsel-v");
       if (value) value.textContent = hit.textContent.trim();
       menu.setAttribute("data-set", String(hit !== chips[0]));
-      sift(menu.closest("[data-sift]"));
       menu.open = false;
       menu.querySelector("summary").focus();
       return;
@@ -970,9 +960,10 @@
     }
     if (at("[data-theme-switch]")) { theme(isDark() ? "light" : "dark"); return; }
     if ((hit = at("[data-check]")) && !sure(hit.closest("dialog,form") || doc)) return;
-    if ((hit = at("[data-open]"))) { var box = doc.getElementById(hit.getAttribute("data-open")); box.showModal(); ears(box); return; }
+    if ((hit = at("[data-open]"))) { var box = doc.getElementById(hit.getAttribute("data-open")); event.preventDefault(); if (box.matches(".s-drawer")) drawer(box, hit); else { box.showModal(); ears(box); } return; }
     if ((hit = at("[data-close]"))) {
-      var shut = hit.closest("dialog");
+      var shut = hit.closest("dialog,.s-drawer");
+      if (!shut.close) { drawer(shut); return; }
       if (hit.hasAttribute("data-check")) { put(shut); all("input,textarea", shut).forEach(function (f) { f.defaultValue = f.type === "password" ? "" : f.value; }); }
       shut.close();
       if (hit.hasAttribute("data-toast")) toast(hit.getAttribute("data-toast"));
@@ -1004,6 +995,8 @@
     if (!quiet && combos.has(el)) {
       delete el.dataset.value;
       openCombo(el);
+      clearTimeout(el.says);
+      el.says = setTimeout(function () { var n = all(".s-opt:not([hidden],.s-opt-new)", combos.get(el).list).length; announce(n ? say("found", { count: n }) : say("noneFound")); }, 700);
       if (picked && picked.key === el) { all(".s-opt.is-active", picked.list).forEach(function (r) { r.classList.remove("is-active"); }); el.removeAttribute("aria-activedescendant"); }
     }
   });
@@ -1035,6 +1028,8 @@
       var fly = doc.querySelector(".s-navp.is-fly");
       if (fly) { closeFly(fly); fly.firstElementChild.focus(); return; }
       if (open) { event.preventDefault(); hide(true); return; }
+      var shut = active && active.closest(".s-drawer");
+      if (shut) { drawer(shut); return; }
       all(".s-fsel[open]").forEach(function (menu) { menu.open = false; menu.querySelector("summary").focus(); });
       all(".s-info:hover,.s-info:focus").forEach(function (i) { i.classList.add("is-closed"); });
       if (!wide() && app() && app().getAttribute("data-rail") === "open") { rail("closed"); var t = doc.querySelector("[data-nav-toggle]"); if (t) t.focus(); }
@@ -1119,7 +1114,6 @@
     // Tabs and dropdowns drawn later by a framework, on a new page, are set up as they arrive: once a frame.
     startTabs();
     sweep();
-    all("[data-sift]").forEach(function (bar) { sift(bar, true); });
     var later = 0;
     new MutationObserver(function () {
       if (later) return;
@@ -1141,5 +1135,5 @@
   }
 
   global.NovusKit = { version: VERSION, face: face, theme: theme, edges: edges, rail: rail, toast: toast, announce: announce, wait: wait, dropdown: drawSelect, cleanText: cleanText, parseDate: parseDate, writeDate: writeDate, place: place, start: start,
-    words: words, number: number, amount: amount, offer: offer };
+    words: words, word: say, number: number, amount: amount, offer: offer };
 }(window));

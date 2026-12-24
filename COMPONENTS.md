@@ -1,6 +1,6 @@
 # Components
 
-Version 1.10, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.11, 24 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -15,7 +15,8 @@ token, and no icon where the word is enough (I3).
 
 `kit.js` gives the components their behaviour in a product without a framework: an attribute that begins with `data-` in an example is one it
 reads. A product in React, Vue or Svelte does the same in its own code and leaves the file out. `fields.js` does the same for formatted text,
-mentions and time zones, and is loaded after `kit.js` only on a page that has one of them.
+mentions and time zones, and `filters.js` for a filter bar that narrows what is already on the page. Each is loaded after `kit.js`
+only on a page that has one of them.
 
 ## 1. Page
 
@@ -419,6 +420,9 @@ What is typed as "14 3 2026" or "14/03/26" is written back as "14 Mar 2026", and
   language's first day: Monday in English (W16).
 - The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes.
   In right to left the left arrow is the next day (Y12).
+- A screen reader hears the month open as a dialog named by the field, each day with its weekday, "Friday, 1 January 2027", the
+  day chosen with "selected", today as the current date, and the month's name when Page Down turns it. Enter puts the date in the
+  field and the focus back on it; Escape gives the focus back to the button.
 - A date of birth, or any date years away, has no month to press: leave the button out.
 - A period of time is a [date range](#date-range), never two date fields (F11). In the filter bar it is a choice of periods, such as "Last 7 days", and "Other dates" opens a date range.
 - The browser's own date control is not used, because its look cannot be made the kit's (C10).
@@ -623,6 +627,9 @@ second is a working one.
 - The answer picked is written in the field and its `data-value` in the field's `data-value`; the
   field sends `input` and `change`. A new value leaves `data-value` empty.
 - `s-opt-new`, with `{}` in its `data-new` for the words, shows while what is typed matches no answer.
+- Once typing stops, a screen reader hears how many answers are left, "3 results" or "No results", and then each answer the arrows
+  reach, with its place in the list (Y8). A product that fills the list from its server says the count with
+  `NovusKit.announce(words)` when the answers arrive.
 - Write the list with `hidden`, so it never shows before the script. `is-static` is for this page only.
 - `data-own` on `s-combo` leaves the field to the product's own script.
 
@@ -969,7 +976,9 @@ question and its answer together, and turns blue when it is narrowing the list.
   names the part of the page, a chip says `data-show` (a kind, `""` for any) or `data-days`, a group
   says `data-kind` and has an `s-count`, and a row says `data-age` in days. A group with nothing left
   goes, `[data-none]` shows when nothing is left at all, and a status with `data-said` says how many
-  results there are. A long list is narrowed by the server instead, from the address.
+  results there are. `filters.js` does it: load it after `kit.min.js` on that page only,
+  `<script src="/design/filters.js" defer></script>` (N3). A long list is narrowed by the server instead, from the address,
+  and leaves the file out.
 
 ```html
 <div class="s-filterbar" data-sift="main">
@@ -1712,15 +1721,22 @@ the shell has `data-col="split"` and the window is 1100 px or wider, a sheet ove
 and the whole screen below 760 px, with Back.
 
 ```html frame
-<aside class="s-drawer" data-open="true" aria-label="REQ-1047">
-  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button">Back</button><h2 class="s-drawer-title" tabindex="-1">REQ-1047</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+<aside class="s-drawer" id="req-1047" data-open="true" aria-labelledby="req-1047-h">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button" data-close>Back</button><h2 class="s-drawer-title" id="req-1047-h" tabindex="-1">REQ-1047</h2><button class="s-icbtn" type="button" aria-label="Close" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
   <div class="s-drawer-body"><dl class="s-kv"><dt>Priority</dt><dd><span class="s-tag s-tag--bad">High</span></dd><dt>Cost</dt><dd>USD 18,400</dd></dl></div>
   <div class="s-drawer-foot"><button class="s-btn" type="button">Open request</button></div>
 </aside>
 ```
 
 - Back shows only when the drawer covers the whole screen, and the close button hides then.
-- Move the focus to the title when it opens and back to the row when it closes. Escape closes it.
+- The row's link or button opens it with `data-open` and the drawer's id, such as `data-open="req-1047"` on the link to the record.
+  `kit.js` shows it and moves the focus to its title, so a screen reader says the drawer's name and its title. Back, Close and
+  Escape close it (`data-close`), and the focus goes back to the row that opened it (Y3). The link still goes to the full record
+  when the script is not there.
+- Over the page, the rest of the page is inert while the drawer is open, so the focus and a screen reader stay in it. Beside the
+  list, in a split view, the list stays in use.
+- The product fills the drawer with the row's record before it opens, or opens it with the row's words and fills the rest as they
+  arrive (U1).
 - Its solid button may show beside the page's, because it acts on the row, not on the page (C2).
 - Never put a form with more than three fields in a drawer.
 
@@ -2283,7 +2299,14 @@ In a framework, call it in the place that runs after the page is drawn, and agai
 - Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where
   a person needs it, never on every one.
 - Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen
-  reader (`s-chart-sr`).
+  reader. Tab reaches the value last reached, the first at the start, and a screen reader says "Requests by day, chart" and that
+  value, "1 Dec: Done 301 requests, Waiting 42 requests", then the sentence and its keys. Left and Right move the focus through
+  the values, Home and End go to the first and the last, and every reader says the value the focus reaches. The ring goes round
+  the plot. A pointer moving over the chart says nothing (G9, Y1, Y8).
+- The values are one row of a grid, said as a chart and hidden from sight, as the month of a date is a grid of its days: so
+  NVDA and JAWS give it the arrow keys without being asked to, and VoiceOver names the chart as the focus comes in. The picture
+  is not a stop. Its words are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's
+  language (W15, W16).
 - The four series were checked for colour blindness in both themes: neighbours stay apart for the
   three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map
   cannot be told apart reliably: fold into Other or draw one small chart per series.

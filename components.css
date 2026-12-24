@@ -1,4 +1,4 @@
-/* Novus product design system 1.10, components. Every shared component, written once. A value comes
+/* Novus product design system 1.11, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -27,6 +27,10 @@ a:not([class])>.ico{width:1em;height:1em;vertical-align:-.125em}
 button,input,select,textarea{font:inherit;color:inherit}
 code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius-sm)}
+/* hidden hides, whatever display a part gives itself: a script or a product may hide any part with it. "until-found" stays findable. */
+[hidden]:not([hidden="until-found"]){display:none!important}
+/* A title the focus is moved to, so it is read, is not a control, and has no ring: a drawer's, a page's after it changes (Y3). */
+:is(h1,h2,h3)[tabindex="-1"]:focus-visible{outline:none}
 
 /* The browser's own look never shows (C10). What it would draw in its own colours is drawn in the kit's:
    selected text, the caret, the scrollbars, a value it filled in, the cross in a search box, a number's
@@ -670,7 +674,7 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-cal-d:hover{background:var(--bg-muted)}
 .s-cal-d.is-out{color:var(--text-muted)}
 .s-cal-d[aria-current="date"]{box-shadow:inset 0 0 0 1px var(--border-strong);font-weight:var(--weight-bold)}
-.s-cal-d[aria-selected="true"]{background:var(--accent);color:var(--text-on-accent);font-weight:var(--weight-bold)}
+[aria-selected="true"]>.s-cal-d{background:var(--accent);color:var(--text-on-accent);font-weight:var(--weight-bold)}
 .s-cal-d:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
 /* A period (F11): its ready periods beside two months, and one month under them on a phone. Its first and last days are
    filled; the days between are a band of the chosen tint. --cal-months tells kit.js how many months to draw. */

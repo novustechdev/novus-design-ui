@@ -99,7 +99,7 @@ test("the version is one number everywhere", () => {
   const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version; assert.equal(design.version, v);
   for (const f of ["tokens.css", "kit.js"]) assert.ok(readFileSync(join(ROOT, f), "utf8").includes(`"${v}"`), f); assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`^## ${v.replaceAll(".", "\\.")}`, "m"));
   const minor = v.split(".").slice(0, 2).join("."), read = f => readFileSync(join(ROOT, f), "utf8");
-  for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"]) assert.match(read(f), new RegExp(`^/\\* Novus (product )?design system ${minor.replace(".", "\\.")},`), `the head of ${f}`);
+  for (const f of ["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"]) assert.match(read(f), new RegExp(`^/\\* Novus (product )?design system ${minor.replace(".", "\\.")},`), `the head of ${f}`);
   for (const f of ["COMPONENTS.md", "DESIGN-LANGUAGE.md"]) assert.ok(read(f).includes(`Version ${minor}, `), `the first line of ${f}`);
   assert.ok(read("documents/README-template.md").includes(`Novus design system ${minor}`), "the README template");
   for (const words of [`New in ${minor}`, `Everything in ${minor}`]) assert.ok(read("site-src/home.html").includes(words), `the home page says "${words}"`);
@@ -170,7 +170,7 @@ test("a document keeps the logo as it is drawn (D6)", () => {
 test("the kit is two light files, within the budget of N1", () => {
   const br = f => brotliCompressSync(readFileSync(join(ROOT, f))).length / 1024;
   assert.ok(br("kit.css") <= 30, `kit.css is ${br("kit.css").toFixed(1)} KB`); assert.ok(br("kit.min.js") <= 14, `kit.min.js is ${br("kit.min.js").toFixed(1)} KB`);
-  for (const f of ["charts.js", "tables.js", "colour.js", "fields.js"]) assert.ok(br(f) <= 5, `${f} is ${br(f).toFixed(1)} KB`);
+  for (const f of ["charts.js", "tables.js", "colour.js", "fields.js", "filters.js"]) assert.ok(br(f) <= 5, `${f} is ${br(f).toFixed(1)} KB`);
   assert.ok(br("icons/icons.svg") <= 5); assert.ok(["fonts/geist.woff2", "fonts/geist-mono.woff2"].reduce((n, f) => n + readFileSync(join(ROOT, f)).length, 0) / 1024 <= 60);
   const css = readFileSync(join(ROOT, "kit.css"), "utf8"), js = readFileSync(join(ROOT, "kit.min.js"), "utf8");
   assert.doesNotMatch(css, /@import/); assert.ok(css.includes(`--novus-kit:"${design.version}"`), "kit.css does not carry the version");

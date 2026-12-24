@@ -22,7 +22,7 @@ The target is WCAG 2.2, level AA. It is also what makes a screen quick: a clear 
 **Y2. Everything has a name.** A button without a word has an `aria-label` that says what it does and to what: "Remove quote-2231.pdf", not "Remove". A field has its label, and its hint and error are tied to it
 with `aria-describedby`. A dialog is named by its title. The name begins with the words on the screen.
 
-**Y3. The focus can be seen, and goes where the work goes.** It is a 2 px line, never taken away. When a dialog opens it goes into the first field. When it closes it goes back to what opened it. When a row is taken away it goes to the next row.
+**Y3. The focus can be seen, and goes where the work goes.** It is a 2 px line, never taken away from anything a person can press or type in. A title the focus is moved to, so that it is read, has none. When a dialog opens it goes into the first field, and when a drawer opens to its title. When either closes it goes back to what opened it. When a row is taken away it goes to the next row.
 When a form is refused it goes to the list of mistakes.
 
 **Y4. Colour is never alone.** A state is a word in a tag. A mistake has a sign and a sentence. Lines in a chart have names. Text is 4.5 to 1 on its ground, and the edge of a control that has no other sign is 3 to 1. **Clearer edges** is

@@ -9,7 +9,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const design = JSON.parse(readFileSync(join(ROOT, "design.json"), "utf8"));
 const CLASSES = new Set([...design.classes]), ICONS = new Set(design.icons.map(i => i.name)), ATTRS = new Set(design.attributes);
 const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables]);
-const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js", "fields.js"]);
+const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };
@@ -195,6 +195,9 @@ function checkMarkup(text, path, known) {
     if (whole && !/name=["']viewport["']/i.test(text)) add(0, "N9", "a page without a viewport", '<meta name="viewport" content="width=device-width, initial-scale=1">', "viewport");
     if (solid.length > 1) for (const [at, words] of solid.slice(1)) add(at, "C2", "a second solid button on the page", "add s-btn3: solid is for the one thing the page is for", words.slice(0, 40));
     if (tabs.length > 1) add(tabs[1], "P4", "a second row of tabs on the page", "a segmented control, or another page", "s-tabs-list");
+    // A filter bar that narrows the page needs its optional script on a page that loads the kit's (N3).
+    const sift = text.search(/\bdata-sift=/);
+    if (sift > -1 && /<script[^>]*kit(\.min)?\.js/.test(text) && !/<script[^>]*filters\.js/.test(text)) add(sift, "N3", "a filter bar with data-sift, and no filters.js", '<script src="/design/filters.js" defer></script> after kit.min.js', "data-sift");
   }
   if (!page) for (const m of text.matchAll(/classList\.(?:add|toggle|remove)\(([^)]*)\)|\bclass(?:Name)?\s*[:=]\s*(["'`])([^"'`]*)\2/g)) for (const w of (m[1] ? [...m[1].matchAll(/["'`]([^"'`]*)["'`]/g)].map(x => x[1]).join(" ") : m[3]).split(/\s+/)) if (!hits.some(h => h.sample === w && Math.abs(h.at - m.index) < 400)) unknown(w, m.index);
   for (const m of text.matchAll(/var\((--[a-z][\w-]*)/g)) if (!TOKENS.has(m[1]) && !known.has(m[1])) { const n = near(m[1], design.tokens.map(t => t.name)); add(m.index, "C1", `${m[1]} is not a token`, n ? `did you mean ${n}?` : "look in design.json, tokens", m[1]); }

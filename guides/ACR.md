@@ -4,7 +4,7 @@ How far the kit meets WCAG 2.2 at levels A and AA, criterion by criterion, and h
 large company asks for before it buys. A product starts its own from this one (Y13).
 
 - **Product**: the Novus design system. Its components, the finished pages in `pages/`, the public templates, and this site.
-- **Version**: 1.10.0, with the tests named below.
+- **Version**: 1.11.0, with the tests named below.
 - **Date**: 23 Dec 2026.
 - **Standard**: WCAG 2.2, levels A and AA.
 - **Not covered**: documents, that is PDF, Word, Excel, slides and email. A product reports on its own words, pictures and flows.
@@ -20,7 +20,8 @@ large company asks for before it buys. A product starts its own from this one (Y
 | All | 31 | 24 | 55 |
 
 VoiceOver and NVDA hear the kit on every pull request: the headings in their order, a dialog and its field with the label,
-the hint and the mistake, the dropdown, a result said once, and the state of a part. Orca listens too, and what it hears is kept.
+the hint and the mistake, the dropdown, the combobox, the month of a date, a drawer, a chart, a result said once, and the state of
+a part. Orca listens too, and what it hears is kept.
 Nobody has yet listened with JAWS, TalkBack or VoiceOver on an iPhone, and no person who uses a screen reader every day has done
 the work of a finished page. The five criteria still partly supported have a known gap, named in their remarks. The next steps
 are at the end.
@@ -32,8 +33,8 @@ Each remark names what shows the answer. The tests run again on every pull reque
 | Evidence | What it does |
 |---|---|
 | Axe on every page | `tests/browser/audit.mjs` opens all 199 pages of this site, this report too, in light and dark at 1440 and 390 px, and at 320 px in light: 995 views. It runs axe-core 4.10 with the A and AA rules of WCAG 2.0 to 2.2, and the best practices. It also stops on sideways scroll and text under 13 px. 0 found on 23 Dec 2026 |
-| Keys and pointer | `tests/browser/behaviour.mjs`: 44 things a person does, by key and by pointer. The skip link, search, popovers, dialogs, the date, the slider, the tree, a chart, a family of the menu, every Tab stop of a list, tabs, the dropdown, the combobox, the file field, waiting, the tooltip, a form that checks itself, and filters that narrow a page |
-| Screen readers | `tests/screen-readers`, on every pull request: VoiceOver on macOS 15 with Safari's engine, NVDA 2026.3 with Chrome on Windows Server 2025, and Orca with Firefox on Ubuntu 26.04, driven by Guidepup. Five tests act as a person does and hold what the reader said to what it must say; what each reader said is kept with the run, on its summary page. VoiceOver and NVDA decide. Orca on a runner does not follow every focus move yet, so its run is kept, not held: it hears a result once, and misses the rest. First run 23 Dec 2026 |
+| Keys and pointer | `tests/browser/behaviour.mjs`: 48 things a person does, by key and by pointer. The skip link, search, popovers, dialogs, the date, the slider, the tree, a chart, a family of the menu, every Tab stop of a list, tabs, the dropdown, the combobox, the file field, waiting, the tooltip, a form that checks itself, and filters that narrow a page |
+| Screen readers | `tests/screen-readers`, on every pull request: VoiceOver on macOS 15 with Safari's engine, NVDA 2026.3 with Chrome on Windows Server 2025, and Orca with Firefox on Ubuntu 26.04, driven by Guidepup. Nine tests act as a person does and hold what the reader said to what it must say; what each reader said is kept with the run, on its summary page. VoiceOver and NVDA decide. Orca on a runner does not follow every focus move yet, so its run is kept, not held: it hears a result once, and misses the rest. First run 23 Dec 2026; the combobox, the date, the drawer and a chart since 24 Dec 2026 |
 | Focus and edges | `tests/browser/behaviour.mjs` presses Tab through five pages in light and dark and measures the mark at each stop against its ground, and the edge of every field: 3 to 1 or more |
 | Contrast from tokens | `npm test` measures 140 pairs of ink and ground, in light and dark, from the tokens themselves: text at 4.5 to 1, a control's edge and a chart's colours at 3 to 1. Also each menu colour and each cover light |
 | Movement | `tests/browser/motion.mjs`: with reduce motion on, only the spinner and the loading bar move, and every part still opens and closes. The behaviour test pauses the cover and sees it rest by itself |
@@ -53,7 +54,7 @@ The terms:
 
 | Criterion | Conformance | Remarks |
 |---|---|---|
-| 1.1.1 Non-text Content | Supports | A picture needs `alt` and a button without words an `aria-label`: the checker stops otherwise (Y2, Y5), and axe finds none missing. An icon beside its word is hidden. A chart has a sentence and a table (behaviour test). The words of each `alt` are the product's |
+| 1.1.1 Non-text Content | Supports | A picture needs `alt` and a button without words an `aria-label`: the checker stops otherwise (Y2, Y5), and axe finds none missing. An icon beside its word is hidden. A chart has a sentence and a table (behaviour test). VoiceOver and NVDA hear a chart by its name, "Requests by day", and the value its arrow keys reach (screen reader tests). The words of each `alt` are the product's |
 | 1.2.1 Audio-only and Video-only (Prerecorded) | Not applicable | The kit has no sound and no video. The moving cover is decoration and carries no fact (Q9) |
 | 1.2.2 Captions (Prerecorded) | Not applicable | No video |
 | 1.2.3 Audio Description or Media Alternative (Prerecorded) | Not applicable | No video |
@@ -70,7 +71,7 @@ The terms:
 | 2.3.1 Three Flashes or Below Threshold | Supports | Nothing flashes. A movement takes 120 to 260 ms. What repeats, the signs of waiting and the cover's lights, is slow and never in step (V12, S4) |
 | 2.4.1 Bypass Blocks | Supports | The first Tab reaches "Skip to the page", which goes to the page (behaviour test). Axe holds the page to its landmarks |
 | 2.4.2 Page Titled | Supports | The checker stops a page without a title (N9). The title is the page first, then the product (Y6), and the delivery test reads it on every guide and component page of this site |
-| 2.4.3 Focus Order | Supports | Tab goes in the order the page is read. The focus goes into a dialog and back when it closes (Y3; behaviour test) |
+| 2.4.3 Focus Order | Supports | Tab goes in the order the page is read. The focus goes into a dialog and back when it closes, and to a drawer's title and back to its row; over the page, the rest of the page is inert while a drawer is open (Y3; behaviour test). VoiceOver and NVDA hear the drawer's title when it opens and the row when it closes (screen reader tests) |
 | 2.4.4 Link Purpose (In Context) | Supports | The checker stops "click here", "read more" and a bare address (M23). Axe finds no link without a name |
 | 2.5.1 Pointer Gestures | Supports | Nothing needs a path drawn or two fingers (Y10) |
 | 2.5.2 Pointer Cancellation | Supports | The kit acts on a click, which comes when the button of the pointer is let go. Nothing acts when it is pressed down |
@@ -83,7 +84,7 @@ The terms:
 | 3.3.1 Error Identification | Supports | A field with a mistake has a red edge, a sign, a sentence tied with `aria-describedby`, and `aria-invalid` (F2, F5). A save button with `data-check` marks every mistake and takes the focus to the first (F9; behaviour test). VoiceOver and NVDA then say that the field is invalid, and its sentence (screen reader tests) |
 | 3.3.2 Labels or Instructions | Supports | Every field has a label above it (F4): the checker stops one without, and axe finds none missing |
 | 3.3.7 Redundant Entry | Supports | No finished page asks for the same thing twice. A product's own steps are its own |
-| 4.1.2 Name, Role, Value | Supports | The kit's own dropdown, combobox and tree say their role, state and value with ARIA, and the behaviour test reads `aria-expanded`, `aria-activedescendant` and `aria-disabled` as the keys move. VoiceOver and NVDA hear the dropdown's name, role and value and the answer the arrows reach, a tab that is the page open, and a tree item that opens and closes (screen reader tests). The combobox, the date and the drawer are not in those tests yet. Axe finds no fault on any page |
+| 4.1.2 Name, Role, Value | Supports | The kit's own dropdown, combobox and tree say their role, state and value with ARIA, and the behaviour test reads `aria-expanded`, `aria-activedescendant` and `aria-disabled` as the keys move. VoiceOver and NVDA hear the dropdown's name, role and value and the answer the arrows reach, a tab that is the page open, a tree item that opens and closes, the combobox's name, role and the answer the arrows reach, a chart's name and each value its arrows move the focus to, and each day of a month with its weekday and the day chosen as selected (screen reader tests). The day chosen was `aria-selected` on its button, which no reader said; it is now on its cell and in its name. Axe finds no fault on any page |
 
 ## Level AA
 
@@ -112,15 +113,18 @@ The terms:
 | 3.3.3 Error Suggestion | Supports | A mistake says what to enter: "Enter an amount above zero." (W7). The checker stops "invalid" and the like (W8) |
 | 3.3.4 Error Prevention (Legal, Financial, Data) | Supports | An act that cannot be undone asks first, with what follows, and the rest can be undone (U3). An approval asks for a reason before it sends a request back |
 | 3.3.8 Accessible Authentication (Minimum) | Supports | A password can be pasted and shown, a code can be filled in by the phone, and there is no puzzle (Y11). The behaviour test shows the password |
-| 4.1.3 Status Messages | Supports | A result is `role="status"` and a failure `role="alert"` (Y8): a toast, a wait, a banner, the count of search results. The status waits in the page before its words arrive, inside the open dialog when there is one. VoiceOver and NVDA hear a toast once, and the count when a filter changes (screen reader tests) |
+| 4.1.3 Status Messages | Supports | A result is `role="status"` and a failure `role="alert"` (Y8): a toast, a wait, a banner, the count of search results. The status waits in the page before its words arrive, inside the open dialog when there is one. VoiceOver and NVDA hear a toast once, the count when a filter changes, and how many answers a combobox has left once typing stops (screen reader tests). A chart's value is said by the focus moving to it, so a pointer moving over the chart says nothing |
 
 ## Next steps
 
 1. **Hear it with more readers.** JAWS with Chrome, TalkBack, and VoiceOver on an iPhone. And the parts the tests do not reach yet:
-   the combobox, the date, the drawer, a chart, the menu and the sign-in. Write who listened, with what, and when.
-2. Let the text spacing of 1.4.12 cut nothing, and add it to the audit.
-3. Take "/" off this site's search, or let it be turned off (2.1.4).
-4. Put `lang` on the names of languages in the guide to public pages (3.1.2).
-5. Test with keys alone that an Undo toast can be reached in time, and that Escape closes a tooltip (2.2.1, 1.4.13).
-6. Compare each name with its words in a test (2.5.3), and open every page with forced colours.
-7. Ask people who use these tools every day to do the work of a finished page, and write what they found.
+   the menu, the sign-in, a date range and the table's own controls. Write who listened, with what, and when.
+2. A screen reader test sends its keys to the page. It does not prove that a reader passes them on; the roles of the dropdown, the
+   combobox, the month and a chart are the ones readers pass the arrows to, and a value is said by the focus moving to it. Press
+   the keys through the reader too.
+3. Let the text spacing of 1.4.12 cut nothing, and add it to the audit.
+4. Take "/" off this site's search, or let it be turned off (2.1.4).
+5. Put `lang` on the names of languages in the guide to public pages (3.1.2).
+6. Test with keys alone that an Undo toast can be reached in time, and that Escape closes a tooltip (2.2.1, 1.4.13).
+7. Compare each name with its words in a test (2.5.3), and open every page with forced colours.
+8. Ask people who use these tools every day to do the work of a finished page, and write what they found.

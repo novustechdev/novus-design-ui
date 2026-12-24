@@ -1,4 +1,4 @@
-/* Novus product design system 1.10, documents. For HTML that becomes a PDF: reports, letters, one-page papers and
+/* Novus product design system 1.11, documents. For HTML that becomes a PDF: reports, letters, one-page papers and
    slides. Load it after tokens.css, and leave components.css out. Set <html data-theme="light">: paper has no dark theme.
 
    A document is <section class="d-cover"> and then <main class="d-doc">. A paper that must fit one page is a

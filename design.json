@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.10.0",
+ "version": "1.11.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -257,7 +257,7 @@
   },
   "Y3": {
    "title": "The focus can be seen, and goes where the work goes",
-   "text": "It is a 2 px line, never taken away. When a dialog opens it goes into the first field. When it closes it goes back to what opened it. When a row is taken away it goes to the next row.\nWhen a form is refused it goes to the list of mistakes.",
+   "text": "It is a 2 px line, never taken away from anything a person can press or type in. A title the focus is moved to, so that it is read, has none. When a dialog opens it goes into the first field, and when a drawer opens to its title. When either closes it goes back to what opened it. When a row is taken away it goes to the next row.\nWhen a form is refused it goes to the list of mistakes.",
    "file": "guides/ACCESS.md"
   },
   "Y4": {
@@ -487,7 +487,7 @@
   },
   "N1": {
    "title": "A budget for every file, checked on every build",
-   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.9.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 23.3 KB |\n| `kit.min.js`, the behaviour, in every language | 14 KB | 12.9 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| `charts.js`, `tables.js`, `colour.js`, `fields.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or an optional script is over its budget. A part that would push the kit over is taken out of it, into\nan optional script, or written smaller, before it is added. In 1.9 the budget of `kit.min.js` grew from 12 to 14 KB, once, for the kit's words in every language,\nright to left and the period in the date field, which every screen with a date uses. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
+   "text": "Sizes are compressed with Brotli, as a server sends them.\n\n| File | Budget | Version 1.9.0 |\n|---|---|---|\n| `kit.css`, the whole look | 30 KB | 23.3 KB |\n| `kit.min.js`, the behaviour, in every language | 14 KB | 12.9 KB |\n| Geist and Geist Mono | 2 files, 60 KB | 52 KB |\n| `icons.svg`, every icon | 5 KB | 3 KB |\n| `charts.js`, `tables.js`, `colour.js`, `fields.js`, `filters.js`, each only where it is used (N3) | 5 KB each | 4.1, 4.6, 3.8, 4.4 KB; `filters.js` 1.0 KB in 1.11.0 |\n| A product's own stylesheet and script for its first screen | 100 KB | |\n| The first view of a public page, with its picture | 500 KB (Q20) | |\n\n`tests/kit.test.mjs` fails a build whose `kit.css`, `kit.min.js` or an optional script is over its budget. A part that would push the kit over is taken out of it, into\nan optional script, or written smaller, before it is added. In 1.9 the budget of `kit.min.js` grew from 12 to 14 KB, once, for the kit's words in every language,\nright to left and the period in the date field, which every screen with a date uses. In 1.11 the drawer's behaviour came in and the\nnarrowing of a filter bar went out, into `filters.js`, so the budget stayed 14 KB. For comparison, compressed with gzip: Bootstrap's stylesheet is 31 KB, GOV.UK's 16 KB, Carbon's 110 KB.",
    "file": "guides/DELIVERY.md"
   },
   "N2": {
@@ -497,7 +497,7 @@
   },
   "N3": {
    "title": "Only what the screen uses",
-   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
+   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `filters.js` only\non a page whose filter bar narrows what is already on it, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
    "file": "guides/DELIVERY.md"
   },
   "N4": {
@@ -1427,7 +1427,7 @@
   },
   "W15": {
    "title": "The kit's own words are in one table, and the product translates them",
-   "text": "`kit.js` says a few things itself: the names of\nthe buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word\nleft out stays English.",
+   "text": "`kit.js` and its optional scripts say a few things themselves: the names of\nthe buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word\nleft out stays English.",
    "file": "guides/WORDS.md"
   },
   "W16": {
@@ -1950,6 +1950,7 @@
    "rules": [
     "`kit.js` draws the month in the page's language. `data-min` and `data-max` close the days outside them. The week starts on the language's first day: Monday in English (W16).",
     "The arrows move by a day and a week, Page Up and Page Down by a month, Home and End to the ends of the week, Enter picks, Escape closes. In right to left the left arrow is the next day (Y12).",
+    "A screen reader hears the month open as a dialog named by the field, each day with its weekday, \"Friday, 1 January 2027\", the day chosen with \"selected\", today as the current date, and the month's name when Page Down turns it. Enter puts the date in the field and the focus back on it; Escape gives the focus back to the button.",
     "A date of birth, or any date years away, has no month to press: leave the button out.",
     "A period of time is a [date range](#date-range), never two date fields (F11). In the filter bar it is a choice of periods, such as \"Last 7 days\", and \"Other dates\" opens a date range.",
     "The browser's own date control is not used, because its look cannot be made the kit's (C10)."
@@ -2216,6 +2217,7 @@
     "kit.js narrows the list to the answers that hold what is typed, in their name or their code. A product that asks its server instead puts `data-filter=\"none\"` on `s-combo`, fills the list as the words change, and the kit still opens it, moves through it and picks.",
     "The answer picked is written in the field and its `data-value` in the field's `data-value`; the field sends `input` and `change`. A new value leaves `data-value` empty.",
     "`s-opt-new`, with `{}` in its `data-new` for the words, shows while what is typed matches no answer.",
+    "Once typing stops, a screen reader hears how many answers are left, \"3 results\" or \"No results\", and then each answer the arrows reach, with its place in the list (Y8). A product that fills the list from its server says the count with `NovusKit.announce(words)` when the answers arrive.",
     "Write the list with `hidden`, so it never shows before the script. `is-static` is for this page only.",
     "`data-own` on `s-combo` leaves the field to the product's own script."
    ],
@@ -2231,7 +2233,9 @@
     "s-opt-k",
     "s-opt-new"
    ],
-   "codes": [],
+   "codes": [
+    "Y8"
+   ],
    "also": [],
    "id": "combobox",
    "called": [
@@ -2660,7 +2664,7 @@
     "Keep the filters in the address, so a filtered list can be shared and the back button works.",
     "A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.",
     "Filled is only for a search and a toolbar filter. A field in a form is never filled.",
-    "What is already on the page, such as search results, can be narrowed at once: `data-sift` on the bar names the part of the page, a chip says `data-show` (a kind, `\"\"` for any) or `data-days`, a group says `data-kind` and has an `s-count`, and a row says `data-age` in days. A group with nothing left goes, `[data-none]` shows when nothing is left at all, and a status with `data-said` says how many results there are. A long list is narrowed by the server instead, from the address."
+    "What is already on the page, such as search results, can be narrowed at once: `data-sift` on the bar names the part of the page, a chip says `data-show` (a kind, `\"\"` for any) or `data-days`, a group says `data-kind` and has an `s-count`, and a row says `data-age` in days. A group with nothing left goes, `[data-none]` shows when nothing is left at all, and a status with `data-said` says how many results there are. `filters.js` does it: load it after `kit.min.js` on that page only, `<script src=\"/design/filters.js\" defer></script>` (N3). A long list is narrowed by the server instead, from the address, and leaves the file out."
    ],
    "classes": [
     "s-filterbar",
@@ -2682,7 +2686,9 @@
     "s-rows-m",
     "s-rows-t"
    ],
-   "codes": [],
+   "codes": [
+    "N3"
+   ],
    "also": [],
    "id": "filter-bar",
    "called": []
@@ -3787,11 +3793,13 @@
    "section": "Over the page",
    "about": "One row of a list at a glance, without leaving the list. It shows what decides the next step, and a button to the full record. `data-drawer=\"open\"` on `s-app` shows it: a column beside the list when the shell has `data-col=\"split\"` and the window is 1100 px or wider, a sheet over the page otherwise, and the whole screen below 760 px, with Back.",
    "markup": [
-    "<aside class=\"s-drawer\" data-open=\"true\" aria-label=\"REQ-1047\">\n  <header class=\"s-drawer-head\"><button class=\"s-btn s-btn3 s-drawer-back\" type=\"button\">Back</button><h2 class=\"s-drawer-title\" tabindex=\"-1\">REQ-1047</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></header>\n  <div class=\"s-drawer-body\"><dl class=\"s-kv\"><dt>Priority</dt><dd><span class=\"s-tag s-tag--bad\">High</span></dd><dt>Cost</dt><dd>USD 18,400</dd></dl></div>\n  <div class=\"s-drawer-foot\"><button class=\"s-btn\" type=\"button\">Open request</button></div>\n</aside>"
+    "<aside class=\"s-drawer\" id=\"req-1047\" data-open=\"true\" aria-labelledby=\"req-1047-h\">\n  <header class=\"s-drawer-head\"><button class=\"s-btn s-btn3 s-drawer-back\" type=\"button\" data-close>Back</button><h2 class=\"s-drawer-title\" id=\"req-1047-h\" tabindex=\"-1\">REQ-1047</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\" data-close><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></header>\n  <div class=\"s-drawer-body\"><dl class=\"s-kv\"><dt>Priority</dt><dd><span class=\"s-tag s-tag--bad\">High</span></dd><dt>Cost</dt><dd>USD 18,400</dd></dl></div>\n  <div class=\"s-drawer-foot\"><button class=\"s-btn\" type=\"button\">Open request</button></div>\n</aside>"
    ],
    "rules": [
     "Back shows only when the drawer covers the whole screen, and the close button hides then.",
-    "Move the focus to the title when it opens and back to the row when it closes. Escape closes it.",
+    "The row's link or button opens it with `data-open` and the drawer's id, such as `data-open=\"req-1047\"` on the link to the record. `kit.js` shows it and moves the focus to its title, so a screen reader says the drawer's name and its title. Back, Close and Escape close it (`data-close`), and the focus goes back to the row that opened it (Y3). The link still goes to the full record when the script is not there.",
+    "Over the page, the rest of the page is inert while the drawer is open, so the focus and a screen reader stay in it. Beside the list, in a split view, the list stays in use.",
+    "The product fills the drawer with the row's record before it opens, or opens it with the row's words and fills the rest as they arrive (U1).",
     "Its solid button may show beside the page's, because it acts on the row, not on the page (C2).",
     "Never put a form with more than three fields in a drawer."
    ],
@@ -3810,6 +3818,8 @@
     "s-drawer-foot"
    ],
    "codes": [
+    "Y3",
+    "U1",
     "C2"
    ],
    "also": [
@@ -4626,7 +4636,8 @@
     "Choose the chart by its job: bars to compare, a line for change over time, a meter for a share, one number when one number is the answer. One axis; never two scales on one chart.",
     "Two or more series need a legend. Up to four may be named at the end of their marks instead. The colour is never the only way to tell them apart: every chart has its table view.",
     "Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where a person needs it, never on every one.",
-    "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader (`s-chart-sr`).",
+    "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader. Tab reaches the value last reached, the first at the start, and a screen reader says \"Requests by day, chart\" and that value, \"1 Dec: Done 301 requests, Waiting 42 requests\", then the sentence and its keys. Left and Right move the focus through the values, Home and End go to the first and the last, and every reader says the value the focus reaches. The ring goes round the plot. A pointer moving over the chart says nothing (G9, Y1, Y8).",
+    "The values are one row of a grid, said as a chart and hidden from sight, as the month of a date is a grid of its days: so NVDA and JAWS give it the arrow keys without being asked to, and VoiceOver names the chart as the focus comes in. The picture is not a stop. Its words are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's language (W15, W16).",
     "The four series were checked for colour blindness in both themes: neighbours stay apart for the three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map cannot be told apart reliably: fold into Other or draw one small chart per series."
    ],
    "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, the stack from its base: blue, teal, light blue, gold. Fewer series drop the middle ones (G4) |\n| `--chart-1-edge` to `--chart-4-edge` | the hairline round a mark that keeps it at 3:1, for light blue and gold on white (G6) |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
@@ -4639,7 +4650,12 @@
    ],
    "codes": [
     "G4",
-    "G6"
+    "G6",
+    "G9",
+    "Y1",
+    "Y8",
+    "W15",
+    "W16"
    ],
    "also": [],
    "id": "chart",
@@ -5053,7 +5069,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.10.0\""
+   "value": "\"1.11.0\""
   },
   {
    "name": "--neutral-0",
@@ -7623,7 +7639,7 @@
    "name": "audit-entry",
    "kind": "page",
    "file": "pages/audit-entry.html",
-   "about": "One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5)."
+   "about": "One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5). Close, Back or Escape gives the focus back to its row, and the row opens it again (Y3)."
   },
   {
    "name": "audit",

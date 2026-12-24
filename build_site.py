@@ -608,6 +608,9 @@ def read_screens():
                 # An open drawer: a sheet over the list (Drawer).
                 page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
+            # An optional script the screen uses (N3) comes after kit.min.js, as a product loads it.
+            for extra in meta.get("scripts", "").split():
+                page = page.replace('<script src="/design/kit.min.js" defer></script>', f'<script src="/design/kit.min.js" defer></script>\n<script src="/design/{extra}" defer></script>', 1)
             if "cover" in meta:
                 page = page.replace("{{cover}}", (HERE / "covers" / f'{meta["cover"]}.html').read_text().rstrip())
             nav = meta.get("nav") or {"not-allowed": "", "not-found": ""}.get(path.stem, "list.html" if folder == "states" else "")
@@ -1111,7 +1114,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "design").mkdir(parents=True)
     (OUT / "screens").mkdir()
-    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js"):
+    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"):
         shutil.copy(HERE / name, OUT / "design" / name)
     for name in ("design.json", "tokens.json", "llms.txt"):
         shutil.copy(HERE / name, OUT / name)
