@@ -33,6 +33,7 @@
     "tables.js",
     "colour.js",
     "fields.js",
+    "filters.js",
     "design.json",
     "tokens.json",
     "llms.txt",

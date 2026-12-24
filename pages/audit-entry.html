@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5). From novus-design-kit: change the words and the rows, keep the order. -->
+<!-- One entry of the log, open beside the list: who, when, from where, who approved it, and what changed, before and after (U5). Close, Back or Escape gives the focus back to its row, and the row opens it again (Y3). From novus-design-kit: change the words and the rows, keep the order. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -129,7 +129,7 @@
     <table class="s-tbl">
       <thead><tr><th aria-sort="descending"><button class="s-sort" type="button">When<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button></th><th>Who</th><th>What they did</th><th>Record</th></tr></thead>
       <tbody>
-        <tr tabindex="0" aria-selected="true"><td><a href="#"><time datetime="2026-12-23T10:42">Today, 10:42</time></a></td><td data-label="Who">Mei Chen</td><td data-label="What they did">Changed a limit</td><td data-label="Record"><a href="#">Large order, Facilities</a></td></tr>
+        <tr tabindex="0" aria-selected="true"><td><a href="#" data-open="entry"><time datetime="2026-12-23T10:42">Today, 10:42</time></a></td><td data-label="Who">Mei Chen</td><td data-label="What they did">Changed a limit</td><td data-label="Record"><a href="#">Large order, Facilities</a></td></tr>
         <tr tabindex="0"><td><a href="#"><time datetime="2026-12-23T10:05">Today, 10:05</time></a></td><td data-label="Who">Sam Okafor</td><td data-label="What they did">Approved a request</td><td data-label="Record"><a href="#">REQ-1051</a></td></tr>
         <tr tabindex="0"><td><a href="#"><time datetime="2026-12-23T09:58">Today, 09:58</time></a></td><td data-label="Who">Priya Shah</td><td data-label="What they did">Gave a role</td><td data-label="Record"><a href="#">Daniel Ruiz</a></td></tr>
         <tr tabindex="0"><td><a href="#"><time datetime="2026-12-23T09:40">Today, 09:40</time></a></td><td data-label="Who">Alex Morgan</td><td data-label="What they did">Exported 214 requests</td><td data-label="Record"><a href="#">Requests</a></td></tr>
@@ -147,8 +147,8 @@
   </div>
 </section>
   </div></main>
-<aside class="s-drawer" aria-labelledby="entry-h">
-  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button">Back</button><h2 class="s-drawer-title" id="entry-h" tabindex="-1">Changed a limit</h2><button class="s-icbtn" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+<aside class="s-drawer" id="entry" aria-labelledby="entry-h">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button" data-close>Back</button><h2 class="s-drawer-title" id="entry-h" tabindex="-1">Changed a limit</h2><button class="s-icbtn" type="button" aria-label="Close" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
   <div class="s-drawer-body"><div class="s-stack">
     <dl class="s-kv"><dt>When</dt><dd>23 Dec 2026, 10:42:18 (UTC+1)</dd><dt>Who</dt><dd>Mei Chen</dd><dt>Record</dt><dd><a href="#">Large order, Facilities</a></dd><dt>From</dt><dd>Chrome on Windows, office network</dd><dt>Approved by</dt><dd>Sam Okafor, 23 Dec 2026, 10:50</dd><dt>Reference</dt><dd><span class="s-id" title="aud_01M9XA4YS8ET1FC76K7SVA0NQX"><span class="s-id-t">aud_01M9...0NQX</span><button class="s-icbtn s-id-copy" type="button" data-copy="aud_01M9XA4YS8ET1FC76K7SVA0NQX" aria-label="Copy the entry's reference"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#copy"/></svg></button></span></dd></dl>
     <section class="s-card">

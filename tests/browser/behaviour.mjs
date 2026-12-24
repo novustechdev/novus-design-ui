@@ -421,4 +421,46 @@ await it("every Tab stop has a mark of 3 to 1, and every field an edge of 3 to 1
   }
   assert.deepEqual([...new Set(low)], []);
 });
+/* What a screen reader is given by the combobox, the date, the drawer and a chart (Y3, Y8, G9). tests/screen-readers hears them. */
+await go("combobox.html");
+await it("a combobox says how many answers are left once typing stops (Y8)", async () => {
+  const said = () => eye(() => [...document.querySelectorAll(".s-said[role=status]")].map(e => e.textContent).join(""));
+  await p.locator("#cb-live").scrollIntoViewIfNeeded(); await p.locator("#cb-live").focus();
+  await p.keyboard.type("fi"); assert.equal(await said(), "", "said while still typing"); await p.waitForTimeout(1100); assert.equal(await said(), "3 results");
+  await p.keyboard.type("zz"); await p.waitForTimeout(1100); assert.equal(await said(), "No results");
+  await p.keyboard.press("Escape");
+});
+await go("screens/form.html");
+await it("the day chosen in a month is selected on its cell and in its name, and each day says its weekday", async () => {
+  const name = () => eye(() => document.activeElement.getAttribute("aria-label"));
+  await p.locator(".s-date .s-ctl-btn").first().click(); await p.waitForTimeout(150);
+  assert.equal(await name(), "Friday, 1 January 2027, selected");
+  assert.deepEqual(await eye(() => [...document.querySelectorAll(".s-cal [aria-selected]")].map(e => e.tagName + e.getAttribute("aria-selected"))), ["TDtrue"], "aria-selected stands on the day's cell only");
+  await p.keyboard.press("ArrowRight"); assert.equal(await name(), "Saturday, 2 January 2027");
+  await p.keyboard.press("Escape"); assert.equal(await name(), "Choose the date");
+});
+await go("screens/audit-entry.html");
+await it("a drawer opens from its row with the focus on its title, holds the page under it, and gives the focus back (Y3)", async () => {
+  const state = () => eye(() => { const d = document.querySelector(".s-drawer"), a = document.activeElement; return [getComputedStyle(d).display, a.className || a.tagName, [...document.querySelector(".s-app").children].filter(c => c.inert).length]; });
+  await p.locator(".s-drawer [aria-label=Close]").click(); await p.waitForTimeout(100);
+  assert.deepEqual(await state(), ["none", "A", 0], "Close does not give the focus to the row");
+  assert.equal(await eye(() => document.activeElement.getAttribute("data-open")), "entry");
+  await p.keyboard.press("Enter"); await p.waitForTimeout(150);
+  const open = await state(); assert.equal(open[0], "flex"); assert.equal(open[1], "s-drawer-title"); assert.ok(open[2] > 0, "the page under the drawer is not inert");
+  assert.equal(await eye(() => getComputedStyle(document.activeElement).outlineStyle), "none", "a ring on the title");
+  await p.keyboard.press("Tab"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-label")), "Close", "Tab leaves the drawer");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(100);
+  assert.deepEqual(await state(), ["none", "A", 0], "Escape does not give the focus back");
+});
+await go("charts.html");
+await it("a chart is said as a chart with what it shows, and its status says only what the keys reach (G9, Y8)", async () => {
+  const plot = p.locator("[data-chart=line] .s-chart-plot"), told = () => eye(() => document.querySelector("[data-chart=line] [role=status]").textContent);
+  assert.deepEqual(await plot.evaluate(e => [e.getAttribute("role"), e.getAttribute("aria-roledescription"), e.getAttribute("aria-label")]), ["application", "chart", "Requests by day"]);
+  assert.match(await plot.evaluate(e => document.getElementById(e.getAttribute("aria-describedby")).textContent), /^Done: highest 402 requests at 11 Dec/);
+  assert.equal(await told(), "");
+  await plot.scrollIntoViewIfNeeded(); const box = await plot.boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(80);
+  assert.equal(await told(), "", "a pointer moving over the chart is said");
+  await p.mouse.move(0, 0); await plot.focus(); await p.keyboard.press("ArrowRight"); assert.equal(await told(), "1 Dec: Done 301 requests, Waiting 42 requests");
+  await p.keyboard.press("End"); assert.match(await told(), /^12 Dec: /); await p.keyboard.press("Home"); assert.match(await told(), /^1 Dec: /);
+});
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

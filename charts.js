@@ -31,8 +31,17 @@
   function edge(o, s) { return s.tone ? ink(o, s) : "var(--chart-" + hue(o, s) + "-edge)"; }
   /* A bar with its small corner at the free end only (G6). */
   function bar(x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h)); return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "H" + (x + w - r) + "Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + r) + "V" + (y + h) + "Z"; }
-  function say(v, unit) { return v === null || v === undefined ? "No data" : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + (unit ? " " + unit : ""); }
-  function short(v) { return v >= 1e9 ? v / 1e9 + " bn" : v >= 1e6 ? v / 1e6 + " m" : v.toLocaleString("en-GB"); }
+  /* Its words and numbers are the page's (W15, W16): kit.js's table holds them, so NovusKit.words() changes them with the rest.
+     Without kit.js they are English. */
+  var made = 0, EN = { noData: "No data", chart: "chart", chartTable: "Show as a table", chartWhen: "When", chartTop: "{name}: highest {top} at {at}, last {last}.",
+    chartKeys: "Left and Right move through the values, Home and End go to the first and the last." };
+  function word(key, gaps) {
+    var kit = global.NovusKit, w = (kit && kit.words && kit.words()[key]) || EN[key];
+    return w.replace(/\{(\w+)\}/g, function (m, k) { return gaps && k in gaps ? gaps[k] : m; });
+  }
+  function num(v) { var kit = global.NovusKit; return kit && kit.number ? kit.number(v, { maximumFractionDigits: 2 }) : v.toLocaleString("en-GB", { maximumFractionDigits: 2 }); }
+  function say(v, unit) { return v === null || v === undefined ? word("noData") : num(v) + (unit ? " " + unit : ""); }
+  function short(v) { return v >= 1e9 ? num(v / 1e9) + " bn" : v >= 1e6 ? num(v / 1e6) + " m" : num(v); }
 
   /* Round steps a person would choose: 1, 2 or 5 times a power of ten, three to five of them. */
   function steps(max) {
@@ -45,10 +54,10 @@
 
   function table(o) {
     var more = make("details", { "class": "s-det" }), wrap, t, row;
-    make("summary", {}, more, "Show as a table");
+    make("summary", {}, more, word("chartTable"));
     wrap = make("div", { "class": "s-scroll" }, more); t = make("table", { "class": "s-tbl s-tbl--dense" }, wrap);
     row = make("tr", {}, make("thead", {}, t));
-    make("th", {}, row, o.across || "When");
+    make("th", {}, row, o.across || word("chartWhen"));
     o.series.forEach(function (s) { make("th", { "class": "s-num" }, row, s.name); });
     var body = make("tbody", {}, t);
     o.x.forEach(function (x, i) {
@@ -60,10 +69,10 @@
   }
 
   /* What it shows in one sentence: where each series ends, and its highest point. */
-  function sentence(o) {
-    return o.title + ". " + o.series.map(function (s) {
+  function sentence(o, bare) {
+    return (bare ? "" : o.title + ". ") + o.series.map(function (s) {
       var known = s.values.filter(function (v) { return v !== null && v !== undefined; }), top = Math.max.apply(null, known), at = s.values.indexOf(top);
-      return s.name + ": highest " + say(top, o.unit) + " at " + o.x[at] + ", last " + say(known[known.length - 1], o.unit) + ".";
+      return word("chartTop", { name: s.name, top: say(top, o.unit), at: o.x[at], last: say(known[known.length - 1], o.unit) });
     }).join(" ");
   }
 
@@ -105,8 +114,11 @@
       var legend = make("ul", { "class": "s-legend" }, fig);
       o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(o, s) + ";box-shadow:inset 0 0 0 1px " + edge(o, s) }, li); li.appendChild(document.createTextNode(s.name)); });
     }
-    var box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "group", "aria-label": o.title + ". Left and Right move through the values.", style: "position:relative;min-height:0" }, fig);
-    var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", role: "img", "aria-label": sentence(o) }, box);
+    // The plot is named by its title and described by its sentence and its keys. The picture is not read again (G9). It is an
+    // application, said as a chart, so that NVDA and JAWS give it the arrow keys without being asked to (Y1).
+    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "application", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id, style: "position:relative;min-height:0" }, fig);
+    make("p", { "class": "s-sr", id: id }, box, sentence(o, true) + " " + word("chartKeys"));
+    var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", "aria-hidden": "true" }, box);
     marks.forEach(function (m) {
       make("line", { x1: left, x2: wide - right, y1: Y(m), y2: Y(m), style: "stroke:var(" + (m ? "--chart-grid" : "--chart-axis") + ")" }, svg);
       make("text", { x: left - 8, y: Y(m) + 4, "text-anchor": "end", style: "fill:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums" }, svg, short(m));
@@ -155,9 +167,13 @@
       make("text", { "class": "s-chart-target", x: best.end ? wide - right : left, y: best.y, "text-anchor": best.end ? "end" : "start", style: "fill:var(--text-secondary);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" }, svg, words);
     }
 
-    var tip = make("div", { "class": "s-tip", role: "status", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
-    function point(i) {
+    // The tooltip is for the eye. A status that waits in the figure from the start says what the keys reach, and only that:
+    // a pointer moving over the chart says nothing (Y8).
+    var tip = make("div", { "class": "s-tip", "aria-hidden": "true", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
+    var told = make("p", { "class": "s-sr", role: "status" }, fig);
+    function point(i, keyed) {
       now = Math.max(0, Math.min(o.x.length - 1, i));
+      if (keyed) told.textContent = o.x[now] + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[now], o.unit); }).join(", ");
       tip.replaceChildren(make("b", {}, null, o.x[now]));
       o.series.forEach(function (s) { make("div", {}, tip, s.name + " " + say(s.values[now], o.unit)); });
       tip.hidden = false;
@@ -171,7 +187,10 @@
     box.addEventListener("pointerleave", off);
     box.addEventListener("blur", off);
     box.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); point(now < 0 ? (e.key === "ArrowRight" ? 0 : o.x.length - 1) : now + (e.key === "ArrowRight" ? 1 : -1)); }
+      // The arrows go the way they point (Y12): the chart is drawn left to right in every language, so Right is the next value.
+      var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key], last = o.x.length - 1;
+      if (by) { e.preventDefault(); point(now < 0 ? (by > 0 ? 0 : last) : now + by, true); }
+      if (e.key === "Home" || e.key === "End") { e.preventDefault(); point(e.key === "Home" ? 0 : last, true); }
       if (e.key === "Escape") off();
     });
     fig.appendChild(table(o));

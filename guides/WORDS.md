@@ -171,7 +171,7 @@ plain text, mark it (C9), and say what it was made from: "From 6 requests and 2 
 - Put the language on the page (`lang`), and write each choice of language in its own letters.
 - Word for word is not a translation. A person who does the work in that language reads it first.
 
-**W15. The kit's own words are in one table, and the product translates them.** `kit.js` says a few things itself: the names of
+**W15. The kit's own words are in one table, and the product translates them.** `kit.js` and its optional scripts say a few things themselves: the names of
 the buttons it draws, Undo, Copied, Loading. They are English until the product gives its own, in the page or from a script. A word
 left out stays English.
 
@@ -195,6 +195,12 @@ NovusKit.words();                     // the whole table, to give to a translato
 | `undo`, `copied`, `notCopied` | Undo, Copied, Not copied. Select the text and copy it |
 | `loading` | Loading |
 | `filesChosen` | {count} files chosen |
+| `rangeTo`, `chooseFirst`, `chooseLast` | to, Choose the first day, Choose the last day |
+| `picked` | selected: said after the day chosen in a month |
+| `found`, `noneFound` | {count} result or {count} results, No results: said when a combobox or a filter narrows the answers |
+| `yourZone` | Your time zone, {zone} (`fields.js`) |
+| `chart`, `chartTable`, `chartWhen`, `noData` | chart, Show as a table, When, No data (`charts.js`) |
+| `chartTop`, `chartKeys` | {name}: highest {top} at {at}, last {last}. Left and Right move through the values, Home and End go to the first and the last. (`charts.js`) |
 
 `{count}` is a number, written as the language writes it. A text that changes with the number has one form for each the language
 has: `{ "one": "{count} fichier choisi", "other": "{count} fichiers choisis" }`, and `few` and `many` where the language uses them.
