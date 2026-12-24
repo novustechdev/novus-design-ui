@@ -20,8 +20,13 @@ await it("an old address of a family's page goes on to the component", async () 
 await it("the list of components filters by the name another kit gives", async () => { await go("components.html"); await p.fill("#comp-q", "modal"); const shown = await eye(() => [...document.querySelectorAll(".doc-card:not([hidden]) .doc-card-a")].map(a => a.textContent)); assert.ok(shown.includes("Dialog"), shown.join(", ")); assert.ok(shown.length < 6); });
 await it("a product's menu colour is tried on a screen", async () => { await go("customise.html"); const shot = p.locator(".doc-shot", { has: p.locator("[data-shot-menu]") }); await shot.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await shot.locator("[data-shot-menu=deep]").click(); await p.waitForTimeout(200); assert.equal(await shot.locator("iframe").evaluate(f => f.contentDocument.documentElement.dataset.menu), "deep"); });
 await go("screens/approve.html");
-await it("a dialog takes the focus, and Escape gives it back", async () => { await p.click("[data-open]"); assert.ok(await eye(() => !!document.activeElement.closest("dialog"))); await p.keyboard.press("Escape"); assert.ok(!await eye(() => !!document.querySelector("dialog[open]"))); });
-await it("a press beside a dialog closes it, unless something was typed", async () => { await p.click("[data-open]"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(!await eye(() => !!document.querySelector("dialog[open]")), "it stayed open"); const n = await eye(() => { const b = [...document.querySelectorAll("[data-open]")].find(x => document.getElementById(x.dataset.open)?.querySelector("textarea,input:not([type=checkbox]):not([type=radio])")); if (b) b.click(); return !!b; }); if (n) { await p.locator("dialog[open] textarea, dialog[open] input").first().fill("A reason"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(await eye(() => !!document.querySelector("dialog[open]")), "typed words were lost"); await p.keyboard.press("Escape"); } });
+await it("a dialog takes the focus, and Escape gives it back", async () => { await p.click(".s-main [data-open]"); assert.ok(await eye(() => !!document.activeElement.closest("dialog"))); await p.keyboard.press("Escape"); assert.ok(!await eye(() => !!document.querySelector("dialog[open]"))); });
+await it("a press beside a dialog closes it, unless something was typed", async () => { await p.click(".s-main [data-open]"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(!await eye(() => !!document.querySelector("dialog[open]")), "it stayed open"); const n = await eye(() => { const b = [...document.querySelectorAll("[data-open]")].find(x => document.getElementById(x.dataset.open)?.querySelector("textarea,input:not([type=checkbox]):not([type=radio])")); if (b) b.click(); return !!b; }); if (n) { await p.locator("dialog[open] textarea, dialog[open] input").first().fill("A reason"); await p.mouse.click(5, 5); await p.waitForTimeout(80); assert.ok(await eye(() => !!document.querySelector("dialog[open]")), "typed words were lost"); await p.keyboard.press("Escape"); } });
+await it("Send back asks what has to change, and stays open until it is written (U4)", async () => {
+  await p.click(".s-savebar [data-open=back]"); await p.click("#back .s-dialog-foot .s-btn:not(.s-btn3)"); await p.waitForTimeout(80);
+  assert.ok(await eye(() => document.querySelector("#back").open), "it closed with nothing written"); assert.ok(await eye(() => !document.querySelector("#note-e").hidden), "no mistake is shown"); assert.equal(await at(), "note");
+  await p.fill("#note", "Add the second quote."); await p.click("#back .s-dialog-foot .s-btn:not(.s-btn3)"); await p.waitForTimeout(80); assert.ok(!await eye(() => document.querySelector("#back").open), "it did not close");
+});
 await go("date.html");
 await it("a date is picked by key and tidied when typed", async () => { await p.click("[data-pop=f-from-cal]"); await p.waitForTimeout(150); await p.keyboard.press("ArrowRight"); await p.keyboard.press("Enter"); assert.match(await p.inputValue("#f-from"), /^\d{1,2} \w{3} \d{4}$/); await p.fill("#f-from", "14/03/26"); await p.keyboard.press("Tab"); assert.equal(await p.inputValue("#f-from"), "14 Mar 2026"); });
 await go("slider.html");
@@ -32,6 +37,10 @@ await go("charts.html");
 await it("a chart has a table, a sentence and arrow keys", async () => { const c = p.locator("[data-chart=line]"); assert.ok(await c.locator("svg").count()); await c.locator("[role=grid] td[tabindex='0']").focus(); await p.keyboard.press("ArrowRight"); assert.match(await eye(() => document.activeElement.matches("[data-chart=line] [role=grid] td") ? document.activeElement.textContent : ""), /^2 Dec: /, "no words at the point"); const t = c.locator("summary", { hasText: /table/i }); await t.click(); assert.ok(await c.locator("table.s-tbl").isVisible()); });
 await go("motion.html");
 await it("every moment can be played", async () => { const n = await p.locator("[data-play]").count(); assert.ok(n >= 9); for (let i = 0; i < n; i++) { await p.locator("[data-play]").nth(i).click(); await p.waitForTimeout(60); if (await eye(() => !!document.querySelector("dialog[open]"))) await p.keyboard.press("Escape"); } assert.ok(await p.locator(".s-toast").count()); });
+await it("one toast at a time: the next takes the place of the last (U26)", async () => {
+  await eye(() => { NovusKit.toast("Request approved"); NovusKit.toast("Sent to a supervisor"); NovusKit.toast("Saved"); }); await p.waitForTimeout(50);
+  const toasts = await eye(() => [...document.querySelectorAll(".s-toast")].map(t => t.textContent.trim())); assert.equal(toasts.length, 1, toasts.join(" / ")); assert.match(toasts[0], /^Saved/);
+});
 await it("a toast offers Undo, and Undo is done once", async () => { await eye(() => { window.undone = 0; NovusKit.toast("Request approved", { undo: () => window.undone++ }); }); await p.locator(".s-toast button", { hasText: "Undo" }).click(); assert.equal(await eye(() => window.undone), 1); });
 await go("screens/sign-in.html");
 await it("the password shows, and the cover can be stopped", async () => { await p.locator("[data-eye]").first().click(); assert.equal(await eye(() => document.querySelector("[data-eye]").getAttribute("aria-pressed")), "true"); await p.click("[data-cover-pause]"); await p.waitForTimeout(400); assert.equal(await eye(() => document.getAnimations().filter(a => a.playState === "running").length), 0); });
@@ -482,6 +491,38 @@ await go("combobox.html");
 await it("the answers a combobox leaves out are gone from sight, not only marked", async () => {
   await p.locator("#cb-live").scrollIntoViewIfNeeded(); await p.locator("#cb-live").focus(); await p.keyboard.type("fi"); await p.waitForTimeout(80);
   assert.deepEqual(await eye(() => [...document.querySelectorAll("#cb-live-l [role=option]")].filter(o => o.getClientRects().length).map(o => o.querySelector(".s-opt-t").textContent)), ["Field sales", "Field service", "Finance", 'Create "fi" as a new cost centre']);
+  await p.keyboard.press("Escape");
+});
+/* The Help panel, compact rows and a long Views menu (U18, U8, U10, U7). */
+await go("screens/list.html");
+await it("the help sign opens the page's help, ? opens it at its keys, and Escape gives the focus back (U18, U8)", async () => {
+  const shown = () => eye(() => getComputedStyle(document.querySelector(".s-help")).display);
+  await p.click(".s-hdr [aria-label=Help]"); await p.waitForTimeout(150);
+  assert.equal(await shown(), "flex"); assert.equal(await at(), "help-h", "the focus is not on its title"); assert.ok(await eye(() => document.querySelector(".s-app").inert), "the page under it is not inert");
+  const words = await eye(() => document.querySelector(".s-help .s-drawer-body").innerText.split(/\s+/).filter(Boolean).length); assert.ok(words > 20 && words <= 150, `${words} words`);
+  await p.keyboard.press("Escape"); await p.waitForTimeout(150);
+  assert.equal(await shown(), "none"); assert.equal(await at(), "Help", "Escape does not give the focus back");
+  await p.click(".s-hdr [aria-label=Help]"); await p.waitForTimeout(150); assert.notEqual(await eye(() => getComputedStyle(document.body, "::after").backgroundColor), "rgba(0, 0, 0, 0)", "the page under it is not dimmed");
+  await p.mouse.click(300, 500); await p.waitForTimeout(150); assert.equal(await shown(), "none", "a press on the dim page does not close it"); assert.equal(await at(), "Help");
+  await p.locator("#q").focus(); await p.keyboard.type("?"); assert.equal(await shown(), "none", "a ? typed in a field opened it"); await p.fill("#q", "");
+  await p.locator(".s-tab").nth(1).focus(); await p.keyboard.press("?"); await p.waitForTimeout(150);
+  assert.equal(await shown(), "flex"); assert.equal(await at(), "Keys", "? does not open it at its keys");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(150); assert.equal(await at(), "All requests");
+});
+await go("compact-rows.html");
+await it("rows are made compact in the Columns menu, and the choice is kept (U10)", async () => {
+  const dense = () => eye(() => document.querySelector("#dn-requests").classList.contains("s-tbl--dense"));
+  await p.click("[data-pop=dn-cols]"); await p.keyboard.press("End"); assert.equal(await at(), "Compact"); await p.keyboard.press("Enter");
+  assert.ok(await dense(), "not compact"); assert.ok(!await eye(() => document.querySelector("#dn-cols").hidden), "the menu closed");
+  await go("compact-rows.html"); assert.ok(await dense(), "the choice was not kept");
+  await p.click("[data-pop=dn-cols]"); await p.click("[data-dense=false]"); assert.ok(!await dense(), "not roomy again"); await p.keyboard.press("Escape");
+});
+await go("named-views.html");
+await it("a search in a long Views menu narrows it, and says how many are left (U7, Y8)", async () => {
+  await p.locator(".doc-ex", { has: p.locator("#nv-find") }).locator(".s-fsel>summary").first().click(); await p.locator("#nv-find").fill("late"); await p.waitForTimeout(900);
+  assert.deepEqual(await eye(() => [...document.querySelectorAll("#nv-find ~ [role=group] .s-more-i")].filter(a => a.getClientRects().length).map(a => a.textContent)), ["Late", "North office, late"]);
+  assert.equal(await eye(() => [...document.querySelectorAll(".s-said[role=status]")].map(e => e.textContent).join("")), "2 results");
+  await p.locator("#nv-find").fill("zzz"); assert.ok(await eye(() => !document.querySelector("[data-none]").hidden), "nothing says none is left");
   await p.keyboard.press("Escape");
 });
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

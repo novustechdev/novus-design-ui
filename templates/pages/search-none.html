@@ -1,4 +1,5 @@
 title: Search
+page: list
 says: Nothing matches. It says what was looked for, offers the nearest word, and takes away the filter that narrows it, each in one press.
 ---
 <div class="s-pg-head"><div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Search</h1></div></div></div>
@@ -8,6 +9,7 @@ says: Nothing matches. It says what was looked for, offers the nearest word, and
     <input class="s-input" id="q" type="search" value="harbur">
     {{i:search}}
   </div>
+  <details class="s-ffold"><summary>{{i:filter}}Filters<span class="s-ffold-n"></span></summary></details>
   <details class="s-filterbar-g s-fsel" data-set="false">
     <summary><span class="s-filterbar-l">Kind</span><span class="s-fsel-v">Any</span>{{i:chevron-down}}</summary>
     <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Any</button><button class="s-chip" type="button" aria-pressed="false">Requests</button><button class="s-chip" type="button" aria-pressed="false">Suppliers</button><button class="s-chip" type="button" aria-pressed="false">Files</button><button class="s-chip" type="button" aria-pressed="false">People</button></div>

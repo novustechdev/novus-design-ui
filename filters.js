@@ -1,7 +1,8 @@
-/* Novus design system 1.11, filters. Optional, beside kit.js. A filter bar with data-sift narrows what is already in
-   the page, here and now, and says how many are left (Y8). A product that filters on its server leaves this file out:
-   its filter bar sends the choice and the server sends the rows. The markup is in COMPONENTS.md, Filter bar. It loads
-   nothing and sends nothing. Load it after kit.js: <script src="/design/filters.js" defer></script> */
+/* Novus design system 1.12, filters. Optional, beside kit.js. A filter bar with data-sift narrows what is already in
+   the page, here and now, and says how many are left (Y8). A search with data-find narrows the long menu it stands in,
+   such as Views. A product that filters on its server leaves this file out: its filter bar sends the choice and the
+   server sends the rows. The markup is in COMPONENTS.md, Filter bar and Named views. It loads nothing and sends
+   nothing. Load it after kit.js: <script src="/design/filters.js" defer></script> */
 (function (global) {
   "use strict";
   var doc = document;
@@ -29,6 +30,22 @@
     if (!quiet) all("[data-said]", box).forEach(function (e) { var words = n ? global.NovusKit.word("found", { count: n }) : global.NovusKit.word("noneFound"); e.textContent = ""; setTimeout(function () { e.textContent = words; }, 300); });
   }
 
+
+  /* ---- A search at the top of a long menu, such as Views past about fifteen (U7). data-find on its field keeps the
+     items of each group (role="group") that hold what is typed; a group with none left goes, [data-none] shows when
+     nothing is left, and once typing stops a screen reader hears how many there are (Y8). ---- */
+  function find(field) {
+    var menu = field.closest(".s-filterbar-c,.s-more-menu"), words = field.value.trim().toLowerCase(), n = 0;
+    all("[role=group]", menu).forEach(function (g) {
+      var left = all(".s-more-i", g).filter(function (i) { i.hidden = i.textContent.toLowerCase().indexOf(words) < 0; return !i.hidden; }).length;
+      g.hidden = !left;
+      n += left;
+    });
+    all("[data-none]", menu).forEach(function (e) { e.hidden = n > 0; });
+    clearTimeout(field.says);
+    field.says = setTimeout(function () { global.NovusKit.announce(n ? global.NovusKit.word("found", { count: n }) : global.NovusKit.word("noneFound")); }, 700);
+  }
+  doc.addEventListener("input", function (event) { if (event.target.matches("[data-find]")) find(event.target); });
 
   // kit.js marks the chip that was pressed first, then this narrows the page.
   doc.addEventListener("click", function (event) {

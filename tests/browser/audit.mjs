@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /* Opens every page of site/ in light and dark at 1440 and 390 px, and at 320 px once. It stops on a script error, a file from another host, sideways scroll,
-   text under 13 px and anything axe finds. Documents are paper: they are checked for errors, outside files and axe only. */
+   text under 13 px and anything axe finds. Documents are paper: they are checked for errors, outside files and axe only. Each screen, in light at 1440
+   and 390, is held to the budget of its kind as look measures it: its parts, its length, its first screen and its prose (R2, R3, P6, W2). */
 import { join } from "node:path";
 import { axe, launch, pagesOf, SITE } from "./browser.mjs";
+import { SIGHT, judge } from "../../tools/look.mjs";
 const found = new Map(), browser = await launch(); let views = 0;
 const add = (what, detail, where) => { const k = `${what}: ${detail}`; found.set(k, [...(found.get(k) || []), where]); };
 for (const [width, height, themes] of [[1440, 900, ["light", "dark"]], [390, 844, ["light", "dark"]], [320, 640, ["light"]]]) for (const colorScheme of themes) {
@@ -16,6 +18,7 @@ for (const [width, height, themes] of [[1440, 900, ["light", "dark"]], [390, 844
       if (!paper) {
         const side = await page.evaluate(() => { const d = document.documentElement, m = document.querySelector(".s-main"); return Math.max(d.scrollWidth - d.clientWidth, m ? m.scrollWidth - m.clientWidth : 0); }); if (side > 1) add("sideways scroll", `${side} px`, where);
         for (const s of await page.evaluate(() => [...document.querySelectorAll("body *")].filter(e => [...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()) && e.getClientRects().length && !e.closest("svg,sup,sub") && parseFloat(getComputedStyle(e).fontSize) < 13 && parseFloat(getComputedStyle(e).fontSize) > 0).map(e => `${e.className || e.tagName} ${getComputedStyle(e).fontSize}`).slice(0, 4))) add("text under 13 px", s, where);
+        if (file.startsWith("screens") && colorScheme === "light" && width !== 320) { await page.evaluate(() => document.fonts.ready); for (const f of judge(await page.evaluate(SIGHT)).found) add(`${f.code} ${f.what}`, f.fix, where); }
       }
       if (width !== 320 && !(paper && phone)) {
         await page.evaluate(axe);

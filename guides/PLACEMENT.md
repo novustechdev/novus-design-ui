@@ -55,17 +55,22 @@ eye and the pointer find it without reading the others.
 | The title's line | one solid, two outlined, More |
 | A section's title line | two outlined |
 | The end of a row | one act, and its menu |
-| A dialog, a save bar | two |
+| A save bar on a form, a dialog | two |
+| The outcomes of a record or a decision, in its gate, title line or bar | four (U25) |
 | The bar for ticked rows | three, and More |
+
+More holds two acts or more. When only one would go there, the last outlined act goes with it. `check` and `look` count the acts
+in each place, on a page that says its kind (R1). A split button and a segmented control count once each. A section's title line
+is its head with the acts beside it (`s-card-acts`), or the row of its title (`s-head2-row`).
 
 **P5. What cannot be undone stands apart.** It is last in the menu, after a line, in red words. It is never beside the solid button
 and never the solid button of a page. The red solid button exists only in the dialog that asks (U3).
 
 ## The first screenful
 
-**P6. The first row of a list starts within 420 px of the top**, on a window of 1440 by 900, so at least eight rows are seen without
-scrolling. That is the header, the title, one row of filters, and either tabs or figures. Not both. On a record, the state, what
-it waits for and the reasons are inside the first screenful.
+**P6. The first row of a list starts within 420 px of the top**, on a window of 1440 by 900. So at least eight rows are seen, or all
+of them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of
+filters, and either tabs or figures. Not both.
 
 | Part | Takes |
 |---|---|
@@ -76,8 +81,15 @@ it waits for and the reasons are inside the first screenful.
 | Filters | 64 px |
 | The table's head | 42 px |
 
-When something does not fit in 420 px, remove in this order: the line under the title, the figures (they belong on the dashboard),
-a filter nobody uses.
+On a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a
+count, and the search stays. A row is a small card (P14).
+
+At 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On
+a decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the
+record's state and next act, the decision's who asked and its bar, the dashboard's figures.
+
+When something does not fit, cut in the order of R5. On a list, that is the line under the title first, then the figures. `look`
+measures each kind at both widths.
 
 ## Order inside the content
 
@@ -126,8 +138,9 @@ above. A heading is nearer to its section than to the section before. A mistake 
 filter is above the list it narrows, and a total is under the column it adds.
 
 **P14. The order on a phone is the same order.** One column, the zones of P1 from top to bottom, nothing moved ahead of the title. The two
-buttons of a bar share its width. A table's row becomes a small card with its name on top. Anything hidden at this width can
-still be reached in one press.
+buttons of a bar share its width. A list's row that opens a record or a drawer becomes a small card. Its name and its state are on
+the first line, three lines at most. A column marked `s-col-low` steps aside, as it does on a narrow window. The drawer and the
+record still show it. A table of controls keeps every control. Anything hidden at this width can still be reached in one press.
 
 **P15. Nothing floats.** No round button in the corner, no chat bubble over the list, no banner that slides in. What is always there is in
 the header or the bar at the foot, and both keep their own room.
@@ -145,7 +158,13 @@ the header or the bar at the foot, and both keep their own room.
 | To work on it, change more, or send someone its address | its own page |
 | To compare two or more | its own page, side by side |
 
-A drawer never opens a drawer, and a dialog never opens a dialog. Work that needs a second layer is a page.
+A drawer never opens a drawer, and a dialog never opens a dialog. Nothing closed opens something closed. A drawer holds what
+decides the next step. That is the facts, the reasons, one table of five rows at most, one note and its acts. It may end in one
+disclosure for raw data, with nothing closed inside it. More than that is the record's page. A dialog asks one question: no table,
+tabs or steps, three fields at most and two acts (P4). A list of up to five names is not a table. A Tree and the filter menus are
+not disclosures here. Work that needs more is a page.
+
+`check` and `look` find a disclosure inside another, tabs or a table in a dialog, and a drawer or a dialog that holds more.
 
 ## I have this, where does it go
 
@@ -189,4 +208,4 @@ A drawer never opens a drawer, and a dialog never opens a dialog. Work that need
 | A column on the right with buttons and a form | facts only (P8) |
 | An act in the page's head that needs rows to be ticked first | the bar that appears when they are (P2) |
 | The state of a record only in the facts column | a tag beside the title, where it is read first |
-| A dialog with a table, tabs and a form in it | a page |
+| A dialog with a table, tabs and a form in it | a page (P16) |

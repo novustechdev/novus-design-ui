@@ -8,7 +8,7 @@ import { theme } from "../tools/theme.mjs";
 import { forFile, jsx } from "../tools/jsx.mjs";
 
 const [command = "help", ...rest] = process.argv.slice(2), flags = {}, words = [];
-const TAKES = new Set(["to", "accent", "name", "agents", "base", "out", "max", "width", "theme"]);
+const TAKES = new Set(["to", "accent", "name", "agents", "base", "out", "max", "width", "theme", "why", "storage-state", "tasks", "origin"]);
 for (let i = 0; i < rest.length; i++) { const m = rest[i].match(/^--([\w-]+)(?:=(.*))?$/); if (!m || /^(show|find)$/.test(command) && !/^(jsx|whole|help)$/.test(m[1])) words.push(rest[i]); // show --gap-peer: a token, not an option
   else flags[m[1]] = m[2] ?? (TAKES.has(m[1]) ? rest[++i] : true); }
 const say = t => process.stdout.write(t + "\n"), stop = (t, code = 2) => { process.stderr.write(t + "\n"); process.exit(code); };
@@ -27,12 +27,15 @@ const HELP = `novus-design-kit ${design.version}
   show <name> [--jsx]           one component with its markup, one rule (C2), one token (--gap-peer), one page (list),
                                 one class (s-sel), one guide (charts), one script (charts.js)
   list <what>                   components, rules, tokens, icons, pages, guides, classes
-  add <page> [file]             put a finished page into this product: list, record, form, settings, approve, dashboard,
+  add <page> [file]             put a finished page into this product: list, record, form, settings, decision, dashboard,
                                 sign-in, empty, error and more. A file that ends in .tsx, .jsx, .vue or .svelte is written for that
   check <paths>                 say what is not in the kit, and what to write instead
        [--json] [--look] [--words] [--chars] [--github]
-  look <page or address>        pictures in light and dark at 1440 and 390 px, and what only a browser can see
-       [--width 390] [--theme dark] [--out folder]
+  look <page or address>        pictures in light and dark at 1440 and 390 px, what only a browser can see, and what is
+       [--width 390] [--theme dark] [--out folder]   over the budget of the page's kind, with every tab pressed
+       [--storage-state state.json]                  a Playwright storage state, for pages behind a sign-in
+  look --budget [pages]         every page in one browser at both widths, its counts kept in novus-budget.json (R7)
+       [--write] [--why "reason"] [--tasks presses.json] [--origin http://localhost:5173] [--storage-state state.json]
   pdf <document> [file.pdf]     print a report, slides or a letter, and stop when something does not fit
   theme --accent "#0F766E"      a product's own accent, checked for contrast in both themes
   doctor                        which version this product has, whether a copy has changed, whether two versions are mixed
@@ -88,7 +91,8 @@ function init() {
 
 /* ---- add */
 function add() {
-  const [name = "", file] = words, pages = design.templates, t = pages.find(x => x.name === name || basename(x.file) === name);
+  // A page says its kind in data-page (R1), so the kind is a name too: decision is the approve page.
+  const [asked = "", file] = words, name = { decision: "approve" }[asked] || asked, pages = design.templates, t = pages.find(x => x.name === name || basename(x.file) === name);
   if (!t) stop(`${name ? `There is no page called ${name}.` : "Name a page."} ${near(name || "", pages.map(x => x.name)) ? `Did you mean ${near(name, pages.map(x => x.name))}?` : ""}\n${pages.map(x => `  ${x.name.padEnd(18)}${x.about}`).join("\n")}`);
   const out = file || join(existsSync("public") && /html$/.test(t.file) ? "public" : ".", basename(t.file)); if (existsSync(out) && !flags.force) stop(`${out} is already there. Name another file, or add --force.`);
   mkdirSync(dirname(resolve(out)), { recursive: true });
@@ -145,16 +149,18 @@ function check() {
   if (flags.kit) { const c = contrast(); c.low.forEach(say); const r = checkPaths(["pages", "templates", "covers", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"].map(f => join(ROOT, f)).filter(existsSync)); r.found.forEach(h => say(line(h))); say(`${c.pairs} pairs of colours, ${r.files} files, ${c.low.length + r.found.length} found`); process.exit(c.low.length + r.found.length ? 1 : 0); }
   if (!words.length) stop("Name the files or folders to check: npx novus-design-kit check src");
   let r; try { r = checkPaths(words, { only: ONLY() }); } catch (e) { stop(e.message); }
-  if (flags.json) say(JSON.stringify({ version: design.version, files: r.files, found: r.found }, null, 1));
+  if (flags.json) say(JSON.stringify({ version: design.version, files: r.files, found: r.found, passed: r.passed }, null, 1));
   else if (flags.github) { for (const h of r.found) say(`::error file=${here(resolve(h.file))},line=${h.line},title=${h.code}::${h.what}: ${h.sample}. Write: ${h.fix}`); say(`${r.found.length} found in ${r.files} files`); }
   else {
     const most = +(flags.max || 200); r.found.slice(0, most).forEach(h => say(line(h)));
     if (r.found.length > most) say(`... and ${r.found.length - most} more. Add --max ${r.found.length} to see them all`);
+    if (r.passed) say(`${r.passed} ${r.passed > 1 ? "pages" : "page"} over budget passed over: novus-budget.json keeps the counts, and none rose (R7)`);
     say(r.found.length ? `\n${r.found.length} found in ${r.files} files. "npx novus-design-kit show C2" explains a rule` : `Nothing found in ${r.files} files. This cannot see what a page looks like. Now: npx novus-design-kit look <page>`);
   }
   process.exit(r.found.length ? 1 : 0);
 }
-/* After an assistant has changed a file: what it reads on stdin names the file, and what it gets back is what to fix. */
+/* After an assistant has changed a file: what it reads on stdin names the file, and what it gets back is what to fix. A page that
+   novus-budget.json keeps is not stopped for being over its budget, while no count rises (R7): checkPaths sees to it. */
 function hook() {
   let d; try { d = JSON.parse(readFileSync(0, "utf8")); } catch { process.exit(0); }
   const f = d?.tool_input?.file_path; if (!f || !existsSync(f) || !/\.(css|scss|html|jsx?|tsx?|vue|svelte|razor|cshtml)$/.test(f) || /\.(test|spec)\./.test(f)) process.exit(0);
@@ -163,14 +169,28 @@ function hook() {
 }
 
 /* ---- look */
+const finding = f => `  ${f.code && !f.what.startsWith(f.code + " ") ? `${f.code} ` : ""}${f.what}${f.where?.length ? `\n      at ${f.where.join(", ")}` : ""}${f.fix ? `\n      write: ${f.fix}` : ""}`;
 async function see() {
+  const { look, lookBudget, summary } = await import("../tools/look.mjs"), storage = flags["storage-state"] ? String(flags["storage-state"]) : null;
+  if (flags.why && !flags.write) stop('--why goes with --write: npx novus-design-kit look --budget --write --why "History moves to a tab in May"');
+  if (flags.budget) return budgetLook(lookBudget, summary, storage);
   if (!words.length) stop("Name a page or an address: npx novus-design-kit look public/list.html");
-  const { look } = await import("../tools/look.mjs"); let bad = 0;
+  let bad = 0;
   for (const w of words) {
-    let r; try { r = await look(w, { out: String(flags.out || ".novus-look"), ...(flags.width ? { widths: String(flags.width).split(",").map(Number) } : {}), ...(flags.theme ? { themes: [String(flags.theme)] } : {}) }); } catch (e) { stop(e.message, 1); }
-    say(`${w}\n${r.pictures.map(p => `  ${here(resolve(p.file))}`).join("\n")}`); for (const f of r.found) say(`  ${f.what}\n      at ${f.where.join(", ")}`); bad += r.found.length;
+    let r; try { r = await look(w, { out: String(flags.out || ".novus-look"), storage, ...(flags.width ? { widths: String(flags.width).split(",").map(Number) } : {}), ...(flags.theme ? { themes: [String(flags.theme)] } : {}) }); } catch (e) { stop(e.message, 1); }
+    say(`${w}\n${r.pictures.map(p => `  ${here(resolve(p.file))}`).join("\n")}`); for (const l of summary(r.budget)) say(`  ${l}`); for (const f of r.found) say(finding(f)); bad += r.found.length;
   }
   say(`\n${bad ? `${bad} found in the browser. ` : "Nothing found in the browser. "}Open the pictures and read them: the title, the state, the one solid button, what touches, what is cut`); process.exit(bad ? 1 : 0);
+}
+/* Every page in one browser, held to its kind's budget, and the counts kept in novus-budget.json (R7, R8, R6). */
+async function budgetLook(lookBudget, summary, storage) {
+  let r; try { r = await lookBudget(words, { write: !!flags.write, why: flags.why ? String(flags.why) : "", storage, tasks: flags.tasks ? String(flags.tasks) : null, origin: flags.origin ? String(flags.origin) : null, out: flags.out ? String(flags.out) : null }); } catch (e) { stop(e.message, 1); }
+  for (const page of [...new Set(r.states.map(m => m.page))]) { say(page); for (const l of summary(r.states.filter(m => m.page === page))) say(`  ${l}`); }
+  if (r.found.length) { say("\nOver the budget"); for (const f of r.found) say(`${f.page}\n${finding(f)}`); }
+  if (r.kept.length) { say(`\nKept in ${here(r.file)}, and no count rose`); for (const f of r.kept) say(`${f.page}\n${finding({ ...f, fix: null })}`); }
+  if (r.review.length) { say("\nFor a person to decide"); for (const f of r.review) say(`${finding(f)}\n      on ${f.pages.join(", ")}`); }
+  say(`\n${r.found.length ? `${r.found.length} over the budget. ` : "Nothing over the budget. "}${r.wrote ? `Wrote ${here(r.file)}. ` : ""}Open the pages and read them too: a count is not a design review`);
+  process.exit(r.found.length ? 1 : 0);
 }
 
 /* ---- */

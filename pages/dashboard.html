@@ -78,7 +78,7 @@
     <button class="s-icbtn s-navtoggle" type="button" data-nav-toggle aria-expanded="true" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#menu"/></svg></button>
     <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
     <div class="s-hdr-sp">
-      <button class="s-icbtn" type="button" aria-label="Help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
+      <button class="s-icbtn" type="button" aria-label="Help" aria-controls="help" aria-keyshortcuts="?" data-open="help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
       <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
       <div class="s-more">
         <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
@@ -93,7 +93,7 @@
     </div>
   </header>
   <!-- The page. Its zones stand in this order (P1). Leave out what it does not need. -->
-  <main class="s-main" id="main" tabindex="0"><div class="s-view">
+  <main class="s-main" id="main" tabindex="0"><div class="s-view" data-page="dashboard">
 <div class="s-pg-head">
   <div class="s-pg-head-main"><div class="s-h1-row"><h1 class="s-h1">Dashboard</h1></div><div class="s-subtitle">Updated 09:40</div></div>
   <div class="s-pg-actions"><div class="s-viewsw" role="group" aria-label="Period"><button class="s-viewsw-s s-viewsw-on" type="button" aria-pressed="true">Today</button><button class="s-viewsw-s" type="button" aria-pressed="false">7 days</button><button class="s-viewsw-s" type="button" aria-pressed="false">30 days</button></div></div>
@@ -106,10 +106,10 @@
 </div>
 <div class="s-grid s-g2">
   <a class="s-callout s-callout--danger" href="record.html"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#clock"/></svg></span><b class="s-callout-h">REQ-1047 is 40 minutes late</b><span class="s-callout-b">Supplier is not approved yet. Harbour Supplies Ltd, USD 18,400.00.</span></a>
-  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#warning"/></svg></span><b class="s-callout-h">Field sales is over its budget by USD 1,250</b><span class="s-callout-b">Two requests wait on it. The budget closes on 31 Dec.</span></a>
+  <a class="s-callout s-callout--attention" href="#"><span class="s-callout-i"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#warning"/></svg></span><b class="s-callout-h">Field sales is over its budget</b><span class="s-callout-b">USD 1,250 over, and the budget closes on 31 Dec. Two requests wait.</span></a>
 </div>
 <section class="s-card">
-  <header><div class="s-card-head"><h2>Due today</h2><div class="s-card-meta"><span class="s-count">3</span></div></div><div class="s-card-acts"><a class="s-btn s-btn3" href="list.html">See all waiting</a></div></header>
+  <header><div class="s-card-head"><h2>Due today</h2><div class="s-card-meta"><span class="s-count">3</span></div></div><div class="s-card-acts"><a class="s-btn s-btn3" href="list.html">Show all 12 waiting</a></div></header>
   <div class="s-scroll"><table class="s-tbl"><thead><tr><th>Request</th><th>Owner</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th>Due</th></tr></thead><tbody>
         <tr tabindex="0"><td><a href="record.html">REQ-1047</a></td><td data-label="Owner"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true" data-name="Alex Morgan">AM</span><span><b>Alex Morgan</b></span></span></td><td data-label="Reason"><span class="s-cat s-c2">Supplier is not approved yet</span></td><td class="s-num" data-label="Cost">USD 18,400.00</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td data-label="Due">Today, 09:00</td></tr>
         <tr tabindex="0"><td><a href="record.html">REQ-1051</a></td><td data-label="Owner"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true" data-name="Alex Morgan">AM</span><span><b>Alex Morgan</b></span></span></td><td data-label="Reason"><span class="s-cat s-c1">Over the team's budget</span></td><td class="s-num" data-label="Cost">USD 6,250.00</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td data-label="Due">Today, 17:00</td></tr>
@@ -127,6 +127,18 @@
   </div></main>
 
 </div>
+<!-- The Help panel (U18): what this page is for, its keys and its words, 150 words at most. The help sign opens it, and ? opens it at its keys. -->
+<aside class="s-drawer s-help" id="help" aria-labelledby="help-h">
+  <header class="s-drawer-head"><button class="s-btn s-btn3 s-drawer-back" type="button" data-close>Back</button><h2 class="s-drawer-title" id="help-h" tabindex="-1">Help</h2><button class="s-icbtn" type="button" aria-label="Close help" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></header>
+  <div class="s-drawer-body"><div class="s-stack">
+<p>What needs you now and what is due today, then how the day goes.</p>
+<div class="s-stack s-stack--tight"><h3 data-keys tabindex="-1">Keys</h3>
+<dl class="s-kv"><dt><kbd>Enter</kbd></dt><dd>Open the figure or the request in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>
+<div class="s-stack s-stack--tight"><h3>Words</h3>
+<dl class="s-kv"><dt>Waiting</dt><dd>It needs a decision from you or your team.</dd><dt>Late</dt><dd>Past the time it was due.</dd><dt>Over budget</dt><dd>A team asked for more than its budget has left.</dd></dl></div>
+<p><a href="#">Guide to the dashboard</a></p>
+  </div></div>
+</aside>
 <script src="/design/kit.min.js" defer></script>
 </body>
 </html>

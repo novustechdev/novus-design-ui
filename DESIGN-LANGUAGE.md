@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.11, 24 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.12, 24 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -11,6 +11,7 @@ review, a test or a commit can point to it.
 | C | consistency | this file |
 | B | condition builders | this file |
 | P | what stands where, and in which order | [guides/PLACEMENT.md](guides/PLACEMENT.md) |
+| R | how much a page holds: its parts, its length, and how a product with many features stays simple | [guides/BUDGETS.md](guides/BUDGETS.md) |
 | M | the menu and its children, the way back, tabs, links | [guides/MENU.md](guides/MENU.md) |
 | S | the sign-in pages and their cover | [guides/SIGN-IN.md](guides/SIGN-IN.md) |
 | I | icons, the product's mark, the favicon | [guides/ICONS.md](guides/ICONS.md) |
@@ -29,8 +30,8 @@ Whole screens to start from are in [guides/SCREENS.md](guides/SCREENS.md).
 
 ## 1. Principles
 
-1. **One page, one question.** A page opens on the thing its reader came to do. Anything that answers
-   another question is a tab, a drawer or another page.
+1. **One page, one job.** A page opens on the thing its reader came to do, and holds a few parts (R1,
+   R2). Every feature stays in the product, and the rest is one press away (R4).
 2. **The list is the page.** People work down a list. It starts in the first screenful, and what stands
    above it is a title, one row of filters, and tabs or figures.
 3. **Show the answer, then the evidence.** A record opens on its state and the reasons for it. Raw
@@ -173,8 +174,11 @@ holds is wider; the fields in it keep their own widths.
 **L7. A section opens the same way every time.** Its title; under it, 4 px away, one line that says what
 it is for; then its content, 24 px below.
 
-**L8. A long form is one page with an index.** Not a wizard: the people who use it use it often. The index
-stands beside the form on a desktop and becomes a strip of marks at the top on a phone.
+**L8. A long form is one page with an index.** First cut what is not needed: a field nobody reads, a value
+the product knows, a default nearly always right. Then, for work people do often, one page with an index, not
+a wizard. Steps only for what is done once or rarely, three to eight of them. The index stands beside the form
+on a desktop and becomes a strip of marks at the top on a phone. `check` finds steps of fewer than three or more
+than eight.
 
 **L9. The save bar is docked.** It sits at the bottom of the page, the width of the form, and the page
 keeps its height free so it never covers the field a person is in (WCAG 2.4.11).
@@ -297,6 +301,7 @@ the person tries to save; then it is a mistake, in red.
 **F10. Choose the control by the answer.** The table is in `COMPONENTS.md`, "Choosing a control". A
 segmented control switches a view at once. Inside a condition or a sentence it may also hold a saved
 answer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.
+`check` finds more than four radio buttons in one group: from five, a dropdown.
 
 **F11. A period is one field.** Its two days are typed or picked in one place, never in two date fields
 that can disagree. The periods most people want, such as "Last 7 days", are offered first and take one
@@ -313,7 +318,8 @@ pasted keeps its words and only the marks the field offers, and the text stays p
 ## 7. Consistency
 
 **C1. One value, one control.** A value is set in one place on a page. Anywhere else it is shown, it is
-text, with a way to the place where it is set.
+text, with a way to the place where it is set. Across the product, each list, count, setting and decision has
+one home (R6).
 
 **C2. One solid button.** A page, a dialog and a drawer each have one solid button at most: the thing it is
 for. Everything else is outlined. A page's solid button stands in its head, or in the save bar on a form
@@ -321,7 +327,7 @@ page. A drawer beside a list may show its own, because it acts on the row.
 
 **C3. Each kind of help has one look.** The line under a section title says what it is for. A hint says how
 to answer one field. A note (`s-callout`) says something true that changes what the reader does. A
-tooltip names an unlabelled thing. None of them explains how the screen works.
+tooltip names an unlabelled thing. None of them explains how the screen works (W8).
 
 **C4. Sentence case for everything a person reads.** Titles, buttons, tabs, columns, tags, labels. A code
 appears only where a person matches or copies it exactly, in mono. A stored value in capitals or with
@@ -385,8 +391,8 @@ Groups inside groups are not drawn unless the stored rule can hold them.
 ## 9. Kinds of page
 
 A screen is one of seven, each with one order of parts and an example to copy: a list, a record, a decision, a dashboard, a
-form, settings, or sign-in. [The example screens](guides/SCREENS.md) show each one and say which to choose. If a screen does
-not fit any, it is usually two screens.
+form, settings, or sign-in. [The example screens](guides/SCREENS.md) show each one and say which to choose. A screen does its
+kind's job only (R1). It holds what its kind allows (R2), and is as long as its kind allows (R3).
 
 Every page also has its other states, designed and not left over: loading, empty, nothing matches, error, and not allowed.
 
@@ -414,7 +420,9 @@ A line it is wrong about carries `novus-ok` in a comment, with the reason. That 
 - [ ] It is one of the seven kinds of page, and it has a place in the menu (M2).
 - [ ] Its zones stand in the fixed order, and every act stands at the level of what it acts on (P1, P2).
 - [ ] It has one solid button, or none, at the outer end of its row (C2, P3).
-- [ ] The list, or the answer, is in the first screenful at 1440 by 900 (P6).
+- [ ] It holds what its kind allows (R2), its first screen holds what P6 asks, and it is as long as R3 allows: `look` finds
+  nothing over.
+- [ ] Nothing on it explains how it works, and its prose is 80 words at most (W8, W2).
 - [ ] Every gap is one of the five and every padding one of the five, set by the parent, and nothing touches (L1 to L3, L11).
 - [ ] Every field has its label above, its width, its unit inside and all its states (F1 to F9).
 - [ ] Every part has one name, and every help has its one look (C3, C5).

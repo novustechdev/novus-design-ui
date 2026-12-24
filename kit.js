@@ -1,11 +1,11 @@
-/* Novus design system 1.11, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.12, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
    is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.11.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.12.0";
 
   /* ---- Every word kit.js shows (W15). English unless the product gives its own: NovusKit.words({ nextMonth: "..." }),
      or <script type="application/json" id="novus-words"> in the page. {count} is a number, written in the page's
@@ -69,7 +69,8 @@
 
   function read(name) { try { return localStorage.getItem(KEY + name); } catch (e) { return null; } }
   function write(name, value) {
-    try { if (value === null) localStorage.removeItem(KEY + name); else localStorage.setItem(KEY + name, value); } catch (e) { /* a private window */ }
+    // A private window may keep nothing.
+    try { if (value === null) localStorage.removeItem(KEY + name); else localStorage.setItem(KEY + name, value); } catch (e) { }
   }
   function all(selector, within) { return Array.prototype.slice.call((within || doc).querySelectorAll(selector)); }
   function wide() { return matchMedia("(min-width:1101px)").matches; }
@@ -110,10 +111,6 @@
     all("[data-nav-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", String(state === "open")); });
     if (remember && wide()) write("rail", state);
   }
-  function parentOf(button) { return button.parentElement; }
-  function rememberOpen() {
-    write("nav", all(".s-nav .s-navp>.s-navlink[aria-expanded=true]").map(function (b) { return b.getAttribute("aria-controls"); }).join(" "));
-  }
   function folded() { var shell = app(); return !!shell && wide() && shell.getAttribute("data-rail") === "closed"; }
   function closeFly(item) { item.classList.remove("is-fly"); item.firstElementChild.setAttribute("aria-expanded", String(item.dataset.open === "true")); }
   function openFly(item) {
@@ -132,7 +129,7 @@
     rail(wide() ? (read("rail") || shell.getAttribute("data-rail") || "open") : "closed");
     var saved = (read("nav") || "").split(" ");
     all(".s-nav .s-navp>.s-navlink[aria-controls]").forEach(function (button) {
-      var here = parentOf(button).querySelector('.s-navsub [aria-current="page"]');
+      var here = button.parentElement.querySelector('.s-navsub [aria-current="page"]');
       if (here || saved.indexOf(button.getAttribute("aria-controls")) > -1) button.setAttribute("aria-expanded", "true");
     });
     var current = shell.querySelector('.s-nav [aria-current="page"]');
@@ -540,7 +537,8 @@
     parts.box.setAttribute("aria-expanded", "true");
     picked = { select: select, box: parts.box, list: parts.list, key: parts.box };
     placeSelect();
-    if (picked) activate(select.selectedIndex); // a field off the screen closes its list at once
+    // A field off the screen closes its list at once.
+    if (picked) activate(select.selectedIndex);
   }
   function closeSelect(choose) {
     if (!picked) return;
@@ -591,7 +589,7 @@
   function keySelect(event, box) {
     var select = owner.get(box), key = event.key, alt = event.altKey, isOpen = !!picked && picked.box === box;
     if (!select || box.getAttribute("aria-disabled") === "true" || event.ctrlKey || event.metaKey) return;
-    var letter = key.length === 1 && key !== " " ? key : key === " " && now() - typedAt < 600 ? " " : "";
+    var letter = key.length === 1 && key !== " " ? key : key === " " && Date.now() - typedAt < 600 ? " " : "";
     if (!isOpen) {
       if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].indexOf(key) > -1 && !letter) {
         event.preventDefault();
@@ -701,7 +699,6 @@
     else if (key === "Escape") { event.preventDefault(); event.stopPropagation(); closeSelect(); }
     else if (key === "Tab") closeSelect();
   }
-  function now() { return Date.now(); }
   /* NovusKit.offer(field, list, words, pick, box): a field that is not a combobox, such as a text with mentions, opens the
      kit's list too. The rows of list that hold words show, the first is marked, the list stands under box (the field when
      left out, or anything with getBoundingClientRect, such as the caret), and the combobox's keys move it while the field has
@@ -757,7 +754,8 @@
   function dropOf(event) { var t = event.target; return t && t.closest ? t.closest(".s-drop,.s-file") : null; }
   ["dragenter", "dragover"].forEach(function (kind) {
     doc.addEventListener(kind, function (event) {
-      if (!withFiles(event) || event.defaultPrevented) return; // a target of the product's own took it
+      // A target of the product's own took it.
+      if (!withFiles(event) || event.defaultPrevented) return;
       event.preventDefault();
       var target = dropOf(event), input = target && target.querySelector('input[type="file"]'), takes = !!input && !input.disabled;
       event.dataTransfer.dropEffect = takes ? "copy" : "none";
@@ -786,7 +784,6 @@
      one stays in sight, NovusKit.wait(false) when it is there. The bar shows only after --wait and, once shown,
      stays at least as long, so it never flashes. The second argument is the region: s-main when left out. ---- */
   var waits = new WeakMap();
-  function waitMs() { return parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300; }
   function wait(on, where) {
     var region = where || doc.querySelector(".s-main") || doc.body, was = waits.get(region);
     if (on) {
@@ -797,14 +794,15 @@
       bar.setAttribute("aria-label", typeof on === "string" ? on : say("loading"));
       region.insertBefore(bar, region.firstChild);
       region.setAttribute("aria-busy", "true");
-      waits.set(region, { bar: bar, at: now() });
+      waits.set(region, { bar: bar, at: Date.now() });
       return;
     }
     if (!was) return;
     waits.delete(region);
     region.removeAttribute("aria-busy");
-    var gone = now() - was.at, ms = waitMs();
-    if (gone < ms) { was.bar.remove(); return; } // it was never seen
+    var gone = Date.now() - was.at, ms = parseFloat(getComputedStyle(root).getPropertyValue("--wait")) || 300;
+    // It was never seen.
+    if (gone < ms) { was.bar.remove(); return; }
     setTimeout(function () {
       was.bar.dataset.done = "";
       setTimeout(function () { was.bar.remove(); }, 2 * ms);
@@ -848,14 +846,15 @@
   }, true);
 
   /* ---- A drawer (Y3): data-open with its id, on a row's link or button, opens it beside the list or over it, and the focus goes to its
-     title. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to the first thing that opens
-     it when it was open from the start. Over the page, the rest of the page waits inert. ---- */
-  function drawer(box, from) {
+     title, or to "to" when it is given. Back, Close (data-close) and Escape close it, and the focus goes back to what opened it, or to
+     the first thing that opens it when it was open from the start. Over the page, the rest of the page waits inert. A drawer after
+     the shell, such as the Help panel, marks the body, and the whole shell waits, dimmed. ---- */
+  function drawer(box, from, to) {
     var home = box.closest(".s-app") || doc.body, back = box.from || doc.querySelector('[data-open="' + box.id + '"]') || doc.body;
     home.setAttribute("data-drawer", from ? "open" : "closed");
     all(":scope>*", home).forEach(function (part) { part.inert = !!from && !part.contains(box) && getComputedStyle(box).position === "fixed"; });
     if (from) box.from = from;
-    (from ? box.querySelector(".s-drawer-title") : back).focus();
+    (from ? to || box.querySelector(".s-drawer-title") : back).focus();
   }
 
   /* ---- One listener for each kind of act. ---- */
@@ -883,10 +882,11 @@
     if ((hit = at("[data-nav-toggle]"))) { rail(app().getAttribute("data-rail") === "open" ? "closed" : "open", true); return; }
     if (at(".s-navscrim")) { rail("closed"); return; }
     if ((hit = at(".s-nav .s-navp>.s-navlink[aria-expanded]"))) {
-      var item = parentOf(hit);
+      var item = hit.parentElement;
       if (folded()) { if (item.classList.contains("is-fly")) closeFly(item); else openFly(item); return; }
       hit.setAttribute("aria-expanded", String(hit.getAttribute("aria-expanded") !== "true"));
-      rememberOpen();
+      // The families left open are kept for the next page.
+      write("nav", all(".s-nav .s-navp>.s-navlink[aria-expanded=true]").map(function (b) { return b.getAttribute("aria-controls"); }).join(" "));
       return;
     }
     if (!at(".s-navp.is-fly")) all(".s-navp.is-fly").forEach(closeFly);
@@ -969,6 +969,8 @@
       if (hit.hasAttribute("data-toast")) toast(hit.getAttribute("data-toast"));
       return;
     }
+    // A press on the dim page beside a drawer after the shell, such as the Help panel, closes it.
+    if (event.target === doc.body && doc.body.getAttribute("data-drawer") === "open") { drawer(doc.querySelector("body>.s-drawer")); return; }
     // A press beside a dialog closes it, unless something was typed into it or it says data-keep.
     if (event.target.matches && event.target.matches("dialog[open]") && !event.target.hasAttribute("data-keep")) {
       var box = event.target.getBoundingClientRect(), typed = all("input,textarea,select", event.target).some(function (f) { return f.value !== f.defaultValue && f.type !== "checkbox" && f.type !== "radio" && f.tagName !== "SELECT"; });
@@ -1046,6 +1048,9 @@
       if (to) { event.preventDefault(); focusDay(day_.closest(".s-cal"), to); }
       return;
     }
+    // ? opens the Help panel at its keys, but not in a field, a dialog or another drawer (U8, U18).
+    var help = key === "?" && active && !active.closest("input,textarea,select,dialog,.s-drawer,[contenteditable]") && doc.querySelector(".s-help");
+    if (help) { drawer(help, active, help.querySelector("[data-keys]")); return; }
     var list = active && active.closest && active.closest('[role="menu"]');
     if (list && ["ArrowDown", "ArrowUp", "Home", "End"].indexOf(key) > -1) {
       var items = all('[role^="menuitem"]:not([disabled])', list), i = items.indexOf(active);
@@ -1086,7 +1091,8 @@
   function coverAgain(hero) {
     hero.removeAttribute("data-rested");
     hero.setAttribute("data-again", "");
-    void hero.offsetWidth; // the parts lose their runs here, and take new ones when the mark goes
+    // The parts lose their runs here, and take new ones when the mark goes.
+    void hero.offsetWidth;
     hero.removeAttribute("data-again");
     coverSays(hero);
   }

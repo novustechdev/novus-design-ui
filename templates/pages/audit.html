@@ -1,4 +1,5 @@
 title: Audit log
+page: list
 nav: audit.html
 says: A log. Who did what and when, newest first, at the exact time. A row opens the change beside the list. Nobody can edit an entry (U5).
 ---
@@ -15,6 +16,7 @@ says: A log. Who did what and when, newest first, at the exact time. A row opens
     <input class="s-input" id="q" type="search" placeholder="Person, record or value">
     {{i:search}}
   </div>
+  <details class="s-ffold"><summary>{{i:filter}}Filters<span class="s-ffold-n"></span></summary></details>
   <details class="s-filterbar-g s-fsel" data-set="true">
     <summary><span class="s-filterbar-l">Period</span><span class="s-fsel-v">Last 7 days</span>{{i:chevron-down}}</summary>
     <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="false">Any time</button><button class="s-chip" type="button" aria-pressed="false">Today</button><button class="s-chip" type="button" aria-pressed="true">Last 7 days</button><button class="s-chip" type="button" aria-pressed="false">Last 30 days</button></div>

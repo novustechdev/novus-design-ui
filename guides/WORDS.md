@@ -22,21 +22,27 @@ a title, a label, a button, a tag or a line that is not a sentence.
 | The line under it | 12 words | Requests your teams sent, and who decides each |
 | A section title | 5 words | Why it waits |
 | The line under a section title | 12 words | How much a team may spend before a request waits. |
-| A tab, a column head, a tag | 3 words | Waiting |
+| A tab | 2 words | Waiting |
+| A column head, a tag | 3 words | Waiting |
 | A button | 4 words, a verb first | Send for approval |
 | A label | 5 words | Most in one day |
 | A hint | 12 words | Approvers see this on every request it flags. |
 | A mistake under a field | 10 words | Enter an amount above zero. |
 | A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |
+| A paragraph on a product screen | 2 sentences; a model's summary 3 (W13) | |
 | A toast | 6 words | Sent to a supervisor |
 | A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |
 | A tooltip | 12 words | Points from every rule that fired. |
 | A cell of a table | 6 words, 2 lines | Over the team's budget |
 | A sentence anywhere | 20 words | |
+| The prose of a product screen: lines under titles, notes and paragraphs | 80 words | |
+
+Hints, mistakes and the lines of settings rows keep their own caps, and are not in the 80. `check` counts the words and sentences
+of each text in the markup, and `look` the prose of the page in sight. No cell of a table is checked: data never is.
 
 **W3. One idea in a sentence, the important word first.** "The feed stopped at 06:40", not "We would like to let you know that an issue occurred
 with the feed". Who does what: "A supervisor approves it", not "It will be approved by a supervisor". Now, not the future: "This removes 214
-requests".
+requests". `check` finds a sentence that starts There is, There are or Note that: start with the thing.
 
 **W4. A button is a verb and its thing.** It says what happens, so it can be understood without the title. The same act has the same word
 everywhere: if the button says Approve, so do the dialog, the toast and the history.
@@ -90,14 +96,21 @@ caused harm, and then a person writes it.
 | successfully | nothing: "Saved", not "Saved successfully" |
 | error occurred, something went wrong | what did not happen |
 | seamless, robust, powerful, effortless, cutting-edge | nothing |
-| enhance, streamline, empower, unlock, delve, elevate | say what it does |
+| enhance, streamline, empower, unlock, delve, elevate, showcase, foster, boast | say what it does |
+| serves as, stands as | is |
+| a wide range of, a variety of | the number, or nothing |
 | comprehensive, holistic, crucial, pivotal, vital | nothing |
 | Moreover, Additionally, Furthermore | start the sentence |
-| It is important to note that | nothing |
+| In summary, In conclusion, Overall, at the start of a sentence | nothing: the last line is not a summary |
+| It is important to note that, It is worth noting | leave it out |
+| Here you can, Welcome to, Use this page to, On this page you can, This page shows, This page lets, This page helps | leave it out: the page's help says it (U18) |
 | e.g., i.e., etc. | for example, that is, and stop the list |
 | and/or | or |
 | click, tap | choose, open, press |
 | the user | the person: approver, reviewer, requester |
+
+`check` finds these in any file, and the words that open a sentence only at its start. The list is read again once a year
+([Versions and changes](GOVERNANCE.md)).
 
 ## Characters
 
@@ -118,7 +131,8 @@ was pasted or written by a machine, and is cleaned:
 
 And the habits that give machine writing away even in plain characters: three things in a row where one would do, a heading over every two
 lines, the same point made again at the end, "not only this but also that", a question that answers itself, a sentence that says how good
-the product is. Cut them.
+the product is. Cut them. `check` finds "not only" and "but also" in one sentence: say both. Three things in a row and reading grades
+are not checked.
 
 **W10. Clean the product's own words, never people's.** `cleanText()` in `kit.js` does this for a text a model wrote and for text pasted into the product's
 own pages. `npx novus-design-kit check src` finds it in the source. Neither is ever used on a person's name, a reference, a message a
@@ -158,6 +172,7 @@ capitals.
 **W13. A model's text obeys the same lengths.** Ask for it short and check what comes back: at most three sentences for a summary, at most five points
 for a list, no headings, no bold, no greeting, no "I hope this helps". Numbers come from the record, not from the model. Run `cleanText()`, show it as
 plain text, mark it (C9), and say what it was made from: "From 6 requests and 2 notes". When it is cut, it is cut at the end of a sentence.
+`look` finds a summary of more than three sentences, or a list of more than five points.
 
 ## More than one language
 

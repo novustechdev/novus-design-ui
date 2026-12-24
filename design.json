@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.11.0",
+ "version": "1.12.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -42,7 +42,7 @@
   },
   "L8": {
    "title": "A long form is one page with an index",
-   "text": "Not a wizard: the people who use it use it often. The index\nstands beside the form on a desktop and becomes a strip of marks at the top on a phone.",
+   "text": "First cut what is not needed: a field nobody reads, a value\nthe product knows, a default nearly always right. Then, for work people do often, one page with an index, not\na wizard. Steps only for what is done once or rarely, three to eight of them. The index stands beside the form\non a desktop and becomes a strip of marks at the top on a phone. `check` finds steps of fewer than three or more\nthan eight.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "L9": {
@@ -137,7 +137,7 @@
   },
   "F10": {
    "title": "Choose the control by the answer",
-   "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.",
+   "text": "The table is in `COMPONENTS.md`, \"Choosing a control\". A\nsegmented control switches a view at once. Inside a condition or a sentence it may also hold a saved\nanswer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons.\n`check` finds more than four radio buttons in one group: from five, a dropdown.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "F11": {
@@ -157,7 +157,7 @@
   },
   "C1": {
    "title": "One value, one control",
-   "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set.",
+   "text": "A value is set in one place on a page. Anywhere else it is shown, it is\ntext, with a way to the place where it is set. Across the product, each list, count, setting and decision has\none home (R6).",
    "file": "DESIGN-LANGUAGE.md"
   },
   "C2": {
@@ -167,7 +167,7 @@
   },
   "C3": {
    "title": "Each kind of help has one look",
-   "text": "The line under a section title says what it is for. A hint says how\nto answer one field. A note (`s-callout`) says something true that changes what the reader does. A\ntooltip names an unlabelled thing. None of them explains how the screen works.",
+   "text": "The line under a section title says what it is for. A hint says how\nto answer one field. A note (`s-callout`) says something true that changes what the reader does. A\ntooltip names an unlabelled thing. None of them explains how the screen works (W8).",
    "file": "DESIGN-LANGUAGE.md"
   },
   "C4": {
@@ -337,7 +337,7 @@
   },
   "K6": {
    "title": "It says what it did not see",
-   "text": "The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so.",
+   "text": "The checker reads code. It cannot see a page. If the page was not opened in both themes and at both widths, the answer says so. It also gives what `look` found over the page's budget (R2, R3, P6).",
    "file": "guides/ASSISTANTS.md"
   },
   "K7": {
@@ -359,6 +359,46 @@
    "title": "The kit's files are not touched",
    "text": "A change goes into the product's own stylesheet, or into the kit itself, by the way in [Versions and changes](GOVERNANCE.md).",
    "file": "guides/ASSISTANTS.md"
+  },
+  "R1": {
+   "title": "One page, one kind, one job",
+   "text": "Every screen is one of seven kinds, and does that kind's job only\n([Example screens](SCREENS.md)). The kinds are list, record, decision, dashboard, form, settings and sign-in.\n\nA page may say its kind in `data-page`, on `s-view`, or on `main` where there is no `s-view`. `add` writes it. Without it, the\nchecks tell the kind from the page's parts. A page for one of its states keeps the kind it stands in. A page that is only a\nmessage, whose one part is `s-empty` or `s-err`, is held to R3 alone.\n\nA part that does a second job is a tab, a drawer or a page of its own. A list beside the record is a record, and its list counts\nas one part. A search a person builds is a list. Its filter row may hold a condition builder. Its result is a table or a chart,\none at a time (M20).\n\n`check` finds a `data-page` on `s-view` or `main` that is not one of the seven. A `data-page` anywhere else, such as on a pager's\nbutton, is not the page's. `look` names the kind it measured, and what told it. Figures with a filter row or pages, and no chart,\ntell a list.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R2": {
+   "title": "Each kind holds a few parts",
+   "text": "More than this, and the page is cut in the order of R5. On a record or a settings page, the\nnumbers are for each tab.\n\n| Kind | Sections | Tables | Charts | Saved fields | Notes |\n|---|---|---|---|---|---|\n| List | one, or one for each group of results | one | none, unless it is the table's other view (M20) | none outside the filter row | two |\n| Record, each tab | six, with the facts column | two, and four in the whole record, each of ten rows, then Show all ([Example screens](SCREENS.md)) | two, on a later tab; the first may hold a small trend that shows the state | one, for a note | one |\n| Decision | four | one: what changes | none | none: a reason is asked in the dialog | one |\n| Dashboard | four, after the figures | one: the rows due today | three | none | two |\n| Form | three, of two to six fields (P10); more with an index (L8) | one | none | what its sections hold | one |\n| Settings, each tab | six, and fifteen rows in all; more rows go to tabs ([Example screens](SCREENS.md)) | one | none | one a row | one |\n\n- Sign-in follows S6 and S8.\n- Ten acts on the face at most, on every kind. An act is a button, a button link or the head of a disclosure.\n- A segmented control, the filter row, the row of figures and a split button each count once. Plain links, tabs, pages, and\n  what sits in a row, a field or a chart's menu are not acts.\n- A saved field is a control whose value is kept, outside a table. A switch that only changes what is shown is not one.\n- A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for: a list\n  its table or chart, and one builder behind More filters; a record two charts, on a later tab; a dashboard its charts; a form\n  or a settings page one builder or one editor.\n- Elsewhere a builder shows its reading (B7) and links to its set-up page (R6).\n- A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab does not count.\n\n`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed. `look` also adds up the\ntables of a whole record, over its tabs.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R3": {
+   "title": "Each kind has a length",
+   "text": "A screen is the window's height, with the header. A page past its length is cut in the order of\nR5. What the first screen holds is in P6.\n\n| Kind | At 1440 by 900 | At 390 by 844 |\n|---|---|---|\n| List | opens at 25 rows a page, the person's choice kept ([Example screens](SCREENS.md)), and nothing after the foot | the same |\n| Record, each tab | two screens | three |\n| Decision | one and a half | two |\n| Dashboard | one and a half | three |\n| Form | two, three with an index | three, five with an index |\n| Settings, each tab | two | three |\n| A page that is only a message, of any kind | one | one |\n| Sign-in | one ([Sign-in](SIGN-IN.md)) | one |\n\nOn a decision, rows of what changes past the tenth do not count. The approver sees every change, and the bar stays in sight\n(P6). Lengths are measured in English. The sample data fills each list to its page and each record table to its cap. A print\nview or a report draft is a document ([Documents](DOCUMENTS.md)), not a screen.\n\n`look` measures each kind at both widths, with every tab pressed.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R4": {
+   "title": "Everything stays one press away",
+   "text": "Every feature stays in the product, and what a page does not show is one press away.\nThat is a tab, a drawer, More, Show all, or a disclosure at the end. A disclosure never holds the page's own state, its reasons,\na required field or its solid button.\n\nWhat a person must know before an act stands beside it, in one line. It says, for example, that the act cannot be undone, or\nthat a second person checks it. That line is not help, and W2's page prose does not count it. What the first screen holds is P6.\nThe face is chosen for the role, and stays where it is (M16).\n\n`check` and `look` find the page's state, a reason, a required field or the solid button inside a disclosure.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R5": {
+   "title": "A busy page is cut in this order",
+   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out what nobody acts on: a figure nobody opens, a column nobody reads, a line that repeats the title.\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R6": {
+   "title": "Everything has one home",
+   "text": "Each list, count, setting and decision has one page that owns it.\n\n- Other pages show its count or its reading, with a link to that page. They never hold a second copy with its own filters or\n  fields.\n- A kind of thing has one row, one drawer and one record, wherever it shows.\n- Rules and limits are set on their set-up page, at the end of the menu (M5). A record links to the rule that made it.\n- A daily page may offer one act that starts a set-up change, such as Add an exception. It opens filled in, in a dialog of\n  three fields or on the set-up page, and comes back.\n- The views a role opens on are set-up. A person saves their own views from the list (U7). C1 says the same for one page.\n\n`look --budget` finds a figure or a list title that stands on two pages. A person decides, because two pages may use one word\nfor two things. A state with an address of its own, such as an empty list, is named with its page under `states` in\n`novus-budget.json`, so it is not a second page.\n\nAdd an exception, from a row of a daily list:\n\n1. The row's menu holds Add an exception, with the row's other acts (P4).\n2. A dialog opens, filled in from the row: the rule, and the date the exception ends. Three fields at most (P16).\n3. Add exception closes it. The toast says what was added, and the focus goes back to the row.\n4. The rule's set-up page lists the exception, and the record links to it.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R7": {
+   "title": "A count over budget only falls",
+   "text": "A product keeps the counts that `look --budget` takes in `novus-budget.json`, beside its\ncode. A page over its kind's budget may stay while it is worked on. A count over the budget may fall, never rise. Under the\nbudget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count\nrises only with a reason written in the file, which review reads.\n\nOnly counts are kept. What is not a count is held on every page, kept or not, as lengths and prose are: a disclosure that holds\nwhat it must not (R4), too many acts in one place (P4), a drawer or a dialog that holds more than one step (P16), a fifth outcome\n(U25), a segmented control beside tabs (M20) and a second banner (U26).\n\n`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget. `--write` keeps the\ncounts, and lowers those that fell. A count rises only with `--write --why \"the reason\"`. `--storage-state` reaches pages behind a\nsign-in, and keeps them for that role. For a page that is a file, it also keeps what `check` counts in the file, under `static`,\nso `check` and the edit hook compare the file with the file.",
+   "file": "guides/BUDGETS.md"
+  },
+  "R8": {
+   "title": "A cut never costs a top task a press",
+   "text": "Each role names its three most frequent tasks. The product scripts them, and\ncounts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a\npage moves, about five people of that role try them.\n\nThe product's own browser test runs the scripts, and writes the presses and page changes of each, such as\n`{ \"Approve a request\": { \"presses\": 3, \"pages\": 2 } }`. `look --budget --tasks` keeps them, and they may fall and never rise (R7).",
+   "file": "guides/BUDGETS.md"
   },
   "G1": {
    "title": "The question chooses the chart",
@@ -497,7 +537,7 @@
   },
   "N3": {
    "title": "Only what the screen uses",
-   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `filters.js` only\non a page whose filter bar narrows what is already on it, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
+   "text": "`charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,\n`colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `filters.js` only\non a page whose filter bar narrows what is already on it, or whose Views menu has a search, `public.css` only on a public page,\n`documents.css` only for paper.\nA long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.",
    "file": "guides/DELIVERY.md"
   },
   "N4": {
@@ -715,6 +755,11 @@
    "text": "Who, what, when, from which value to which. It stands in the record's history in plain words, not only in\na log for auditors. Looking at something sensitive is also written down, and the page says that it is.",
    "file": "guides/ENTERPRISE.md"
   },
+  "U25": {
+   "title": "A record closes with two to four outcomes",
+   "text": "A record a person works through to close ends with two to four outcomes. They\nstand in its gate, on its title line, or in the bar of a decision. Each is a button that names it. In a queue, each shows its key\n(U8). A second person's decision keeps Approve and Send back (U4). An outcome that ends the record without its act, such as\nDecline, asks for one reason. The reasons are a fixed list, six at most for each outcome. Up to four are radio buttons, and more a\ndropdown (F10). A note is asked where the next person, the product's policy or the law needs it. It has no hard limit. In a\njudgement with no usual answer, the outcomes weigh the same: none solid, none focused first. An outcome that cannot be undone asks\nfirst (U3), and stands apart from the solid button (P5): on a title line it is last in More, after a line, in red words. In a\nqueue its key still works (U8). The bar stands with what changes and what it would do. Every other way\nin, such as the tray or a drawer, shows the same summary and bar. Then the next one opens (U6). `check` and `look` find more than\nfour outcomes.",
+   "file": "guides/ENTERPRISE.md"
+  },
   "U6": {
    "title": "From one to the next without going back",
    "text": "After a decision the next one opens, and a line says what became of the last, with Undo. A record opened from a list\nhas Previous and Next, in the order of that list. On a window over 1,100 px the list can stay beside it.",
@@ -722,12 +767,12 @@
   },
   "U7": {
    "title": "The page remembers",
-   "text": "The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the\nrows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.",
+   "text": "The filters, the order, the page and the tab are in the address, so Back works and a link shows a colleague the same thing. The columns, the\nrows on a page and the folded menu are kept for the person. Two people never open one record without knowing: it says who else has it open.\nA person may save a filtered list as a named view, under the role's views, in one Views menu. Past about fifteen views, the menu has a search (P1).\nThe views a role opens on are set-up (R6), shown as M16 says.",
    "file": "guides/ENTERPRISE.md"
   },
   "U8": {
    "title": "Keys for what is done a hundred times a day",
-   "text": "Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One more for each of the two or three acts of\na queue, shown on the button. Never a key that decides something by itself without a way back, and never one that a browser or a screen reader already uses.",
+   "text": "Ctrl K finds anything. Up and Down go through a list, Enter opens, Escape closes. One for each outcome of\na queue, four at most (U25), shown on the button. The key `?` opens the Help panel at its keys (U18). Never a key that decides something by itself without a way\nback, and never one that a browser or a screen reader already uses.",
    "file": "guides/ENTERPRISE.md"
   },
   "U9": {
@@ -737,7 +782,12 @@
   },
   "U10": {
    "title": "Two densities, and the choice is the person's",
-   "text": "Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept\nfor the person, and the roomy one is where everybody starts.",
+   "text": "Rows are 52 px tall. Compact rows are 36 px (`s-tbl--dense`), for those who compare all day. The type stays at 14 px in both. It is kept\nfor the person, and the roomy one is where everybody starts. The switch is in the list's Columns menu.",
+   "file": "guides/ENTERPRISE.md"
+  },
+  "U26": {
+   "title": "Repeats are one row, and one message interrupts at a time",
+   "text": "The same alert, failure or request raised again is one row. It\nshows a count and the time of the last. One banner and one toast at a time, the most serious first. No dialog only asks to be\nread: that is a toast, or a note on the page. `check` finds two banners on a page that says its kind (R1). `look` also finds two\ntoasts in sight, and a dialog that only asks to be read.",
    "file": "guides/ENTERPRISE.md"
   },
   "U11": {
@@ -777,7 +827,7 @@
   },
   "U18": {
    "title": "First days",
-   "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign, one press away. A new thing is shown once, where it is, and closes for good.",
+   "text": "No tour of eight balloons. The first empty page says what to do first. Every page has its help behind the same sign in the header, one press\naway. It opens the Help panel, a drawer. It holds what the page is for in one sentence, its keys, its words and a link to the guide, in 150 words at most. The key\n`?` opens it at its keys (U8). A getting-started list shows only to the person who sets up. It is kept for that person, and closes for good. A new thing is shown\nonce, where it is, and closes for good. What a person must know before an act is never only in help (R4).",
    "file": "guides/ENTERPRISE.md"
   },
   "U19": {
@@ -961,8 +1011,8 @@
    "file": "guides/MENU.md"
   },
   "M16": {
-   "title": "A role changes what is shown, not where it stands",
-   "text": "A row a person may not open is left out, and a family with no child left goes too.\nThe rows that stay keep their order. Somebody who follows an old link to a closed page gets \"Not allowed\" with who may open it, not a\nblank page. An address never changes when a screen moves in the menu.",
+   "title": "A role changes what is shown, not where it stands, and use changes nothing",
+   "text": "A menu row or a tab a person may not open is\nleft out. A family with no child left goes too. What stays keeps its order. Nothing moves because of what a person used last. No\nmenu reorders itself, and no act climbs out of More. People may arrange their own columns and views (U7). The product never does\nit for them. An act a person may not use follows U13. Somebody who follows an old link to a closed page gets \"Not allowed\" with\nwho may open it, not a blank page. An address never changes when a screen moves in the menu.",
    "file": "guides/MENU.md"
   },
   "M25": {
@@ -987,7 +1037,7 @@
   },
   "M20": {
    "title": "Tabs that do not fit still show they are there",
-   "text": "Two to seven tabs, one or two words each, in one row. On a narrow window the row\nscrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the page opens. `kit.js` does this.\nNever a second row and never a menu of more tabs.",
+   "text": "Two to six tabs, in one row, each named as W2 says. The first tab holds\nwhat most people come for. What people compare stands on one tab, never split across two. A segmented control shows the same rows\nanother way: table or chart, by day or by week, mine or all. Views that answer different questions are tabs. A page with tabs has\nno segmented control in its head. One may stand on a section's title line.\n\nOn a narrow window the row scrolls sideways, the edge where more are hidden fades, and the open tab is scrolled into sight when the\npage opens. `kit.js` does this. Never a second row and never a menu of more tabs. `check` finds more than six tabs, a second row,\nand a segmented control in the head of a page with tabs.",
    "file": "guides/MENU.md"
   },
   "M21": {
@@ -1107,7 +1157,7 @@
   },
   "P4": {
    "title": "How many",
-   "text": "More than these, and the rest go behind More.\n\n| Where | At most |\n|---|---|\n| The title's line | one solid, two outlined, More |\n| A section's title line | two outlined |\n| The end of a row | one act, and its menu |\n| A dialog, a save bar | two |\n| The bar for ticked rows | three, and More |",
+   "text": "More than these, and the rest go behind More.\n\n| Where | At most |\n|---|---|\n| The title's line | one solid, two outlined, More |\n| A section's title line | two outlined |\n| The end of a row | one act, and its menu |\n| A save bar on a form, a dialog | two |\n| The outcomes of a record or a decision, in its gate, title line or bar | four (U25) |\n| The bar for ticked rows | three, and More |\n\nMore holds two acts or more. When only one would go there, the last outlined act goes with it. `check` and `look` count the acts\nin each place, on a page that says its kind (R1). A split button and a segmented control count once each. A section's title line\nis its head with the acts beside it (`s-card-acts`), or the row of its title (`s-head2-row`).",
    "file": "guides/PLACEMENT.md"
   },
   "P5": {
@@ -1117,7 +1167,7 @@
   },
   "P6": {
    "title": "The first row of a list starts within 420 px of the top",
-   "text": ", on a window of 1440 by 900, so at least eight rows are seen without\nscrolling. That is the header, the title, one row of filters, and either tabs or figures. Not both. On a record, the state, what\nit waits for and the reasons are inside the first screenful.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs, or | 72 px |\n| Figures | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nWhen something does not fit in 420 px, remove in this order: the line under the title, the figures (they belong on the dashboard),\na filter nobody uses.",
+   "text": ", on a window of 1440 by 900. So at least eight rows are seen, or all\nof them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of\nfilters, and either tabs or figures. Not both.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs, or | 72 px |\n| Figures | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nOn a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a\ncount, and the search stays. A row is a small card (P14).\n\nAt 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On\na decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the\nrecord's state and next act, the decision's who asked and its bar, the dashboard's figures.\n\nWhen something does not fit, cut in the order of R5. On a list, that is the line under the title first, then the figures. `look`\nmeasures each kind at both widths.",
    "file": "guides/PLACEMENT.md"
   },
   "P7": {
@@ -1157,7 +1207,7 @@
   },
   "P14": {
    "title": "The order on a phone is the same order",
-   "text": "One column, the zones of P1 from top to bottom, nothing moved ahead of the title. The two\nbuttons of a bar share its width. A table's row becomes a small card with its name on top. Anything hidden at this width can\nstill be reached in one press.",
+   "text": "One column, the zones of P1 from top to bottom, nothing moved ahead of the title. The two\nbuttons of a bar share its width. A list's row that opens a record or a drawer becomes a small card. Its name and its state are on\nthe first line, three lines at most. A column marked `s-col-low` steps aside, as it does on a narrow window. The drawer and the\nrecord still show it. A table of controls keeps every control. Anything hidden at this width can still be reached in one press.",
    "file": "guides/PLACEMENT.md"
   },
   "P15": {
@@ -1167,7 +1217,7 @@
   },
   "P16": {
    "title": "Choose the place by how long a person stays there",
-   "text": "| They need | Open it |\n|---|---|\n| To know what an unlabelled thing is | a tooltip |\n| To look at a row while going down the list, and go on | a drawer beside the list |\n| To answer one question before anything else | a dialog |\n| To change up to three values of a row | the drawer, or the dialog |\n| To work on it, change more, or send someone its address | its own page |\n| To compare two or more | its own page, side by side |\n\nA drawer never opens a drawer, and a dialog never opens a dialog. Work that needs a second layer is a page.",
+   "text": "| They need | Open it |\n|---|---|\n| To know what an unlabelled thing is | a tooltip |\n| To look at a row while going down the list, and go on | a drawer beside the list |\n| To answer one question before anything else | a dialog |\n| To change up to three values of a row | the drawer, or the dialog |\n| To work on it, change more, or send someone its address | its own page |\n| To compare two or more | its own page, side by side |\n\nA drawer never opens a drawer, and a dialog never opens a dialog. Nothing closed opens something closed. A drawer holds what\ndecides the next step. That is the facts, the reasons, one table of five rows at most, one note and its acts. It may end in one\ndisclosure for raw data, with nothing closed inside it. More than that is the record's page. A dialog asks one question: no table,\ntabs or steps, three fields at most and two acts (P4). A list of up to five names is not a table. A Tree and the filter menus are\nnot disclosures here. Work that needs more is a page.\n\n`check` and `look` find a disclosure inside another, tabs or a table in a dialog, and a drawer or a dialog that holds more.",
    "file": "guides/PLACEMENT.md"
   },
   "Q1": {
@@ -1362,12 +1412,12 @@
   },
   "W2": {
    "title": "Every text has a length",
-   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Requests |\n| A page title | 3 words, 30 characters | Requests |\n| The line under it | 12 words | Requests your teams sent, and who decides each |\n| A section title | 5 words | Why it waits |\n| The line under a section title | 12 words | How much a team may spend before a request waits. |\n| A tab, a column head, a tag | 3 words | Waiting |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Approvers see this on every request it flags. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the team's budget |\n| A sentence anywhere | 20 words | |",
+   "text": "If it does not fit, the idea is too big for the place, so move it or cut it.\n\n| Text | At most | Example |\n|---|---|---|\n| A row of the menu | 2 words, 18 characters | Requests |\n| A page title | 3 words, 30 characters | Requests |\n| The line under it | 12 words | Requests your teams sent, and who decides each |\n| A section title | 5 words | Why it waits |\n| The line under a section title | 12 words | How much a team may spend before a request waits. |\n| A tab | 2 words | Waiting |\n| A column head, a tag | 3 words | Waiting |\n| A button | 4 words, a verb first | Send for approval |\n| A label | 5 words | Most in one day |\n| A hint | 12 words | Approvers see this on every request it flags. |\n| A mistake under a field | 10 words | Enter an amount above zero. |\n| A note, a dialog | a title of 6 words, and 2 sentences | Send this request back? |\n| A paragraph on a product screen | 2 sentences; a model's summary 3 (W13) | |\n| A toast | 6 words | Sent to a supervisor |\n| A page that is only a message | a title of 7 words, and 1 sentence | No requests yet |\n| A tooltip | 12 words | Points from every rule that fired. |\n| A cell of a table | 6 words, 2 lines | Over the team's budget |\n| A sentence anywhere | 20 words | |\n| The prose of a product screen: lines under titles, notes and paragraphs | 80 words | |\n\nHints, mistakes and the lines of settings rows keep their own caps, and are not in the 80. `check` counts the words and sentences\nof each text in the markup, and `look` the prose of the page in sight. No cell of a table is checked: data never is.",
    "file": "guides/WORDS.md"
   },
   "W3": {
    "title": "One idea in a sentence, the important word first",
-   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor approves it\", not \"It will be approved by a supervisor\". Now, not the future: \"This removes 214\nrequests\".",
+   "text": "\"The feed stopped at 06:40\", not \"We would like to let you know that an issue occurred\nwith the feed\". Who does what: \"A supervisor approves it\", not \"It will be approved by a supervisor\". Now, not the future: \"This removes 214\nrequests\". `check` finds a sentence that starts There is, There are or Note that: start with the thing.",
    "file": "guides/WORDS.md"
   },
   "W4": {
@@ -1392,12 +1442,12 @@
   },
   "W8": {
    "title": "Words that are not used",
-   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate | say what it does |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| It is important to note that | nothing |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: approver, reviewer, requester |",
+   "text": "The plain one is always there.\n\n| Not this | This |\n|---|---|\n| utilise, leverage | use |\n| prior to, subsequently | before, then |\n| in order to | to |\n| please, kindly | nothing, just say it |\n| invalid, illegal, bad | say what to enter |\n| successfully | nothing: \"Saved\", not \"Saved successfully\" |\n| error occurred, something went wrong | what did not happen |\n| seamless, robust, powerful, effortless, cutting-edge | nothing |\n| enhance, streamline, empower, unlock, delve, elevate, showcase, foster, boast | say what it does |\n| serves as, stands as | is |\n| a wide range of, a variety of | the number, or nothing |\n| comprehensive, holistic, crucial, pivotal, vital | nothing |\n| Moreover, Additionally, Furthermore | start the sentence |\n| In summary, In conclusion, Overall, at the start of a sentence | nothing: the last line is not a summary |\n| It is important to note that, It is worth noting | leave it out |\n| Here you can, Welcome to, Use this page to, On this page you can, This page shows, This page lets, This page helps | leave it out: the page's help says it (U18) |\n| e.g., i.e., etc. | for example, that is, and stop the list |\n| and/or | or |\n| click, tap | choose, open, press |\n| the user | the person: approver, reviewer, requester |\n\n`check` finds these in any file, and the words that open a sentence only at its start. The list is read again once a year\n([Versions and changes](GOVERNANCE.md)).",
    "file": "guides/WORDS.md"
   },
   "W9": {
    "title": "Only characters people type",
-   "text": "Letters, digits, and `. , : ; ? ! ' \" ( ) - / % & + =` and the sign of a currency. A text that holds any of these\nwas pasted or written by a machine, and is cleaned:\n\n| Not this | This |\n|---|---|\n| A long dash in a sentence | a full stop, a comma, or \"to\" between two numbers |\n| Curly quotes | straight quotes |\n| The single character for three dots | nothing. \"Loading\", not \"Loading\" with dots |\n| A middle dot between facts | a comma, or two labels with two values |\n| An arrow in text, such as \"Set-up to Limits\" drawn with arrows | `>` in a path, \"to\" in a sentence |\n| An emoji, a tick or a star as a character | an icon from the set, or nothing |\n| A space that cannot be seen | an ordinary space, or none |\n| Two spaces, two exclamation marks, one exclamation mark | one space, a full stop |\n| Bold in the middle of a sentence | plain, unless it is the one value that matters |\n\nAnd the habits that give machine writing away even in plain characters: three things in a row where one would do, a heading over every two\nlines, the same point made again at the end, \"not only this but also that\", a question that answers itself, a sentence that says how good\nthe product is. Cut them.",
+   "text": "Letters, digits, and `. , : ; ? ! ' \" ( ) - / % & + =` and the sign of a currency. A text that holds any of these\nwas pasted or written by a machine, and is cleaned:\n\n| Not this | This |\n|---|---|\n| A long dash in a sentence | a full stop, a comma, or \"to\" between two numbers |\n| Curly quotes | straight quotes |\n| The single character for three dots | nothing. \"Loading\", not \"Loading\" with dots |\n| A middle dot between facts | a comma, or two labels with two values |\n| An arrow in text, such as \"Set-up to Limits\" drawn with arrows | `>` in a path, \"to\" in a sentence |\n| An emoji, a tick or a star as a character | an icon from the set, or nothing |\n| A space that cannot be seen | an ordinary space, or none |\n| Two spaces, two exclamation marks, one exclamation mark | one space, a full stop |\n| Bold in the middle of a sentence | plain, unless it is the one value that matters |\n\nAnd the habits that give machine writing away even in plain characters: three things in a row where one would do, a heading over every two\nlines, the same point made again at the end, \"not only this but also that\", a question that answers itself, a sentence that says how good\nthe product is. Cut them. `check` finds \"not only\" and \"but also\" in one sentence: say both. Three things in a row and reading grades\nare not checked.",
    "file": "guides/WORDS.md"
   },
   "W10": {
@@ -1417,7 +1467,7 @@
   },
   "W13": {
    "title": "A model's text obeys the same lengths",
-   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 requests and 2 notes\". When it is cut, it is cut at the end of a sentence.",
+   "text": "Ask for it short and check what comes back: at most three sentences for a summary, at most five points\nfor a list, no headings, no bold, no greeting, no \"I hope this helps\". Numbers come from the record, not from the model. Run `cleanText()`, show it as\nplain text, mark it (C9), and say what it was made from: \"From 6 requests and 2 notes\". When it is cut, it is cut at the end of a sentence.\n`look` finds a summary of more than three sentences, or a list of more than five points.",
    "file": "guides/WORDS.md"
   },
   "W14": {
@@ -2652,15 +2702,19 @@
   {
    "name": "Filter bar",
    "section": "Fields",
-   "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list.",
+   "about": "One line above a list: a search, then one menu for each question. The search and the menus are filled, with a sign inside, because they stand in a toolbar and not in a form. A menu shows its question and its answer together, and turns blue when it is narrowing the list. On a phone the menus fold into one Filters button with a count, and the search stays (P6).",
    "markup": [
-    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>",
+    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"f-q\">Search</label>\n    <input class=\"s-input\" id=\"f-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-ffold\"><summary><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#filter\"/></svg>Filters<span class=\"s-ffold-n\"></span></summary></details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Open</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Open</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Closed</button>\n    </div>\n  </details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Severity</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">High</button>\n      <button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Medium</button>\n    </div>\n  </details>\n</div>",
+    "<div class=\"s-filterbar\">\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"fm-q\">Search</label>\n    <input class=\"s-input\" id=\"fm-q\" type=\"search\" placeholder=\"Request, person or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-ffold\"><summary><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#filter\"/></svg>Filters<span class=\"s-ffold-n\"></span></summary></details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Status</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Any</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Open</button></div>\n  </details>\n  <details class=\"s-fmore\" open><summary>More filters</summary>\n    <div class=\"s-fmore-b\">\n      <details class=\"s-filterbar-g s-fsel\" data-set=\"true\">\n        <summary><span class=\"s-filterbar-l\">Team</span><span class=\"s-fsel-v\">Field sales</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n        <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Any</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Field sales</button></div>\n      </details>\n      <div class=\"s-fpick\" data-set=\"false\"><label class=\"s-filterbar-l\" for=\"fm-sent\">Sent after</label><input class=\"s-input\" id=\"fm-sent\" placeholder=\"1 Dec 2026\"></div>\n    </div>\n  </details>\n</div>",
     "<div class=\"s-filterbar\" data-sift=\"main\">\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Kind</span><span class=\"s-fsel-v\">Any</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\" data-show=\"\">Any</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\" data-show=\"files\">Files</button></div>\n  </details>\n</div>\n<p class=\"s-sr\" role=\"status\" data-said></p>\n<section class=\"s-card\" aria-labelledby=\"g-file\" data-kind=\"files\">\n  <header><div class=\"s-card-head\"><h2 id=\"g-file\">Files</h2><div class=\"s-card-meta\"><span class=\"s-count\">1</span></div></div></header>\n  <ul class=\"s-rows\"><li data-age=\"1\"><a class=\"s-rows-i\" href=\"#\"><span class=\"s-rows-m\"><span class=\"s-rows-t\">quote-2231.pdf</span></span></a></li></ul>\n</section>"
    ],
    "rules": [
     "Set `data-set=\"true\"` while the menu is narrowing the list, and `\"false\"` on its \"Any\" answer.",
     "Close an open menu when somebody picks, clicks elsewhere or presses Escape.",
-    "More than four questions: keep the four most used and put the rest behind \"More filters\" (`s-fmore`).",
+    "`s-ffold` stands after the search and before the menus, with nothing in it but its summary. It shows only on a phone, beside the search, and opens the menus one to a line. `s-ffold-n` stays empty: it shows how many menus and field filters narrow the list, from their `data-set`, in the bar and in More filters, and follows them as they change. While one narrows the list, the button is blue. A screen reader says the count with the word. No script does it.",
+    "More than four questions: keep the four most used and put the rest behind \"More filters\" (`s-fmore`). Its summary stands at the end of the bar, in blue words, and opens a line of the other menus and fields.",
+    "A field filter (`s-fpick`) says `data-set=\"true\"` while its value narrows the list, as a menu does, so the Filters button counts it on a phone.",
+    "A list with [named views](#named-views) has its Views menu first, before the search.",
     "Keep the filters in the address, so a filtered list can be shared and the back button works.",
     "A field the bar needs, such as a date, stands in it as `s-fpick`: its label and a filled field.",
     "Filled is only for a search and a toolbar filter. A field in a form is never filled.",
@@ -2671,12 +2725,17 @@
     "s-filterbar-search",
     "s-sr",
     "s-input",
+    "s-ffold",
+    "s-ffold-n",
     "s-filterbar-g",
     "s-fsel",
     "s-filterbar-l",
     "s-fsel-v",
     "s-filterbar-c",
     "s-chip",
+    "s-fmore",
+    "s-fmore-b",
+    "s-fpick",
     "s-card",
     "s-card-head",
     "s-card-meta",
@@ -2687,11 +2746,82 @@
     "s-rows-t"
    ],
    "codes": [
+    "P6",
     "N3"
    ],
    "also": [],
    "id": "filter-bar",
    "called": []
+  },
+  {
+   "name": "Named views",
+   "section": "Fields",
+   "about": "A list's filters kept under a name, so a person opens the same rows in one press (U7). One Views menu holds them: the views of the person's role first, then the person's own. It is the first part of the [filter bar](#filter-bar), before the search, because it sets the others. It is a filter menu, so it needs no script of its own.",
+   "markup": [
+    "<div class=\"s-filterbar\">\n  <details class=\"s-filterbar-g s-fsel\">\n    <summary><span class=\"s-filterbar-l\">View</span><span class=\"s-fsel-v\">Waiting for me</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <div role=\"group\" aria-labelledby=\"nv-role\"><span class=\"s-opt-h\" id=\"nv-role\">For approvers</span>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"true\">Waiting for me</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Late</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">All requests</a>\n      </div>\n      <div role=\"group\" aria-labelledby=\"nv-mine\"><span class=\"s-opt-h\" id=\"nv-mine\">Yours</span>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Over USD 10,000</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Harbour Supplies Ltd</a>\n      </div>\n      <hr class=\"s-more-sep\">\n      <button class=\"s-more-i\" type=\"button\" data-open=\"nv-save\">Save as a view</button>\n    </div>\n  </details>\n  <div class=\"s-filterbar-search\">\n    <label class=\"s-sr\" for=\"nv-q\">Search requests</label>\n    <input class=\"s-input\" id=\"nv-q\" type=\"search\" placeholder=\"Request, team or supplier\">\n    <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n  </div>\n  <details class=\"s-ffold\"><summary><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#filter\"/></svg>Filters<span class=\"s-ffold-n\"></span></summary></details>\n  <details class=\"s-filterbar-g s-fsel\" data-set=\"false\">\n    <summary><span class=\"s-filterbar-l\">Owner</span><span class=\"s-fsel-v\">Anyone</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\"><button class=\"s-chip\" type=\"button\" aria-pressed=\"true\">Anyone</button><button class=\"s-chip\" type=\"button\" aria-pressed=\"false\">Me</button></div>\n  </details>\n</div>\n<dialog class=\"s-dialog\" id=\"nv-save\" aria-labelledby=\"nv-save-h\">\n  <div class=\"s-dialog-head\"><h2 id=\"nv-save-h\">Name this view</h2><button class=\"s-icbtn\" type=\"button\" data-close aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <div class=\"s-field\"><div class=\"s-field-q\"><label for=\"nv-name\">Name</label><p class=\"s-hint\" id=\"nv-name-h\">It keeps these filters, the order and the columns.</p></div><input class=\"s-input\" id=\"nv-name\" required aria-describedby=\"nv-name-h\" autofocus><p class=\"s-field__error\" id=\"nv-name-e\" hidden><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#alert\"/></svg><span>Enter a name for the view.</span></p></div>\n  <div class=\"s-dialog-foot\"><button class=\"s-btn s-btn3\" type=\"button\" data-close>Cancel</button><button class=\"s-btn\" type=\"button\" data-check data-close data-toast=\"View saved\">Save view</button></div>\n</dialog>",
+    "<div class=\"s-filterbar\">\n  <details class=\"s-filterbar-g s-fsel\">\n    <summary><span class=\"s-filterbar-l\">View</span><span class=\"s-fsel-v\">Late</span><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></summary>\n    <div class=\"s-filterbar-c\">\n      <label class=\"s-sr\" for=\"nv-find\">Find a view</label>\n      <input class=\"s-input\" id=\"nv-find\" type=\"search\" placeholder=\"Find a view\" data-find>\n      <div role=\"group\" aria-labelledby=\"nv-role2\"><span class=\"s-opt-h\" id=\"nv-role2\">For supervisors</span>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Waiting for me</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"true\">Late</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Over a limit</a>\n      </div>\n      <div role=\"group\" aria-labelledby=\"nv-mine2\"><span class=\"s-opt-h\" id=\"nv-mine2\">Yours</span>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">Field sales, this month</a>\n        <a class=\"s-more-i\" href=\"#\" aria-current=\"false\">North office, late</a>\n      </div>\n      <p class=\"s-opt-none\" data-none hidden>No view is called that.</p>\n    </div>\n  </details>\n</div>"
+   ],
+   "rules": [
+    "Each view is a link with its filters in the address, so Back works and a colleague opens the same rows. The open one is `aria-current=\"true\"` and ticked; the others say `aria-current=\"false\"`, so they keep the tick's room.",
+    "The views of a role are set up for it (R6). A person sees no view of a page they may not open, and the order never changes with use (M16). A person's own come under them, in the order they were saved.",
+    "Save as a view asks one thing in a [dialog](#dialog): its name. The view keeps the filters, the order and the columns in sight, and opens under Yours. A person renames or deletes their views in their own settings.",
+    "A list whose views are few and fixed shows them as [tabs](#tabs), and has no Views menu. Never both for the same rows.",
+    "Escape closes the menu, and Tab moves through it, as through any filter menu.",
+    "On a phone the Views menu has a line of its own, and the search and the Filters button share the next, so the search keeps its width (P6).",
+    "Past about fifteen views, a search stands at the top of the menu (P1). `data-find` on it narrows the views as it is typed, and a group with none left goes. Once typing stops, a status says how many are left. `filters.js` does it, on that page only."
+   ],
+   "classes": [
+    "s-filterbar",
+    "s-filterbar-g",
+    "s-fsel",
+    "s-filterbar-l",
+    "s-fsel-v",
+    "s-filterbar-c",
+    "s-opt-h",
+    "s-more-i",
+    "s-more-sep",
+    "s-filterbar-search",
+    "s-sr",
+    "s-input",
+    "s-ffold",
+    "s-ffold-n",
+    "s-chip",
+    "s-dialog",
+    "s-dialog-head",
+    "s-icbtn",
+    "s-field",
+    "s-field-q",
+    "s-hint",
+    "s-field__error",
+    "s-dialog-foot",
+    "s-btn",
+    "s-btn3",
+    "s-opt-none"
+   ],
+   "codes": [
+    "U7",
+    "R6",
+    "M16",
+    "P6",
+    "P1"
+   ],
+   "also": [
+    "saved",
+    "views",
+    "filters",
+    "presets",
+    "variants",
+    "list",
+    "views"
+   ],
+   "id": "named-views",
+   "called": [
+    "saved views",
+    "saved filters",
+    "saved searches",
+    "list views",
+    "variant management"
+   ]
   },
   {
    "name": "Chip",
@@ -2720,9 +2850,12 @@
     "<nav class=\"s-tabs\" aria-label=\"Sections of Rules\">\n  <ul class=\"s-tabs-list\">\n    <li class=\"s-tab-i\"><a class=\"s-tab s-tab-on\" href=\"#\" aria-current=\"page\"><span>Rules</span><span class=\"s-tab-n\">46</span></a></li>\n    <li class=\"s-tab-i\"><a class=\"s-tab\" href=\"#\"><span>Performance</span></a></li>\n    <li class=\"s-tab-i\"><a class=\"s-tab\" href=\"#\"><span>Simulations</span></a></li>\n  </ul>\n</nav>"
    ],
    "rules": [
-    "Two to seven tabs, one or two words each. No icons in them.",
+    "Two to six tabs, one or two words each (M20, W2). No icons in them. Past six, join two, or make one a child in the menu (M2).",
+    "The first tab holds what most people come for, and the page opens on it.",
+    "What people compare stands on one tab, never split across two. Views of the same rows, such as a table or a chart, are a [segmented control](#segmented-control) inside the tab, not more tabs.",
     "A count stands in a tab only when it tells somebody where the work is.",
-    "On a narrow window the row scrolls sideways, the side that hides more fades, and the open tab is in sight. `kit.js` does it (M20)."
+    "On a narrow window the row scrolls sideways, the side that hides more fades, and the open tab is in sight. `kit.js` does it (M20).",
+    "The keys are the browser's for links: Tab reaches each tab, Enter opens it."
    ],
    "classes": [
     "s-tabs",
@@ -2733,7 +2866,9 @@
     "s-tab-n"
    ],
    "codes": [
-    "M20"
+    "M20",
+    "W2",
+    "M2"
    ],
    "also": [
     "tab",
@@ -2745,12 +2880,12 @@
   {
    "name": "Segmented control",
    "section": "Moving around",
-   "about": "Two to four ways of looking at the same thing, switched at once: it stands in the page head or on a section's title line, 36 px tall. Inside a condition or a sentence it may hold a saved answer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons, so it is read as a choice (F10).",
+   "about": "Two to four ways of looking at the same rows, switched at once: table or chart, by day or by week, mine or all (M20). It stands on a section's title line, or inside a tab, 36 px tall. It stands in the page head only on a page without tabs. Views that answer different questions are tabs, not this. Inside a condition or a sentence it may hold a saved answer of two or three single words, such as All or Any, Yes or No; it is then built from radio buttons, so it is read as a choice (F10).",
    "markup": [
     "<div class=\"s-cluster\">\n  <div class=\"s-viewsw\" role=\"group\" aria-label=\"View\">\n    <a class=\"s-viewsw-s s-viewsw-on\" href=\"#\" aria-current=\"true\">Table</a>\n    <a class=\"s-viewsw-s\" href=\"#\">Chart</a>\n  </div>\n  <div class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Fire when\">\n    <label class=\"s-viewsw-s\"><input type=\"radio\" name=\"sg-j\" value=\"all\" checked>All</label>\n    <label class=\"s-viewsw-s\"><input type=\"radio\" name=\"sg-j\" value=\"any\">Any</label>\n  </div>\n</div>"
    ],
    "rules": [
-    "When a tab needs a second choice inside it, use this and not another row of tabs.",
+    "When a tab needs a second choice inside it, use this and not another row of tabs. Never beside the tabs in the page head: `check` finds it there (M20).",
     "A control built from buttons gives the chosen one `aria-checked=\"true\"` (or `aria-pressed`), keeps only it in the tab order, and moves with the arrows, Home and End."
    ],
    "classes": [
@@ -2760,6 +2895,7 @@
     "s-viewsw-on"
    ],
    "codes": [
+    "M20",
     "F10"
    ],
    "also": [
@@ -2997,6 +3133,53 @@
    ]
   },
   {
+   "name": "Show all",
+   "section": "Moving around",
+   "about": "A few rows of a longer list, then the way to all of them (R5), such as a record's earlier requests. The link names the list and its count. It opens the list's own page, filtered to these rows, so Back returns here.",
+   "markup": [
+    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Earlier requests</h2></div><div class=\"s-card-acts\"><a class=\"s-btn s-btn3\" href=\"#\">Show all 14</a></div></header>\n  <div class=\"s-scroll\"><table class=\"s-tbl\">\n    <thead><tr><th>Request</th><th>Sent</th><th class=\"s-num\">Cost</th></tr></thead>\n    <tbody>\n      <tr><td><a href=\"#\">REQ-1024</a></td><td data-label=\"Sent\">2 Dec 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 4,100.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1019</a></td><td data-label=\"Sent\">18 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 964.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1012</a></td><td data-label=\"Sent\">7 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 381.50</td></tr>\n    </tbody>\n  </table></div>\n</section>"
+   ],
+   "rules": [
+    "One name everywhere: Show all and the count of the whole list, \"Show all 14\". Where the count already stands beside the title, \"Show all requests\". Never See all, View all or More (C5).",
+    "It is an outlined link on the section's title line, at the right (P2). With no room, it goes under the title.",
+    "Up to ten rows in a record, before it (SCREENS). A dashboard shows the rows that are due, and no more.",
+    "It goes to a page. It never makes the section longer in place: that is a list's pages, or Show more in a history (Pages of a list).",
+    "The address of the list it opens carries the filter, such as `requests.html?supplier=harbour`, so the same rows are there (U7).",
+    "Not shown when every row is already in sight."
+   ],
+   "classes": [
+    "s-card",
+    "s-card-head",
+    "s-card-acts",
+    "s-btn",
+    "s-btn3",
+    "s-scroll",
+    "s-tbl",
+    "s-num"
+   ],
+   "codes": [
+    "R5",
+    "C5",
+    "P2",
+    "U7"
+   ],
+   "also": [
+    "view",
+    "all",
+    "see",
+    "all",
+    "more",
+    "link",
+    "full",
+    "list"
+   ],
+   "id": "show-all",
+   "called": [
+    "view all",
+    "see all"
+   ]
+  },
+  {
    "name": "Previous and next",
    "section": "Moving around",
    "about": "On a record opened from a list: the one before and the one after, in the order of that list, and where this one is (U6).",
@@ -3072,7 +3255,7 @@
   {
    "name": "Table",
    "section": "Data",
-   "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value.",
+   "about": "The first column identifies the row and opens it. Six columns is comfortable and eight is the limit. Numbers are right aligned. `data-label` on every cell but the first is the column's name, which the phone layout shows beside the value, or says with it on a small card.",
    "markup": [
     "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Flagged</h2></div></header>\n  <div class=\"s-scroll s-scroll--page\">\n    <table class=\"s-tbl\">\n      <thead><tr><th>Request</th><th>Reason</th><th class=\"s-num\">Cost</th><th>Priority</th><th class=\"s-col-low\">Queue</th></tr></thead>\n      <tbody>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">New supplier, then a large order</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--bad\">High</span></td><td class=\"s-col-low\" data-label=\"Queue\">Suppliers</td></tr>\n        <tr tabindex=\"0\"><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Reason\">Six requests in an hour</td><td class=\"s-num\" data-label=\"Cost\">USD 845</td><td data-label=\"Priority\"><span class=\"s-tag s-tag--wait\">Medium</span></td><td class=\"s-col-low\" data-label=\"Queue\">Purchases</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"s-listfoot\"><span class=\"s-listfoot-n\">26 to 50 of 128</span><nav class=\"s-pager\" aria-label=\"Pages\"><button class=\"s-icbtn\" type=\"button\" aria-label=\"Previous page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-left\"/></svg></button><a class=\"s-pager-i\" href=\"#\">1</a><a class=\"s-pager-i\" href=\"#\" aria-current=\"page\">2</a><a class=\"s-pager-i\" href=\"#\">3</a><span class=\"s-pager-gap\" aria-hidden=\"true\">...</span><a class=\"s-pager-i\" href=\"#\">6</a><button class=\"s-icbtn\" type=\"button\" aria-label=\"Next page\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-right\"/></svg></button></nav></div>\n</section>"
    ],
@@ -3081,11 +3264,13 @@
     "To act on several rows, the first column is a checkbox and a [selection bar](#selection-bar) appears. The head has `<th class=\"s-sel\" scope=\"col\"><input type=\"checkbox\" aria-label=\"Choose every row shown\"></th>` and each row `<td class=\"s-sel\"><input type=\"checkbox\" aria-label=\"Choose REQ-1047\"></td>`.",
     "`s-scroll` keeps a wide table inside its section. On a list page add `s-scroll--page`: the head then stays at the top of the page while the rows go by. `--h` on `s-scroll` caps its height, only inside a record or a drawer.",
     "`tabindex=\"0\"` on a row makes it a row that opens. Enter opens the record and Space the drawer.",
-    "`s-col-low`, on the head and on every cell of a column, lets that column step aside when the list is narrow.",
+    "On a phone a row that opens is a small card (P14). Its name and its state, the cell with an `s-tag`, stand on the first line, and the other values follow, three lines at most. Choose the columns so they fit, and mark the rest `s-col-low`. A row that does not open, such as a table of controls, keeps every value beside its column's name.",
+    "On a phone each cell is one line, its column's name and its value. A value that mixes words with a link, a tag or a code is one element, such as a `<span>`, so it stays together. On a small card the column the list is sorted by keeps its name in sight, such as Due, from the head's `aria-sort`.",
+    "`s-col-low`, on the head and on every cell of a column, lets that column step aside when the list is narrow, and on a phone. The drawer and the record still show it.",
     "`s-nowrap` keeps a short id on one line. Do not put it on a hash or a path, which have to wrap.",
     "Show a person's name, with the id in the tooltip. Shorten a long id in a list, never in the record.",
     "No stripes down the side of a row, and no coloured rows. One coloured tag in a row at most.",
-    "`s-tbl--dense` has 36 px rows, for people who compare all day (U10).",
+    "`s-tbl--dense` has 36 px rows, for people who compare all day, chosen by each person in the Columns menu ([Compact rows](#compact-rows), U10).",
     "An empty cell is empty. No dash and no \"N/A\" (W11).",
     "A list people work in all day may let each person choose its [columns](#columns-a-person-chooses) and their [widths](#column-widths), open a row's [details](#row-details) under it, and change a value [in its cell](#value-edited-in-place). `tables.js` does these."
    ],
@@ -3108,6 +3293,7 @@
     "s-pager-gap"
    ],
    "codes": [
+    "P14",
     "U10",
     "W11"
    ],
@@ -3159,7 +3345,8 @@
     "The first column names the row, so it always stays: its item is ticked and `aria-disabled=\"true\"`.",
     "Each item is a `menuitemcheckbox` (Menu of actions). Space or Enter ticks it and the menu stays open; Escape closes it.",
     "`tables.js` hides the column's cells, the rows that arrive later too, and keeps the choice in this browser, by the table's id. Load it after `kit.min.js`: `<script src=\"/design/tables.js\" defer></script>`. A product with its own script keeps the choice for the person, not in the address.",
-    "Offer only columns somebody needs. Eight shown is still the limit (Table)."
+    "Offer only columns somebody needs. Eight shown is still the limit (Table).",
+    "The same menu holds the person's choice of [compact rows](#compact-rows), after a line."
    ],
    "classes": [
     "s-card",
@@ -3195,6 +3382,56 @@
     "column picker",
     "column visibility",
     "column management"
+   ]
+  },
+  {
+   "name": "Compact rows",
+   "section": "Data",
+   "about": "Rows of 36 px instead of 52, for a person who compares rows all day (U10). The choice is the person's, in the list's Columns menu, after its columns, and it is kept for them. Everybody starts roomy. The type stays 14 px in both.",
+   "markup": [
+    "<section class=\"s-card\">\n  <header>\n    <div class=\"s-card-head\"><h2>Requests</h2></div>\n    <div class=\"s-card-acts\"><div class=\"s-more\">\n      <button class=\"s-btn s-btn3\" type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-pop=\"dn-cols\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#columns\"/></svg>Columns</button>\n      <div class=\"s-more-menu\" id=\"dn-cols\" role=\"menu\" aria-label=\"Columns and rows\" data-cols=\"dn-requests\" hidden>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" aria-disabled=\"true\">Request</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" data-col=\"owner\">Owner</button>\n        <button class=\"s-more-i\" type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" data-col=\"cost\">Cost</button>\n        <hr class=\"s-more-sep\">\n        <div role=\"group\" aria-labelledby=\"dn-rows\"><span class=\"s-opt-h\" id=\"dn-rows\">Rows</span>\n          <button class=\"s-more-i\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-dense=\"false\">Roomy</button>\n          <button class=\"s-more-i\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-dense=\"true\">Compact</button>\n        </div>\n      </div>\n    </div></div>\n  </header>\n  <div class=\"s-scroll\">\n    <table class=\"s-tbl\" id=\"dn-requests\">\n      <thead><tr><th>Request</th><th data-col=\"owner\">Owner</th><th class=\"s-num\" data-col=\"cost\">Cost</th></tr></thead>\n      <tbody>\n        <tr><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Owner\">Alex Morgan</td><td class=\"s-num\" data-label=\"Cost\">USD 18,400.00</td></tr>\n        <tr><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Owner\">Mei Chen</td><td class=\"s-num\" data-label=\"Cost\">USD 845.00</td></tr>\n        <tr><td><a href=\"#\">REQ-1058</a></td><td data-label=\"Owner\">Daniel Ruiz</td><td class=\"s-num\" data-label=\"Cost\">USD 2,300.00</td></tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+   ],
+   "rules": [
+    "Rows is a group of two `menuitemradio`, Roomy and Compact, with `data-dense=\"false\"` and `\"true\"`. The arrows reach them as any item of the menu, Space or Enter chooses one, and the menu stays open.",
+    "`tables.js` puts `s-tbl--dense` on the table, ticks the choice and keeps it in this browser with the table's columns, by its id. A product with its own script keeps it for the person, not in the address (U7).",
+    "Never compact to make a busy page fit: cut it in the order of R5. On a phone the table is cards, so the menu leaves Rows out there.",
+    "In a list's filter row, the Columns menu stands last. On a phone it folds behind Filters with the menus. The list screen has one (`add list`)."
+   ],
+   "classes": [
+    "s-card",
+    "s-card-head",
+    "s-card-acts",
+    "s-more",
+    "s-btn",
+    "s-btn3",
+    "s-more-menu",
+    "s-more-i",
+    "s-more-sep",
+    "s-opt-h",
+    "s-scroll",
+    "s-tbl",
+    "s-num"
+   ],
+   "codes": [
+    "U10",
+    "U7",
+    "R5"
+   ],
+   "also": [
+    "density",
+    "dense",
+    "compact",
+    "row",
+    "height",
+    "comfortable",
+    "roomy"
+   ],
+   "id": "compact-rows",
+   "called": [
+    "density",
+    "row height",
+    "compact mode",
+    "display density"
    ]
   },
   {
@@ -3435,12 +3672,16 @@
   {
    "name": "Gate",
    "section": "Data",
-   "about": "A step a record waits at for a person: what it waits for, the note the step wrote, and the one or two buttons this person may use next. When this person may not act, the sentence naming who may stands in their place. It is drawn on a record and in the drawer beside a list.",
+   "about": "A step a record waits at for a person: what it waits for, the note the step wrote, and the outcomes this person may choose next, two to four of them (U25). When this person may not act, the sentence naming who may stands in their place. It is drawn on a record and in the drawer beside a list.",
    "markup": [
     "<div class=\"s-gate\">\n  <span class=\"s-tag s-tag--wait\">Waiting for approval</span>\n  <p class=\"s-gate-note\">Alex Morgan asked for this rule to go live.</p>\n  <div class=\"s-gate-acts\"><button class=\"s-btn s-btn3\" type=\"button\">Send back</button><button class=\"s-btn s-btn3\" type=\"button\">Approve</button></div>\n</div>"
    ],
    "rules": [
-    "Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead: \"Sam Okafor or another supervisor approves this.\""
+    "Somebody who made a change never sees the button that approves it. Show `s-gate-who` instead: \"Sam Okafor or another supervisor approves this.\"",
+    "Each outcome is a button that names it. A second person's decision keeps Approve and Send back (U4). A fifth outcome, the rarest, goes in More: `check` finds more than four (U25).",
+    "In a judgement with no usual answer the outcomes weigh the same: none solid, none focused first. In a queue each shows its key (`s-key`, U8).",
+    "An outcome that ends the record without its act, such as Decline, asks for one reason in a [dialog](#dialog). One that cannot be undone asks first (U3), and stands apart (P5).",
+    "Every way into the record, such as the work tray or a drawer, shows the same gate. Then the next one opens (U6)."
    ],
    "classes": [
     "s-gate",
@@ -3451,7 +3692,14 @@
     "s-btn",
     "s-btn3"
    ],
-   "codes": [],
+   "codes": [
+    "U25",
+    "U4",
+    "U8",
+    "U3",
+    "P5",
+    "U6"
+   ],
    "also": [],
    "id": "gate",
    "called": []
@@ -3799,9 +4047,11 @@
     "Back shows only when the drawer covers the whole screen, and the close button hides then.",
     "The row's link or button opens it with `data-open` and the drawer's id, such as `data-open=\"req-1047\"` on the link to the record. `kit.js` shows it and moves the focus to its title, so a screen reader says the drawer's name and its title. Back, Close and Escape close it (`data-close`), and the focus goes back to the row that opened it (Y3). The link still goes to the full record when the script is not there.",
     "Over the page, the rest of the page is inert while the drawer is open, so the focus and a screen reader stay in it. Beside the list, in a split view, the list stays in use.",
+    "A drawer for every page, such as the [Help panel](#help-panel), stands after `s-app`, in the body. `kit.js` then marks the body, and the drawer is always a sheet over the page, which is dimmed. A press on the dim page closes it.",
     "The product fills the drawer with the row's record before it opens, or opens it with the row's words and fills the rest as they arrive (U1).",
     "Its solid button may show beside the page's, because it acts on the row, not on the page (C2).",
-    "Never put a form with more than three fields in a drawer."
+    "It holds what decides the next step, and no more (P16): the facts, the reasons, one table of five rows at most, one note and its acts. It may end in one closed [disclosure](#disclosure) for raw data, with nothing closed inside it. No tabs, and no form of more than three fields. More than that is the record's own page, behind its button.",
+    "A drawer never opens a drawer or a dialog. Something that needs another step opens the record's page."
    ],
    "classes": [
     "s-drawer",
@@ -3820,7 +4070,8 @@
    "codes": [
     "Y3",
     "U1",
-    "C2"
+    "C2",
+    "P16"
    ],
    "also": [
     "side",
@@ -3834,15 +4085,73 @@
    ]
   },
   {
+   "name": "Help panel",
+   "section": "Over the page",
+   "about": "The help of one page, behind the help sign in the header, one press away on every page (U18). A [drawer](#drawer) over the page. It holds what the page is for in one sentence, its keys, its words and a link to the guide, in 150 words at most. The `?` key opens it at its keys (U8).",
+   "markup": [
+    "<aside class=\"s-drawer s-help\" id=\"help-ex\" data-open=\"true\" aria-labelledby=\"help-ex-h\">\n  <header class=\"s-drawer-head\"><button class=\"s-btn s-btn3 s-drawer-back\" type=\"button\" data-close>Back</button><h2 class=\"s-drawer-title\" id=\"help-ex-h\" tabindex=\"-1\">Help</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close help\" data-close><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></header>\n  <div class=\"s-drawer-body\"><div class=\"s-stack\">\n    <p>The requests your teams sent that wait for a decision, the first due at the top.</p>\n    <div class=\"s-stack s-stack--tight\"><h3 data-keys tabindex=\"-1\">Keys</h3>\n      <dl class=\"s-kv\"><dt><kbd>Enter</kbd></dt><dd>Open the request in focus</dd><dt><kbd>Esc</kbd></dt><dd>Close a menu, or this help</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd></dl></div>\n    <div class=\"s-stack s-stack--tight\"><h3>Words</h3>\n      <dl class=\"s-kv\"><dt>Waiting</dt><dd>It needs a decision from you or your team.</dd><dt>Owner</dt><dd>Who decides it. Nobody yet means anyone may take it.</dd></dl></div>\n    <p><a href=\"#\">Guide to requests</a></p>\n  </div></div>\n</aside>"
+   ],
+   "rules": [
+    "It stands after `s-app`, as the last thing in the body, with `id=\"help\"`. The help sign opens it: `<button class=\"s-icbtn\" type=\"button\" aria-label=\"Help\" aria-controls=\"help\" aria-keyshortcuts=\"?\" data-open=\"help\">`. Every finished page has one (`templates/shell.html`), filled from `templates/help.html`.",
+    "`kit.js` opens it as it opens any drawer. The focus goes to its title, and the page under it waits inert and dimmed. Back, Close, Escape and a press on the dim page close it and give the focus back. `?` opens it with the focus on the heading marked `data-keys` and `tabindex=\"-1\"`, unless the focus is in a field, a dialog or another drawer. Close is named \"Close help\", so it is not mistaken for a drawer's Close.",
+    "At 1440 px it is a sheet over the right of the page, and the whole screen below 760 px, with Back.",
+    "List only the keys that work on that page. A word is one the page uses and a person may not know, said in one line.",
+    "Nothing a person must know before an act stands only here: that goes beside the act, in one line (R4).",
+    "The guide is the product's own, in the same tab. No tour, no video and no second help sign."
+   ],
+   "classes": [
+    "s-drawer",
+    "s-help",
+    "s-drawer-head",
+    "s-btn",
+    "s-btn3",
+    "s-drawer-back",
+    "s-drawer-title",
+    "s-icbtn",
+    "s-drawer-body",
+    "s-stack",
+    "s-stack--tight",
+    "s-kv"
+   ],
+   "codes": [
+    "U18",
+    "U8",
+    "R4"
+   ],
+   "also": [
+    "help",
+    "shortcuts",
+    "keys",
+    "keyboard",
+    "glossary",
+    "guide",
+    "question",
+    "mark"
+   ],
+   "id": "help-panel",
+   "called": [
+    "help drawer",
+    "help centre",
+    "keyboard shortcuts",
+    "shortcut sheet"
+   ]
+  },
+  {
    "name": "Dialog",
    "section": "Over the page",
    "about": "A question that has to be answered before anything else. Use the browser's own `<dialog>` and open it with `showModal()`, which holds the focus and closes on Escape. Its parts are 24 px apart.",
    "markup": [
-    "<dialog class=\"s-dialog\" open>\n  <div class=\"s-dialog-head\"><h2>Delete this rule?</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <p>New requests will no longer be checked against it. Flags it already raised stay.</p>\n  <div class=\"s-dialog-foot\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Keep rule</button>\n    <button class=\"s-btn s-btn--danger\" type=\"button\">Delete rule</button>\n  </div>\n</dialog>"
+    "<dialog class=\"s-dialog\" open>\n  <div class=\"s-dialog-head\"><h2>Delete this rule?</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <p>New requests will no longer be checked against it. Flags it already raised stay.</p>\n  <div class=\"s-dialog-foot\">\n    <button class=\"s-btn s-btn3\" type=\"button\">Keep rule</button>\n    <button class=\"s-btn s-btn--danger\" type=\"button\">Delete rule</button>\n  </div>\n</dialog>",
+    "<dialog class=\"s-dialog\" open aria-labelledby=\"dc-h\">\n  <div class=\"s-dialog-head\"><h2 id=\"dc-h\">Decline REQ-1047?</h2><button class=\"s-icbtn\" type=\"button\" aria-label=\"Close\" data-close><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <fieldset class=\"s-fieldset\">\n    <legend>Why</legend>\n    <div class=\"s-radios\">\n      <label class=\"s-check\"><input class=\"s-dot-i\" type=\"radio\" name=\"dc-why\" required><span class=\"s-check-t\">Not in the budget</span></label>\n      <label class=\"s-check\"><input class=\"s-dot-i\" type=\"radio\" name=\"dc-why\"><span class=\"s-check-t\">Supplier not approved</span></label>\n      <label class=\"s-check\"><input class=\"s-dot-i\" type=\"radio\" name=\"dc-why\"><span class=\"s-check-t\">Asked for twice</span></label>\n      <label class=\"s-check\"><input class=\"s-dot-i\" type=\"radio\" name=\"dc-why\"><span class=\"s-check-t\">Something else</span></label>\n    </div>\n  </fieldset>\n  <div class=\"s-field\"><div class=\"s-field-q\"><label for=\"dc-note\">Note for the requester</label><p class=\"s-hint\" id=\"dc-note-h\">Daniel Ruiz sees this on the request.</p></div><textarea class=\"s-input\" id=\"dc-note\" aria-describedby=\"dc-note-h\"></textarea></div>\n  <div class=\"s-dialog-foot\">\n    <button class=\"s-btn s-btn3\" type=\"button\" data-close>Keep request</button>\n    <button class=\"s-btn\" type=\"button\" data-close data-toast=\"Declined. Daniel Ruiz is told\">Decline request</button>\n  </div>\n</dialog>"
    ],
    "rules": [
     "The title asks the question, and the buttons repeat the verb. Never \"Are you sure?\" with \"Yes\".",
-    "Do not confirm an act that is easily undone. Do it and show a toast."
+    "Do not confirm an act that is easily undone. Do it and show a toast.",
+    "One question (P16): no table, tabs or steps, three fields at most, and two acts in its foot. A list of up to five names is not a table. A dialog never opens a dialog. Work that needs more is a page.",
+    "Never a dialog that only asks to be read, with one OK, Got it or Close (U26). That is a [toast](#toast), or a [note](#note) on the page.",
+    "The reason is required, and the note is not, unless the reason is Something else. The product checks both before it declines (F9).",
+    "The reasons are the same in the history and in the reports, so they can be counted later.",
+    "Decline stands apart from the solid button of the record (P5), and the dialog's button says the same verb (W4)."
    ],
    "classes": [
     "s-dialog",
@@ -3851,9 +4160,26 @@
     "s-dialog-foot",
     "s-btn",
     "s-btn3",
-    "s-btn--danger"
+    "s-btn--danger",
+    "s-fieldset",
+    "s-radios",
+    "s-check",
+    "s-dot-i",
+    "s-check-t",
+    "s-field",
+    "s-field-q",
+    "s-hint",
+    "s-input"
    ],
-   "codes": [],
+   "codes": [
+    "P16",
+    "U26",
+    "U25",
+    "F10",
+    "F9",
+    "P5",
+    "W4"
+   ],
    "also": [
     "modal",
     "popup",
@@ -3920,7 +4246,7 @@
    "about": "Something true about this page that changes what the reader does: a consequence or a warning. One or two lines. The line under a section title and a field's hint are not notes (C3).",
    "markup": [
     "<div class=\"s-stack s-stack--peer\">\n  <div class=\"s-callout\"><b class=\"s-callout-h\">Figures run until midnight</b><div class=\"s-callout-b\">Today's requests appear tomorrow.</div></div>\n  <div class=\"s-callout s-callout--attention\"><b class=\"s-callout-h\">Two rules overlap</b><div class=\"s-callout-b\">Both flag requests above USD 5,000.</div></div>\n  <div class=\"s-callout s-callout--danger\"><b class=\"s-callout-h\">The feed stopped at 06:40</b><div class=\"s-callout-b\">Requests since then have not been checked.</div></div>\n</div>",
-    "<div class=\"s-grid s-g2\">\n  <a class=\"s-callout s-callout--danger\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#clock\"/></svg></span><b class=\"s-callout-h\">REQ-1047 is 40 minutes late</b><span class=\"s-callout-b\">Supplier is not approved yet. USD 18,400.00.</span></a>\n  <a class=\"s-callout s-callout--attention\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#warning\"/></svg></span><b class=\"s-callout-h\">Field sales is over its budget by USD 1,250</b><span class=\"s-callout-b\">Two requests wait on it.</span></a>\n</div>"
+    "<div class=\"s-grid s-g2\">\n  <a class=\"s-callout s-callout--danger\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#clock\"/></svg></span><b class=\"s-callout-h\">REQ-1047 is 40 minutes late</b><span class=\"s-callout-b\">Supplier is not approved yet. USD 18,400.00.</span></a>\n  <a class=\"s-callout s-callout--attention\" href=\"#\"><span class=\"s-callout-i\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#warning\"/></svg></span><b class=\"s-callout-h\">Field sales is over its budget</b><span class=\"s-callout-b\">USD 1,250 over, so two requests wait.</span></a>\n</div>"
    ],
    "rules": [
     "Do not use a note to explain how the page works."
@@ -4135,11 +4461,13 @@
   {
    "name": "Steps",
    "section": "Messages and states",
-   "about": "A process somebody goes through once, such as loading a file. The marks are the index's marks. A form people use often is one page with an index, not steps (L8).",
+   "about": "A process somebody goes through once, such as loading a file, in three to eight steps. The marks are the index's marks. A form people use often is one page with an index, not steps (L8). First cut the fields nobody needs; two steps left are one page.",
    "markup": [
     "<ol class=\"s-steps\">\n  <li><span class=\"s-mark\" data-s=\"done\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#check\"/></svg></span>File</li>\n  <li aria-current=\"step\"><span class=\"s-mark\" data-s=\"now\">2</span>Columns</li>\n  <li><span class=\"s-mark\">3</span>Check</li>\n</ol>"
    ],
-   "rules": [],
+   "rules": [
+    "`check` finds steps fewer than three or more than eight (L8). The step a person is on is `aria-current=\"step\"`."
+   ],
    "classes": [
     "s-steps",
     "s-mark"
@@ -4196,12 +4524,13 @@
   {
    "name": "Banner",
    "section": "Messages and states",
-   "about": "One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious.",
+   "about": "One line across the top of the whole product, for what is true on every page: a test system, work planned for tonight, no connection. One at a time, the most serious (U26). The three kinds stand together here only to show them.",
    "markup": [
     "<div class=\"s-stack s-stack--tight\">\n  <div class=\"s-banner\">Test system. Nothing here moves money.</div>\n  <div class=\"s-banner s-banner--attention\" role=\"status\">Requests stop for maintenance tonight, 23:00 to 01:00.</div>\n  <div class=\"s-banner s-banner--danger\" role=\"alert\">No connection. What you type is kept and sent when it returns.</div>\n</div>"
    ],
    "rules": [
-    "It is the first child of the body, before `s-app`. What concerns one page is a note on that page."
+    "It is the first child of the body, before `s-app`. What concerns one page is a note on that page.",
+    "When a second one is true, the more serious stays and the other waits until it goes. `check` finds two banners on a page that says its kind (U26)."
    ],
    "classes": [
     "s-stack",
@@ -4210,7 +4539,9 @@
     "s-banner--attention",
     "s-banner--danger"
    ],
-   "codes": [],
+   "codes": [
+    "U26"
+   ],
    "also": [],
    "id": "banner",
    "called": []
@@ -4986,6 +5317,10 @@
   "calendar": "Date",
   "date range picker": "Date range",
   "period picker": "Date range",
+  "density": "Compact rows",
+  "row height": "Compact rows",
+  "compact mode": "Compact rows",
+  "display density": "Compact rows",
   "description list": "Facts",
   "property list": "Facts",
   "key value": "Facts",
@@ -5006,6 +5341,10 @@
   "photos": "Pictures",
   "thumbnails": "Pictures",
   "image list": "Pictures",
+  "help drawer": "Help panel",
+  "help centre": "Help panel",
+  "keyboard shortcuts": "Help panel",
+  "shortcut sheet": "Help panel",
   "kpi": "Figures",
   "metric": "Figures",
   "stat": "Figures",
@@ -5029,6 +5368,11 @@
   "side sheet": "Drawer",
   "pagination": "Pages of a list",
   "pill": "Tag, or Chip in a filter",
+  "saved views": "Named views",
+  "saved filters": "Named views",
+  "saved searches": "Named views",
+  "list views": "Named views",
+  "variant management": "Named views",
   "rtl": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
   "right to left": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
   "i18n": "lang and dir on the page, and the table of the kit's own words: W15 to W17",
@@ -5063,13 +5407,15 @@
   "time zone select": "Time zone",
   "timeline": "History",
   "activity log": "History",
-  "toggle": "Switch"
+  "toggle": "Switch",
+  "view all": "Show all",
+  "see all": "Show all"
  },
  "tokens": [
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.11.0\""
+   "value": "\"1.12.0\""
   },
   {
    "name": "--neutral-0",
@@ -7717,7 +8063,7 @@
    "name": "search",
    "kind": "page",
    "file": "pages/search.html",
-   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked, and each group opens its own list with the same words. The filters narrow the results at once, and say how many are left."
+   "about": "Search results, from the header's search. Grouped by kind, the words that matched marked. The filters narrow the results at once, and say how many are left. Every match is here, so no group needs Show all."
   },
   {
    "name": "settings",
@@ -8129,6 +8475,8 @@
   "s-err-h",
   "s-expand",
   "s-expand-b",
+  "s-ffold",
+  "s-ffold-n",
   "s-field",
   "s-field--error",
   "s-field-l",
@@ -8192,6 +8540,7 @@
   "s-head2",
   "s-head2-row",
   "s-heat",
+  "s-help",
   "s-hero",
   "s-hero-art",
   "s-hero-body",
@@ -8594,6 +8943,7 @@
   "data-cover-pause",
   "data-day",
   "data-days",
+  "data-dense",
   "data-done",
   "data-drawer",
   "data-drawer-folded",
@@ -8605,12 +8955,14 @@
   "data-error",
   "data-eye",
   "data-filter",
+  "data-find",
   "data-from",
   "data-hint",
   "data-icons",
   "data-index",
   "data-ink",
   "data-keep",
+  "data-keys",
   "data-kind",
   "data-label",
   "data-late",
@@ -8632,6 +8984,7 @@
   "data-offset",
   "data-open",
   "data-own",
+  "data-page",
   "data-paused",
   "data-period",
   "data-pop",
@@ -9001,6 +9354,7 @@
    "s-signin-foot",
    "s-signin-row",
    "s-srcs",
+   "s-stack",
    "s-tbl",
    "s-tray-f"
   ],

@@ -68,6 +68,7 @@ SECTIONS = [
         ("Screens", [
             ("placement", "Order and placement", [("guides/PLACEMENT.md", None)], "What stands where, and in which order"),
             ("screens", "Example screens", [("guides/SCREENS.md", None)], "Each kind of page, drawn and explained"),
+            ("budgets", "How much a page holds", [("guides/BUDGETS.md", None)], "Its parts, its length, and the order to cut"),
             ("menu", "Navigation", [("guides/MENU.md", None)], "The menu, the way back, tabs, links"),
             ("sign-in", "Sign-in and its cover", [("guides/SIGN-IN.md", None)], "The card, the moving art, every state"),
             ("use", "Everyday use", [("guides/ENTERPRISE.md", None)], "Waiting, undo, approval, queues, failures")]),
@@ -200,7 +201,7 @@ def inline(text, here=""):
             problems.append(f"{here}: the rule {m.group(0)} is written nowhere")
             return m.group(0)
         return hold(f'<a class="ref-code-a" href="{CODES[m.group(0)]}">{m.group(0)}</a>')
-    text = re.sub(r"\b[BCDEFGIKLMPQSTUVWY]\d{1,2}\b", code, text)
+    text = re.sub(r"\b[BCDEFGIKLMPQRSTUVWY]\d{1,2}\b", code, text)
     while "\0" in text:
         text = re.sub(r"\0(\d+)\0", lambda m: held[int(m.group(1))], text)
     return text
@@ -222,13 +223,21 @@ def address(link, here):
     return link
 
 
+def one(cell):
+    """On a phone a cell is a line, its column's name and its value. A value of words and a link, or of two elements, is held in
+    one span, so it stays together there (Table, in COMPONENTS)."""
+    bare = re.sub(r"<(\w+)[^>]*>.*?</\1>", "\0", cell)
+    parts = bare.count("\0") + (1 if bare.replace("\0", "").strip() else 0)
+    return f"<span>{cell}</span>" if "\0" in bare and parts > 1 else cell
+
+
 def table(lines, here):
     rows = [[c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))] for line in lines]
     head, body = rows[0], rows[2:]
     out = "".join(f"<th>{inline(c, here)}</th>" if c else "<td></td>" for c in head)
     out = f"<thead><tr>{out}</tr></thead><tbody>"
     for row in body:
-        out += "<tr>" + "".join(f'<td data-label="{html.escape(head[i])}">{inline(c, here)}</td>'
+        out += "<tr>" + "".join(f'<td data-label="{html.escape(head[i])}">{one(inline(c, here))}</td>'
                                 for i, c in enumerate(row)) + "</tr>"
     return f'<section class="s-card"><div class="s-scroll"><table class="s-tbl doc-tbl">{out}</tbody></table></div></section>'
 
@@ -320,7 +329,7 @@ def markdown(text, here):
                 words.append(lines[i])
                 i += 1
             words = " ".join(words)
-            rule = re.match(r"\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ", words)
+            rule = re.match(r"\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ", words)
             mark = f' id="{rule.group(1)}" class="doc-rule"' if rule else ""
             body = inline(words, here)
             if rule:
@@ -586,7 +595,20 @@ def bars():
     return out
 
 
+def read_help():
+    """What the Help panel of each screen holds, from templates/help.html (U18): 150 words at most, and every screen in the shell has one."""
+    helps = {}
+    for names, body in re.findall(r"<!-- help: ([\w -]+?) -->\n(.*?)(?=\n<!-- help:|\Z)", (HERE / "templates/help.html").read_text(), re.S):
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        if words > 150:
+            problems.append(f"help.html: the help of {names} has {words} words, and 150 is the most (U18)")
+        for name in names.split():
+            helps[name] = body.strip()
+    return helps
+
+
 def read_screens():
+    helps = read_help()
     folders = [("pages", "shell.html"), ("states", "shell.html"), ("signin", "signin.html")]
     for folder, shell in folders:
         for path in sorted((HERE / "templates" / folder).glob("*.html")):
@@ -608,6 +630,15 @@ def read_screens():
                 # An open drawer: a sheet over the list (Drawer).
                 page = page.replace('<div class="s-app" data-rail="open">', '<div class="s-app" data-rail="open" data-drawer="open">', 1)
             page = page.replace("{{title}}", meta["title"])
+            # The page says its kind on s-view, so add writes it and the checks measure the page by it (R1).
+            if "page" in meta:
+                if meta["page"] not in ("list", "record", "decision", "dashboard", "form", "settings", "sign-in"):
+                    problems.append(f"{path.name}: page: {meta['page']} is not one of the seven kinds (R1)")
+                page = page.replace('<div class="s-view">', f'<div class="s-view" data-page="{meta["page"]}">', 1)
+            if "{{help}}" in page:
+                if path.stem not in helps:
+                    problems.append(f"{path.name}: templates/help.html has no help for it (U18)")
+                page = page.replace("{{help}}", helps.get(path.stem, ""))
             # An optional script the screen uses (N3) comes after kit.min.js, as a product loads it.
             for extra in meta.get("scripts", "").split():
                 page = page.replace('<script src="/design/kit.min.js" defer></script>', f'<script src="/design/kit.min.js" defer></script>\n<script src="/design/{extra}" defer></script>', 1)
@@ -998,7 +1029,7 @@ def main():
             for words in re.findall(r"(?m)^#{2,4} (.+)$", re.sub(r"(?ms)^```.*?^```", "", text)):
                 mark = slug(re.sub(r"^\d+\. ", "", words))
                 HEADS.setdefault((file, mark), f"{s}.html#{mark}")
-            for code in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ", text):
+            for code in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ", text):
                 if code in CODES:
                     problems.append(f"{src}: the rule {code} is written twice")
                 CODES[code] = f"{s}.html#{code}"
@@ -1053,7 +1084,7 @@ def main():
         search.append([t, where if kind != "part" else f"Components, {group}", f"{s}.html", "component" if kind == "part" else "page"])
         if kind != "part":
             search += [[re.sub("`", "", w), t, f"{s}.html#{mark}", "heading"] for lvl, mark, w in heads if lvl < 4]
-        for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
+        for code, w in re.findall(r"(?m)^\*\*([BCDEFGIKLMPQRSTUVWY]\d{1,2})\. ([^*]+)\*\*", "\n".join(x for _, x in texts[s])):
             search.append([f"{code} {w}", t, f"{s}.html#{code}", "rule"])
     for name, screen in SCREENS.items():
         check_classes(f"screen {name}", screen["page"], known)

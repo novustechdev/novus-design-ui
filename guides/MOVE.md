@@ -109,6 +109,28 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.11
+
+Nothing has to change. `data-page` is optional, and a page that does not say its kind is not counted by `check`. Copy the files
+again with `npx novus-design-kit init`. Then see what is over the budgets ([How much a page holds](BUDGETS.md)):
+
+1. Run `npx novus-design-kit look --budget` with the product's pages, such as `public/list.html` or
+   `http://localhost:5173/requests`. Pages behind a sign-in need `--storage-state` and a saved sign-in.
+2. Keep what is over the budget today with `--write`. It goes in `novus-budget.json`, beside the product's code. A count may fall
+   and never rise, and `check` passes over the page while none rises (R7). Put the line `npx novus-design-kit look --budget` in the
+   product's checks ([Governance](GOVERNANCE.md)).
+3. Say each page's kind in `data-page` on `s-view`, when it is next changed. Then `check` counts it too.
+
+| New in 1.12 | Look for |
+|---|---|
+| `check` finds more in the words: a tab of more than two words, a paragraph of more than two sentences, a note's title of more than six words, There is, There are and Note that at the start, the machine words of W8, not only ... but also (W2, W3, W8, W9) | what it finds: cut the words, or start with the thing |
+| `check` finds fewer than three or more than eight steps (L8), and more than four radio buttons in one group (F10) | a wizard of two steps: one page. Five answers: a dropdown |
+| On a phone the filter menus fold into one Filters button with a count, `s-ffold` (P6) | a filter bar of your own: add the button, as [Filter bar](../COMPONENTS.md#filter-bar) shows |
+| A table row that opens is a small card on a phone, its name and state first, and `s-col-low` steps aside there too (P14) | a column you hid with `s-col-low` that a phone must show: take the class off |
+| "See all" is "Show all", with its count: Show all 46 (R5, C5) | See all, View all or More under a few rows: write Show all |
+| The header's help sign opens the Help panel, and `?` opens it at its keys (U18, U8) | a help sign of your own: give it the page's help, as [Help panel](../COMPONENTS.md#help-panel) shows |
+| `kit.js` removes a toast before it shows the next (U26) | nothing: it did already |
+
 ## From 1.10
 
 One thing changes on a page that narrows what is already on it with `data-sift`: load `filters.js` after `kit.min.js` there

@@ -81,7 +81,7 @@ function look() {
   const root = document.documentElement;
   if (!root.lang) say.push("The page has no language: <html lang=\"en\">");
   if (!document.title.trim()) say.push("The page has no <title>. It becomes the PDF's name");
-  if (!document.querySelector("h1")) say.push("There is no h1");
+  if (!document.querySelector("h1")) say.push("The page has no h1");
   document.querySelectorAll("img:not([alt])").forEach((el) => say.push(`A picture has no alt text: ${el.getAttribute("src").slice(0, 60)}`));
   document.querySelectorAll("svg:not([aria-hidden]):not([aria-label]):not([aria-labelledby])").forEach((el) => say.push(`A drawing has no name: ${name(el)}`));
   document.querySelectorAll(".d-slide,.d-sheet").forEach((box, n) => {

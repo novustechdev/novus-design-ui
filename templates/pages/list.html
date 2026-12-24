@@ -1,5 +1,7 @@
 title: Requests
+page: list
 nav: list.html
+scripts: tables.js
 says: A list. People work down it, so the rows start in the first screenful.
 ---
 <div class="s-pg-head">
@@ -24,6 +26,7 @@ says: A list. People work down it, so the rows start in the first screenful.
     <input class="s-input" id="q" type="search" placeholder="Request, team or supplier">
     {{i:search}}
   </div>
+  <details class="s-ffold"><summary>{{i:filter}}Filters<span class="s-ffold-n"></span></summary></details>
   <details class="s-filterbar-g s-fsel" data-set="true">
     <summary><span class="s-filterbar-l">Period</span><span class="s-fsel-v">Last 30 days</span>{{i:chevron-down}}</summary>
     <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="false">Last 7 days</button><button class="s-chip" type="button" aria-pressed="false">Today</button><button class="s-chip" type="button" aria-pressed="true">Last 30 days</button></div>
@@ -36,11 +39,27 @@ says: A list. People work down it, so the rows start in the first screenful.
     <summary><span class="s-filterbar-l">Owner</span><span class="s-fsel-v">Anyone</span>{{i:chevron-down}}</summary>
     <div class="s-filterbar-c"><button class="s-chip" type="button" aria-pressed="true">Anyone</button><button class="s-chip" type="button" aria-pressed="false">Me</button><button class="s-chip" type="button" aria-pressed="false">Nobody yet</button></div>
   </details>
+  <div class="s-more">
+    <button class="s-btn s-btn3" type="button" aria-haspopup="menu" aria-expanded="false" data-pop="cols">{{i:columns}}Columns</button>
+    <div class="s-more-menu" id="cols" role="menu" aria-label="Columns and rows" data-cols="requests" hidden>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" aria-disabled="true">Request</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="reason">Reason</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="cost">Cost</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="state">State</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="owner">Owner</button>
+      <button class="s-more-i" type="button" role="menuitemcheckbox" aria-checked="true" data-col="due">Due</button>
+      <hr class="s-more-sep">
+      <div role="group" aria-labelledby="cols-rows"><span class="s-opt-h" id="cols-rows">Rows</span>
+        <button class="s-more-i" type="button" role="menuitemradio" aria-checked="true" data-dense="false">Roomy</button>
+        <button class="s-more-i" type="button" role="menuitemradio" aria-checked="false" data-dense="true">Compact</button>
+      </div>
+    </div>
+  </div>
 </div>
 <section class="s-card" aria-label="Requests waiting">
   <div class="s-scroll s-scroll--page">
-    <table class="s-tbl">
-      <thead><tr><th>Request</th><th>Reason</th><th class="s-num">Cost</th><th>State</th><th class="s-col-low">Owner</th><th aria-sort="ascending"><button class="s-sort" type="button">Due{{i:chevron-down}}</button></th></tr></thead>
+    <table class="s-tbl" id="requests">
+      <thead><tr><th>Request</th><th data-col="reason">Reason</th><th class="s-num" data-col="cost">Cost</th><th data-col="state">State</th><th class="s-col-low" data-col="owner">Owner</th><th aria-sort="ascending" data-col="due"><button class="s-sort" type="button">Due{{i:chevron-down}}</button></th></tr></thead>
       <tbody>
 {{rows}}
       </tbody>

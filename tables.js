@@ -1,7 +1,8 @@
-/* Novus design system 1.11, tables. Optional. What a person does to a table, and to the list beside a record, for a
+/* Novus design system 1.12, tables. Optional. What a person does to a table, and to the list beside a record, for a
    product without a framework doing it (U7, U19):
 
-     <div class="s-more-menu" data-cols="requests">   the Columns menu shows or hides a column of table#requests, never the first
+     <div class="s-more-menu" data-cols="requests">   the Columns menu shows or hides a column of table#requests, never the first,
+                                                      and its Rows makes them compact or roomy (data-dense, U10)
      <table class="s-tbl" data-resize>                each head has an edge to drag, or to move with the arrows, Home and End
      <div class="s-beside-sep" role="separator">      the same edge, between the list and the record
      <button class="s-edit" data-edit="Owner">        the value is edited in its cell: Enter or F2, then Enter, Escape or Tab
@@ -43,6 +44,13 @@
       });
     });
     all('[data-cols="' + t.id + '"] [data-col]').forEach(function (i) { i.setAttribute("aria-checked", String(off.indexOf(i.getAttribute("data-col")) < 0)); });
+  }
+  // Compact or roomy rows (U10), kept with the columns. Roomy until the person chooses, unless the table is written compact.
+  function dense(t) {
+    var on = kept("table." + t.id).dense;
+    if (on === undefined) on = t.classList.contains("s-tbl--dense");
+    t.classList.toggle("s-tbl--dense", on);
+    all('[data-cols="' + t.id + '"] [data-dense]').forEach(function (i) { i.setAttribute("aria-checked", String(i.getAttribute("data-dense") === String(on))); });
   }
   function widths(t) {
     var w = kept("table." + t.id).w || {}, min = remPx("--nt-w-xs"), shown = heads(t).filter(function (th) { return !th.hidden; });
@@ -254,14 +262,15 @@
   var arranged = new WeakSet(), later = 0;
   function arrange() {
     later = 0;
-    all("[data-cols]").forEach(function (menu) { var t = doc.getElementById(menu.getAttribute("data-cols")); if (t) columns(t); });
+    all("[data-cols]").forEach(function (menu) { var t = doc.getElementById(menu.getAttribute("data-cols")); if (t) { columns(t); dense(t); } });
     all("table[data-resize],.s-beside-sep").forEach(function (el) { if (arranged.has(el)) return; arranged.add(el); if (el.tagName === "TABLE") widths(el); else startPane(el); });
   }
   doc.addEventListener("click", function (event) {
-    var hit = event.target.closest && event.target.closest("[data-cols] [data-col],.s-edit[data-edit]");
+    var hit = event.target.closest && event.target.closest("[data-cols] [data-col],[data-cols] [data-dense],.s-edit[data-edit]");
     if (!hit) return;
     if (hit.classList.contains("s-edit")) { openEdit(hit); return; }
     var t = doc.getElementById(hit.closest("[data-cols]").getAttribute("data-cols")), s = kept("table." + t.id), off = offCols(t).slice(), k = off.indexOf(hit.getAttribute("data-col"));
+    if (hit.hasAttribute("data-dense")) { s.dense = hit.getAttribute("data-dense") === "true"; write("table." + t.id, JSON.stringify(s)); dense(t); return; }
     if (k > -1) off.splice(k, 1); else off.push(hit.getAttribute("data-col"));
     s.off = off;
     write("table." + t.id, JSON.stringify(s));

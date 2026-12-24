@@ -37,7 +37,7 @@ both with `defer`. Nothing is loaded with `@import`, because each import waits f
 
 **N3. Only what the screen uses.** `charts.js` only on a page with a chart, `tables.js` only on a page where a person changes a table or moves an edge,
 `colour.js` only beside a colour picker, `fields.js` only on a page with formatted text, a mention or a time zone, `filters.js` only
-on a page whose filter bar narrows what is already on it, `public.css` only on a public page,
+on a page whose filter bar narrows what is already on it, or whose Views menu has a search, `public.css` only on a public page,
 `documents.css` only for paper.
 A long page may give its sections below the first screen `content-visibility: auto`, so they are drawn when they come near.
 
