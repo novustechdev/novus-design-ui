@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.11.0",
+ "version": "1.12.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -392,12 +392,12 @@
   },
   "R7": {
    "title": "A count over budget only falls",
-   "text": "A product keeps the counts that `look --budget` takes in `novus-budget.json`, beside its\ncode. A page over its kind's budget may stay while it is worked on. A count over the budget may fall, never rise. Under the\nbudget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count\nrises only with a reason written in the file, which review reads.\n\n`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget.",
+   "text": "A product keeps the counts that `look --budget` takes in `novus-budget.json`, beside its\ncode. A page over its kind's budget may stay while it is worked on. A count over the budget may fall, never rise. Under the\nbudget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count\nrises only with a reason written in the file, which review reads.\n\n`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget. `--write` keeps the\ncounts, and lowers those that fell. A count rises only with `--write --why \"the reason\"`. `--storage-state` reaches pages behind a\nsign-in, and keeps them for that role.",
    "file": "guides/BUDGETS.md"
   },
   "R8": {
    "title": "A cut never costs a top task a press",
-   "text": "Each role names its three most frequent tasks. The product scripts them, and\ncounts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a\npage moves, about five people of that role try them.\n\nThe product's own browser test runs the scripts, and `look --budget` keeps their presses, which may fall and never rise (R7).",
+   "text": "Each role names its three most frequent tasks. The product scripts them, and\ncounts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a\npage moves, about five people of that role try them.\n\nThe product's own browser test runs the scripts, and writes the presses and page changes of each, such as\n`{ \"Approve a request\": { \"presses\": 3, \"pages\": 2 } }`. `look --budget --tasks` keeps them, and they may fall and never rise (R7).",
    "file": "guides/BUDGETS.md"
   },
   "G1": {
@@ -5403,7 +5403,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.11.0\""
+   "value": "\"1.12.0\""
   },
   {
    "name": "--neutral-0",

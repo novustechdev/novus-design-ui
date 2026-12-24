@@ -81,8 +81,8 @@ export const LIMITS = {
   "sign-in": {}
 };
 export const ACTS = 10, COUNTED = ["sections", "tables", "charts", "fields", "notes", "acts", "tabs"];
-const PLACE = { list: "a list page", record: "a record tab", decision: "a decision", dashboard: "a dashboard", form: "a form", settings: "a settings tab", "sign-in": "a sign-in page" };
-const NAME = { list: "a list", record: "a record", decision: "a decision", dashboard: "a dashboard", form: "a form", settings: "a settings page", "sign-in": "a sign-in page" };
+export const PLACE = { list: "a list page", record: "a record tab", decision: "a decision", dashboard: "a dashboard", form: "a form", settings: "a settings tab", "sign-in": "a sign-in page" };
+export const NAME = { list: "a list", record: "a record", decision: "a decision", dashboard: "a dashboard", form: "a form", settings: "a settings page", "sign-in": "a sign-in page" };
 const CHART = ["s-chart", "s-hbars", "s-heat"], DISCLOSURE = n => (n.tag === "details" || has(n, "s-det")) && !has(n, "s-fsel", "s-fmore") && !up(n, p => has(p, "s-filterbar", "s-chart", "s-tree"));
 const CONTROL = n => (n.tag === "input" && !/^(hidden|submit|button|reset|image)$/.test(n.attrs.type || "")) || n.tag === "select" || n.tag === "textarea" || n.attrs.role === "switch" || n.attrs.contenteditable !== undefined;
 const once = list => { const names = new Set(); return list.filter(n => n.attrs.type !== "radio" || !n.attrs.name || (!names.has(n.attrs.name) && names.add(n.attrs.name))); };
@@ -126,6 +126,10 @@ export function budget(html, { kind: given } = {}) {
   const counts = { sections: sections.length, tables: tables.length, charts: charts.length, fields: fields.length, notes: notes.length,
     acts: acts.length + once1("s-filterbar") + switches + once1("s-figures"), tabs: Math.max(0, ...tabLists.map(tabsIn)), rows: seen.filter(n => has(n, "s-set-i")).length,
     builders: seen.filter(n => has(n, "s-cb") && !up(n, p => has(p, "s-cb", "s-fmore"))).length, editors: seen.filter(n => has(n, "s-rich") && !up(n, p => has(p, "s-rich"))).length };
+  // What each count holds, by name, so that a count that rose can say what is new (R7).
+  const nameOf = n => (n.attrs["aria-label"] || textOf(elements(n).find(k => /^(h[1-4]|legend|summary|caption)$/.test(k.tag)) || n)).replace(/\s+/g, " ").trim().slice(0, 40);
+  const names = { sections: sections.map(nameOf), tables: tables.map(nameOf), charts: charts.map(nameOf), notes: notes.map(nameOf), fields: fields.map(n => n.attrs.name || n.attrs.id || n.tag),
+    acts: [...acts.map(nameOf), ...(once1("s-filterbar") ? ["the filter row"] : []), ...Array(switches).fill("a segmented control"), ...(once1("s-figures") ? ["the figures"] : [])] };
   const message = seen.some(n => has(n, "s-empty", "s-err")) && !counts.tables && counts.sections <= 1;
   // A record tab that holds one table and nothing else is measured as a list.
   const as = kind === "record" && counts.tables === 1 && !counts.charts && !counts.fields && counts.sections <= 1 ? "list" : kind, cap = as === "sign-in" ? null : LIMITS[as];
@@ -203,7 +207,7 @@ export function budget(html, { kind: given } = {}) {
   const banners = all.filter(n => has(n, "s-banner") && n.attrs.hidden === undefined && !up(n, p => p.attrs.hidden !== undefined));
   if (banners.length > 1) say(banners[1], "U26", `${banners.length} banners`, "one at a time: the most serious");
 
-  return { kind, as, from: given ? "given" : told.from, message, counts, found, at: page ? page.at : null };
+  return { kind, as, from: given ? "given" : told.from, message, counts, names, found, at: page ? page.at : null };
 }
 
 /* ---- R7: what novus-budget.json keeps for a page, and whether a count rose past it. */

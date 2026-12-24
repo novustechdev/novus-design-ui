@@ -117,13 +117,16 @@ code. A page over its kind's budget may stay while it is worked on. A count over
 budget, a count may rise as far as the budget. Lengths and prose are held to the budget, never to the last count. A kept count
 rises only with a reason written in the file, which review reads.
 
-`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget.
+`look --budget` stops when a kept count rose with no reason, or when a new page is over its kind's budget. `--write` keeps the
+counts, and lowers those that fell. A count rises only with `--write --why "the reason"`. `--storage-state` reaches pages behind a
+sign-in, and keeps them for that role.
 
 **R8. A cut never costs a top task a press.** Each role names its three most frequent tasks. The product scripts them, and
 counts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a
 page moves, about five people of that role try them.
 
-The product's own browser test runs the scripts, and `look --budget` keeps their presses, which may fall and never rise (R7).
+The product's own browser test runs the scripts, and writes the presses and page changes of each, such as
+`{ "Approve a request": { "presses": 3, "pages": 2 } }`. `look --budget --tasks` keeps them, and they may fall and never rise (R7).
 
 ## A busy record, cut
 

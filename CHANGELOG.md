@@ -3,6 +3,88 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.12.0, 24 December 2026
+
+A product with many features still has simple pages. New rules say how much each kind of page holds, how long it is and how many
+words it has, and checks hold every page to them. Every feature stays in the product, one press away (R1 to R8, U25, U26).
+
+### How much a page holds
+
+- A new guide, [How much a page holds](guides/BUDGETS.md), with a new family of rules, R. A page is one of seven kinds and does
+  that kind's job (R1). Each kind holds a few sections, tables, charts, saved fields and notes, and ten acts on its face at most
+  (R2). Each kind has a length in screens at 1440 by 900 and at 390 by 844 (R3). What a page does not show is one press away, and a
+  disclosure never holds the state, a reason, a required field or the solid button (R4). A busy page is cut in one order, and the
+  way to the rest is Show all with its count (R5). Each list, count, setting and decision has one page that owns it (R6). A count
+  over the budget may fall and never rise (R7), and a cut never costs a top task a press (R8). The guide shows a busy record cut in
+  that order, and one top task counted.
+- Two new rules for work: a record closes with two to four outcomes, and one asked for without its act asks for one reason (U25).
+  Repeats are one row, and one banner and one toast stand at a time (U26).
+- Rules that change: More holds two acts or more (P4). The first screen of each kind, three rows on a phone, and groups (P6). A
+  row that opens is a small card on a phone (P14). A drawer holds what decides the next step, and a dialog asks one question (P16).
+  Nothing moves because of what a person used last (M16). Two to six tabs, and a segmented control never beside them (M20). A tab
+  of two words, a paragraph of two sentences and 80 words of prose on a screen (W2). Openers and words that read like a machine
+  (W3, W8, W9). A model's text on the drawn page (W13). Steps are three to eight, after the fields nobody needs are cut (L8). Five
+  answers are a dropdown (F10). The Help panel (U18). One line each for C1, C3, U7, U8, U10 and K6. Principle 1 is one page, one
+  job.
+- A page may say its kind in `data-page` on `s-view`. It is optional: without it the checks tell the kind from the page's parts.
+  `add` writes it, and `add decision` is the approve page.
+
+### The checks
+
+- `tools/budget.mjs`, new: one counter of what a page holds, over its markup, with no browser. The checker, `look`, the kit's
+  audit and a product's own tests all use it. A product imports it as `novus-design-kit/budget`.
+- `check`, on a whole page that says its kind: what is over its budget (R2), a disclosure that holds what it must not (R4), the
+  acts in each place (P4), what a drawer and a dialog hold (P16), more than six tabs or a segmented control beside them (M20), more
+  than four outcomes (U25) and two banners (U26). On every file: a `data-page` off the seven kinds (R1), the length of a tab, a
+  note, a mistake, a tooltip and a dialog's paragraph (W2), a sentence that starts There is, There are or Note that (W3), the new
+  words of W8, not only ... but also (W9), fewer than three or more than eight steps (L8), more than four radio buttons (F10), and
+  a search in a menu with no `filters.js` (N3). A second row of tabs is M20 now. Data, people's words, a model's text, documents
+  and public pages are passed over.
+- `look` names the kind it measured and what told it, and presses every tab. It finds what is over the budget, a page longer
+  than its kind (R3), a first screen that does not hold what P6 asks, more than 80 words of prose, a dialog or a tooltip that is
+  too long (W2), a model's summary of more than three sentences (W13), two banners or two toasts in sight, and a dialog that only
+  asks to be read (U26). It says the page's own words too.
+- `look --budget` draws every page in one browser at both widths, and keeps what is over the budget in `novus-budget.json`, beside
+  the product's code. `--write` keeps lower counts, and `--why` gives the reason a count rose. `--storage-state` reaches pages
+  behind a sign-in, and `--tasks` holds the presses of each top task. It says a figure or a list title that stands on two pages,
+  for a person to decide (R6, R7, R8). `check` and the edit hook pass over a page the file keeps while no count rises.
+- The audit holds every screen to its budget at 1440 and 390, in light. The behaviour test shows one toast at a time, and the Help
+  panel.
+
+### Screens that moved
+
+- 22 screens say their kind in `data-page`: list, audit, audit-entry, roles, search, search-none, empty, loading, no-match,
+  offline and offline-back are lists, record a record, approve a decision, dashboard a dashboard, form and the four import screens
+  forms, settings, account and notifications settings.
+- On a phone the filter menus fold into one Filters button with a count, `s-ffold`, beside the search: on list, audit,
+  audit-entry, search and search-none. A row that opens is a small card, its name and state on the first line, and `s-col-low`
+  steps aside on a phone too. Rows in the first screen at 390: list 4, was 1; audit and audit-entry 4, was 2; offline and
+  offline-back 5, was 2 (P6, P14). The comment in `components.css` that said every value is on the card says what is.
+- Record: Send back asks What has to change, as approve does (U4, U25).
+- Account and import-check: the line under a section title is 12 words. Dashboard: the note's title is 6 words, and so is the
+  Note example's (W2).
+- Search says Show all requests, and the dashboard Show all 12 waiting, not See all (R5, C5).
+- The offline banner keeps its height when it wraps on a phone, so the header no longer cuts it (U24).
+
+### New parts
+
+- [Help panel](COMPONENTS.md#help-panel): the header's help sign opens it, a drawer with what the page is for, its keys, its words
+  and a link to the guide, 150 words at most. `?` opens it at its keys (U18, U8). Every finished screen has one, and the build stops
+  when one is missing or longer.
+- [Show all](COMPONENTS.md#show-all): a few rows, then Show all with the count, one name everywhere (R5, C5).
+- [Named views](COMPONENTS.md#named-views): the role's views, then the person's own, Save as a view, and a search past about
+  fifteen, `data-find` in `filters.js` (U7).
+- [Compact rows](COMPONENTS.md#compact-rows): Roomy or Compact in the list's Columns menu, kept for each table by `tables.js`
+  (U10).
+- Changed: Tabs are two to six, Segmented control stands inside a tab or on a section's title line, Drawer and Dialog hold what
+  P16 says, Dialog shows how to close with one reason, Banner is one at a time, Gate has two to four outcomes, and Steps are three
+  to eight. Filter bar and Table say what they do on a phone.
+
+### Still within 14 KB
+
+- The `?` key cost 75 bytes, paid for in `kit.js`, so `kit.min.js` stays within its 14 KB (N1). The Filters button and the phone
+  card are CSS.
+
 ## 1.11.0, 24 December 2026
 
 Four more parts heard by real screen readers: the combobox, the date, the drawer and charts. Each now gives a reader what it needs,

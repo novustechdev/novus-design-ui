@@ -1,4 +1,4 @@
-/* Novus design system 1.11, tables. Optional. What a person does to a table, and to the list beside a record, for a
+/* Novus design system 1.12, tables. Optional. What a person does to a table, and to the list beside a record, for a
    product without a framework doing it (U7, U19):
 
      <div class="s-more-menu" data-cols="requests">   the Columns menu shows or hides a column of table#requests, never the first,

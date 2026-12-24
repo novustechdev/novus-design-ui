@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkText, checkPaths, contrast, design, ROOT, ratio, sentences } from "../tools/check.mjs";
 import { budget } from "../tools/budget.mjs";
+import { judge, SIGHT } from "../tools/look.mjs";
 import { find, show } from "../tools/lookup.mjs";
 import { theme } from "../tools/theme.mjs";
 import { minCss, minJs } from "../tools/bundle.mjs";
@@ -344,6 +345,46 @@ test("a page novus-budget.json keeps may stay over its budget while no count ris
   assert.ok(r.found.some(h => h.code === "R7" && /list: 3 sections, 2 kept/.test(h.what)), JSON.stringify(r.found)); assert.ok(r.found.some(h => h.code === "R2"));
   assert.equal(hook().status, 2); assert.match(hook().stderr, /R7/);
   assert.equal(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).exports["./budget"], "./tools/budget.mjs", "a product imports the counter"); assert.match(show("budget.mjs"), /novus-budget\.json/);
+});
+test("a filter bar that narrows the page, and a search in a long menu, load filters.js (N3)", () => {
+  const page = (part, more = "") => `<script src="/design/kit.min.js" defer></script>${more}${part}`;
+  assert.match(found(page('<div class="s-filterbar" data-sift="main"></div>'), "N3")[0].what, /data-sift, and no filters\.js/);
+  assert.match(found(page('<input class="s-input" type="search" aria-label="Find a view" data-find>'), "N3")[0].what, /a search in a menu with data-find/);
+  assert.deepEqual(found(page('<input class="s-input" type="search" aria-label="Find a view" data-find>', '<script src="/design/filters.js" defer></script>'), "N3"), []);
+});
+test("look reads the drawn page: its kind, its length, its first screen and its prose (R1, R2, R3, P6, W2, W13)", () => {
+  const m = (html, more = {}) => ({ W: 1440, H: 900, app: true, html, total: 900, parts: [], past10: 0, rows: { all: 0, first: null, seen: 0, heads: 0, above: [], after: [] }, firstScreen: { record: [], decision: [], bar: null, figure: null, due: null },
+    long: [], prose: [], words: 0, dialogs: [], tips: [], ai: { prose: [], points: [] }, owns: {}, tabs: [], ...more });
+  const what = r => r.found.map(f => `${f.code} ${f.what}`), fix = (r, code) => r.found.find(f => f.code === code).fix, record = screen("record", card()), list = screen("list", `<section class="s-card">${table(3)}</section>`);
+  assert.equal(typeof SIGHT, "string"); assert.deepEqual(judge({ skip: true }).found, [], "a document is never measured");
+  const blank = judge(m('<div class="s-app"><main class="s-main"><div class="s-view"><p>Requests your teams sent.</p></div></main></div>'));
+  assert.deepEqual(what(blank), ["R1 the kind is not clear"]); assert.match(fix(blank, "R1"), /^data-page on s-view: list, record/);
+  assert.equal(judge(m(screen("", '<div class="s-record"><section class="s-card"></section></div>'))).from, "s-record", "the kind told by its parts");
+  const long = judge(m(record, { total: 2160, parts: [{ name: "title line", h: 84 }, { name: "History", h: 900 }] }));
+  assert.deepEqual(what(long), ["R3 a record tab 2.4 screens long at 1440 by 900: History is 900 px"]); assert.equal(fix(long, "R3"), "close it at the end (P7), or move it to a tab (R5)");
+  assert.deepEqual(what(judge(m(record, { total: 1840 }))), [], "0.05 of a screen is allowed");
+  assert.deepEqual(what(judge(m(record, { W: 390, H: 844, total: 2500 }))), [], "three screens on a phone");
+  assert.match(what(judge(m(screen("decision", card()), { total: 1500, past10: 0 })))[0], /^R3 a decision 1.7 screens long at 1440 by 900$/);
+  assert.deepEqual(what(judge(m(screen("decision", card()), { total: 1500, past10: 300 }))), [], "rows of what changes past the tenth do not count");
+  assert.match(what(judge(m(screen("list", '<div class="s-empty"><h2>No requests yet</h2></div>'), { total: 1000 })))[0], /^R3 a page that is only a message 1.1 screens long/);
+  const low = judge(m(list, { rows: { all: 25, first: 512, seen: 7, heads: 0, above: [{ name: "title line", h: 84 }, { name: "figures", h: 144 }, { name: "note", h: 96 }], after: [] } }));
+  assert.deepEqual(what(low), ["P6 the first row at 512 px at 1440 by 900: title line 84, figures 144, note 96"]); assert.equal(fix(low, "P6"), "420 at most: take out the line under the title, then the figures (R5)");
+  const phone = judge(m(list, { W: 390, H: 844, rows: { all: 25, first: 450, seen: 1, heads: 0, above: [], after: [] } }));
+  assert.deepEqual(what(phone), ["P6 1 row in the first screen at 390 by 844"]); assert.equal(fix(phone, "P6"), "3: fold the filter menus, and a small card (P14)");
+  assert.deepEqual(what(judge(m(list, { W: 390, H: 844, rows: { all: 2, first: 450, seen: 2, heads: 0, above: [], after: [] } }))), [], "all of them, when there are fewer");
+  assert.deepEqual(what(judge(m(list, { rows: { all: 30, first: 300, seen: 10, heads: 0, above: [], after: ["Spend by month"] } }))), ["R3 a list that opens with 30 rows", "R3 Spend by month stands after the list's foot"]);
+  assert.deepEqual(what(judge(m(record, { firstScreen: { record: [{ name: "the acts", bottom: 980 }, { name: "the state", bottom: 120 }], decision: [] } }))), ["P6 the acts ends at 980 px at 1440 by 900"]);
+  assert.match(what(judge(m(screen("decision", card()), { firstScreen: { record: [], decision: [], bar: { top: 1000, bottom: 1064 } } })))[0], /^P6 the bar is out of sight/);
+  assert.deepEqual(what(judge(m(record, { long: [{ name: "Earlier requests", n: 14 }] }))), ["R2 Earlier requests of 14 rows with no Show all"]);
+  const prose = [["the note", 31], ["Why", 24], ["the subtitle", 12], ["Request", 11], ["Supplier", 10], ["History", 8]].map(([name, words]) => ({ name, words }));
+  const wordy = judge(m(record, { prose })); assert.deepEqual(what(wordy), ["W2 96 words of prose: the note 31, Why 24, the subtitle 12"]); assert.equal(fix(wordy, "W2"), "80 at most: a label and a value say most of it");
+  assert.deepEqual(what(judge(m(record, { prose: prose.slice(1) }))), [], "65 words");
+  assert.deepEqual(what(judge(m(record, { dialogs: [{ title: "Send this request back to Daniel Ruiz today", ps: ["It goes back. Daniel Ruiz sees it. Nothing is lost."] }], tips: ["Points from every rule that fired, plus the points of the rules that did not."] }))),
+    ["W2 the title of a dialog of 8 words", "W2 a dialog's paragraph of 3 sentences", "W2 a tooltip of 15 words"]);
+  assert.deepEqual(what(judge(m(record, { ai: { prose: ["It waits. It is late. It is over budget. Mei Chen asked. Sam Okafor decides."], points: [7, 5] } }))), ["W13 a model's summary of 5 sentences", "W13 a model's list of 7 points"]);
+  assert.deepEqual(what(judge(m(record, { banners: 2, toasts: 2, readOnly: ["Saved"] }))), ["U26 2 banners", "U26 2 toasts", "U26 a dialog that only asks to be read"]);
+  const two = screen("list", `<section class="s-card">${table(2)}</section>`).replace("<body>", '<body><div class="s-banner">Test system.</div><div class="s-banner s-banner--attention">Requests stop tonight.</div>');
+  assert.deepEqual(what(judge(m(two, { banners: 1 }))), [], "a banner the page does not draw is not in sight");
 });
 test("every finished page with the header has its Help panel, of 150 words at most, and ? finds its keys (U18, U8)", () => {
   const shell = readdirSync(join(ROOT, "pages")).filter(f => readFileSync(join(ROOT, "pages", f), "utf8").includes('class="s-hdr"'));

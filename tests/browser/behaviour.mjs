@@ -32,6 +32,10 @@ await go("charts.html");
 await it("a chart has a table, a sentence and arrow keys", async () => { const c = p.locator("[data-chart=line]"); assert.ok(await c.locator("svg").count()); await c.locator("[role=grid] td[tabindex='0']").focus(); await p.keyboard.press("ArrowRight"); assert.match(await eye(() => document.activeElement.matches("[data-chart=line] [role=grid] td") ? document.activeElement.textContent : ""), /^2 Dec: /, "no words at the point"); const t = c.locator("summary", { hasText: /table/i }); await t.click(); assert.ok(await c.locator("table.s-tbl").isVisible()); });
 await go("motion.html");
 await it("every moment can be played", async () => { const n = await p.locator("[data-play]").count(); assert.ok(n >= 9); for (let i = 0; i < n; i++) { await p.locator("[data-play]").nth(i).click(); await p.waitForTimeout(60); if (await eye(() => !!document.querySelector("dialog[open]"))) await p.keyboard.press("Escape"); } assert.ok(await p.locator(".s-toast").count()); });
+await it("one toast at a time: the next takes the place of the last (U26)", async () => {
+  await eye(() => { NovusKit.toast("Request approved"); NovusKit.toast("Sent to a supervisor"); NovusKit.toast("Saved"); }); await p.waitForTimeout(50);
+  const toasts = await eye(() => [...document.querySelectorAll(".s-toast")].map(t => t.textContent.trim())); assert.equal(toasts.length, 1, toasts.join(" / ")); assert.match(toasts[0], /^Saved/);
+});
 await it("a toast offers Undo, and Undo is done once", async () => { await eye(() => { window.undone = 0; NovusKit.toast("Request approved", { undo: () => window.undone++ }); }); await p.locator(".s-toast button", { hasText: "Undo" }).click(); assert.equal(await eye(() => window.undone), 1); });
 await go("screens/sign-in.html");
 await it("the password shows, and the cover can be stopped", async () => { await p.locator("[data-eye]").first().click(); assert.equal(await eye(() => document.querySelector("[data-eye]").getAttribute("aria-pressed")), "true"); await p.click("[data-cover-pause]"); await p.waitForTimeout(400); assert.equal(await eye(() => document.getAnimations().filter(a => a.playState === "running").length), 0); });

@@ -1,4 +1,4 @@
-/* Novus design system 1.11, filters. Optional, beside kit.js. A filter bar with data-sift narrows what is already in
+/* Novus design system 1.12, filters. Optional, beside kit.js. A filter bar with data-sift narrows what is already in
    the page, here and now, and says how many are left (Y8). A search with data-find narrows the long menu it stands in,
    such as Views. A product that filters on its server leaves this file out: its filter bar sends the choice and the
    server sends the rows. The markup is in COMPONENTS.md, Filter bar and Named views. It loads nothing and sends
