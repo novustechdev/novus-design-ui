@@ -20,6 +20,7 @@
   "style": "kit.css",
   "exports": {
     ".": "./kit.css",
+    "./budget": "./tools/budget.mjs",
     "./*": "./*"
   },
   "files": [

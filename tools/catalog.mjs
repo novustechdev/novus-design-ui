@@ -39,7 +39,8 @@ for (const [, text] of css) {
   for (const m of text.matchAll(/\.(is-[\w-]+|on)\b/g)) states.add(m[1]);
   for (const m of text.matchAll(/\[(data-[\w-]+)/g)) attrs.add(m[1]);
 }
-for (const m of ["kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"].map(read).join("").matchAll(/\b(data-[a-z][\w-]*)/g)) attrs.add(m[1]);
+// The budget counter reads data-page, the kind a page says (R1).
+for (const m of ["kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js", "tools/budget.mjs"].map(read).join("").matchAll(/\b(data-[a-z][\w-]*)/g)) attrs.add(m[1]);
 for (const m of (read("kit.js") + read("tables.js")).matchAll(/dataset\.([a-z][\w]*)/g)) attrs.add("data-" + m[1].replace(/[A-Z]/g, c => "-" + c.toLowerCase()));
 
 const tokensCss = css[0][1], block = re => (tokensCss.match(re) || [, ""])[1];

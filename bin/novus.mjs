@@ -145,16 +145,18 @@ function check() {
   if (flags.kit) { const c = contrast(); c.low.forEach(say); const r = checkPaths(["pages", "templates", "covers", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"].map(f => join(ROOT, f)).filter(existsSync)); r.found.forEach(h => say(line(h))); say(`${c.pairs} pairs of colours, ${r.files} files, ${c.low.length + r.found.length} found`); process.exit(c.low.length + r.found.length ? 1 : 0); }
   if (!words.length) stop("Name the files or folders to check: npx novus-design-kit check src");
   let r; try { r = checkPaths(words, { only: ONLY() }); } catch (e) { stop(e.message); }
-  if (flags.json) say(JSON.stringify({ version: design.version, files: r.files, found: r.found }, null, 1));
+  if (flags.json) say(JSON.stringify({ version: design.version, files: r.files, found: r.found, passed: r.passed }, null, 1));
   else if (flags.github) { for (const h of r.found) say(`::error file=${here(resolve(h.file))},line=${h.line},title=${h.code}::${h.what}: ${h.sample}. Write: ${h.fix}`); say(`${r.found.length} found in ${r.files} files`); }
   else {
     const most = +(flags.max || 200); r.found.slice(0, most).forEach(h => say(line(h)));
     if (r.found.length > most) say(`... and ${r.found.length - most} more. Add --max ${r.found.length} to see them all`);
+    if (r.passed) say(`${r.passed} ${r.passed > 1 ? "pages" : "page"} over budget passed over: novus-budget.json keeps the counts, and none rose (R7)`);
     say(r.found.length ? `\n${r.found.length} found in ${r.files} files. "npx novus-design-kit show C2" explains a rule` : `Nothing found in ${r.files} files. This cannot see what a page looks like. Now: npx novus-design-kit look <page>`);
   }
   process.exit(r.found.length ? 1 : 0);
 }
-/* After an assistant has changed a file: what it reads on stdin names the file, and what it gets back is what to fix. */
+/* After an assistant has changed a file: what it reads on stdin names the file, and what it gets back is what to fix. A page that
+   novus-budget.json keeps is not stopped for being over its budget, while no count rises (R7): checkPaths sees to it. */
 function hook() {
   let d; try { d = JSON.parse(readFileSync(0, "utf8")); } catch { process.exit(0); }
   const f = d?.tool_input?.file_path; if (!f || !existsSync(f) || !/\.(css|scss|html|jsx?|tsx?|vue|svelte|razor|cshtml)$/.test(f) || /\.(test|spec)\./.test(f)) process.exit(0);
