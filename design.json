@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.10.0",
+ "version": "1.11.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -4636,8 +4636,8 @@
     "Choose the chart by its job: bars to compare, a line for change over time, a meter for a share, one number when one number is the answer. One axis; never two scales on one chart.",
     "Two or more series need a legend. Up to four may be named at the end of their marks instead. The colour is never the only way to tell them apart: every chart has its table view.",
     "Marks are thin, with 2 px between neighbours and rounded ends. Write a number on a mark only where a person needs it, never on every one.",
-    "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader. A screen reader says the plot as \"Requests by day, chart\", then the sentence and its keys. Left and Right move through the values, Home and End go to the first and the last, and each value reached is said once, by a status that waits in the figure. A pointer moving over the chart says nothing (G9, Y8).",
-    "The plot is an `application`, said as a chart, so that NVDA and JAWS give it the arrow keys without being asked to. Its words are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's language (W15, W16).",
+    "Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen reader. A screen reader says the plot as \"Requests by day, chart\", then the sentence and its keys. Left and Right move the focus through the values, Home and End go to the first and the last, and Escape goes back to the plot. Every reader says the value the focus reaches, \"1 Dec: Done 301 requests, Waiting 42 requests\", and the ring goes round the plot. A pointer moving over the chart says nothing (G9, Y1, Y8).",
+    "The plot is a list of its values, said as a chart, as the month of a date is a grid of its days: so NVDA and JAWS give it the arrow keys without being asked to, and VoiceOver says each value. Its words are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's language (W15, W16).",
     "The four series were checked for colour blindness in both themes: neighbours stay apart for the three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map cannot be told apart reliably: fold into Other or draw one small chart per series."
    ],
    "table": "| Token | For |\n|---|---|\n| `--chart-1` to `--chart-4` | up to four series, the stack from its base: blue, teal, light blue, gold. Fewer series drop the middle ones (G4) |\n| `--chart-1-edge` to `--chart-4-edge` | the hairline round a mark that keeps it at 3:1, for light blue and gold on white (G6) |\n| `--chart-other` | everything past the fourth, folded into \"Other\" |\n| `--chart-seq-lo` to `--chart-seq-hi` | an amount, from light to dark in one hue |\n| `--chart-grid`, `--chart-axis`, `--chart-track` | quiet lines, and the empty part of a bar |",
@@ -4652,6 +4652,7 @@
     "G4",
     "G6",
     "G9",
+    "Y1",
     "Y8",
     "W15",
     "W16"
@@ -5068,7 +5069,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.10.0\""
+   "value": "\"1.11.0\""
   },
   {
    "name": "--neutral-0",

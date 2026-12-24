@@ -3,6 +3,46 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.11.0, 24 December 2026
+
+Four more parts heard by real screen readers: the combobox, the date, the drawer and charts. Each now gives a reader what it needs,
+and VoiceOver and NVDA check it on every pull request (Y3, Y8, G9, Y13).
+
+### Four more parts heard
+
+- `tests/screen-readers` has four more tests, nine in all. The combobox says its name and role, how many answers are left once
+  typing stops, and the answer the arrows reach. The month of a date says each day with its weekday, the day chosen, and the month
+  it turns to. A drawer takes the focus to its title and gives it back to its row. A chart says its name and what it shows, and the
+  value the arrows reach.
+- The [Conformance report](guides/ACR.md) says what the readers heard for each of them.
+
+### What the parts needed
+
+- Combobox: once typing stops, a status says "3 results" or "No results" (Y8). Before, a reader heard only the letters typed.
+- `hidden` hides every part now. 267 of the kit's 604 classes gave themselves a display that outweighed it, so the answers a
+  combobox left out still showed, and a reader counted them: "Field sales, 2 of 7" with four in sight. One rule at the base,
+  `[hidden]:not([hidden="until-found"]){display:none!important}`, and a browser test holds every class to it.
+- Date: the day chosen was `aria-selected` on its button, where ARIA does not allow it, so no reader said it. It is now on the day's
+  cell, and "selected" is in the day's name. Each day says its weekday: "Friday, 1 January 2027". The new word `picked` is in the
+  kit's table (W15).
+- Drawer: `kit.js` now opens it from its row with `data-open` and the drawer's id, and moves the focus to its title. Back, Close and
+  Escape close it with `data-close`, and the focus goes back to the row, or to the row that opens it when it was open from the start.
+  Over the page, the rest of the page is inert while it is open (Y3). The audit screen does it.
+- A heading the focus is moved to, with `tabindex="-1"`, has no ring: it is read, not pressed (Y3).
+- Chart: the tooltip was a status, hidden until it was used, and every move of a pointer over the chart was said. Now the plot is a
+  list of its values, said as a chart, named by its title and described by its sentence and its keys. Left and Right move the focus
+  from value to value, as in the month of a date, so every reader says the value reached, and NVDA and JAWS give it the arrows.
+  Home and End go to the first and the last value, Escape back to the plot. The tooltip is for the eye, and a pointer says nothing.
+  A first try made the plot an `application` with a status; VoiceOver said nothing when the focus came to it. Its words are in the
+  kit's table and its numbers follow the page's language (G9, Y1, W15, W16).
+- The words table in [Words](guides/WORDS.md) now lists every word the kit and its optional scripts say.
+
+### Lighter
+
+- The narrowing of a filter bar, `data-sift`, moves from `kit.js` to a new optional script, `filters.js`, 1.0 KB, loaded only on a
+  page that narrows what is already on it. With the drawer in, `kit.min.js` stays within its 14 KB (N1, N3). The search screen
+  loads it. A finished screen names the optional scripts it uses with `scripts:` in its template.
+
 ## 1.10.0, 23 December 2026
 
 The three gaps 1.9.0 left open. Real screen readers now hear the kit on every pull request. A field's edge and every focus mark are

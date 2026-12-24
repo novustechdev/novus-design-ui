@@ -192,7 +192,7 @@ waiting 2026-11-23 to 2026-11-30.xlsx`. The name never holds a person's name or 
 ### PDF and slides from HTML
 
 ```bash
-npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.10.0/novus-design-kit-1.10.0.tgz
+npm install https://github.com/novustechdev/novus-design-ui/releases/download/v1.11.0/novus-design-kit-1.11.0.tgz
 npx novus-design-kit add report docs/report.html
 npx novus-design-kit pdf docs/report.html
 ```

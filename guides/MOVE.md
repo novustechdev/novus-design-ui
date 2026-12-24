@@ -109,6 +109,22 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.10
+
+One thing changes on a page that narrows what is already on it with `data-sift`: load `filters.js` after `kit.min.js` there
+(N3). `data-sift` came in 1.10.0, the day before, so few pages have it, and `npx novus-design-kit check` finds one without the
+script. Copy the files again with `npx novus-design-kit init`. The rest works differently by itself.
+
+| New in 1.11 | Look for |
+|---|---|
+| The narrowing of a filter bar, `data-sift`, is in `filters.js`, so the main script stays within its budget (N1, N3) | a page with `data-sift`: add `<script src="/design/filters.js" defer></script>` after `kit.min.js` |
+| A drawer opens from its row with `data-open`, and Back, Close and Escape close it with `data-close` (Y3) | a script of your own that opens the drawer: keep it, or give the row `data-open` and the buttons `data-close` |
+| The day chosen in a month is `aria-selected` on its cell, and "selected" in the day's name | a rule of your own on `.s-cal-d[aria-selected]`: write `[aria-selected="true"]>.s-cal-d` |
+| A combobox says how many answers are left once typing stops (Y8) | a count of your own said by a live region: remove it, or keep the kit's |
+| A chart's plot is a list of its values said as a chart, the arrows move the focus between them, and its words are in the kit's table (G9, Y1, W15) | a test of your own that read `role="group"` on `s-chart-plot`, the tooltip as a status, or its English words |
+| A heading the focus is moved to, with `tabindex="-1"`, has no ring (Y3) | nothing |
+| `hidden` hides every part of the kit, also one whose class gave it a display before | something you hid with `hidden` that still showed, and that you meant to show: take `hidden` off |
+
 ## From 1.9
 
 Nothing has to change. Copy the files again with `npx novus-design-kit init`. A few things look or work differently by themselves.

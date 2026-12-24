@@ -1,4 +1,4 @@
-/* Novus product design system 1.10, components. Every shared component, written once. A value comes
+/* Novus product design system 1.11, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -27,6 +27,8 @@ a:not([class])>.ico{width:1em;height:1em;vertical-align:-.125em}
 button,input,select,textarea{font:inherit;color:inherit}
 code,kbd,pre{font-family:var(--font-mono);font-size:max(.94em,var(--text-xs))}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:var(--radius-sm)}
+/* hidden hides, whatever display a part gives itself: a script or a product may hide any part with it. "until-found" stays findable. */
+[hidden]:not([hidden="until-found"]){display:none!important}
 /* A title the focus is moved to, so it is read, is not a control, and has no ring: a drawer's, a page's after it changes (Y3). */
 :is(h1,h2,h3)[tabindex="-1"]:focus-visible{outline:none}
 

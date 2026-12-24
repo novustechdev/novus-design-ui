@@ -1,6 +1,6 @@
 # Components
 
-Version 1.10, 23 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.11, 24 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -2300,10 +2300,12 @@ In a framework, call it in the place that runs after the page is drawn, and agai
   a person needs it, never on every one.
 - Every chart has a tooltip on what the pointer is over, a focus ring, and a sentence for a screen
   reader. A screen reader says the plot as "Requests by day, chart", then the sentence and its keys. Left and Right move
-  through the values, Home and End go to the first and the last, and each value reached is said once, by a status that waits
-  in the figure. A pointer moving over the chart says nothing (G9, Y8).
-- The plot is an `application`, said as a chart, so that NVDA and JAWS give it the arrow keys without being asked to. Its words
-  are in the kit's table, so `NovusKit.words()` translates them, and its numbers follow the page's language (W15, W16).
+  the focus through the values, Home and End go to the first and the last, and Escape goes back to the plot. Every reader says
+  the value the focus reaches, "1 Dec: Done 301 requests, Waiting 42 requests", and the ring goes round the plot. A pointer
+  moving over the chart says nothing (G9, Y1, Y8).
+- The plot is a list of its values, said as a chart, as the month of a date is a grid of its days: so NVDA and JAWS give it the
+  arrow keys without being asked to, and VoiceOver says each value. Its words are in the kit's table, so `NovusKit.words()`
+  translates them, and its numbers follow the page's language (W15, W16).
 - The four series were checked for colour blindness in both themes: neighbours stay apart for the
   three common kinds, and every mark meets 3:1 on its section, light blue and gold by their edge. Past three series, a scatter or a map
   cannot be told apart reliably: fold into Other or draw one small chart per series.

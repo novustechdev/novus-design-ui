@@ -1,4 +1,4 @@
-/* Novus design system 1.10, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
+/* Novus design system 1.11, charts. Optional. Draws the five charts of guides/CHARTS.md from numbers, as SVG, in the
    kit's colours, with the legend, the tooltip, the table and the sentence for a screen reader that each one needs.
 
      NovusChart(element, {
@@ -114,10 +114,11 @@
       var legend = make("ul", { "class": "s-legend" }, fig);
       o.series.forEach(function (s, i) { var li = make("li", {}, legend); make("i", { style: "background:" + ink(o, s) + ";box-shadow:inset 0 0 0 1px " + edge(o, s) }, li); li.appendChild(document.createTextNode(s.name)); });
     }
-    // The plot is named by its title and described by its sentence and its keys. The picture is not read again (G9). It is an
-    // application, said as a chart, so that NVDA and JAWS give it the arrow keys without being asked to (Y1).
-    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "application", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id, style: "position:relative;min-height:0" }, fig);
-    make("p", { "class": "s-sr", id: id }, box, sentence(o, true) + " " + word("chartKeys"));
+    // The plot is named by its title and described by its sentence and its keys. The picture is not read again (G9). It is a list
+    // of its values, said as a chart: Tab reaches it, and the arrows move the focus from value to value, as in the month of a date,
+    // so every reader says the value the focus reaches, and NVDA and JAWS give it the arrows without being asked to (Y1).
+    var id = "s-chart-" + ++made, box = make("div", { "class": "s-chart-plot", tabindex: "0", role: "listbox", "aria-orientation": "horizontal", "aria-roledescription": word("chart"), "aria-label": o.title, "aria-describedby": id, style: "position:relative;min-height:0" }, fig);
+    make("p", { "class": "s-sr", id: id }, fig, sentence(o, true) + " " + word("chartKeys"));
     var svg = make("svg", { viewBox: "0 0 " + wide + " " + high, width: "100%", "aria-hidden": "true" }, box);
     marks.forEach(function (m) {
       make("line", { x1: left, x2: wide - right, y1: Y(m), y2: Y(m), style: "stroke:var(" + (m ? "--chart-grid" : "--chart-axis") + ")" }, svg);
@@ -167,13 +168,11 @@
       make("text", { "class": "s-chart-target", x: best.end ? wide - right : left, y: best.y, "text-anchor": best.end ? "end" : "start", style: "fill:var(--text-secondary);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" }, svg, words);
     }
 
-    // The tooltip is for the eye. A status that waits in the figure from the start says what the keys reach, and only that:
-    // a pointer moving over the chart says nothing (Y8).
+    // The tooltip is for the eye; a value the focus reaches says itself, and a pointer moving over the chart says nothing (Y8).
     var tip = make("div", { "class": "s-tip", "aria-hidden": "true", hidden: "", style: "position:absolute;pointer-events:none" }, box), now = -1;
-    var told = make("p", { "class": "s-sr", role: "status" }, fig);
-    function point(i, keyed) {
+    var values = o.x.map(function (at, i) { return make("div", { "class": "s-sr", role: "option", tabindex: "-1" }, box, at + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[i], o.unit); }).join(", ")); });
+    function point(i) {
       now = Math.max(0, Math.min(o.x.length - 1, i));
-      if (keyed) told.textContent = o.x[now] + ": " + o.series.map(function (s) { return s.name + " " + say(s.values[now], o.unit); }).join(", ");
       tip.replaceChildren(make("b", {}, null, o.x[now]));
       o.series.forEach(function (s) { make("div", {}, tip, s.name + " " + say(s.values[now], o.unit)); });
       tip.hidden = false;
@@ -184,14 +183,13 @@
     }
     function off() { tip.hidden = true; here.style.visibility = "hidden"; now = -1; }
     box.addEventListener("pointermove", function (e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * wide; point(bars ? Math.floor((x - left) / slot) : Math.round((x - left) / slot)); });
-    box.addEventListener("pointerleave", off);
-    box.addEventListener("blur", off);
+    box.addEventListener("pointerleave", function () { if (!box.contains(document.activeElement)) off(); });
+    box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget)) off(); });
     box.addEventListener("keydown", function (e) {
       // The arrows go the way they point (Y12): the chart is drawn left to right in every language, so Right is the next value.
-      var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key], last = o.x.length - 1;
-      if (by) { e.preventDefault(); point(now < 0 ? (by > 0 ? 0 : last) : now + by, true); }
-      if (e.key === "Home" || e.key === "End") { e.preventDefault(); point(e.key === "Home" ? 0 : last, true); }
-      if (e.key === "Escape") off();
+      var by = { ArrowRight: 1, ArrowLeft: -1 }[e.key], last = o.x.length - 1, on = values.indexOf(e.target), to = by ? (on < 0 ? (by > 0 ? 0 : last) : Math.max(0, Math.min(last, on + by))) : e.key === "Home" ? 0 : e.key === "End" ? last : -1;
+      if (to > -1) { e.preventDefault(); values[to].focus(); point(to); }
+      if (e.key === "Escape" && on > -1) { box.focus(); off(); }
     });
     fig.appendChild(table(o));
     el.replaceChildren(fig);

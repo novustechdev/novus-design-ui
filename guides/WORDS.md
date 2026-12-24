@@ -184,6 +184,7 @@ left out stays English.
 ```js
 NovusKit.words({ undo: "Annuler" });  // changes these, and says them again where they are shown
 NovusKit.words();                     // the whole table, to give to a translator
+NovusKit.word("found", { count: 3 }); // one of them, as the page's language says it: "3 results"
 ```
 
 | Key | English |

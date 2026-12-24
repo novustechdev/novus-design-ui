@@ -125,7 +125,7 @@ test("a part says its state, and the state it changes to (4.1.2)", async ({ page
 test("the combobox says how many answers are left, and the answer the arrows reach (4.1.2, 4.1.3)", async ({ page, screenReader }, info) => {
   await ready(page, screenReader, "combobox.html");
   const reached = await tabTo(page, screenReader, page.locator("#cb-live"));
-  const left = await hearAfter(page, screenReader, () => page.keyboard.type("fi"), 2000);
+  const left = await hearAfter(page, screenReader, () => page.keyboard.type("fi"), 3000);
   const next = await hearAfter(page, screenReader, () => page.keyboard.press("ArrowDown"), 600);
   await page.keyboard.press("Escape");
   await keep(info, screenReader);
