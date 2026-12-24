@@ -24,7 +24,7 @@ const hush = async (page, reader) => {
 // what a person hears.
 const tabTo = async (page, reader, target, back = false) => {
   await target.evaluate((el, back) => {
-    const stops = [...document.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")]
+    const stops = [...document.querySelectorAll("a[href],button,input,select,textarea,summary,[tabindex]")]
       .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length && !e.closest("[inert],[hidden]"));
     const near = stops[stops.indexOf(el) + (back ? 1 : -1)];
     if (near) near.focus(); else { document.body.tabIndex = -1; document.body.focus(); }

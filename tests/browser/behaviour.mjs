@@ -462,7 +462,7 @@ await it("a chart is said as a chart with what it shows, and the arrows move the
   await plot.scrollIntoViewIfNeeded(); const box = await plot.boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(80);
   assert.equal(await at(), "BODY", "a pointer moves the focus");
   await p.mouse.move(0, 0);
-  await p.locator("[data-chart=line] [role=grid] td[tabindex='0']").evaluate(td => { const all = [...document.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")].filter(e => e.tabIndex >= 0 && e.getClientRects().length); all[all.indexOf(td) - 1].focus(); });
+  await p.locator("[data-chart=line] [role=grid] td[tabindex='0']").evaluate(td => { const all = [...document.querySelectorAll("a[href],button,input,select,textarea,summary,[tabindex]")].filter(e => e.tabIndex >= 0 && e.getClientRects().length); all[all.indexOf(td) - 1].focus(); });
   await p.keyboard.press("Tab"); assert.equal(await at(), "1 Dec: Done 301 requests, Waiting 42 requests", "Tab does not reach the first value");
   assert.equal(await plot.evaluate(e => getComputedStyle(e).outlineStyle), "solid", "no ring round the plot on a value");
   assert.equal(await eye(() => !document.querySelector("[data-chart=line] .s-tip").hidden), true, "the tip does not show the value");
