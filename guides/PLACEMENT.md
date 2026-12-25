@@ -19,8 +19,8 @@ beside that.
 | 2 | Title and state | the title; the state as a tag to its right; one quiet line under it | never. The state and the line only when they say something |
 | 3 | Acts on the page | at the right end of the title's line | nothing acts on the whole page |
 | 4 | Tabs | the parts of this page | there is one part |
-| 5 | What it waits for | the one thing that changes what the reader does: a step that waits for a person, or a warning | nothing is waiting or wrong |
-| 6 | Figures | at most four numbers | nobody acts on them |
+| 5 | What it waits for | the one thing that changes what the reader does: a step that waits for a person, or a warning. On a list, a table of what needs attention, five rows at most (R2) | nothing is waiting or wrong |
+| 6 | Figures, or filter cards | at most four numbers. Above a list, filter cards: each counts work to do and filters the list | nobody acts on them |
 | 7 | Filters | search, then at most four menus | the list is under about fifteen rows |
 | 8 | Content | the list, or the sections | never |
 | 9 | Foot | how many rows and the pages; on a form, the save bar | the list is short |
@@ -70,19 +70,24 @@ and never the solid button of a page. The red solid button exists only in the di
 
 **P6. The first row of a list starts within 420 px of the top**, on a window of 1440 by 900. So at least eight rows are seen, or all
 of them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of
-filters, and either tabs or figures. Not both.
+filters, and tabs, filter cards, or both. Figures take 144 px, so they stand only on a list without tabs, and never with filter
+cards. With tabs and filter cards the first row starts by 64 + 84 + 72 + 76 + 64 + 42 = 402 px, inside the 420.
 
 | Part | Takes |
 |---|---|
 | Header | 64 px |
 | Title and its line | 84 px |
-| Tabs, or | 72 px |
-| Figures | 144 px |
+| Tabs | 72 px |
+| Filter cards | 76 px |
+| Figures, only on a list without tabs | 144 px |
 | Filters | 64 px |
 | The table's head | 42 px |
 
+Filter cards are 64 px tall, and stand with the filter row in `s-stack s-stack--peer`, 12 px apart, so the two read as one group
+of filters. A table of what needs attention over the list starts the rows: its first row is the one that counts.
+
 On a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a
-count, and the search stays. A row is a small card (P14).
+count, and the search stays. Filter cards are two by two. A row is a small card (P14).
 
 At 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On
 a decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the
@@ -183,6 +188,8 @@ not disclosures here. Work that needs more is a page.
 | That a save failed | a note above the save bar, and under each field |
 | The total of a column | the last row of the table, under its column |
 | How many rows | the foot of the list, left. Beside the title only for a short section |
+| How many rows are in each state that needs work | filter cards, under the tabs and over the filter row (P6) |
+| The few rows that need attention now | a table of five rows over the list, then Show all (P1, R2) |
 | When the data is from | the quiet line under the title: "Updated 09:40" |
 | A choice of days for the whole page | right end of the title's line on a dashboard; the first filter on a list |
 | Table or chart | a segmented control on the section's title line |
@@ -202,6 +209,7 @@ not disclosures here. Work that needs more is a page.
 | Save on the left in one screen and on the right in the next | always the outer end of its row (P3) |
 | Two solid buttons because both matter | one is what the page is for, the other is outlined (C2) |
 | A chart above the list people came to work on | the list first; the chart on the dashboard (P6) |
+| Cards with a rate or a trend above a list | filter cards that count work and filter the list; the rate on the dashboard (P6, R6) |
 | Filters in a left column beside the menu | one row above the list, More filters for the rest |
 | A search box in the section, and another in the header for the same list | one search above the list; the header finds anything in the product |
 | Tabs inside a tab | tabs for the page, a segmented control inside it |

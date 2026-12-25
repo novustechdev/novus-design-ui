@@ -66,10 +66,13 @@ function sight() {
   live.forEach((e, i) => { if (copies[i] && main.contains(e) && e !== main && e.parentElement && !e.closest("dialog,.s-dialog,.s-drawer,.s-menu-pop,.s-more-menu,details,template,[popover],.s-filterbar,svg") && drawn(e.parentElement) && !drawn(e)) copies[i].setAttribute("hidden", ""); });
   const html = "<!doctype html>" + copy.outerHTML;
   // The parts, from the top: what a person sees as one block.
-  const PART = ".s-pg-head,.s-record-head,.s-tabs,.s-figures,.s-filterbar,.s-banner,.s-callout,.s-gate,.s-card,aside.s-record-props,.s-chart,table,.s-rows,.s-empty,.s-err,.s-savebar,.s-selbar,.s-pager,.s-steps,.s-index";
-  const NAMES = [["s-pg-head", "title line"], ["s-record-head", "title line"], ["s-tabs", "tabs"], ["s-figures", "figures"], ["s-filterbar", "filters"], ["s-banner", "banner"], ["s-callout", "note"], ["s-gate", "what it waits for"], ["s-savebar", "the bar"], ["s-selbar", "bar for ticked rows"], ["s-pager", "pages"], ["s-steps", "steps"], ["s-record-props", "facts"]];
+  const PART = ".s-pg-head,.s-record-head,.s-tabs,.s-figures,.s-fcards,.s-filterbar,.s-banner,.s-callout,.s-gate,.s-card,aside.s-record-props,.s-chart,table,.s-rows,.s-empty,.s-err,.s-savebar,.s-selbar,.s-pager,.s-steps,.s-index";
+  const NAMES = [["s-pg-head", "title line"], ["s-record-head", "title line"], ["s-tabs", "tabs"], ["s-figures", "figures"], ["s-fcards", "filter cards"], ["s-filterbar", "filters"], ["s-banner", "banner"], ["s-callout", "note"], ["s-gate", "what it waits for"], ["s-savebar", "the bar"], ["s-selbar", "bar for ticked rows"], ["s-pager", "pages"], ["s-steps", "steps"], ["s-record-props", "facts"]];
   const nameOf = e => { const n = NAMES.find(([c]) => e.classList.contains(c)); if (n) return n[1]; const h = e.querySelector("h2,h3,legend,caption,summary"); const t = text(h) || e.getAttribute("aria-label") || ""; return t ? t.slice(0, 40) : e.tagName === "TABLE" ? "a table" : "a section"; };
-  const parts = [...main.querySelectorAll(PART)].filter(e => shown(e) && !e.closest(AWAY) && !e.parentElement.closest(PART)).map(e => ({ e, name: nameOf(e), top: px(box(e).top), h: px(box(e).height) }));
+  // A short table over the list, of five rows at most, is what needs attention (R2): it is named so, and its rows are not the list's.
+  const tables = [...main.querySelectorAll("table")].filter(e => shown(e) && !e.closest(AWAY) && !e.closest(".s-chart")), bodyRows = t => [...t.querySelectorAll("tbody tr")].filter(shown).length;
+  const attention = (view.getAttribute("data-page") || "list") === "list" && !main.querySelector(".s-record,.s-record-head") && tables.length > 1 && bodyRows(tables[0]) <= 5 ? tables[0] : null;
+  const parts = [...main.querySelectorAll(PART)].filter(e => shown(e) && !e.closest(AWAY) && !e.parentElement.closest(PART)).map(e => ({ e, name: attention && e.contains(attention) ? "the needs-attention table" : nameOf(e), top: px(box(e).top), h: px(box(e).height) }));
   const total = Math.max(d.scrollHeight, scroller ? H + scroller.scrollHeight - scroller.clientHeight : 0);
   // A list: its rows, the first and how many are wholly in sight, what stands above the first, and what stands after its foot.
   const rows = [...main.querySelectorAll("table.s-tbl tbody tr,.s-rows > li")].filter(e => shown(e) && !e.closest(AWAY));
@@ -124,7 +127,7 @@ function sight() {
   const list = main.querySelector(".s-tabs-list,[role=tablist]");
   const tabs = list ? [...list.querySelectorAll(".s-tab,[role=tab]")].map(e => ({ name: text(e.querySelector("span:not(.s-tab-n)") || e), on: e.matches('[aria-current="page"],.s-tab-on,[aria-selected="true"]'), still: e.tagName === "A" && (!e.getAttribute("href") || e.href.split("#")[0] === location.href.split("#")[0]) && !e.getAttribute("aria-controls"), out: e.tagName === "A" && !!e.href && new URL(e.href).origin !== location.origin })) : [];
   return { url: location.href, W, H, app: !!document.querySelector(".s-app"), html, total: px(total), parts: parts.map(p => ({ name: p.name, h: p.h })), past10: px(past10),
-    rows: { all: rows.length, first: first ? px(box(first).top) : null, seen: rows.filter(whole).length, heads: heads.filter(whole).length, above, after }, firstScreen, long, prose, words: all, dialogs, tips, ai, banners, toasts, readOnly, owns, tabs };
+    rows: { all: rows.length, attention: attention ? bodyRows(attention) : 0, first: first ? px(box(first).top) : null, seen: rows.filter(whole).length, heads: heads.filter(whole).length, above, after }, firstScreen, long, prose, words: all, dialogs, tips, ai, banners, toasts, readOnly, owns, tabs };
 }
 export const SIGHT = `(${sight})()`;
 /* Presses the tab at an index, as a person would. */
@@ -150,7 +153,8 @@ export function judge(m, { kind: given } = {}) {
   if (most && screens > most + 0.05) say("R3", `${message ? "a page that is only a message" : PLACE[as]} ${screensOf(screens, most)} screens long ${at}${tallest ? `: ${tallest.name === "title line" ? "the title line" : tallest.name} is ${tallest.h} px` : ""}`,
     message ? "one screen: a title, one sentence and its act (W2)" : LONGER[as]);
   if (as === "list" && !message) {
-    if (m.rows.all > 25) say("R3", `a list that opens with ${m.rows.all} rows`, "25 a page, the person's choice kept, and a pager (R5)");
+    const listRows = m.rows.all - (m.rows.attention || 0);
+    if (listRows > 25) say("R3", `a list that opens with ${listRows} rows`, "25 a page, the person's choice kept, and a pager (R5)");
     for (const name of m.rows.after) say("R3", `${name} stands after the list's foot`, "nothing after the foot: move it to the dashboard, or to a tab (R5)");
   }
   // P6: what the first screen holds, by kind.

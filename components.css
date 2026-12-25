@@ -1,4 +1,4 @@
-/* Novus product design system 1.12, components. Every shared component, written once. A value comes
+/* Novus product design system 1.13, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -890,6 +890,29 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 .s-chip:active{transform:scale(.97)}
 .s-chip:is([aria-pressed="true"],.is-on,.s-chip-on){background:var(--accent-subtle);border-color:var(--accent);
   color:var(--accent-text);font-weight:var(--weight-bold)}
+/* Filter cards: up to four counts of work above a list, under the tabs. Each is a toggle: pressed, it keeps the rows in its
+   state, and one is pressed at a time. 64 px tall; with the filter row they stand in s-stack--peer, one group of filters, 76 px
+   with the gap, so tabs, cards and filters fit the first screen (P6). The edge is drawn inside, so it takes no room. A count
+   that is a problem takes the state's ink, never the card. On a phone they are two by two, lower, so three rows still show. */
+.s-fcards{display:grid;grid-template-columns:repeat(4,minmax(0,13rem));gap:var(--gap-peer)}
+.s-fcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-1);min-width:0;min-height:4rem;
+  padding:var(--space-2) var(--space-4);border:0;border-radius:var(--radius-md);background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--button-edge);color:var(--text);font:inherit;text-align:start;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.s-fcard:hover{box-shadow:inset 0 0 0 1px var(--button-edge-hover)}
+.s-fcard:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--button-edge-hover),var(--focus-ring)}
+.s-fcard[aria-pressed="true"]{background:var(--accent-subtle);box-shadow:inset 0 0 0 2px var(--accent)}
+.s-fcard[aria-pressed="true"]:hover{box-shadow:inset 0 0 0 2px var(--accent-hover)}
+.s-fcard[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 2px var(--accent),var(--focus-ring)}
+.s-fcard-n{font-size:var(--text-xl);font-weight:var(--weight-bold);line-height:1;font-variant-numeric:tabular-nums}
+.s-fcard-k{max-width:100%;overflow:hidden;font-size:var(--text-sm);line-height:var(--lh-sm);color:var(--text-secondary);text-overflow:ellipsis;white-space:nowrap}
+.s-fcard[aria-pressed="true"] .s-fcard-k{color:var(--text)}
+.s-fcard[data-tone="danger"] .s-fcard-n{color:var(--danger-text)}
+.s-fcard[data-tone="warning"] .s-fcard-n{color:var(--warning-text)}
+@container s-main (max-width:40rem){
+  .s-fcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-fcard{min-height:3.75rem;padding:var(--space-2) var(--space-3)}
+}
 
 /* 8. Tabs and the segmented control ---------------------------------------------------------- */
 /* Tabs are the facets of one page. The line runs the width of the page and the open tab sits on
@@ -1493,13 +1516,13 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
     max-height:calc(100dvh - 2 * var(--space-3));overflow:auto;box-shadow:var(--shadow-3)}
 }
 @media (forced-colors:active){
-  .s-card,.s-figure,.s-callout,.s-tag,.s-chip,.s-btn,.s-btn3,.s-fsel>summary,.s-filterbar-search .s-input,
+  .s-card,.s-figure,.s-fcard,.s-callout,.s-tag,.s-chip,.s-btn,.s-btn3,.s-fsel>summary,.s-filterbar-search .s-input,
   .s-menu-pop,.s-more-menu,.s-apps-panel,.s-cal,.s-navsub,.s-tray,.s-fsel-m,.s-viewsw,.s-record-props,.s-input,.s-select,.s-ctl,.s-tok,
   .s-choice,.s-listbox,.s-savebar,.s-drawer,.s-toast,.s-slot,.s-rich,.s-rich-link,.s-ws-pop,.s-at{border:1px solid CanvasText}
   .s-cal-d.is-in{outline:1px solid Highlight;outline-offset:-1px}
   .s-choice:has(input:checked),.s-viewsw-s:has(input:checked){outline:2px solid Highlight;outline-offset:-2px}
   .s-tab-on::after{background:Highlight}
-  .s-navlink[aria-current="page"],.s-viewsw-on{outline:2px solid Highlight;outline-offset:-2px}
+  .s-navlink[aria-current="page"],.s-viewsw-on,.s-fcard[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}
   :focus-visible,.s-viewsw-s:has(input:focus-visible),.s-choice:has(input:focus-visible){outline:2px solid Highlight !important;outline-offset:2px}
   :is(.s-input,.s-select,.s-ctl):is(:focus,:focus-within){outline:2px solid Highlight}
   :where(input[type=checkbox],input[type=radio]),.s-box,.s-dot-i{appearance:auto;-webkit-appearance:auto;background-image:none}
@@ -1507,7 +1530,7 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
 
 /* Focus is an outline on every control that can take it (C8, WCAG 2.4.7). The soft ring may sit
    around it; it is never the only sign. Fields show focus by their blue edge and ring. */
-:is(.s-btn,.s-btn3,.s-icbtn,.s-apps-btn,.s-chip,.s-viewsw-s,.s-add,.s-more-i,.s-tab,.s-navlink,.s-figure-a,.s-cmdbtn,.s-who,
+:is(.s-btn,.s-btn3,.s-icbtn,.s-apps-btn,.s-chip,.s-fcard,.s-viewsw-s,.s-add,.s-more-i,.s-tab,.s-navlink,.s-figure-a,.s-cmdbtn,.s-who,
   .s-drop,.s-info,.s-pager-i,.s-apps-tile,.s-cal-d,.s-ctl-btn):focus-visible,
 :is(.s-det,.s-fsel)>summary:focus-visible,.s-tok button:focus-visible,:is(.s-index,.s-crumbs) a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 :is(.s-box,.s-dot-i,.s-switch>input):focus-visible,:where(input[type=checkbox],input[type=radio]):focus-visible,

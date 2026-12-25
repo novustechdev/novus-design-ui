@@ -3,6 +3,65 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.13.0, 25 December 2026
+
+A list may count its work over the table and filter by it in one press, and may show the few rows that need attention first.
+Tabs and filter cards fit together in the first screen (P6, R2).
+
+### Filter cards
+
+- [Filter cards](COMPONENTS.md#filter-cards), new: up to four slim cards over a list, each a count of work to do, such as Late or
+  Unassigned. A press shows only the rows in that state and the card stays pressed. A second press shows every row. One is pressed
+  at a time. A rate or a trend is not work: it stays on the dashboard and in reports. A card that filters nothing, or cannot
+  count, goes. A count that is a problem takes the state's ink, never the card.
+- They stand under the tabs, with the filter row in `s-stack s-stack--peer`, so the two are one group of filters. 64 px tall, 76
+  with the gap. On a phone they are two by two, and three rows still show in the first screen.
+- Each card is a toggle button with `aria-pressed`, in a named group. Tab reaches each, Enter or Space presses it, and the pressed
+  one has a firmer blue edge on a light blue ground, an outline in high contrast, and the focus mark of every control.
+- `filters.js` filters the rows on the page: `data-filter-for` names the table, `data-filter` the state, and each row lists its
+  states in its own `data-filter`. It shows `[data-none]` when no row is left, hides the section's foot and pages while it
+  filters, and says how many rows are shown once the presses stop. A card pressed in the markup filters as the page opens. A list
+  that filters on its server leaves the file out.
+- Other kits call them quick filters (Jira), an icon tab bar used as a filter (Fiori), or summary, KPI, stat and count cards.
+  `find` knows these names.
+
+### A table of what needs attention
+
+- A list may hold a short table over its list, where the page says what it waits for: five rows at most, the most pressing first,
+  then Show all, which presses the filter card of that state, so the list shows those rows and the focus goes to the card
+  ([Show all](COMPONENTS.md#show-all)). The list screens guide shows one. A record and a dashboard keep their own limits.
+
+### Rules that change
+
+- P1: zone 5 may hold a list's table of what needs attention, and zone 6 is figures or filter cards. P6: tabs, filter cards, or
+  both. Figures only on a list without tabs, and never with filter cards. Filter cards take 76 px, and with tabs the first row
+  starts by 64 + 84 + 72 + 76 + 64 + 42 = 402 px, inside 420. New rows in I have this, where does it go, and in Often wrong.
+- R1: filter cards tell a list. R2: a list holds one table, and a table of what needs attention over it, of five rows at most, then
+  Show all, with a section for it. The filter cards count once among the acts. R5: step 1 takes out a filter card that filters
+  nothing. A new line for the five rows in the sources.
+- Principle 2: what stands above the list is a title, one row of filters, and tabs, filter cards, or both. G11: a count of work
+  over a list that filters it is a filter card, not a figure.
+
+### What check and look count
+
+- `check` and `look` let a list hold two tables when the first stands before the other and has five rows at most. A second table
+  after the list, or a short one of six rows, is still R2, and the fix says what may stay. The filter cards count as one act, and
+  tell a list, not a dashboard.
+- `look` names the filter cards and the table of what needs attention in what stands over the first row, and leaves that table's
+  rows out of the list's 25.
+- `check` finds filter cards with no `filters.js` on a page that loads `kit.min.js` (N3).
+- The behaviour test presses each card, Show all and the keys, and hears the count. The pictures hold the Filter cards part.
+
+### The list screen
+
+- List: four filter cards under the tabs, Late, Due today, Over budget and Unassigned, each counting its rows, Late in red. The
+  first row is at 402 px at 1440 by 900, was 326, and three rows show at 390 by 844, was four. It loads `filters.js`.
+
+### No heavier
+
+- `kit.min.js` changes only its version number, and stays within its 14 KB (N1). The cards are CSS, and their filtering is in
+  `filters.js`, which stays under 2 KB.
+
 ## 1.12.0, 24 December 2026
 
 A product with many features still has simple pages. New rules say how much each kind of page holds, how long it is and how many

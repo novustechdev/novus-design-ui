@@ -36,7 +36,7 @@ one at a time (M20).
 
 `check` finds a `data-page` on `s-view` or `main` that is not one of the seven. A `data-page` anywhere else, such as on a pager's
 button, is not the page's. `look` names the kind it measured, and what told it. Figures with a filter row or pages, and no chart,
-tell a list.
+tell a list. Filter cards are not figures: they tell a list too.
 
 ## Its parts and its length
 
@@ -45,7 +45,7 @@ numbers are for each tab.
 
 | Kind | Sections | Tables | Charts | Saved fields | Notes |
 |---|---|---|---|---|---|
-| List | one, or one for each group of results | one | none, unless it is the table's other view (M20) | none outside the filter row | two |
+| List | one, or one for each group of results, and one for what needs attention | one, and over it a table of what needs attention, five rows at most, then Show all | none, unless it is the table's other view (M20) | none outside the filter row | two |
 | Record, each tab | six, with the facts column | two, and four in the whole record, each of ten rows, then Show all ([Example screens](SCREENS.md)) | two, on a later tab; the first may hold a small trend that shows the state | one, for a note | one |
 | Decision | four | one: what changes | none | none: a reason is asked in the dialog | one |
 | Dashboard | four, after the figures | one: the rows due today | three | none | two |
@@ -54,8 +54,10 @@ numbers are for each tab.
 
 - Sign-in follows S6 and S8.
 - Ten acts on the face at most, on every kind. An act is a button, a button link or the head of a disclosure.
-- A segmented control, the filter row, the row of figures and a split button each count once. Plain links, tabs, pages, and
-  what sits in a row, a field or a chart's menu are not acts.
+- A segmented control, the filter row, the row of figures, the filter cards and a split button each count once. Plain links,
+  tabs, pages, and what sits in a row, a field or a chart's menu are not acts.
+- A list's table of what needs attention is the first table on the page, over the list, and holds five rows at most. A record
+  and a dashboard keep their own limits.
 - A saved field is a control whose value is kept, outside a table. A switch that only changes what is shown is not one.
 - A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for: a list
   its table or chart, and one builder behind More filters; a record two charts, on a later tab; a dashboard its charts; a form
@@ -100,7 +102,8 @@ The face is chosen for the role, and stays where it is (M16).
 
 **R5. A busy page is cut in this order.** Stop as soon as the page fits R2 and R3.
 
-1. Take out what nobody acts on: a figure nobody opens, a column nobody reads, a line that repeats the title.
+1. Take out what nobody acts on: a figure nobody opens, a filter card that filters nothing, a column nobody reads, a line that
+   repeats the title.
 2. On a record, move what does not change to the facts column (P8).
 3. Close raw data at the end (P7). Past six sections, history moves to its own tab.
 4. Move a second table or a chart to a tab, to Show all, or to the dashboard.
@@ -261,6 +264,7 @@ press more. That is allowed: printing is not one of the role's three tasks.
 |---|---|---|---|
 | R1 | one kind for each page | moderate | [SAP Fiori](https://www.sap.com/design-system/fiori-design-web/v1-142/discover/sap-products/sap-s4hana-only/best-practices-for-designing-sap-fiori-apps) builds apps from a few floorplans, [Stripe](https://docs.stripe.com/stripe-apps/patterns/full-page-apps) from overview, list and detail pages, [Salesforce](https://developer.salesforce.com/blogs/2020/02/designing-lightning-pages-for-scale) lays out pages by type, [GOV.UK](https://www.gov.uk/service-manual/design/form-structure) asks one thing a page |
 | R2 | one table and no chart on a list | moderate | the list report of [SAP Fiori](https://www.sap.com/design-system/fiori-design-web/v1-142/discover/sap-products/sap-s4hana-only/best-practices-for-designing-sap-fiori-apps): a filter bar and a table or a chart, no form |
+| R2 | a table of five rows that need attention over a list | weak | the kit: five rows, as a drawer's table (P16), keep the list's first screen (P6) |
 | R2 | four tables in a record | moderate | the [object page of SAP Fiori](https://www.sap.com/design-system/fiori-design-web/v1-154/page-types/floorplans/object-page/usage) |
 | R2 | two tables on a record tab | weak | the kit, so that two tables of ten rows fit R3 |
 | R2 | three charts on a dashboard | moderate | [Tableau](https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm), [Stephen Few](https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf) |

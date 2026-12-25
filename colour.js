@@ -1,4 +1,4 @@
-/* Novus design system 1.12, colours. Optional. The colour picker of COMPONENTS.md, and the arithmetic behind
+/* Novus design system 1.13, colours. Optional. The colour picker of COMPONENTS.md, and the arithmetic behind
    npx novus-design-kit theme, in one file, so the field and the command always give the same answer:
 
      NovusColour.accent("#0F766E")   a product's main colour, made into its family for light and dark (T3); or refused,

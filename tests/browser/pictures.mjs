@@ -24,7 +24,7 @@ import { serve, SITE } from "./browser.mjs";
 const TOLERANCE = 24, SHIFT = 1, SHARE = 0.001;
 const STORE = join(ROOT, "tests/pictures"), OUT = join(ROOT, ".novus-pictures");
 /* Components whose example stands for many others: actions, fields, choices, states, data, messages. Charts and slides change often, so they are not here. */
-const PARTS = ["button", "field", "checkbox", "switch", "tabs", "table", "tag", "note", "banner", "figures", "steps", "empty", "named-views"];
+const PARTS = ["button", "field", "checkbox", "switch", "tabs", "table", "tag", "note", "banner", "figures", "filter-cards", "steps", "empty", "named-views"];
 const VIEWS = [[1440, 900, "light"], [1440, 900, "dark"], [390, 844, "light"], [390, 844, "dark"]];
 const FLAGS = ["--font-render-hinting=none", "--disable-skia-runtime-opts", "--force-color-profile=srgb", "--disable-lcd-text", "--disable-gpu", "--hide-scrollbars"];
 

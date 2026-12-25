@@ -20,8 +20,12 @@ A screen does one kind's job only (R1). What each kind holds and how long it is 
 
 <!-- show: screen list -->
 
-- Title, tabs if there are different piles, one row of filters, the table, its foot. In that order (P1).
+- Title, tabs if there are different piles, filter cards, one row of filters, the table, its foot. In that order (P1).
 - Open with the pile that needs work, already filtered, not with everything. The tab or the filter says so.
+- Up to four filter cards count the work in the list, such as Late or Unassigned, and a press shows only those rows. A rate or a
+  trend stays on the dashboard (P6, [Filter cards](../COMPONENTS.md#filter-cards)).
+- What needs attention now may stand over the list as a short table: five rows at most, the most pressing first, then Show all,
+  which shows the list filtered to them (R2).
 - A row opens the record. Where people glance at many, it opens the drawer first (P16).
 - 25 rows a page to start with, and the choice is kept. Pages, not endless scrolling: people say "it was on page 3", and the foot can be reached.
 - On a phone a row is a small card, with its name and its state on the first line (P14).
@@ -30,6 +34,24 @@ A screen does one kind's job only (R1). What each kind holds and how long it is 
 - Two answers to one filter widen the list, and two filters narrow it. "Clear filters" stands after the last one when any is on.
 - One coloured tag in a row at most. What is finished is plain, so what is open stands out.
 - Nothing yet and nothing matches are two different messages (W7).
+
+What needs attention, over the list. Its Show all presses the Late card, or opens the list's address with that filter:
+
+```html
+<section class="s-card" aria-labelledby="sc-na">
+  <header><div class="s-card-head"><h2 id="sc-na">Needs attention</h2></div><div class="s-card-acts"><a class="s-btn s-btn3" href="#">Show all 6</a></div></header>
+  <div class="s-scroll"><table class="s-tbl">
+    <thead><tr><th>Request</th><th>Reason</th><th>Due</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="Due">Today, 09:00</td></tr>
+      <tr><td><a href="#">REQ-1042</a></td><td data-label="Reason">Over the team's budget</td><td data-label="Due">Today, 11:00</td></tr>
+      <tr><td><a href="#">REQ-1039</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="Due">Today, 12:00</td></tr>
+      <tr><td><a href="#">REQ-1035</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="Due">Today, 14:00</td></tr>
+      <tr><td><a href="#">REQ-1030</a></td><td data-label="Reason">Over the team's budget</td><td data-label="Due">Today, 15:00</td></tr>
+    </tbody>
+  </table></div>
+</section>
+```
 
 ## Record
 

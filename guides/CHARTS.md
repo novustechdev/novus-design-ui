@@ -96,6 +96,6 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
 
 ## Figures
 
-**G11. A figure has three parts.** What it is, the number, and what makes it mean something: "Waiting today, 46, 12 more than yesterday". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.
+**G11. A figure has three parts.** What it is, the number, and what makes it mean something: "Waiting today, 46, 12 more than yesterday". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts. A count of work over a list that filters it is a [filter card](../COMPONENTS.md#filter-cards), not a figure, and needs nothing to compare with.
 
 **G12. Up is not always good.** The arrow says the direction and the words say what it is compared with. Only a limit that was passed takes a state colour.

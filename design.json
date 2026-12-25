@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.12.0",
+ "version": "1.13.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -362,12 +362,12 @@
   },
   "R1": {
    "title": "One page, one kind, one job",
-   "text": "Every screen is one of seven kinds, and does that kind's job only\n([Example screens](SCREENS.md)). The kinds are list, record, decision, dashboard, form, settings and sign-in.\n\nA page may say its kind in `data-page`, on `s-view`, or on `main` where there is no `s-view`. `add` writes it. Without it, the\nchecks tell the kind from the page's parts. A page for one of its states keeps the kind it stands in. A page that is only a\nmessage, whose one part is `s-empty` or `s-err`, is held to R3 alone.\n\nA part that does a second job is a tab, a drawer or a page of its own. A list beside the record is a record, and its list counts\nas one part. A search a person builds is a list. Its filter row may hold a condition builder. Its result is a table or a chart,\none at a time (M20).\n\n`check` finds a `data-page` on `s-view` or `main` that is not one of the seven. A `data-page` anywhere else, such as on a pager's\nbutton, is not the page's. `look` names the kind it measured, and what told it. Figures with a filter row or pages, and no chart,\ntell a list.",
+   "text": "Every screen is one of seven kinds, and does that kind's job only\n([Example screens](SCREENS.md)). The kinds are list, record, decision, dashboard, form, settings and sign-in.\n\nA page may say its kind in `data-page`, on `s-view`, or on `main` where there is no `s-view`. `add` writes it. Without it, the\nchecks tell the kind from the page's parts. A page for one of its states keeps the kind it stands in. A page that is only a\nmessage, whose one part is `s-empty` or `s-err`, is held to R3 alone.\n\nA part that does a second job is a tab, a drawer or a page of its own. A list beside the record is a record, and its list counts\nas one part. A search a person builds is a list. Its filter row may hold a condition builder. Its result is a table or a chart,\none at a time (M20).\n\n`check` finds a `data-page` on `s-view` or `main` that is not one of the seven. A `data-page` anywhere else, such as on a pager's\nbutton, is not the page's. `look` names the kind it measured, and what told it. Figures with a filter row or pages, and no chart,\ntell a list. Filter cards are not figures: they tell a list too.",
    "file": "guides/BUDGETS.md"
   },
   "R2": {
    "title": "Each kind holds a few parts",
-   "text": "More than this, and the page is cut in the order of R5. On a record or a settings page, the\nnumbers are for each tab.\n\n| Kind | Sections | Tables | Charts | Saved fields | Notes |\n|---|---|---|---|---|---|\n| List | one, or one for each group of results | one | none, unless it is the table's other view (M20) | none outside the filter row | two |\n| Record, each tab | six, with the facts column | two, and four in the whole record, each of ten rows, then Show all ([Example screens](SCREENS.md)) | two, on a later tab; the first may hold a small trend that shows the state | one, for a note | one |\n| Decision | four | one: what changes | none | none: a reason is asked in the dialog | one |\n| Dashboard | four, after the figures | one: the rows due today | three | none | two |\n| Form | three, of two to six fields (P10); more with an index (L8) | one | none | what its sections hold | one |\n| Settings, each tab | six, and fifteen rows in all; more rows go to tabs ([Example screens](SCREENS.md)) | one | none | one a row | one |\n\n- Sign-in follows S6 and S8.\n- Ten acts on the face at most, on every kind. An act is a button, a button link or the head of a disclosure.\n- A segmented control, the filter row, the row of figures and a split button each count once. Plain links, tabs, pages, and\n  what sits in a row, a field or a chart's menu are not acts.\n- A saved field is a control whose value is kept, outside a table. A switch that only changes what is shown is not one.\n- A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for: a list\n  its table or chart, and one builder behind More filters; a record two charts, on a later tab; a dashboard its charts; a form\n  or a settings page one builder or one editor.\n- Elsewhere a builder shows its reading (B7) and links to its set-up page (R6).\n- A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab does not count.\n\n`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed. `look` also adds up the\ntables of a whole record, over its tabs.",
+   "text": "More than this, and the page is cut in the order of R5. On a record or a settings page, the\nnumbers are for each tab.\n\n| Kind | Sections | Tables | Charts | Saved fields | Notes |\n|---|---|---|---|---|---|\n| List | one, or one for each group of results, and one for what needs attention | one, and over it a table of what needs attention, five rows at most, then Show all | none, unless it is the table's other view (M20) | none outside the filter row | two |\n| Record, each tab | six, with the facts column | two, and four in the whole record, each of ten rows, then Show all ([Example screens](SCREENS.md)) | two, on a later tab; the first may hold a small trend that shows the state | one, for a note | one |\n| Decision | four | one: what changes | none | none: a reason is asked in the dialog | one |\n| Dashboard | four, after the figures | one: the rows due today | three | none | two |\n| Form | three, of two to six fields (P10); more with an index (L8) | one | none | what its sections hold | one |\n| Settings, each tab | six, and fifteen rows in all; more rows go to tabs ([Example screens](SCREENS.md)) | one | none | one a row | one |\n\n- Sign-in follows S6 and S8.\n- Ten acts on the face at most, on every kind. An act is a button, a button link or the head of a disclosure.\n- A segmented control, the filter row, the row of figures, the filter cards and a split button each count once. Plain links,\n  tabs, pages, and what sits in a row, a field or a chart's menu are not acts.\n- A list's table of what needs attention is the first table on the page, over the list, and holds five rows at most. A record\n  and a dashboard keep their own limits.\n- A saved field is a control whose value is kept, outside a table. A switch that only changes what is shown is not one.\n- A chart, a condition builder and a formatted-text editor are heavy. A page holds only the heavy part its kind is for: a list\n  its table or chart, and one builder behind More filters; a record two charts, on a later tab; a dashboard its charts; a form\n  or a settings page one builder or one editor.\n- Elsewhere a builder shows its reading (B7) and links to its set-up page (R6).\n- A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab does not count.\n\n`check` counts these on a page that says its kind, and `look` on the drawn page, with each tab pressed. `look` also adds up the\ntables of a whole record, over its tabs.",
    "file": "guides/BUDGETS.md"
   },
   "R3": {
@@ -382,7 +382,7 @@
   },
   "R5": {
    "title": "A busy page is cut in this order",
-   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out what nobody acts on: a figure nobody opens, a column nobody reads, a line that repeats the title.\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
+   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out what nobody acts on: a figure nobody opens, a filter card that filters nothing, a column nobody reads, a line that\n   repeats the title.\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
    "file": "guides/BUDGETS.md"
   },
   "R6": {
@@ -462,7 +462,7 @@
   },
   "G11": {
    "title": "A figure has three parts",
-   "text": "What it is, the number, and what makes it mean something: \"Waiting today, 46, 12 more than yesterday\". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts.",
+   "text": "What it is, the number, and what makes it mean something: \"Waiting today, 46, 12 more than yesterday\". Without the third it is decoration. Three or four on a page at most, and each opens the list it counts. A count of work over a list that filters it is a [filter card](../COMPONENTS.md#filter-cards), not a figure, and needs nothing to compare with.",
    "file": "guides/CHARTS.md"
   },
   "G12": {
@@ -1142,7 +1142,7 @@
   },
   "P1": {
    "title": "One order, from top to bottom, on every page",
-   "text": "A page leaves out the zones it does not need. It never moves one. Turn on\n\"Number the parts\" to see them.\n\n\n| No | Zone | What stands there | Leave it out when |\n|---|---|---|---|\n| 1 | Way back | the pages above this one, as links | the page is in the menu |\n| 2 | Title and state | the title; the state as a tag to its right; one quiet line under it | never. The state and the line only when they say something |\n| 3 | Acts on the page | at the right end of the title's line | nothing acts on the whole page |\n| 4 | Tabs | the parts of this page | there is one part |\n| 5 | What it waits for | the one thing that changes what the reader does: a step that waits for a person, or a warning | nothing is waiting or wrong |\n| 6 | Figures | at most four numbers | nobody acts on them |\n| 7 | Filters | search, then at most four menus | the list is under about fifteen rows |\n| 8 | Content | the list, or the sections | never |\n| 9 | Foot | how many rows and the pages; on a form, the save bar | the list is short |\n| 10 | Facts beside it | a narrow column on the right with what does not change | the page is a list or a dashboard |",
+   "text": "A page leaves out the zones it does not need. It never moves one. Turn on\n\"Number the parts\" to see them.\n\n\n| No | Zone | What stands there | Leave it out when |\n|---|---|---|---|\n| 1 | Way back | the pages above this one, as links | the page is in the menu |\n| 2 | Title and state | the title; the state as a tag to its right; one quiet line under it | never. The state and the line only when they say something |\n| 3 | Acts on the page | at the right end of the title's line | nothing acts on the whole page |\n| 4 | Tabs | the parts of this page | there is one part |\n| 5 | What it waits for | the one thing that changes what the reader does: a step that waits for a person, or a warning. On a list, a table of what needs attention, five rows at most (R2) | nothing is waiting or wrong |\n| 6 | Figures, or filter cards | at most four numbers. Above a list, filter cards: each counts work to do and filters the list | nobody acts on them |\n| 7 | Filters | search, then at most four menus | the list is under about fifteen rows |\n| 8 | Content | the list, or the sections | never |\n| 9 | Foot | how many rows and the pages; on a form, the save bar | the list is short |\n| 10 | Facts beside it | a narrow column on the right with what does not change | the page is a list or a dashboard |",
    "file": "guides/PLACEMENT.md"
   },
   "P2": {
@@ -1167,7 +1167,7 @@
   },
   "P6": {
    "title": "The first row of a list starts within 420 px of the top",
-   "text": ", on a window of 1440 by 900. So at least eight rows are seen, or all\nof them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of\nfilters, and either tabs or figures. Not both.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs, or | 72 px |\n| Figures | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nOn a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a\ncount, and the search stays. A row is a small card (P14).\n\nAt 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On\na decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the\nrecord's state and next act, the decision's who asked and its bar, the dashboard's figures.\n\nWhen something does not fit, cut in the order of R5. On a list, that is the line under the title first, then the figures. `look`\nmeasures each kind at both widths.",
+   "text": ", on a window of 1440 by 900. So at least eight rows are seen, or all\nof them when there are fewer. In a list in groups, each group's head counts as a row. That is the header, the title, one row of\nfilters, and tabs, filter cards, or both. Figures take 144 px, so they stand only on a list without tabs, and never with filter\ncards. With tabs and filter cards the first row starts by 64 + 84 + 72 + 76 + 64 + 42 = 402 px, inside the 420.\n\n| Part | Takes |\n|---|---|\n| Header | 64 px |\n| Title and its line | 84 px |\n| Tabs | 72 px |\n| Filter cards | 76 px |\n| Figures, only on a list without tabs | 144 px |\n| Filters | 64 px |\n| The table's head | 42 px |\n\nFilter cards are 64 px tall, and stand with the filter row in `s-stack s-stack--peer`, 12 px apart, so the two read as one group\nof filters. A table of what needs attention over the list starts the rows: its first row is the one that counts.\n\nOn a phone, 390 by 844, the first three rows are in the first screen. There the filter menus fold into one Filters button with a\ncount, and the search stays. Filter cards are two by two. A row is a small card (P14).\n\nAt 1440 by 900, more is in the first screen. On a record, on every tab: the state, what it waits for, the reasons and the acts. On\na decision: who asked, why, and the bar, which stays in sight. On a dashboard: the figures and the rows due today. On a phone: the\nrecord's state and next act, the decision's who asked and its bar, the dashboard's figures.\n\nWhen something does not fit, cut in the order of R5. On a list, that is the line under the title first, then the figures. `look`\nmeasures each kind at both widths.",
    "file": "guides/PLACEMENT.md"
   },
   "P7": {
@@ -1724,7 +1724,8 @@
    ],
    "rules": [
     "Do not show a figure nobody acts on, and do not colour its number to decorate it.",
-    "`s-figure-i` puts what the figure counts as an icon on light blue before its name. Every figure in a row has one, or none has."
+    "`s-figure-i` puts what the figure counts as an icon on light blue before its name. Every figure in a row has one, or none has.",
+    "Above a list, counts of work that filter it are [filter cards](#filter-cards), not figures."
    ],
    "classes": [
     "s-figures",
@@ -1746,7 +1747,10 @@
    "called": [
     "KPI",
     "metric",
-    "stat"
+    "stat",
+    "summary cards",
+    "KPI cards",
+    "stat cards"
    ]
   },
   {
@@ -2824,6 +2828,79 @@
    ]
   },
   {
+   "name": "Filter cards",
+   "section": "Fields",
+   "about": "Up to four counts of work above a list, under the tabs and over the filter row. Each counts a state somebody acts on, such as Late or Unassigned. A press shows only those rows and the card stays pressed. A second press shows every row again.",
+   "markup": [
+    "<div class=\"s-stack\">\n  <div class=\"s-stack s-stack--peer\">\n    <div class=\"s-fcards\" role=\"group\" aria-label=\"Show only\">\n      <button class=\"s-fcard\" type=\"button\" aria-pressed=\"true\" data-tone=\"danger\" data-filter-for=\"fc-requests\" data-filter=\"late\"><span class=\"s-fcard-n\">2</span><span class=\"s-fcard-k\">Late</span></button>\n      <button class=\"s-fcard\" type=\"button\" aria-pressed=\"false\" data-filter-for=\"fc-requests\" data-filter=\"today\"><span class=\"s-fcard-n\">1</span><span class=\"s-fcard-k\">Due today</span></button>\n      <button class=\"s-fcard\" type=\"button\" aria-pressed=\"false\" data-filter-for=\"fc-requests\" data-filter=\"unassigned\"><span class=\"s-fcard-n\">3</span><span class=\"s-fcard-k\">Unassigned</span></button>\n    </div>\n    <div class=\"s-filterbar\">\n      <div class=\"s-filterbar-search\">\n        <label class=\"s-sr\" for=\"fc-q\">Search requests</label>\n        <input class=\"s-input\" id=\"fc-q\" type=\"search\" placeholder=\"Request, team or supplier\">\n        <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#search\"/></svg>\n      </div>\n    </div>\n  </div>\n  <section class=\"s-card\" aria-label=\"Requests waiting\">\n    <div class=\"s-scroll\"><table class=\"s-tbl\" id=\"fc-requests\">\n      <thead><tr><th>Request</th><th>Reason</th><th>State</th><th class=\"s-col-low\">Owner</th><th>Due</th></tr></thead>\n      <tbody>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">Supplier is not approved yet</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Alex Morgan</td><td data-label=\"Due\">Today, 09:00</td></tr>\n        <tr data-filter=\"late unassigned\"><td><a href=\"#\">REQ-1042</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Nobody yet</td><td data-label=\"Due\">Today, 11:00</td></tr>\n        <tr data-filter=\"today\"><td><a href=\"#\">REQ-1051</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--wait\">Waiting</span></td><td class=\"s-col-low\" data-label=\"Owner\">Mei Chen</td><td data-label=\"Due\">Today, 17:00</td></tr>\n        <tr data-filter=\"unassigned\"><td><a href=\"#\">REQ-1044</a></td><td data-label=\"Reason\">Cost centre is closed</td><td data-label=\"State\"><span class=\"s-tag s-tag--wait\">Waiting</span></td><td class=\"s-col-low\" data-label=\"Owner\">Nobody yet</td><td data-label=\"Due\">21 Dec, 12:00</td></tr>\n        <tr data-filter=\"unassigned\"><td><a href=\"#\">REQ-1053</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--wait\">Waiting</span></td><td class=\"s-col-low\" data-label=\"Owner\">Nobody yet</td><td data-label=\"Due\">21 Dec, 12:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1033</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--info\">Asked the requester</span></td><td class=\"s-col-low\" data-label=\"Owner\">Priya Shah</td><td data-label=\"Due\">21 Dec, 17:00</td></tr>\n      </tbody>\n    </table></div>\n    <div class=\"s-empty\" data-none hidden><b>No request is in this state</b><span>Press the card again to show every request.</span></div>\n  </section>\n</div>"
+   ],
+   "rules": [
+    "At most four cards. Each counts work to do: a state a person acts on, such as Late, Unassigned, Waiting or Due today. A rate, a share or a trend is not work. It stays on the dashboard and in reports (R6).",
+    "Every card filters the list. A card that filters nothing goes, and so does one that cannot count and would show \"-\" (R5).",
+    "The number, then one or two words. The number takes a state's ink only when the count is a problem: `data-tone=\"danger\"`, or `\"warning\"` for one that soon will be. The card itself is never coloured, and the others stay plain.",
+    "They stand under the tabs and over the filter row (P1), with it in `s-stack s-stack--peer`, so the two are one group of filters and the parent sets the gap (L2). With tabs they fit in the first screen: 64 px, and 76 with the gap (P6). A list without tabs may have figures instead, never both.",
+    "Each card is a toggle button with `aria-pressed`, in a group with a name. One is pressed at a time, and it stays pressed while the list shows its rows. Tab reaches each card, and Enter or Space presses it.",
+    "A card counts the rows a press will show, so its number and the list agree.",
+    "`filters.js` does it for rows already on the page. `data-filter-for` names the table's `id`, `data-filter` the state, and each row says the states it is in, in its own `data-filter`, such as `\"late unassigned\"`. The other rows hide, `[data-none]` in the section shows when none is left, its foot with the pages hides, and a screen reader hears how many rows are shown. Load it after `kit.min.js`, on that page only (N3). A list that filters on its server keeps the state in the address, draws the card pressed, and leaves the file out.",
+    "On a phone the cards are two by two, and lower, so three rows still show in the first screen (P6).",
+    "A [chip](#chip) turns one fact on or off and counts nothing. On a dashboard a count is a [figure](#figures) that opens its list."
+   ],
+   "classes": [
+    "s-stack",
+    "s-stack--peer",
+    "s-fcards",
+    "s-fcard",
+    "s-fcard-n",
+    "s-fcard-k",
+    "s-filterbar",
+    "s-filterbar-search",
+    "s-sr",
+    "s-input",
+    "s-card",
+    "s-scroll",
+    "s-tbl",
+    "s-col-low",
+    "s-tag",
+    "s-tag--bad",
+    "s-tag--wait",
+    "s-tag--info",
+    "s-empty"
+   ],
+   "codes": [
+    "R6",
+    "R5",
+    "P1",
+    "L2",
+    "P6",
+    "N3"
+   ],
+   "also": [
+    "summary",
+    "cards",
+    "kpi",
+    "cards",
+    "stat",
+    "cards",
+    "count",
+    "cards",
+    "quick",
+    "filters",
+    "status",
+    "filter",
+    "counts"
+   ],
+   "id": "filter-cards",
+   "called": [
+    "quick filters",
+    "status filters",
+    "count cards",
+    "icon tab filter",
+    "summary cards",
+    "KPI cards",
+    "stat cards"
+   ]
+  },
+  {
    "name": "Chip",
    "section": "Fields",
    "about": "One fact about the list that is on or off. Round, so it is not read as a button or a field. A choice out of several is a menu, not a row of chips.",
@@ -3137,7 +3214,8 @@
    "section": "Moving around",
    "about": "A few rows of a longer list, then the way to all of them (R5), such as a record's earlier requests. The link names the list and its count. It opens the list's own page, filtered to these rows, so Back returns here.",
    "markup": [
-    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Earlier requests</h2></div><div class=\"s-card-acts\"><a class=\"s-btn s-btn3\" href=\"#\">Show all 14</a></div></header>\n  <div class=\"s-scroll\"><table class=\"s-tbl\">\n    <thead><tr><th>Request</th><th>Sent</th><th class=\"s-num\">Cost</th></tr></thead>\n    <tbody>\n      <tr><td><a href=\"#\">REQ-1024</a></td><td data-label=\"Sent\">2 Dec 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 4,100.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1019</a></td><td data-label=\"Sent\">18 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 964.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1012</a></td><td data-label=\"Sent\">7 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 381.50</td></tr>\n    </tbody>\n  </table></div>\n</section>"
+    "<section class=\"s-card\">\n  <header><div class=\"s-card-head\"><h2>Earlier requests</h2></div><div class=\"s-card-acts\"><a class=\"s-btn s-btn3\" href=\"#\">Show all 14</a></div></header>\n  <div class=\"s-scroll\"><table class=\"s-tbl\">\n    <thead><tr><th>Request</th><th>Sent</th><th class=\"s-num\">Cost</th></tr></thead>\n    <tbody>\n      <tr><td><a href=\"#\">REQ-1024</a></td><td data-label=\"Sent\">2 Dec 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 4,100.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1019</a></td><td data-label=\"Sent\">18 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 964.00</td></tr>\n      <tr><td><a href=\"#\">REQ-1012</a></td><td data-label=\"Sent\">7 Nov 2026</td><td class=\"s-num\" data-label=\"Cost\">USD 381.50</td></tr>\n    </tbody>\n  </table></div>\n</section>",
+    "<div class=\"s-stack\">\n  <section class=\"s-card\" aria-labelledby=\"na-h\">\n    <header><div class=\"s-card-head\"><h2 id=\"na-h\">Needs attention</h2></div><div class=\"s-card-acts\"><button class=\"s-btn s-btn3\" type=\"button\" data-filter-for=\"na-requests\" data-filter=\"late\">Show all 6</button></div></header>\n    <div class=\"s-scroll\"><table class=\"s-tbl\">\n      <thead><tr><th>Request</th><th>Reason</th><th>Due</th></tr></thead>\n      <tbody>\n        <tr><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">Supplier is not approved yet</td><td data-label=\"Due\">Today, 09:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1042</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"Due\">Today, 11:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1039</a></td><td data-label=\"Reason\">Cost centre is closed</td><td data-label=\"Due\">Today, 12:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1035</a></td><td data-label=\"Reason\">Supplier is not approved yet</td><td data-label=\"Due\">Today, 14:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1030</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"Due\">Today, 15:00</td></tr>\n      </tbody>\n    </table></div>\n  </section>\n  <div class=\"s-fcards\" role=\"group\" aria-label=\"Show only\">\n    <button class=\"s-fcard\" type=\"button\" aria-pressed=\"false\" data-tone=\"danger\" data-filter-for=\"na-requests\" data-filter=\"late\"><span class=\"s-fcard-n\">6</span><span class=\"s-fcard-k\">Late</span></button>\n    <button class=\"s-fcard\" type=\"button\" aria-pressed=\"false\" data-filter-for=\"na-requests\" data-filter=\"unassigned\"><span class=\"s-fcard-n\">2</span><span class=\"s-fcard-k\">Unassigned</span></button>\n  </div>\n  <section class=\"s-card\" aria-label=\"Requests waiting\">\n    <div class=\"s-scroll\"><table class=\"s-tbl\" id=\"na-requests\">\n      <thead><tr><th>Request</th><th>Reason</th><th>State</th><th class=\"s-col-low\">Owner</th><th>Due</th></tr></thead>\n      <tbody>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1047</a></td><td data-label=\"Reason\">Supplier is not approved yet</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Alex Morgan</td><td data-label=\"Due\">Today, 09:00</td></tr>\n        <tr data-filter=\"late unassigned\"><td><a href=\"#\">REQ-1042</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Nobody yet</td><td data-label=\"Due\">Today, 11:00</td></tr>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1039</a></td><td data-label=\"Reason\">Cost centre is closed</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Mei Chen</td><td data-label=\"Due\">Today, 12:00</td></tr>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1035</a></td><td data-label=\"Reason\">Supplier is not approved yet</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Daniel Ruiz</td><td data-label=\"Due\">Today, 14:00</td></tr>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1030</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Priya Shah</td><td data-label=\"Due\">Today, 15:00</td></tr>\n        <tr data-filter=\"late\"><td><a href=\"#\">REQ-1026</a></td><td data-label=\"Reason\">Cost centre is closed</td><td data-label=\"State\"><span class=\"s-tag s-tag--bad\">Late</span></td><td class=\"s-col-low\" data-label=\"Owner\">Alex Morgan</td><td data-label=\"Due\">Today, 16:00</td></tr>\n        <tr><td><a href=\"#\">REQ-1051</a></td><td data-label=\"Reason\">Over the team's budget</td><td data-label=\"State\"><span class=\"s-tag s-tag--wait\">Waiting</span></td><td class=\"s-col-low\" data-label=\"Owner\">Mei Chen</td><td data-label=\"Due\">Today, 17:00</td></tr>\n        <tr data-filter=\"unassigned\"><td><a href=\"#\">REQ-1044</a></td><td data-label=\"Reason\">Cost centre is closed</td><td data-label=\"State\"><span class=\"s-tag s-tag--wait\">Waiting</span></td><td class=\"s-col-low\" data-label=\"Owner\">Nobody yet</td><td data-label=\"Due\">21 Dec, 12:00</td></tr>\n      </tbody>\n    </table></div>\n  </section>\n</div>"
    ],
    "rules": [
     "One name everywhere: Show all and the count of the whole list, \"Show all 14\". Where the count already stands beside the title, \"Show all requests\". Never See all, View all or More (C5).",
@@ -3145,7 +3223,10 @@
     "Up to ten rows in a record, before it (SCREENS). A dashboard shows the rows that are due, and no more.",
     "It goes to a page. It never makes the section longer in place: that is a list's pages, or Show more in a history (Pages of a list).",
     "The address of the list it opens carries the filter, such as `requests.html?supplier=harbour`, so the same rows are there (U7).",
-    "Not shown when every row is already in sight."
+    "Not shown when every row is already in sight.",
+    "One table of what needs attention, over one list, and only on a list page. A record keeps ten rows a table, and a dashboard its rows due today (R2).",
+    "It shows the rows of one state, the most pressing first, and its Show all names that state's card. A list that filters on its server makes Show all a link to the list's address with that filter (U7).",
+    "Not shown when nothing needs attention. Then the page starts with its filter cards."
    ],
    "classes": [
     "s-card",
@@ -3155,13 +3236,24 @@
     "s-btn3",
     "s-scroll",
     "s-tbl",
-    "s-num"
+    "s-num",
+    "s-stack",
+    "s-fcards",
+    "s-fcard",
+    "s-fcard-n",
+    "s-fcard-k",
+    "s-col-low",
+    "s-tag",
+    "s-tag--bad",
+    "s-tag--wait"
    ],
    "codes": [
     "R5",
     "C5",
     "P2",
-    "U7"
+    "U7",
+    "P1",
+    "R2"
    ],
    "also": [
     "view",
@@ -3171,7 +3263,9 @@
     "more",
     "link",
     "full",
-    "list"
+    "list",
+    "needs",
+    "attention"
    ],
    "id": "show-all",
    "called": [
@@ -5384,6 +5478,10 @@
   "text editor": "Formatted text",
   "popover": "s-menu-pop, as in Person menu",
   "progress bar": "Meter, Long work, Loading bar",
+  "quick filters": "Filter cards",
+  "status filters": "Filter cards",
+  "count cards": "Filter cards",
+  "icon tab filter": "Filter cards",
   "scrollbar": "What the browser would draw",
   "scroll area": "What the browser would draw",
   "select": "Dropdown",
@@ -5401,6 +5499,9 @@
   "split panel": "List beside the record",
   "stepper": "Steps for something done once, Form page for daily work",
   "wizard": "Steps for something done once, Form page for daily work",
+  "summary cards": "Filter cards above a list, Figures on a dashboard",
+  "kpi cards": "Filter cards above a list, Figures on a dashboard",
+  "stat cards": "Filter cards above a list, Figures on a dashboard",
   "textarea": "Long text",
   "multiline": "Long text",
   "time zone picker": "Time zone",
@@ -5415,7 +5516,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.12.0\""
+   "value": "\"1.13.0\""
   },
   {
    "name": "--neutral-0",
@@ -8475,6 +8576,10 @@
   "s-err-h",
   "s-expand",
   "s-expand-b",
+  "s-fcard",
+  "s-fcard-k",
+  "s-fcard-n",
+  "s-fcards",
   "s-ffold",
   "s-ffold-n",
   "s-field",
@@ -8955,6 +9060,7 @@
   "data-error",
   "data-eye",
   "data-filter",
+  "data-filter-for",
   "data-find",
   "data-from",
   "data-hint",

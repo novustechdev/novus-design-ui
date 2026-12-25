@@ -106,12 +106,13 @@ export function kindOf(doc) {
   if (said && KINDS.includes(said.attrs["data-page"])) return { kind: said.attrs["data-page"], from: "data-page", el: said };
   // A part in sight: the filter row is, though what it holds is not.
   const seen = c => all.some(n => has(n, c) && n.attrs.hidden === undefined && !away(n, false));
-  // A list may have figures above it (P6): figures tell a dashboard only with a chart, or with no filter row and no pager.
-  const list = (seen("s-filterbar") || seen("s-pager")) && !CHART.some(seen);
+  // A list may have figures above it (P6): figures tell a dashboard only with a chart, or with no filter row, no filter cards and
+  // no pager. Filter cards are not figures: they tell a list.
+  const list = (seen("s-filterbar") || seen("s-pager") || seen("s-fcards")) && !CHART.some(seen);
   const order = [["s-signin", "sign-in"], ["s-steps", "form"], ["s-record", "record"], ["s-set", "settings"], ...(list ? [] : [["s-figures", "dashboard"]])];
   for (const [c, kind] of order) if (seen(c)) return { kind, from: c, el: said };
   if (seen("s-savebar")) return all.some(n => has(n, "s-field") && !up(n, p => p.tag === "dialog" || has(p, "s-dialog"))) ? { kind: "form", from: "s-savebar", el: said } : { kind: "decision", from: "s-savebar with no field", el: said };
-  for (const c of ["s-filterbar", "s-pager"]) if (seen(c)) return { kind: "list", from: c, el: said };
+  for (const c of ["s-filterbar", "s-fcards", "s-pager"]) if (seen(c)) return { kind: "list", from: c, el: said };
   if (all.some(n => n.tag === "table" && !away(n))) return { kind: "list", from: "a table", el: said };
   return { kind: null, from: null, el: said };
 }
@@ -127,33 +128,37 @@ export function budget(html, { kind: given } = {}) {
   const sections = seen.filter(n => (has(n, "s-card", "s-beside-l") || (n.tag === "aside" && has(n, "s-record-props"))) && !has(n, "s-selbar", "s-savebar") && !up(n, p => has(p, "s-beside-l")));
   const groups = seen.filter(n => has(n, "s-card") && n.attrs["data-kind"] !== undefined).length;
   const tables = seen.filter(n => TABLE(n) && !up(n, p => p.tag === "details"));
+  // A list may hold one short table of what needs attention over the list: the first table, before the other, of five rows at
+  // most, then Show all (R2). Its section counts too.
+  const bodyRows = t => elements(t).filter(r => r.tag === "tr" && r.attrs.hidden === undefined && !up(r, p => p.tag === "thead" || p.tag === "tfoot")).length;
   // A sparkline in a figure, and an icon with a name, are not charts.
   const charts = seen.filter(n => (has(n, ...CHART) || (n.tag === "svg" && n.attrs.role === "img" && !has(n, "s-spark", "ico") && !up(n, p => has(p, ...CHART, "s-figures", "s-figure")))) && !up(n, p => p.tag === "table"));
   const NOT_SAVED = p => p.tag === "table" || has(p, "s-viewsw", "s-card-acts", "s-pg-actions", "s-toolbar", "s-sel");
   const fields = once(seen.filter(n => CONTROL(n) && up(n, p => has(p, "s-field", "s-set-a") || p.tag === "form") && !NOT_SAVED(n) && !up(n, NOT_SAVED)));
   const notes = seen.filter(n => has(n, "s-callout"));
-  const NOT_ACT = p => p.tag === "table" || has(p, "s-filterbar", "s-viewsw", "s-tabs", "s-tabs-list", "s-pager", "s-figures", "s-chart", "s-field", "s-set-i", "s-rows-i", "s-tray-row");
+  const NOT_ACT = p => p.tag === "table" || has(p, "s-filterbar", "s-viewsw", "s-tabs", "s-tabs-list", "s-pager", "s-figures", "s-fcards", "s-chart", "s-field", "s-set-i", "s-rows-i", "s-tray-row");
   const acts = seen.filter(n => (n.tag === "button" || (n.tag === "a" && has(n, "s-btn")) || n.attrs.role === "button" || n.tag === "summary") && !NOT_ACT(n) && !up(n, NOT_ACT));
   const once1 = c => (inside.some(n => has(n, c) && !away(n, false) && !up(n, p => has(p, c))) ? 1 : 0);
   const switches = seen.filter(n => has(n, "s-viewsw") && !up(n, p => has(p, "s-viewsw"))).length;
   const tabLists = all.filter(n => has(n, "s-tabs-list") && !away(n) && !up(n, p => p.tag === "dialog" || has(p, "s-dialog", "s-drawer")));
   const tabsIn = l => elements(l).filter(n => has(n, "s-tab") && n.attrs.hidden === undefined).length;
   const counts = { sections: sections.length, tables: tables.length, charts: charts.length, fields: fields.length, notes: notes.length,
-    acts: acts.length + once1("s-filterbar") + switches + once1("s-figures"), tabs: Math.max(0, ...tabLists.map(tabsIn)), rows: seen.filter(n => has(n, "s-set-i")).length,
+    acts: acts.length + once1("s-filterbar") + switches + once1("s-figures") + once1("s-fcards"), tabs: Math.max(0, ...tabLists.map(tabsIn)), rows: seen.filter(n => has(n, "s-set-i")).length,
     builders: seen.filter(n => has(n, "s-cb") && !up(n, p => has(p, "s-cb", "s-fmore"))).length, editors: seen.filter(n => has(n, "s-rich") && !up(n, p => has(p, "s-rich"))).length };
   // What each count holds, by name, so that a count that rose can say what is new (R7).
   const nameOf = n => (n.attrs["aria-label"] || textOf(elements(n).find(k => /^(h[1-4]|legend|summary|caption)$/.test(k.tag)) || n)).replace(/\s+/g, " ").trim().slice(0, 40);
   const names = { sections: sections.map(nameOf), tables: tables.map(nameOf), charts: charts.map(nameOf), notes: notes.map(nameOf), fields: fields.map(n => n.attrs.name || n.attrs.id || n.tag),
-    acts: [...acts.map(nameOf), ...(once1("s-filterbar") ? ["the filter row"] : []), ...Array(switches).fill("a segmented control"), ...(once1("s-figures") ? ["the figures"] : [])] };
+    acts: [...acts.map(nameOf), ...(once1("s-filterbar") ? ["the filter row"] : []), ...Array(switches).fill("a segmented control"), ...(once1("s-figures") ? ["the figures"] : []), ...(once1("s-fcards") ? ["the filter cards"] : [])] };
   const message = seen.some(n => has(n, "s-empty", "s-err")) && !counts.tables && counts.sections <= 1;
   // A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab is not something else.
   const facts = sections.filter(n => n.tag === "aside").length;
   const as = kind === "record" && counts.tables === 1 && !counts.charts && !counts.fields && counts.sections - facts <= 1 ? "list" : kind, cap = as === "sign-in" ? null : LIMITS[as];
+  const attention = as === "list" && tables.length > 1 && bodyRows(tables[0]) <= 5 ? 1 : 0;
   if (cap && !message) {
     // A form's index buys sections, even where it folds away on a phone.
-    const where = PLACE[as], most = (as === "list" && groups > 1 ? groups : as === "form" && inside.some(n => has(n, "s-index")) ? Infinity : cap.sections) + (as !== kind ? facts : 0);
+    const where = PLACE[as], most = (as === "list" && groups > 1 ? groups : as === "form" && inside.some(n => has(n, "s-index")) ? Infinity : cap.sections) + (as !== kind ? facts : 0) + attention, most2 = cap.tables + attention;
     if (counts.sections > most) say(sections[most], "R2", `${counts.sections} sections on ${where}`, `${most} at most: cut in the order of R5`, "sections");
-    if (counts.tables > cap.tables) say(tables[cap.tables], "R2", `${where} with ${counts.tables} tables`, as === "list" ? "one: the second is a tab, or Show all on its own page (R5)" : `${cap.tables} at most: move the rest to a tab, or to Show all (R5)`, "tables");
+    if (counts.tables > most2) say(tables[most2], "R2", `${where} with ${counts.tables} tables`, as === "list" ? "one, and over it a needs-attention table of five rows at most, then Show all: any other is a tab, or Show all on its own page (R5)" : `${cap.tables} at most: move the rest to a tab, or to Show all (R5)`, "tables");
     if (counts.charts > cap.charts) say(charts[cap.charts], "R2", cap.charts ? `${counts.charts} charts on ${where}` : `${counts.charts === 1 ? "a chart" : plural(counts.charts, "chart")} on ${where}`,
       as === "list" ? "the table's other view (M20), or the dashboard" : cap.charts ? `${cap.charts} at most: the rest go to a tab or to the dashboard (R5)` : "the dashboard, or a tab of the record it belongs to (R5)", "charts");
     if (counts.fields > cap.fields) say(fields[cap.fields], "R2", `${plural(counts.fields, "saved field")} on ${where}`,

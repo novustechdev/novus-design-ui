@@ -232,7 +232,7 @@ test("a page says its kind with one of seven words, or not at all (R1)", () => {
   assert.deepEqual(design.attributes.includes("data-page"), true, "the kit reads data-page");
 });
 test("each kind holds a few parts, counted on a page that says its kind (R2)", () => {
-  const two = screen("list", `<section class="s-card">${table(3)}</section><section class="s-card">${table(3)}</section>`);
+  const two = screen("list", `<section class="s-card">${table(6)}</section><section class="s-card">${table(3)}</section>`);
   assert.match(found(two, "R2").map(h => h.what).join(), /a list page with 2 tables/); assert.match(found(two, "R2").find(h => /tables/.test(h.what)).fix, /Show all/);
   assert.deepEqual(found(screen("list", `<section class="s-card">${table(3)}</section>`), "R2"), [], "one table");
   assert.deepEqual(found(two.replace(' data-page="list"', ""), "R2"), [], "a page that says no kind is not counted");
@@ -367,6 +367,20 @@ test("what each kind holds, more of it (R2)", () => {
   assert.deepEqual(found(screen("list", `<section class="s-card">${table(2)}<svg class="ico" role="img" aria-label="Late"></svg></section>`), "R2"), [], "an icon");
   assert.match(found(screen("list", `<section class="s-card"><div class="s-scroll"><table class="s-tbl"><tbody><tr><td data-label="Request">REQ-1</td><td class="s-end"><div class="s-more"><button class="s-icbtn" type="button" aria-label="More for REQ-1" data-pop="r1" aria-haspopup="menu" aria-expanded="false"></button><div class="s-more-menu" id="r1" role="menu" hidden><button class="s-more-i" type="button" role="menuitem">Copy</button></div></div></td></tr></tbody></table></div></section>`), "P4")[0].what, /More holds one act/, "a row's menu");
 });
+test("a list may hold a table of what needs attention over it, and filter cards count once (R2, R1)", () => {
+  const list = body => screen("list", body), attention = n => `<section class="s-card" aria-label="Needs attention">${table(n)}</section>`, main = `<section class="s-card" aria-label="Requests">${table(10)}</section>`;
+  assert.deepEqual(found(list(attention(5) + main), "R2"), [], "five rows over the list");
+  const six = found(list(attention(6) + main), "R2").map(h => h.what); assert.ok(six.includes("a list page with 2 tables"), six.join()); assert.ok(six.includes("2 sections on a list page"), six.join());
+  assert.match(found(list(attention(6) + main), "R2").find(h => /tables/.test(h.what)).fix, /five rows at most, then Show all/);
+  assert.ok(found(list(main + attention(3)), "R2").some(h => h.what === "a list page with 2 tables"), "a second table after the list");
+  assert.ok(found(list(attention(5) + main + attention(2)), "R2").some(h => h.what === "a list page with 3 tables"), "a third table");
+  assert.ok(found(screen("record", attention(5) + main + attention(3)), "R2").some(h => h.what === "a record tab with 3 tables"), "a record keeps its own limit");
+  const cards = n => `<div class="s-fcards" role="group" aria-label="Show only">${Array.from({ length: n }, (_, i) => `<button class="s-fcard" type="button" aria-pressed="false" data-filter-for="r" data-filter="s${i}"><span class="s-fcard-n">${i + 1}</span><span class="s-fcard-k">State ${i + 1}</span></button>`).join("")}</div>`;
+  const r = budget(list(cards(4) + `<div class="s-filterbar"><div class="s-filterbar-search"><label class="s-sr" for="q">Search</label><input class="s-input" id="q" type="search"></div></div>` + main));
+  assert.equal(r.counts.acts, 2, "the filter row and the filter cards, once each"); assert.ok(r.names.acts.includes("the filter cards"));
+  assert.equal(budget(screen("", cards(3) + main)).kind, "list", "filter cards tell a list, not a dashboard");
+  assert.equal(budget(screen("", cards(3) + main)).from, "s-fcards");
+});
 test("a whole record holds four tables, over its tabs (R2)", () => {
   const tab = (n, t) => ({ width: 1440, kind: "record", at: "1440 light", tab: t, counts: { tables: n }, found: [] }), states = [tab(2), tab(2, "History"), tab(2, "Files")];
   assert.equal(wholeRecord(states)[0][0].what, "a record with 6 tables"); assert.equal(states[2].counts.allTables, 6); assert.match(states[0].found[0].fix, /4 at most/);
@@ -406,7 +420,7 @@ test("one step: more of what a drawer and a dialog may not hold (P16)", () => {
 });
 test("a page novus-budget.json keeps may stay over its budget while no count rises (R7)", () => {
   const dir = mkdtempSync(join(tmpdir(), "novus-")), f = join(dir, "public/requests.html"); mkdirSync(join(dir, "public"));
-  const page = n => screen("list", Array.from({ length: n }, () => `<section class="s-card">${table(2)}</section>`).join(""));
+  const page = n => screen("list", Array.from({ length: n }, () => `<section class="s-card">${table(6)}</section>`).join(""));
   writeFileSync(f, page(2)); const over = checkPaths([f]).found.filter(h => h.whole); assert.ok(over.some(h => h.code === "R2"), "two tables on a list");
   writeFileSync(join(dir, "novus-budget.json"), JSON.stringify({ pages: { "public/requests.html": { kind: "list", counts: { sections: 2, tables: 2 }, why: "the second table moves in May" } } }));
   let r = checkPaths([f]); assert.deepEqual(r.found.filter(h => h.whole), []); assert.equal(r.passed, 1);
@@ -426,6 +440,9 @@ test("a filter bar that narrows the page, and a search in a long menu, load filt
   assert.match(found(page('<div class="s-filterbar" data-sift="main"></div>'), "N3")[0].what, /data-sift, and no filters\.js/);
   assert.match(found(page('<input class="s-input" type="search" aria-label="Find a view" data-find>'), "N3")[0].what, /a search in a menu with data-find/);
   assert.deepEqual(found(page('<input class="s-input" type="search" aria-label="Find a view" data-find>', '<script src="/design/filters.js" defer></script>'), "N3"), []);
+  const cards = '<div class="s-fcards" role="group" aria-label="Show only"><button class="s-fcard" type="button" aria-pressed="false" data-filter-for="requests" data-filter="late"><span class="s-fcard-n">2</span><span class="s-fcard-k">Late</span></button></div>';
+  assert.match(found(page(cards), "N3")[0].what, /filter cards with data-filter-for, and no filters\.js/);
+  assert.deepEqual(found(page(cards, '<script src="/design/filters.js" defer></script>'), "N3"), [], "filter cards with filters.js");
 });
 test("look reads the drawn page: its kind, its length, its first screen and its prose (R1, R2, R3, P6, W2, W13)", () => {
   const m = (html, more = {}) => ({ W: 1440, H: 900, app: true, html, total: 900, parts: [], past10: 0, rows: { all: 0, first: null, seen: 0, heads: 0, above: [], after: [] }, firstScreen: { record: [], decision: [], bar: null, figure: null, due: null },
@@ -448,6 +465,8 @@ test("look reads the drawn page: its kind, its length, its first screen and its 
   assert.deepEqual(what(phone), ["P6 1 row in the first screen at 390 by 844"]); assert.equal(fix(phone, "P6"), "3: fold the filter menus, and a small card (P14)");
   assert.deepEqual(what(judge(m(list, { W: 390, H: 844, rows: { all: 2, first: 450, seen: 2, heads: 0, above: [], after: [] } }))), [], "all of them, when there are fewer");
   assert.deepEqual(what(judge(m(list, { rows: { all: 30, first: 300, seen: 10, heads: 0, above: [], after: ["Spend by month"] } }))), ["R3 a list that opens with 30 rows", "R3 Spend by month stands after the list's foot"]);
+  assert.deepEqual(what(judge(m(list, { rows: { all: 30, attention: 5, first: 300, seen: 10, heads: 0, above: [], after: [] } }))), [], "the rows of what needs attention are not the list's");
+  assert.deepEqual(what(judge(m(list, { rows: { all: 25, first: 452, seen: 8, heads: 0, above: [{ name: "title line", h: 76 }, { name: "tabs", h: 72 }, { name: "filter cards", h: 96 }, { name: "filters", h: 64 }], after: [] } }))), ["P6 the first row at 452 px at 1440 by 900: title line 76, tabs 72, filter cards 96, filters 64"]);
   assert.deepEqual(what(judge(m(record, { firstScreen: { record: [{ name: "the acts", bottom: 980 }, { name: "the state", bottom: 120 }], decision: [] } }))), ["P6 the acts ends at 980 px at 1440 by 900"]);
   assert.match(what(judge(m(screen("decision", card()), { firstScreen: { record: [], decision: [], bar: { top: 1000, bottom: 1064 } } })))[0], /^P6 the bar is out of sight/);
   assert.deepEqual(what(judge(m(record, { long: [{ name: "Earlier requests", n: 14 }] }))), ["R2 Earlier requests of 14 rows with no Show all"]);

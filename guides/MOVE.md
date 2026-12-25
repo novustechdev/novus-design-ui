@@ -109,6 +109,17 @@ Nothing has to change. Copy the files again with `npx novus-design-kit init`, th
 | A press beside a dialog closes it, unless something was typed | a dialog that must be answered: give it `data-keep` |
 | `NovusKit.toast(words, { undo })` | acts that can be undone (U3) |
 
+## From 1.12
+
+Nothing has to change. Copy the files again with `npx novus-design-kit init`. A list may now have filter cards with its tabs, and
+a table of what needs attention over it.
+
+| New in 1.13 | Look for |
+|---|---|
+| [Filter cards](../COMPONENTS.md#filter-cards): up to four counts of work under the tabs, each filters the list on a press. They stand with the filter row in `s-stack s-stack--peer` (P6) | a row of figures or cards over a list. A count of work becomes a filter card; a rate or a trend goes to the dashboard |
+| A table of what needs attention over a list, five rows at most, then Show all, which filters the list ([Show all](../COMPONENTS.md#show-all), R2) | a second table on a list that `check` stopped at: five rows over the list may stay |
+| `check` finds filter cards with no `filters.js`, on a page that loads `kit.min.js` (N3) | `<script src="/design/filters.js" defer></script>` after it, or cards that the server filters |
+
 ## From 1.11
 
 Nothing has to change. `data-page` is optional, and a page that does not say its kind is not counted by `check`. Copy the files
