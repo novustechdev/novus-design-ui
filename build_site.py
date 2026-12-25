@@ -560,14 +560,26 @@ def initials(name):
     return "".join(w[0] for w in name.split()[:2]).upper()
 
 
-def rows(some, owner=True, dash=False):
-    """dash: the dashboard's rows, with who owns each request and each reason in its colour."""
+def states_of(why, state, who, due):
+    """The states a row of the list is in, for its filter cards: late, due later today, over budget, with nobody yet."""
+    return " ".join(k for k, yes in (("late", state == "Late"), ("today", due.startswith("Today") and state != "Late"),
+                                     ("over-budget", why == "Over the team's budget"), ("unassigned", who == "Nobody yet")) if yes)
+
+
+def filter_of(why, state, who, due):
+    words = states_of(why, state, who, due)
+    return f' data-filter="{words}"' if words else ""
+
+
+def rows(some, owner=True, dash=False, states=False):
+    """dash: the dashboard's rows, with who owns each request and each reason in its colour. states: each row says the
+    states it is in, in data-filter, so a filter card keeps the rows in its state (filters.js)."""
     def owner_cell(who):
         if who == "Nobody yet":
             return f'<td data-label="Owner" class="s-muted">{who}</td>'
         return f'<td data-label="Owner"><span class="s-person"><span class="s-av s-av--sm" aria-hidden="true" data-name="{who}">{initials(who)}</span><span><b>{who}</b></span></span></td>'
     return "\n".join(
-        f'        <tr tabindex="0"><td><a href="record.html">{p}</a></td>'
+        f'        <tr tabindex="0"{filter_of(why, state, who, due) if states else ""}><td><a href="record.html">{p}</a></td>'
         + (owner_cell(who) if dash else "")
         + (f'<td data-label="Reason"><span class="s-cat {REASON[why]}">{why}</span></td>' if dash else f'<td data-label="Reason">{why}</td>')
         + f'<td class="s-num" data-label="Cost">USD {amount}</td>'
@@ -616,7 +628,7 @@ def read_screens():
             meta = dict(line.split(": ", 1) for line in head.strip().split("\n"))
             first_three = [("REQ-1047",), ("REQ-1051",), ("REQ-1049",)]
             by_id = {r[0]: r for r in ROWS}
-            body = body.replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False, True)).replace("{{bars}}", bars())
+            body = body.replace("{{rows-filter}}", rows(ROWS, states=True)).replace("{{rows}}", rows(ROWS)).replace("{{rows3}}", rows([by_id[r[0]] for r in first_three], False, True)).replace("{{bars}}", bars())
             # A banner is true on every page, so it stands before the app (Banner). A drawer and a dialog stand beside the page, after it.
             before, after = "", ""
             if body.lstrip().startswith('<div class="s-banner'):

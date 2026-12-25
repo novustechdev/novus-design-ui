@@ -61,7 +61,8 @@
  "Mention": "mentions at tag person people notify note comment",
  "Checking a form": "validation form validation error message error summary required inline error invalid",
  "Help panel": "help shortcuts keys keyboard glossary guide question mark",
- "Show all": "view all see all more link full list",
+ "Show all": "view all see all more link full list needs attention",
  "Named views": "saved views filters presets variants list views",
- "Compact rows": "density dense compact row height comfortable roomy"
+ "Compact rows": "density dense compact row height comfortable roomy",
+ "Filter cards": "summary cards kpi cards stat cards count cards quick filters status filter counts"
 }

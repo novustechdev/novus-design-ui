@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.12, 24 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.13, 25 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -33,7 +33,7 @@ Whole screens to start from are in [guides/SCREENS.md](guides/SCREENS.md).
 1. **One page, one job.** A page opens on the thing its reader came to do, and holds a few parts (R1,
    R2). Every feature stays in the product, and the rest is one press away (R4).
 2. **The list is the page.** People work down a list. It starts in the first screenful, and what stands
-   above it is a title, one row of filters, and tabs or figures.
+   above it is a title, one row of filters, and tabs, filter cards, or both.
 3. **Show the answer, then the evidence.** A record opens on its state and the reasons for it. Raw
    values and history come after.
 4. **Say it once, and say it short.** The screen carries labels, values and actions. How the screen works

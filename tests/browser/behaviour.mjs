@@ -392,6 +392,45 @@ await it("the filters of search narrow the results at once, and say how many are
   await pick("Kind", "People"); assert.equal(await shown(), ""); assert.ok(await p.isVisible("[data-none]")); await p.waitForTimeout(400); assert.equal(await p.textContent("[data-said]"), "No results");
   await pick("Period", "Any time"); assert.equal(await shown(), "people:1"); assert.ok(!await p.isVisible("[data-none]"));
 });
+await go("screens/list.html");
+await it("a filter card shows only the rows in its state, one is pressed at a time, and the count is said (Y8)", async () => {
+  const pressed = () => eye(() => [...document.querySelectorAll(".s-fcard")].map(c => c.querySelector(".s-fcard-k").textContent + ":" + c.getAttribute("aria-pressed")).join(" "));
+  const shown = () => eye(() => [...document.querySelectorAll("#requests tbody tr")].filter(r => r.getClientRects().length).map(r => r.querySelector("a").textContent).join(" "));
+  const said = async () => { await p.waitForTimeout(1300); return eye(() => [...document.querySelectorAll(".s-said[role=status]")].map(e => e.textContent).join("")); };
+  const all = await shown(); assert.equal(all.split(" ").length, 10); assert.equal(await pressed(), "Late:false Due today:false Over budget:false Unassigned:false");
+  // Each card counts the rows its press shows.
+  for (const c of await p.locator(".s-fcard").all()) { await c.click(); assert.equal(String((await shown()).split(" ").length), await c.locator(".s-fcard-n").textContent(), await c.textContent()); await c.click(); }
+  await p.locator(".s-fcard", { hasText: "Late" }).click();
+  assert.equal(await shown(), "REQ-1047"); assert.equal(await pressed(), "Late:true Due today:false Over budget:false Unassigned:false"); assert.equal(await said(), "1 result");
+  assert.ok(!await p.isVisible(".s-listfoot"), "the pages still show while a card filters");
+  await p.locator(".s-fcard", { hasText: "Unassigned" }).click();
+  assert.equal(await shown(), "REQ-1044 REQ-1053 REQ-1036 REQ-1031"); assert.equal(await pressed(), "Late:false Due today:false Over budget:false Unassigned:true", "two cards pressed at once"); assert.equal(await said(), "4 results");
+  await p.locator(".s-fcard", { hasText: "Unassigned" }).click();
+  assert.equal(await shown(), all, "a second press does not show every row"); assert.equal(await pressed(), "Late:false Due today:false Over budget:false Unassigned:false"); assert.equal(await said(), "10 results");
+  assert.ok(await p.isVisible(".s-listfoot"), "the pages do not come back with every row");
+  // The keys: Tab reaches each card, Space and Enter press it.
+  await p.locator(".s-fcard").first().focus(); await p.keyboard.press("Tab"); assert.match(await at(), /^2\s*Due today$/);
+  await p.keyboard.press("Space"); assert.equal(await pressed(), "Late:false Due today:true Over budget:false Unassigned:false"); assert.equal(await shown(), "REQ-1051 REQ-1049");
+  await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); assert.equal(await pressed(), "Late:false Due today:false Over budget:true Unassigned:false"); assert.equal((await shown()).split(" ").length, 4);
+  await p.keyboard.press("Enter"); assert.equal(await shown(), all, "Enter again does not show every row");
+  await p.locator(".s-fcard", { hasText: "Late" }).click(); await p.mouse.move(0, 0); await p.waitForTimeout(400);
+  const look = await eye(() => [...document.querySelectorAll(".s-fcard")].slice(0, 2).map(c => getComputedStyle(c).backgroundColor + " " + getComputedStyle(c).boxShadow));
+  assert.notEqual(look[0], look[1], "the pressed card looks the same as the others"); await p.locator(".s-fcard", { hasText: "Late" }).click();
+});
+await go("filter-cards.html");
+await it("a filter card pressed in the markup filters as the page opens", async () => {
+  assert.deepEqual(await eye(() => [...document.querySelectorAll("#fc-requests tbody tr")].filter(r => r.getClientRects().length).map(r => r.querySelector("a").textContent)), ["REQ-1047", "REQ-1042"]);
+  await p.locator(".s-fcard", { hasText: "Late" }).click(); assert.equal(await eye(() => [...document.querySelectorAll("#fc-requests tbody tr")].filter(r => r.getClientRects().length).length), 6);
+});
+await go("show-all.html");
+await it("Show all over a needs-attention table presses its filter card, and the list shows those rows", async () => {
+  await p.getByRole("button", { name: "Show all 6" }).click();
+  assert.equal(await eye(() => [...document.querySelectorAll("#na-requests tbody tr")].filter(r => r.getClientRects().length).length), 6);
+  assert.equal(await eye(() => document.querySelector('.s-fcard[data-filter-for="na-requests"][data-filter="late"]').getAttribute("aria-pressed")), "true");
+  assert.match(await at(), /^6\s*Late$/, "the focus is not on the card it pressed");
+  await p.getByRole("button", { name: "Show all 6" }).click(); assert.equal(await eye(() => document.querySelector('.s-fcard[data-filter="late"]').getAttribute("aria-pressed")), "true", "a second Show all let go of the card");
+  await p.keyboard.press("Enter"); assert.equal(await eye(() => [...document.querySelectorAll("#na-requests tbody tr")].filter(r => r.getClientRects().length).length), 8, "the card does not let go");
+});
 /* WCAG 1.4.11 and 2.4.7: what marks the focus, and the edge of a field at rest, are 3 to 1 on the ground they stand on (C8, F1). */
 await it("every Tab stop has a mark of 3 to 1, and every field an edge of 3 to 1, in both themes", async () => {
   const low = [];

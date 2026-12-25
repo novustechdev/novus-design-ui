@@ -1,6 +1,6 @@
 # Components
 
-Version 1.12, 24 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.13, 25 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -186,6 +186,7 @@ the number is compared with.
 
 - Do not show a figure nobody acts on, and do not colour its number to decorate it.
 - `s-figure-i` puts what the figure counts as an icon on light blue before its name. Every figure in a row has one, or none has.
+- Above a list, counts of work that filter it are [filter cards](#filter-cards), not figures.
 
 ## 2. Actions
 
@@ -1105,6 +1106,63 @@ because it sets the others. It is a filter menu, so it needs no script of its ow
 </div>
 ```
 
+### Filter cards
+
+Up to four counts of work above a list, under the tabs and over the filter row. Each counts a state somebody acts on, such as Late
+or Unassigned. A press shows only those rows and the card stays pressed. A second press shows every row again.
+
+```html
+<div class="s-stack">
+  <div class="s-stack s-stack--peer">
+    <div class="s-fcards" role="group" aria-label="Show only">
+      <button class="s-fcard" type="button" aria-pressed="true" data-tone="danger" data-filter-for="fc-requests" data-filter="late"><span class="s-fcard-n">2</span><span class="s-fcard-k">Late</span></button>
+      <button class="s-fcard" type="button" aria-pressed="false" data-filter-for="fc-requests" data-filter="today"><span class="s-fcard-n">1</span><span class="s-fcard-k">Due today</span></button>
+      <button class="s-fcard" type="button" aria-pressed="false" data-filter-for="fc-requests" data-filter="unassigned"><span class="s-fcard-n">3</span><span class="s-fcard-k">Unassigned</span></button>
+    </div>
+    <div class="s-filterbar">
+      <div class="s-filterbar-search">
+        <label class="s-sr" for="fc-q">Search requests</label>
+        <input class="s-input" id="fc-q" type="search" placeholder="Request, team or supplier">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg>
+      </div>
+    </div>
+  </div>
+  <section class="s-card" aria-label="Requests waiting">
+    <div class="s-scroll"><table class="s-tbl" id="fc-requests">
+      <thead><tr><th>Request</th><th>Reason</th><th>State</th><th class="s-col-low">Owner</th><th>Due</th></tr></thead>
+      <tbody>
+        <tr data-filter="late"><td><a href="#">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 09:00</td></tr>
+        <tr data-filter="late unassigned"><td><a href="#">REQ-1042</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">Today, 11:00</td></tr>
+        <tr data-filter="today"><td><a href="#">REQ-1051</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">Today, 17:00</td></tr>
+        <tr data-filter="unassigned"><td><a href="#">REQ-1044</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 12:00</td></tr>
+        <tr data-filter="unassigned"><td><a href="#">REQ-1053</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 12:00</td></tr>
+        <tr><td><a href="#">REQ-1033</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--info">Asked the requester</span></td><td class="s-col-low" data-label="Owner">Priya Shah</td><td data-label="Due">21 Dec, 17:00</td></tr>
+      </tbody>
+    </table></div>
+    <div class="s-empty" data-none hidden><b>No request is in this state</b><span>Press the card again to show every request.</span></div>
+  </section>
+</div>
+```
+
+- At most four cards. Each counts work to do: a state a person acts on, such as Late, Unassigned, Waiting or Due today. A rate, a
+  share or a trend is not work. It stays on the dashboard and in reports (R6).
+- Every card filters the list. A card that filters nothing goes, and so does one that cannot count and would show "-" (R5).
+- The number, then one or two words. The number takes a state's ink only when the count is a problem: `data-tone="danger"`, or
+  `"warning"` for one that soon will be. The card itself is never coloured, and the others stay plain.
+- They stand under the tabs and over the filter row (P1), with it in `s-stack s-stack--peer`, so the two are one group of
+  filters and the parent sets the gap (L2). With tabs they fit in the first screen: 64 px, and 76 with the gap (P6). A
+  list without tabs may have figures instead, never both.
+- Each card is a toggle button with `aria-pressed`, in a group with a name. One is pressed at a time, and it stays pressed while
+  the list shows its rows. Tab reaches each card, and Enter or Space presses it.
+- A card counts the rows a press will show, so its number and the list agree.
+- `filters.js` does it for rows already on the page. `data-filter-for` names the table's `id`, `data-filter` the state, and each
+  row says the states it is in, in its own `data-filter`, such as `"late unassigned"`. The other rows hide, `[data-none]` in the
+  section shows when none is left, its foot with the pages hides, and a screen reader hears how many rows are shown. Load it after
+  `kit.min.js`, on that page only (N3). A list that filters on its server keeps the state in the address, draws the card pressed,
+  and leaves the file out.
+- On a phone the cards are two by two, and lower, so three rows still show in the first screen (P6).
+- A [chip](#chip) turns one fact on or off and counts nothing. On a dashboard a count is a [figure](#figures) that opens its list.
+
 ### Chip
 
 One fact about the list that is on or off. Round, so it is not read as a button or a field. A choice
@@ -1321,6 +1379,53 @@ and its count. It opens the list's own page, filtered to these rows, so Back ret
   a list).
 - The address of the list it opens carries the filter, such as `requests.html?supplier=harbour`, so the same rows are there (U7).
 - Not shown when every row is already in sight.
+
+On a list page, a short table of what needs attention may stand above the list, where the page says what it waits for (P1).
+It holds five rows at most, then Show all with the count (R2). Show all presses the [filter card](#filter-cards) of that state, so
+the list below shows only those rows, and the focus goes to the card. A second press on the card shows every row.
+
+```html
+<div class="s-stack">
+  <section class="s-card" aria-labelledby="na-h">
+    <header><div class="s-card-head"><h2 id="na-h">Needs attention</h2></div><div class="s-card-acts"><button class="s-btn s-btn3" type="button" data-filter-for="na-requests" data-filter="late">Show all 6</button></div></header>
+    <div class="s-scroll"><table class="s-tbl">
+      <thead><tr><th>Request</th><th>Reason</th><th>Due</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="Due">Today, 09:00</td></tr>
+        <tr><td><a href="#">REQ-1042</a></td><td data-label="Reason">Over the team's budget</td><td data-label="Due">Today, 11:00</td></tr>
+        <tr><td><a href="#">REQ-1039</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="Due">Today, 12:00</td></tr>
+        <tr><td><a href="#">REQ-1035</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="Due">Today, 14:00</td></tr>
+        <tr><td><a href="#">REQ-1030</a></td><td data-label="Reason">Over the team's budget</td><td data-label="Due">Today, 15:00</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <div class="s-fcards" role="group" aria-label="Show only">
+    <button class="s-fcard" type="button" aria-pressed="false" data-tone="danger" data-filter-for="na-requests" data-filter="late"><span class="s-fcard-n">6</span><span class="s-fcard-k">Late</span></button>
+    <button class="s-fcard" type="button" aria-pressed="false" data-filter-for="na-requests" data-filter="unassigned"><span class="s-fcard-n">2</span><span class="s-fcard-k">Unassigned</span></button>
+  </div>
+  <section class="s-card" aria-label="Requests waiting">
+    <div class="s-scroll"><table class="s-tbl" id="na-requests">
+      <thead><tr><th>Request</th><th>Reason</th><th>State</th><th class="s-col-low">Owner</th><th>Due</th></tr></thead>
+      <tbody>
+        <tr data-filter="late"><td><a href="#">REQ-1047</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 09:00</td></tr>
+        <tr data-filter="late unassigned"><td><a href="#">REQ-1042</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">Today, 11:00</td></tr>
+        <tr data-filter="late"><td><a href="#">REQ-1039</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">Today, 12:00</td></tr>
+        <tr data-filter="late"><td><a href="#">REQ-1035</a></td><td data-label="Reason">Supplier is not approved yet</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Daniel Ruiz</td><td data-label="Due">Today, 14:00</td></tr>
+        <tr data-filter="late"><td><a href="#">REQ-1030</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Priya Shah</td><td data-label="Due">Today, 15:00</td></tr>
+        <tr data-filter="late"><td><a href="#">REQ-1026</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="State"><span class="s-tag s-tag--bad">Late</span></td><td class="s-col-low" data-label="Owner">Alex Morgan</td><td data-label="Due">Today, 16:00</td></tr>
+        <tr><td><a href="#">REQ-1051</a></td><td data-label="Reason">Over the team's budget</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Mei Chen</td><td data-label="Due">Today, 17:00</td></tr>
+        <tr data-filter="unassigned"><td><a href="#">REQ-1044</a></td><td data-label="Reason">Cost centre is closed</td><td data-label="State"><span class="s-tag s-tag--wait">Waiting</span></td><td class="s-col-low" data-label="Owner">Nobody yet</td><td data-label="Due">21 Dec, 12:00</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+```
+
+- One table of what needs attention, over one list, and only on a list page. A record keeps ten rows a table, and a dashboard its
+  rows due today (R2).
+- It shows the rows of one state, the most pressing first, and its Show all names that state's card. A list that filters on its
+  server makes Show all a link to the list's address with that filter (U7).
+- Not shown when nothing needs attention. Then the page starts with its filter cards.
 
 ### Previous and next
 
@@ -2826,6 +2931,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Rich text editor, WYSIWYG, text editor | [Formatted text](#formatted-text) |
 | Popover | `s-menu-pop`, as in [Person menu](#person-menu) |
 | Progress bar | [Meter](#meter), [Long work](#long-work), [Loading bar](#loading-bar) |
+| Quick filters, status filters, count cards, icon tab filter | [Filter cards](#filter-cards) |
 | Scrollbar, scroll area | [What the browser would draw](#what-the-browser-would-draw) |
 | Select, picker, listbox | [Dropdown](#dropdown) |
 | Skeleton, placeholder, shimmer | [Loading](#loading) |
@@ -2833,6 +2939,7 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Snackbar | [Toast](#toast) |
 | Split view, splitter, resizable panes, split panel | [List beside the record](#list-beside-the-record) |
 | Stepper, wizard | [Steps](#steps) for something done once, [Form page](#form-page) for daily work |
+| Summary cards, KPI cards, stat cards | [Filter cards](#filter-cards) above a list, [Figures](#figures) on a dashboard |
 | Textarea, multiline | [Long text](#long-text) |
 | Time zone picker, time zone select | [Time zone](#time-zone) |
 | Timeline, activity log | [History](#history) |

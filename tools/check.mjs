@@ -185,9 +185,11 @@ function checkMarkup(text, path, known) {
     if (whole && !/name=["']viewport["']/i.test(text)) add(0, "N9", "a page without a viewport", '<meta name="viewport" content="width=device-width, initial-scale=1">', "viewport");
     if (solid.length > 1) for (const [at, words] of solid.slice(1)) add(at, "C2", "a second solid button on the page", "add s-btn3: solid is for the one thing the page is for", words.slice(0, 40));
     if (tabs.length > 1) add(tabs[1], "M20", "a second row of tabs on the page", "one row of six at most: join them, or make one a page of its own", "s-tabs-list");
-    // A filter bar that narrows the page, and a search in a long Views menu, need their optional script on a page that loads the kit's (N3).
-    const sift = text.search(/\bdata-(sift=|find\b)/), said = sift > -1 && text.slice(sift + 5).startsWith("find") ? "data-find" : "data-sift";
-    if (sift > -1 && /<script[^>]*kit(\.min)?\.js/.test(text) && !/<script[^>]*filters\.js/.test(text)) add(sift, "N3", `${said === "data-find" ? "a search in a menu" : "a filter bar"} with ${said}, and no filters.js`, '<script src="/design/filters.js" defer></script> after kit.min.js', said);
+    // A filter bar that narrows the page, a search in a long Views menu and filter cards need their optional script on a page that
+    // loads the kit's (N3).
+    const sift = text.search(/\bdata-(sift=|find\b|filter-for=)/), said = sift < 0 ? "" : text.slice(sift + 5).startsWith("find") ? "data-find" : text.slice(sift + 5).startsWith("filter") ? "data-filter-for" : "data-sift";
+    const what = { "data-find": "a search in a menu", "data-filter-for": "filter cards", "data-sift": "a filter bar" }[said];
+    if (sift > -1 && /<script[^>]*kit(\.min)?\.js/.test(text) && !/<script[^>]*filters\.js/.test(text)) add(sift, "N3", `${what} with ${said}, and no filters.js`, '<script src="/design/filters.js" defer></script> after kit.min.js', said);
   }
   if (!page) for (const m of text.matchAll(/classList\.(?:add|toggle|remove)\(([^)]*)\)|\bclass(?:Name)?\s*[:=]\s*(["'`])([^"'`]*)\2/g)) for (const w of (m[1] ? [...m[1].matchAll(/["'`]([^"'`]*)["'`]/g)].map(x => x[1]).join(" ") : m[3]).split(/\s+/)) if (!hits.some(h => h.sample === w && Math.abs(h.at - m.index) < 400)) unknown(w, m.index);
   for (const m of text.matchAll(/var\((--[a-z][\w-]*)/g)) if (!TOKENS.has(m[1]) && !known.has(m[1])) { const n = near(m[1], design.tokens.map(t => t.name)); add(m.index, "C1", `${m[1]} is not a token`, n ? `did you mean ${n}?` : "look in design.json, tokens", m[1]); }
