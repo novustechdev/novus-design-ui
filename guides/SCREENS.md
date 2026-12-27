@@ -113,7 +113,7 @@ A second person answers for what the first one did, so this screen shows what wi
 
 ## Sign-in
 
-<!-- show: screen sign-in sign-in-mistake sign-in-code signed-out -->
+<!-- show: screen sign-in sign-in-mistake sign-in-code choose signed-out -->
 
 The whole recipe is in [Sign-in and its cover](SIGN-IN.md).
 

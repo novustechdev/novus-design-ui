@@ -3,6 +3,30 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.14.0, 27 December 2026
+
+The journey line says what each step said, quietly, and works on a phone. A person in more than one organisation chooses one on a calm
+page after signing in, and changes it from the top of the menu.
+
+### Journey line
+
+- Stations stand in equal columns, each a soft mark with its icon: `check` on green for approve, `eye` on amber for review, `close` on red
+  for decline, `key` on blue for challenge, a grey tick for a step without an outcome, `minus` for a skipped one. Each station says what it
+  said itself, never the colour of the final outcome (C6).
+- The station that matters now has a ring and a bold name, and `aria-current="step"`. The way travelled is light blue (`--line-done`), the
+  way ahead grey. No dashed rings or segments.
+- Below 40rem of room the line is a strip of marks with one caption, `s-line-cap`, under it. The new optional `lines.js` makes the line one
+  Tab stop that the arrows ride, and on a strip names a station before it opens it.
+- New tokens: `--nt-mark` and `--nt-mark-ico` (also used by the marks of steps), and `--line-done`.
+- 1.13 markup still draws: its `s-line-seg` items and `s-line-dot` spans are hidden.
+
+### Choose a workspace
+
+- A new sign-in page, `screens/choose.html` (S10): one row for each organisation in `s-signin-list`, with its mark, what the person is
+  there, and the one used last first. The whole row is the press.
+- `s-rows-i` and `s-ws-i` may be buttons, for a product that takes a seat with its own act.
+- The workspace switcher's list is as wide as its names (at least 18rem), no longer as narrow as the menu.
+
 ## 1.13.0, 25 December 2026
 
 A list may count its work over the table and filter by it in one press, and may show the few rows that need attention first.

@@ -417,6 +417,24 @@ await it("a filter card shows only the rows in its state, one is pressed at a ti
   const look = await eye(() => [...document.querySelectorAll(".s-fcard")].slice(0, 2).map(c => getComputedStyle(c).backgroundColor + " " + getComputedStyle(c).boxShadow));
   assert.notEqual(look[0], look[1], "the pressed card looks the same as the others"); await p.locator(".s-fcard", { hasText: "Late" }).click();
 });
+await go("journey-line.html");
+await it("a journey line is one Tab stop that the arrows ride, Home and End at its ends", async () => {
+  const line = p.locator(".doc-ex-stage .s-line").first(), cur = line.locator("[aria-current=step]");
+  assert.equal(await line.locator(".s-line-btn:not([tabindex='-1'])").count(), 1, "more than one Tab stop");
+  await cur.focus(); await p.keyboard.press("ArrowRight"); assert.match(await at(), /^Paid/);
+  await p.keyboard.press("Home"); assert.match(await at(), /^Sent/); await p.keyboard.press("End"); assert.match(await at(), /^Paid/);
+  assert.equal(await line.locator(".s-line-btn[tabindex='0']").count(), 1, "the Tab stop did not follow the focus");
+});
+await it("on a strip, a press names the station in the caption before it opens it", async () => {
+  await p.setViewportSize({ width: 390, height: 844 }); await go("journey-line.html");
+  const wrap = p.locator(".doc-ex-stage .s-line-wrap").first(), cap = wrap.locator(".s-line-cap");
+  assert.ok(await cap.isVisible(), "no caption on a strip"); const before = p.url();
+  await wrap.locator(".s-line-btn").nth(1).click(); await p.waitForTimeout(80);
+  assert.equal(p.url(), before, "the first press opened the station"); assert.match(await cap.textContent(), /^Budget, 2 of 5\. Within the team's budget/);
+  assert.equal(await cap.locator("a").count(), 1, "the caption has no way in");
+  assert.ok(await eye(() => !!document.querySelector(".doc-ex-stage .s-line-st[data-pick]")), "the picked station is not marked");
+  await p.setViewportSize({ width: 1440, height: 900 });
+});
 await go("filter-cards.html");
 await it("a filter card pressed in the markup filters as the page opens", async () => {
   assert.deepEqual(await eye(() => [...document.querySelectorAll("#fc-requests tbody tr")].filter(r => r.getClientRects().length).map(r => r.querySelector("a").textContent)), ["REQ-1047", "REQ-1042"]);

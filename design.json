@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.13.0",
+ "version": "1.14.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -182,7 +182,7 @@
   },
   "C6": {
    "title": "One set of marks for where a person is",
-   "text": "A green tick is done, a blue disc with its number is here, a\nring with its number is to come, a red mark is a problem. The index, the strip, a path and steps all use\nthem. A journey line shows where a record went, and its stations are coloured by the outcome they gave.",
+   "text": "A green tick is done, a blue disc with its number is here, a\nring with its number is to come, a red mark is a problem. The index, the strip, a path and steps all use\nthem. A journey line shows where a record went: each station says what it said itself, in a soft mark with its icon,\nthe one that matters now has a ring and a bold name, and the way already travelled is light blue.",
    "file": "DESIGN-LANGUAGE.md"
   },
   "C7": {
@@ -1382,7 +1382,7 @@
   },
   "S10": {
    "title": "The whole set is one design",
-   "text": "Each is the same page with another card.\n\n| Page | Title | Holds |\n|---|---|---|\n| Code | Enter your code | where the code comes from, one field, \"Use another way\" |\n| Forgot | Reset your password | one field, then always: \"If that account exists, we sent a link to its email.\" |\n| New password | Choose a new password | the rule before the field (\"At least 12 characters\"), the field with Show. Not twice |\n| First time | Set up your account | one step to a card, \"1 of 3\" |\n| Choose an account | Choose an account | a list of rows (`s-rows` in `s-signin-list`) |\n| Signed out | Signed out | why, if they did not ask for it, and one button |",
+   "text": "Each is the same page with another card.\n\n| Page | Title | Holds |\n|---|---|---|\n| Code | Enter your code | where the code comes from, one field, \"Use another way\" |\n| Forgot | Reset your password | one field, then always: \"If that account exists, we sent a link to its email.\" |\n| New password | Choose a new password | the rule before the field (\"At least 12 characters\"), the field with Show. Not twice |\n| First time | Set up your account | one step to a card, \"1 of 3\" |\n| Choose a workspace | Choose a workspace | for a person in more than one organisation: one row each in `s-signin-list`, with the workspace's mark, what the person is there, and the one used last first; the whole row is the press |\n| Signed out | Signed out | why, if they did not ask for it, and one button |",
    "file": "guides/SIGN-IN.md"
   },
   "S11": {
@@ -3130,7 +3130,8 @@
     "Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.",
     "Changing the workspace reloads the page, and the browser's tab title names it: \"To approve - Example Ltd training - novasample\". The work of one workspace never shows in another.",
     "A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.",
-    "Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25)."
+    "Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25).",
+    "Right after signing in, a person with more than one workspace chooses one on the sign-in screen's own card, in the same rows (`s-signin-list`, S10). The switcher is the way to change later. A row may be a `button` when changing needs the product's own act."
    ],
    "classes": [
     "s-app",
@@ -3158,7 +3159,8 @@
     "s-badge-n"
    ],
    "codes": [
-    "M25"
+    "M25",
+    "S10"
    ],
    "also": [
     "workspace",
@@ -3801,21 +3803,28 @@
   {
    "name": "Journey line",
    "section": "Data",
-   "about": "The route one record took, station by station: what passed, where it is, what comes next. A station's ink is the outcome it gave. The line is horizontal from 560 px of room and turns into a column below it, decided by its container.",
+   "about": "The route one record took, station by station: what passed, where it is, what comes next. Each station says what it said itself (approved, sent to review, declined, challenged, skipped), in a soft mark with its icon, never the colour of the final outcome. The one that matters now, where the record is or what decided it, has a ring and a bold name. The way already travelled is light blue. Below 40rem of room the line is a strip of marks with one caption under it.",
    "markup": [
-    "<div class=\"s-line-wrap\">\n  <ol class=\"s-line\">\n    <li class=\"s-line-st\" data-state=\"passed\" data-ink=\"approve\"><span class=\"s-line-ring\"><span class=\"s-line-dot\"></span></span><span class=\"s-line-l\">Rules</span></li>\n    <li class=\"s-line-seg\" data-state=\"passed\" aria-hidden=\"true\"></li>\n    <li class=\"s-line-st\" data-state=\"passed\" data-ink=\"approve\"><span class=\"s-line-ring\"><span class=\"s-line-dot\"></span></span><span class=\"s-line-l\">Model</span></li>\n    <li class=\"s-line-seg\" data-state=\"passed\" aria-hidden=\"true\"></li>\n    <li class=\"s-line-st\" data-state=\"current\" data-ink=\"review\"><span class=\"s-line-ring\"><span class=\"s-line-dot\"></span></span><span class=\"s-line-l\">Review</span></li>\n    <li class=\"s-line-seg\" data-state=\"next\" aria-hidden=\"true\"></li>\n    <li class=\"s-line-st\" data-state=\"next\"><span class=\"s-line-ring\"><span class=\"s-line-dot\"></span></span><span class=\"s-line-l\">Outcome</span></li>\n  </ol>\n</div>"
+    "<div class=\"s-line-wrap\">\n  <ol class=\"s-line\" aria-label=\"Where REQ-1047 is\">\n    <li class=\"s-line-st\" data-state=\"passed\"><a class=\"s-line-btn\" href=\"#\" tabindex=\"-1\"><span class=\"s-line-ring\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#check\"/></svg></span><span class=\"s-line-l\">Sent</span><span class=\"s-line-sub\">By Priya Shah, 18 Dec</span></a></li>\n    <li class=\"s-line-st\" data-state=\"passed\" data-ink=\"approve\"><a class=\"s-line-btn\" href=\"#\" tabindex=\"-1\"><span class=\"s-line-ring\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#check\"/></svg></span><span class=\"s-line-l\">Budget</span><span class=\"s-line-sub\">Within the team's budget</span><span class=\"s-sr\">, approved</span></a></li>\n    <li class=\"s-line-st\" data-state=\"skipped\"><a class=\"s-line-btn\" href=\"#\" tabindex=\"-1\"><span class=\"s-line-ring\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#minus\"/></svg></span><span class=\"s-line-l\">Supplier</span><span class=\"s-line-sub\">Not needed, an approved supplier</span><span class=\"s-sr\">, skipped</span></a></li>\n    <li class=\"s-line-st\" data-state=\"current\"><a class=\"s-line-btn\" href=\"#\" aria-current=\"step\"><span class=\"s-line-ring\"></span><span class=\"s-line-l\">Manager</span><span class=\"s-line-sub\">Waiting for Alex Morgan</span></a></li>\n    <li class=\"s-line-st\" data-state=\"next\"><a class=\"s-line-btn\" href=\"#\" tabindex=\"-1\"><span class=\"s-line-ring\"></span><span class=\"s-line-l\">Paid</span><span class=\"s-line-sub\">Not yet</span></a></li>\n  </ol>\n  <p class=\"s-line-cap\" aria-live=\"polite\"><b>Manager</b>, 4 of 5. Waiting for Alex Morgan</p>\n</div>"
    ],
    "rules": [
-    "It shows where a record went. Where a person is in their own work uses the marks (Index and marks)."
+    "A station's state is `data-state`: `passed`, `current`, `skipped` or `next`. What it said is `data-ink`: `approve` (`check` on green), `review` (`eye` on amber), `decline` (`close` on red) or `challenge` (`key` on blue); without one a passed station is a grey tick. A skipped station is `minus` on grey, and its line says why. Hidden words say what the mark shows (`s-sr`, \", approved\").",
+    "The station that matters now is `current`, with `aria-current=\"step\"`: where a case is, or the step that decided. It carries its ink, or a blue dot when it has none. `data-burn=\"true\"` rings it in red when its time has run out.",
+    "`s-line-sub` is one short line, two at most. It is the station's own fact: \"1 of 52 fired\", \"Not drafted yet\".",
+    "A station that opens something is a link, or a `button` with `data-href` for the way in and `data-go` for its words (\"Open alert\"). The line is one Tab stop: every station but the current one has `tabindex=\"-1\"`. `lines.js` gives the arrows, Home and End, and on a strip names a station in `s-line-cap` before it opens it. Write the caption for the current station, so it reads before any script has run.",
+    "Seven stations at most. It shows where a record went; where a person is in their own work uses the marks ([Steps](#steps), the index).",
+    "1.13 markup, with `s-line-seg` between the stations and `s-line-dot` in the rings, still draws, without its segments and dots."
    ],
    "classes": [
     "s-line-wrap",
     "s-line",
     "s-line-st",
+    "s-line-btn",
     "s-line-ring",
-    "s-line-dot",
     "s-line-l",
-    "s-line-seg"
+    "s-line-sub",
+    "s-sr",
+    "s-line-cap"
    ],
    "codes": [],
    "also": [],
@@ -5334,7 +5343,7 @@
    ],
    "rules": [
     "The cover's parts are `s-hero-track`, `s-hero-pulse`, `s-hero-node`, `s-hero-ring` and `s-hero-tile`, in an `s-hero-flow` drawing of 800 by 900. `--t` is how long one run takes, `--d` where it starts, below zero, and `--loops` how many runs it makes: the whole number that ends it nearest to 85 seconds, so every part rests at about the same time. `s-hero-pause` is the button that stops it, and is never left out (S5). Once the cover rests, `kit.js` marks it `data-rested` and the same button plays it once more.",
-    "`s-otp` is the field for a code. `s-signin-list` holds rows to choose an account."
+    "`s-otp` is the field for a code. `s-signin-list` holds the rows to choose where to work (S10): each a `button.s-rows-i` with the workspace's mark (`s-ws-m`), its name and what the person is there, and `s-rows-go` for the way in. The one used last stands first."
    ],
    "classes": [
     "s-signin",
@@ -5357,7 +5366,8 @@
     "s-signin-row"
    ],
    "codes": [
-    "S5"
+    "S5",
+    "S10"
    ],
    "also": [
     "login",
@@ -5516,7 +5526,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.13.0\""
+   "value": "\"1.14.0\""
   },
   {
    "name": "--neutral-0",
@@ -6306,6 +6316,16 @@
    "value": "var(--lh-3xl)"
   },
   {
+   "name": "--nt-mark",
+   "group": "size",
+   "value": "1.375rem"
+  },
+  {
+   "name": "--nt-mark-ico",
+   "group": "size",
+   "value": ".875rem"
+  },
+  {
    "name": "--bg",
    "group": "colour",
    "light": "#F3F5F9",
@@ -6495,6 +6515,12 @@
    "group": "colour",
    "light": "#C4E2FE",
    "dark": "#264560"
+  },
+  {
+   "name": "--line-done",
+   "group": "line",
+   "light": "#73AADB",
+   "dark": "#4686BB"
   },
   {
    "name": "--danger-hover",
@@ -8173,6 +8199,12 @@
    "about": "Settings. One row for each, its name and effect on the left, its control on the right. Grouped by who is affected."
   },
   {
+   "name": "choose",
+   "kind": "sign-in",
+   "file": "pages/choose.html",
+   "about": "After signing in, for a person who works in more than one organisation. One row each, the last used first; the whole row is the press."
+  },
+  {
    "name": "sign-in-code",
    "kind": "sign-in",
    "file": "pages/sign-in-code.html",
@@ -8685,6 +8717,7 @@
   "s-lift",
   "s-line",
   "s-line-btn",
+  "s-line-cap",
   "s-line-dot",
   "s-line-l",
   "s-line-ring",
@@ -8877,6 +8910,7 @@
   "s-rise",
   "s-rows",
   "s-rows-e",
+  "s-rows-go",
   "s-rows-i",
   "s-rows-m",
   "s-rows-s",
@@ -9063,7 +9097,9 @@
   "data-filter-for",
   "data-find",
   "data-from",
+  "data-go",
   "data-hint",
+  "data-href",
   "data-icons",
   "data-index",
   "data-ink",
@@ -9093,6 +9129,7 @@
   "data-page",
   "data-paused",
   "data-period",
+  "data-pick",
   "data-pop",
   "data-rail",
   "data-required",
@@ -9258,11 +9295,15 @@
   "--lh-xl",
   "--lh-xs",
   "--line",
+  "--line-done",
   "--line-firm",
   "--line-focus",
   "--logo",
   "--loops",
   "--main",
+  "--mark-bg",
+  "--mark-edge",
+  "--mark-ink",
   "--n",
   "--navy",
   "--neutral-0",
@@ -9298,6 +9339,8 @@
   "--nt-lh-title",
   "--nt-list-min",
   "--nt-loadbar",
+  "--nt-mark",
+  "--nt-mark-ico",
   "--nt-measure",
   "--nt-page",
   "--nt-props",
