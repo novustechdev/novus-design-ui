@@ -53,9 +53,27 @@ sign: never shapes and a spinner and a bar for the same thing.
 | Work whose end is not known yet | a part goes across, as above | `s-meter s-meter--wait` |
 | No room for a shape | it turns, once in 0.8 s, at an even speed | `s-spinner` |
 | The button that was pressed | its own small spinner, and it cannot be pressed twice | `aria-busy="true"` |
+| A panel that reads again what it already shows | a line under its head fills and fades, over and over, until the read is done | `aria-busy="true"` on `s-tray` |
+| A workspace being opened from the person's menu | its row's own small spinner, and it cannot be pressed twice | `aria-busy="true"` on `s-ws-i` |
 
 The shapes move together, not in a wave, and never shimmer: a wave across ten blocks is the loudest thing on a page, and it repaints them all at every step. Breathing changes
 only their opacity.
+
+**V17. A panel opens at once, with what it last read.** A press on a header button, a row or a tab shows its panel within 100 ms,
+the time a person takes for at once (Nielsen). A panel never waits for the network to open, and never empties itself to say it is
+loading.
+
+1. It opens with what it read last time, and reads again in the background only when that is older than 30 seconds. While it reads,
+   `aria-busy="true"` runs a line under its head (V12). The rows change in place when the answer comes; a row that is new waits
+   behind a button that says how many, and nothing moves under the pointer (V8).
+2. The first time, before anything was read, it shows the shapes of its rows (`s-skel-line`), in the size the rows will have, so
+   nothing jumps when they come. Never a word like Loading.
+3. It starts to read before the press: when the pointer rests on the button, when the button takes the focus, or when a finger
+   touches it. That is 100 to 300 ms that nobody waits for.
+4. The panel's frame is in the page from the start, hidden, so opening it draws nothing new but its rows.
+5. A read that failed keeps what was shown, says so in one line, and offers Try again.
+
+The product's own test presses the button and measures. `behaviour.mjs` checks the kit's panels open within one frame of the press.
 
 ## From page to page
 

@@ -79,11 +79,31 @@
     <button class="s-cmdbtn" type="button" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#search"/></svg><span class="s-cmdbtn-l">Search</span></button>
     <div class="s-hdr-sp">
       <button class="s-icbtn" type="button" aria-label="Help" aria-controls="help" aria-keyshortcuts="?" data-open="help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#help"/></svg></button>
-      <button class="s-icbtn" type="button" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg></button>
+      <!-- The work tray, the person's menu and the product switcher are panels of one kind (M26): each opens under its button, one at a
+           time, and on a phone drops from the header with its close button. Each opens at once with what it last read (V17). -->
       <div class="s-more">
-        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-n">Alex Morgan</span></button>
-        <div class="s-menu-pop" id="who" hidden>
-          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span></div>
+        <button class="s-icbtn s-tray-btn" type="button" data-pop="tray" aria-expanded="false" aria-label="Your work, 3 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg><span class="s-tray-n" data-mine>3</span></button>
+        <div class="s-tray" id="tray" role="dialog" aria-label="Your work" hidden>
+          <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>3</span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+          <div class="s-tray-b">
+            <div class="s-tray-sec-h"><span>To approve</span></div>
+            <a class="s-tray-row" href="record.html"><span class="s-tray-row-t">REQ-1062, office chairs</span><span class="s-tray-row-m">Daniel Ruiz, 1 hour ago</span></a>
+            <a class="s-tray-row" href="approve.html"><span class="s-tray-row-t">REQ-1058, travel to the trade fair</span><span class="s-tray-row-m">Mei Chen, yesterday</span></a>
+            <div class="s-tray-sec-h"><span>Your requests</span></div>
+            <a class="s-tray-row" href="record.html"><span class="s-tray-row-t">REQ-1051, new laptops</span><span class="s-tray-row-m">Due today, 17:00</span></a>
+          </div>
+          <div class="s-tray-f"><a href="approve.html">Open all approvals</a></div>
+        </div>
+      </div>
+      <!-- Who and where are one button (M25): the name, and under it the workspace. A person in more than one changes it in this menu. -->
+      <div class="s-more">
+        <button class="s-who" type="button" data-pop="who" aria-expanded="false" aria-label="Alex Morgan, in Example Ltd. Your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-t"><span class="s-who-n">Alex Morgan</span><span class="s-who-w">Example Ltd</span></span></button>
+        <div class="s-menu-pop" id="who" role="dialog" aria-label="Alex Morgan" hidden>
+          <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Finance approver</span></span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+          <div class="s-menu-ws" role="group" aria-labelledby="who-ws">
+            <div class="s-ws-h" id="who-ws">Where you work</div>
+            <div class="s-ws-i" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Finance approver, United Kingdom, GBP</small></span></div>
+          </div>
           <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="light">Light</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="dark">Dark</label><label class="s-viewsw-s"><input type="radio" name="th" data-theme-set="device" checked>Device</label></span></div>
           <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch" data-edges-set></label>
           <a class="s-btn s-btn3 s-menu-act" href="account.html">Your settings</a>

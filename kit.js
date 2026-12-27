@@ -1,11 +1,11 @@
-/* Novus design system 1.14, behaviour. Optional: the components are HTML and CSS, and this file
+/* Novus design system 1.15, behaviour. Optional: the components are HTML and CSS, and this file
    gives them the behaviour COMPONENTS.md describes, for a product that has no framework doing it.
    Load it at the end of the body. It listens on the document, so markup added later works too.
    It loads nothing, sends nothing, and stores five small choices in this browser. What a person does to a table
    is in tables.js, and the colour picker's check in colour.js, for the pages that have one. */
 (function (global) {
   "use strict";
-  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.14.0";
+  var doc = document, root = doc.documentElement, KEY = "novus.", VERSION = "1.15.0";
 
   /* ---- Every word kit.js shows (W15). English unless the product gives its own: NovusKit.words({ nextMonth: "..." }),
      or <script type="application/json" id="novus-words"> in the page. {count} is a number, written in the page's
@@ -192,7 +192,7 @@
     link.classList.add("is-tip");
   }
 
-  /* ---- Anything that opens over the page. It opens toward the room (s-up, s-in), closes on Escape, on a
+  /* ---- Anything that opens over the page. It opens toward the room (s-up, s-in), closes on Escape, on its close button (s-pop-x), on a
      click elsewhere and on a choice, and gives the focus back to its button. ---- */
   var open = null;
   function place(panel) {
@@ -932,7 +932,7 @@
       return;
     }
     if (open && !open.panel.contains(event.target)) hide();
-    else if (open && at('[role="menuitem"],a')) hide(!at("a"));
+    else if (open && at('[role="menuitem"],a,.s-pop-x')) hide(!at("a"));
 
     all(".s-fsel[open]").forEach(function (menu) { if (!menu.contains(event.target)) menu.open = false; });
     if ((hit = at(".s-fsel .s-chip"))) {

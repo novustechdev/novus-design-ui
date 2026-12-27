@@ -116,7 +116,7 @@ thing Tab reaches on the page is the link that jumps past it.
 a child, a tab or not needed. A new row takes a decision, and is written down.
 
 **M15. What is not in the menu.** The person's own settings and sign out are in their menu in the header. Help, notices and search are in the
-header. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to
+header. Other Novus products are behind the product switcher, and other workspaces in the person's menu (M25). Links to
 other sites are on the page that needs them.
 
 **M16. A role changes what is shown, not where it stands, and use changes nothing.** A menu row or a tab a person may not open is
@@ -125,11 +125,32 @@ menu reorders itself, and no act climbs out of More. People may arrange their ow
 it for them. An act a person may not use follows U13. Somebody who follows an old link to a closed page gets "Not allowed" with
 who may open it, not a blank page. An address never changes when a screen moves in the menu.
 
-**M25. The workspace stands at the top of the menu.** A person who works in more than one organisation, or workspace, sees its name under
-the product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The
-header keeps the product switcher on its left and the person on its right, so a workspace is never there, and never a row of the menu.
-Each workspace is a link with the person's role in it, and the page that opens is the same screen in that workspace. The
-[workspace switcher](../COMPONENTS.md#workspace-switcher) draws it.
+## The header
+
+**M25. Who and where are one button, at the right of the header.** The person's button shows their name, and under it the
+workspace, or organisation, they work in. Where the window is too narrow for the words, it is their initials, and the scope line
+names the workspace instead. Their menu opens with who they are and their role, then where they work: the workspace they are in,
+ticked, with its role, country and money. A person in more than one workspace changes it there, in one press: up to four others,
+the one used last first, each with their role in it. Past five, the last row is All workspaces, which opens the page that lists
+them all with a search ([Choose a workspace](SIGN-IN.md), S10). The row being opened turns and cannot be pressed twice. Work that
+is not saved asks first. The page that opens is the same screen in that workspace, or its list when a record of the old one was
+open. The workspace is never a row of the menu, a third button in the header, or a dropdown inside the person's menu. The
+[person menu](../COMPONENTS.md#person-menu) draws it.
+
+Azure's Switch directory, the AWS account menu and SAP Fiori's user menu keep the organisation with the person, because who you
+are and where you act go together, and a bank's staff switch rarely and on purpose. The tick, the role and the name in the header
+keep anyone from working in the wrong one.
+
+**M26. What the header opens behaves the same, and drops from the header.** The person's menu, the work tray and the product
+switcher are panels of one kind. Each opens under its own button, which shows it is pressed. One is open at a time: opening
+another closes the first. Each closes on Escape, on a press outside, on a second press of its button, and after a choice, and
+the focus goes back to the button. On a phone, below 520 px, each drops from the header at the whole width, with a close button
+in its head, and scrolls inside itself when it is taller than the screen. It is never a sheet from the foot of the screen: the
+panel stays next to the button that opened it, and the header stays in sight. A sheet from the foot is for what the page opens
+from its own lower half. Each opens at once with what it last read (V17).
+
+`behaviour.mjs` opens each panel at 1440 and 390 px and checks that they stand in the same place, that one closes the other, and
+that each gives the focus back.
 
 ## The other ways around
 

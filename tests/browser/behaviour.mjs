@@ -344,17 +344,6 @@ await it("@ in a note opens the people, with the combobox's keys, and a mention 
   await p.keyboard.type("@"); await p.click("#mn-1-p [data-value=p-104]"); assert.equal(await at(), "mn-1", "a press on a person took the focus");
   assert.deepEqual(await eye(() => [...document.querySelectorAll("#mn-1 .s-at")].map(a => a.textContent)), ["Mei Chen", "Priya Shah"], "a press did not put the person in");
 });
-await go("workspace-switcher.html");
-await it("the workspace's list opens from the top of the menu, by key, and beside a folded menu (M25)", async () => {
-  const btn = "[data-pop=ws-1]";
-  await p.focus(btn); await p.keyboard.press("Enter"); assert.equal(await p.getAttribute(btn, "aria-expanded"), "true"); assert.ok(await p.isVisible("#ws-1"));
-  await p.keyboard.press("Tab"); assert.equal(await eye(() => document.activeElement.getAttribute("aria-current")), "true", "Tab does not go into the list");
-  await p.keyboard.press("Escape"); assert.ok(!await p.isVisible("#ws-1")); assert.match(await at(), /^Workspace: Example Ltd/);
-  await eye(() => { document.querySelector(".doc-ex .s-app").dataset.rail = "closed"; }); await p.waitForTimeout(300);
-  assert.ok(await eye(() => document.querySelector(".doc-ex .s-ws-n").getBoundingClientRect().width <= 1), "the name shows in a folded menu");
-  await p.click(btn); const r = await eye(() => { const n = document.querySelector(".doc-ex .s-nav").getBoundingClientRect(), w = document.querySelector("#ws-1").getBoundingClientRect(); return [w.left - n.right, w.width]; });
-  assert.ok(r[0] >= 0 && r[1] > 200, `the list is not beside the folded menu: ${r}`); await p.keyboard.press("Escape");
-});
 await go("screens/account.html");
 await it("each change of the account opens its dialog", async () => {
   for (const [b, d] of [["Edit your name", "name"], ["Edit your email", "email"], ["Change password", "pw"], ["Change phone", "phone"]]) {
@@ -581,5 +570,23 @@ await it("a search in a long Views menu narrows it, and says how many are left (
   assert.equal(await eye(() => [...document.querySelectorAll(".s-said[role=status]")].map(e => e.textContent).join("")), "2 results");
   await p.locator("#nv-find").fill("zzz"); assert.ok(await eye(() => !document.querySelector("[data-none]").hidden), "nothing says none is left");
   await p.keyboard.press("Escape");
+});
+await go("screens/list.html");
+await it("the header's panels are one kind: under their button, one at a time, at once, and on a phone dropped from the header (M25, M26, V17)", async () => {
+  const box = id => p.evaluate(i => { const e = document.getElementById(i); if (e.hidden) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.width].map(Math.round); }, id);
+  // At once: the panel is shown in the same task as the press, before the next frame.
+  assert.ok(await eye(() => { document.querySelector("[data-pop=tray]").click(); return !document.getElementById("tray").hidden; }), "the tray waits for something");
+  await p.click("[data-pop=who]"); assert.equal(await box("tray"), null, "two panels at once"); assert.ok(await box("who"));
+  assert.match(await eye(() => document.querySelector(".s-who-w").textContent), /Example Ltd/); assert.ok(await eye(() => !!document.querySelector("#who .s-menu-ws [aria-current=true]")), "where they work is ticked");
+  await p.keyboard.press("Escape"); assert.equal(await box("who"), null); assert.equal(await eye(() => document.activeElement.getAttribute("data-pop")), "who", "Escape gives the focus back");
+  assert.equal(await eye(() => getComputedStyle(document.querySelector(".s-pop-x")).display), "none", "no close button on a wide screen");
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(150);
+  await p.click("[data-pop=who]"); const who = await box("who"); await p.keyboard.press("Escape");
+  await p.click("[data-pop=tray]"); const tray = await box("tray");
+  const hdr = await eye(() => Math.round(document.querySelector(".s-hdr").getBoundingClientRect().bottom));
+  assert.deepEqual(who, tray, "the person menu and the tray stand in different places on a phone");
+  assert.ok(tray[1] >= hdr && tray[1] <= hdr + 16, `the tray starts at ${tray[1]}, under the header at ${hdr}`); assert.equal(tray[0], 390 - tray[0] - tray[2], "the panel is not centred"); assert.ok(tray[2] >= 356, `the panel is ${tray[2]} px wide`);
+  await p.click("#tray .s-pop-x"); assert.equal(await box("tray"), null, "the close button closes it"); assert.equal(await eye(() => document.activeElement.getAttribute("data-pop")), "tray");
+  await p.setViewportSize({ width: 1440, height: 900 });
 });
 await browser.close(); console.log(`${did} things tried, ${bad} not so`); process.exit(bad ? 1 : 0);

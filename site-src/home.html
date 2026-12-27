@@ -156,38 +156,39 @@ src/requests.html:5: a second solid button on the page (C2): Send for approval
 
   <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.14</h2><p class="s-pub-lede">A journey line that says what each step said, and a calm way to choose a workspace.</p>
-        <a class="s-btn s-btn3" href="changes.html">Everything in 1.14</a></div>
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.15</h2><p class="s-pub-lede">Who and where in one button, header panels that open at once, and a rule that keeps every feature.</p>
+        <a class="s-btn s-btn3" href="changes.html">Everything in 1.15</a></div>
       <div class="doc-bento">
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true">
-            <div class="doc-art-line"><div class="s-line-wrap"><ol class="s-line">
-              <li class="s-line-st" data-state="passed"><span class="s-line-btn"><span class="s-line-ring">{{i:check}}</span><span class="s-line-l">Sent</span><span class="s-line-sub">18 Dec</span></span></li>
-              <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-btn"><span class="s-line-ring">{{i:check}}</span><span class="s-line-l">Budget</span><span class="s-line-sub">Within it</span></span></li>
-              <li class="s-line-st" data-state="current"><span class="s-line-btn"><span class="s-line-ring"></span><span class="s-line-l">Manager</span><span class="s-line-sub">Waiting</span></span></li>
-              <li class="s-line-st" data-state="next"><span class="s-line-btn"><span class="s-line-ring"></span><span class="s-line-l">Paid</span><span class="s-line-sub">Not yet</span></span></li>
-            </ol></div></div>
+            <div class="s-menu-pop doc-art-pm">
+              <div class="s-menu-id"><span class="s-av">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Approver</span></span></div>
+              <div class="s-menu-ws"><div class="s-ws-h">Where you work</div>
+                <div class="s-ws-i" aria-current="true"><span class="s-ws-m">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver, GBP</small></span></div>
+                <div class="s-ws-i"><span class="s-ws-m s-c2">SG</span><span class="s-ws-t"><b>Sample Group</b><small>Reviewer</small></span></div>
+              </div>
+            </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="journey-line.html">Journey line</a></h3><p>Each step in its own soft mark, the one that matters now ringed, the way travelled in light blue.</p></div>
+          <div class="doc-tile-t"><h3><a href="person-menu.html">Person menu</a></h3><p>The name, and under it the workspace. A person in more than one changes it here, in one press.</p></div>
         </article>
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true">
-            <ul class="s-rows s-signin-list doc-art-choose">
-              <li><span class="s-rows-i"><span class="s-ws-m">EL</span><span class="s-rows-m"><span class="s-rows-t">Example Ltd</span><span class="s-rows-s">Approver</span></span><span class="s-rows-go">{{i:chevron-right}}</span></span></li>
-              <li><span class="s-rows-i"><span class="s-ws-m">SG</span><span class="s-rows-m"><span class="s-rows-t">Sample Group</span><span class="s-rows-s">Reviewer</span></span><span class="s-rows-go">{{i:chevron-right}}</span></span></li>
-            </ul>
+            <div class="s-tray doc-art-tray" aria-busy="true">
+              <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>2</span></div>
+              <div class="s-tray-b"><span class="s-tray-row"><span class="s-tray-row-t">REQ-1062, office chairs</span><span class="s-tray-row-m">Daniel Ruiz, 1 hour ago</span></span><span class="s-tray-row"><span class="s-tray-row-t">REQ-1058, travel</span><span class="s-tray-row-m">Mei Chen, yesterday</span></span></div>
+            </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="screens/choose.html">Choose a workspace</a></h3><p>After signing in, one row for each organisation, the last used first.</p></div>
+          <div class="doc-tile-t"><h3><a href="work-tray.html">Work tray</a></h3><p>Opens at once with what it last read, and on a phone drops from the header like the person menu.</p></div>
         </article>
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
             <div class="doc-art-heard">
-              <span>Header: search, AI, tray, person</span>
-              <span>Menu top: where you work</span>
-              <span>Phone: nothing cut off</span>
+              <span>Face: what most people use</span>
+              <span>One press: a tab, Show all, a drawer</span>
+              <span>Gone: only by a decision</span>
             </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="workspace-switcher.html">Workspace switcher</a></h3><p>At the top of the menu, never in the header. On a phone it comes with the menu.</p></div>
+          <div class="doc-tile-t"><h3><a href="budgets.html">Arrange, never remove</a></h3><p>A busy page is made simple by where things stand. <code>look --budget</code> stops when a chart or a column is gone.</p></div>
         </article>
       </div>
     </div>

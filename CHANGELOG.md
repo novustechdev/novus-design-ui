@@ -3,6 +3,43 @@
 Version 1.x is the new Novus design system. Version 0.x is the design before it, and its history is on the branch
 [`0.x`](https://github.com/novustechdev/novus-design-ui/blob/0.x/CHANGELOG.md). Numbers follow [semantic versioning](https://semver.org/): the first one changes when a product must change its markup.
 
+## 1.15.0, 27 December 2026
+
+Who is signed in and where they work are one button at the right of the header, and a person in more than one organisation changes
+it in their menu. Everything the header opens behaves the same, and opens at once. A product is made simple by arranging, never by
+removing. novatrace, which has the most features of the Novus products, was the pilot for all three.
+
+### Person menu and workspaces
+
+- The person's button names the person and, under the name, the workspace: `s-who-t` with `s-who-n` and `s-who-w`. Below 1,240 px it
+  is the initials, and the scope line's `s-scope-tn` names the workspace; wider, the kit hides that one (M25).
+- The person menu holds where they work, `s-menu-ws`: the workspace they are in, ticked, with role, country and money; up to four
+  others in one press, the one used last first; past five, `s-menu-ws-all` opens the Choose a workspace page (S10). It replaces
+  `s-menu-kv` for the company.
+- A workspace being opened is `aria-busy="true"` on its `s-ws-i`: it turns and cannot be pressed twice. `s-c1` to `s-c3` colour the
+  two letters of `s-ws-m`.
+- The workspace at the top of the side menu (`s-ws`, `s-ws-btn`, `s-ws-pop`, `s-ws-n`, `s-ws-ch`) still draws in 1.15, `check` says
+  what replaces it, and it goes in 1.16.
+
+### Header panels
+
+- The person menu, the work tray and the product switcher behave the same (M26): under their button, one at a time, closed by
+  Escape, a press outside, a second press, a choice or their close button. On a phone, below 520 px, each drops from the header at the
+  whole width and scrolls inside itself. The person menu is no longer a sheet from the foot of the screen.
+- New `s-pop-x`, the close button of a header panel, shown on a phone. `kit.js` closes the panel it is in and gives the focus back.
+- The work tray reads again in place: `aria-busy="true"` runs a line under its head. Its first read shows rows of `s-skel-line`.
+- The shell template's bell opens a real work tray, and its person menu says where Alex Morgan works.
+
+### Rules
+
+- M25 is rewritten: who and where are one button, at the right of the header, and the workspace changes in the person's menu.
+- New M26: what the header opens behaves the same, and drops from the header.
+- New V17: a panel opens at once, with what it last read; it reads again in place, shows shapes only the first time, and starts to
+  read when the pointer rests on its button.
+- New R9: simplify by arranging, never by removing. `look --budget` keeps what each page holds under `holds`, open or closed, and
+  stops when a chart, table, column or tab is on no page any more, unless `--why` keeps the cut as a decision.
+- R5's first step takes out only what is not a part: a line that repeats the title, a second copy, a filter card that filters nothing.
+
 ## 1.14.0, 27 December 2026
 
 The journey line says what each step said, quietly, and works on a phone. A person in more than one organisation chooses one on a calm

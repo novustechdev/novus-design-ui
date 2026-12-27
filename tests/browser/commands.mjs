@@ -32,5 +32,16 @@ b = run("look", "--budget", "--write", "--why", "Supplier moves to the facts in 
 kept = JSON.parse(readFileSync(join(dir, "novus-budget.json"), "utf8")); assert.equal(kept.pages["public/busy.html"].counts.sections, 8); assert.equal(kept.pages["public/busy.html"].why, "Supplier moves to the facts in May");
 writeFileSync(join(dir, "tasks.json"), JSON.stringify({ "Approve a request": { presses: 3, pages: 2 } })); assert.equal(run("look", "--budget", "--write", "--tasks", "tasks.json").status, 0);
 writeFileSync(join(dir, "tasks.json"), JSON.stringify({ "Approve a request": { presses: 4, pages: 2 } })); b = run("look", "--budget", "--tasks", "tasks.json"); assert.equal(b.status, 1); assert.match(b.stdout, /R8 Approve a request: 4 presses, 3 kept/);
+// R9: what each page holds is kept, and a column or a table that is on no page any more stops look --budget until a decision keeps the cut.
+kept = JSON.parse(readFileSync(join(dir, "novus-budget.json"), "utf8")); assert.ok(kept.holds["public/list.html"].columns.includes("Requests waiting: Owner"), JSON.stringify(kept.holds));
+const listNow = readFileSync(join(dir, "public/list.html"), "utf8"); writeFileSync(join(dir, "public/list.html"), listNow.replace(/<th class="s-col-low" data-col="owner">Owner<\/th>/, ""));
+b = run("look", "--budget", "public/list.html", "public/busy.html"); assert.equal(b.status, 1, b.stdout); assert.match(b.stdout, /R9 the column Requests waiting: Owner is on no page now/);
+const moved = listNow.replace('<section class="s-card" aria-label="Requests waiting">', '<details class="s-det"><summary>Requests waiting</summary><section class="s-card" aria-label="Requests waiting">').replace(/(<\/section>)(\s*<\/div>\s*<\/main>)/, "$1</details>$2");
+assert.match(moved, /<\/section><\/details>/, "the table did not move into a closed part"); writeFileSync(join(dir, "public/list.html"), moved);
+b = run("look", "--budget", "public/list.html", "public/busy.html"); assert.doesNotMatch(b.stdout, /R9/, "a table moved into a closed part is still held");
+writeFileSync(join(dir, "public/list.html"), listNow.replace(/<th class="s-col-low" data-col="owner">Owner<\/th>/, ""));
+b = run("look", "--budget", "--write", "--why", "Owner moved to the drawer, decided in review", "public/list.html", "public/busy.html"); assert.doesNotMatch(b.stdout, /R9/, b.stdout);
+kept = JSON.parse(readFileSync(join(dir, "novus-budget.json"), "utf8")); assert.ok(!kept.holds["public/list.html"].columns.includes("Requests waiting: Owner"), "the cut is kept as a decision");
+writeFileSync(join(dir, "public/list.html"), listNow);
 for (const d of ["report", "slides", "letter", "one-page"]) { assert.equal(run("add", d, `docs/${d}.html`).status, 0, d); const r = run("pdf", `docs/${d}.html`); assert.equal(r.status, 0, r.stdout + r.stderr); assert.equal(readFileSync(join(dir, `docs/${d}.pdf`)).subarray(0, 5).toString(), "%PDF-"); }
 console.log("look, look --budget and pdf work in an empty product");

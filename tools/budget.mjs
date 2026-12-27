@@ -149,6 +149,18 @@ export function budget(html, { kind: given } = {}) {
   const nameOf = n => (n.attrs["aria-label"] || textOf(elements(n).find(k => /^(h[1-4]|legend|summary|caption)$/.test(k.tag)) || n)).replace(/\s+/g, " ").trim().slice(0, 40);
   const names = { sections: sections.map(nameOf), tables: tables.map(nameOf), charts: charts.map(nameOf), notes: notes.map(nameOf), fields: fields.map(n => n.attrs.name || n.attrs.id || n.tag),
     acts: [...acts.map(nameOf), ...(once1("s-filterbar") ? ["the filter row"] : []), ...Array(switches).fill("a segmented control"), ...(once1("s-figures") ? ["the figures"] : []), ...(once1("s-fcards") ? ["the filter cards"] : [])] };
+  // R9: what the page holds anywhere in main, closed, hidden or behind a tab too, by name, with its numbers taken out. Arranging moves
+  // a part; look --budget finds one that is on no page any more.
+  const anywhere = inside.filter(n => !up(n, q => q.tag === "template")), plain = t => t.replace(/\s+/g, " ").replace(/\d[\d,.:]*/g, "#").trim();
+  const CHARTED = n => (has(n, ...CHART) || (n.tag === "svg" && n.attrs.role === "img" && !has(n, "s-spark", "ico") && !up(n, q => has(q, ...CHART, "s-figures", "s-figure")))) && !up(n, q => q.tag === "table" || has(q, ...CHART));
+  const uniq = list => [...new Set(list.filter(Boolean))];
+  // A table or a chart by its own name, its caption or the title of its section; never by the data in it, which changes.
+  const heading = n => { const h = n && elements(n).find(k => /^(h[1-4]|caption|legend)$/.test(k.tag)); return h ? textOf(h) : ""; };
+  const heads = t => elements(t).filter(k => k.tag === "th" && up(k, q => q.tag === "thead")).map(k => plain(textOf(k))).filter(Boolean);
+  const titled = n => { const sec = up(n, q => has(q, "s-card", "s-det") || q.tag === "details"); return plain(n.attrs["aria-label"] || heading(n) || (sec && (sec.attrs["aria-label"] || heading(sec))) || n.attrs.id || (TABLE(n) ? heads(n).join(", ") : "")); };
+  const holds = { charts: uniq(anywhere.filter(CHARTED).map(titled)), tables: uniq(anywhere.filter(TABLE).map(titled)),
+    columns: uniq(anywhere.filter(TABLE).flatMap(t => heads(t).map(h => `${titled(t)}: ${h}`))),
+    tabs: uniq(anywhere.filter(n => has(n, "s-tab") && !up(n, q => q.tag === "dialog" || has(q, "s-dialog", "s-drawer"))).map(n => plain(textOf(n)))) };
   const message = seen.some(n => has(n, "s-empty", "s-err")) && !counts.tables && counts.sections <= 1;
   // A record tab that holds one table and nothing else is measured as a list. The facts column beside every tab is not something else.
   const facts = sections.filter(n => n.tag === "aside").length;
@@ -234,7 +246,7 @@ export function budget(html, { kind: given } = {}) {
   const banners = all.filter(n => has(n, "s-banner") && n.attrs.hidden === undefined && !up(n, p => p.attrs.hidden !== undefined || p.tag === "template"));
   if (banners.length > 1) say(banners[1], "U26", `${banners.length} banners`, "one at a time: the most serious");
 
-  return { kind, as, from: given ? "given" : told.from, message, counts, names, found, at: page ? page.at : null };
+  return { kind, as, from: given ? "given" : told.from, message, counts, names, holds, found, at: page ? page.at : null };
 }
 
 /* ---- R7: what novus-budget.json keeps for a page, and whether a count rose past it. */
