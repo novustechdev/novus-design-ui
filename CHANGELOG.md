@@ -25,7 +25,7 @@ page after signing in, and changes it from the top of the menu.
 - A new sign-in page, `screens/choose.html` (S10): one row for each organisation in `s-signin-list`, with its mark, what the person is
   there, and the one used last first. The whole row is the press.
 - `s-rows-i` and `s-ws-i` may be buttons, for a product that takes a seat with its own act.
-- The workspace switcher's list is as wide as its names (at least 18rem), no longer as narrow as the menu.
+- The workspace switcher's list stays the width of the menu, which may scroll, and a long name wraps there.
 
 ## 1.13.0, 25 December 2026
 

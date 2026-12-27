@@ -257,7 +257,7 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
 .s-ws-n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-ws-ch{flex:0 0 auto;width:1rem;height:1rem;color:var(--rail-head);transition:transform var(--dur-fast) var(--ease-out)}
 .s-ws-btn[aria-expanded="true"] .s-ws-ch{transform:rotate(180deg)}
-.s-ws-pop{position:absolute;top:calc(100% - var(--space-1));inset-inline:0 auto;width:max(100%,18rem);max-width:calc(100vw - var(--space-5));z-index:var(--z-pop);display:flex;flex-direction:column;gap:2px;
+.s-ws-pop{position:absolute;top:calc(100% - var(--space-1));inset-inline:0;z-index:var(--z-pop);display:flex;flex-direction:column;gap:2px;
   max-height:min(28rem,calc(100dvh - var(--nt-hdr) - var(--space-7)));overflow:auto;padding:var(--pad-list);border-radius:var(--radius-md);
   background:var(--surface-raised);color:var(--text);box-shadow:var(--shadow-2);animation:s-pop var(--dur-fast) var(--ease-out) both}
 .s-ws-pop[hidden]{display:none}
@@ -1367,7 +1367,7 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
    joined by a thin line: light blue as far as the record has come, grey after. A mark's ground and icon say what the station
    said itself (approve, review, decline, challenge), quietly; nothing is solid. The station that matters now, where a record
    is or what decided it, has a ring in its ink and a bold name. Below 40rem of room the line is a strip of marks with one
-   caption under it, which names the station picked: the current one at first, then the one pressed (kit.js). The segment
+   caption under it, which names the station picked: the current one at first, then the one pressed (lines.js). The segment
    items of 1.13 markup are still read, and hidden. */
 .s-line-wrap{container-type:inline-size;container-name:s-line;display:flex;flex-direction:column;gap:var(--gap-tight)}
 .s-line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;list-style:none;margin:0;padding:0}
