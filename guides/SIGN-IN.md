@@ -2,7 +2,7 @@
 
 The first screen of every product, and the one an unfamiliar person trusts or does not. It has one job: let the right person in, quickly.
 
-<!-- show: screen sign-in sign-in-mistake sign-in-code signed-out -->
+<!-- show: screen sign-in sign-in-mistake sign-in-code choose signed-out -->
 
 Source: `templates/signin.html` for the page, `templates/signin/` for each card, `covers/` for the moving art, `patterns.css` for the look.
 
@@ -116,7 +116,7 @@ was wrong, or that an account exists.
 | Forgot | Reset your password | one field, then always: "If that account exists, we sent a link to its email." |
 | New password | Choose a new password | the rule before the field ("At least 12 characters"), the field with Show. Not twice |
 | First time | Set up your account | one step to a card, "1 of 3" |
-| Choose an account | Choose an account | a list of rows (`s-rows` in `s-signin-list`) |
+| Choose a workspace | Choose a workspace | for a person in more than one organisation: one row each in `s-signin-list`, with the workspace's mark, what the person is there, and the one used last first; the whole row is the press |
 | Signed out | Signed out | why, if they did not ask for it, and one button |
 
 **S11. A session ends politely.** Two minutes before, a dialog says "You will be signed out in 2 minutes", with "Stay signed in" as its button.

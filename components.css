@@ -1,4 +1,4 @@
-/* Novus product design system 1.13, components. Every shared component, written once. A value comes
+/* Novus product design system 1.14, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -261,9 +261,10 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
   max-height:min(28rem,calc(100dvh - var(--nt-hdr) - var(--space-7)));overflow:auto;padding:var(--pad-list);border-radius:var(--radius-md);
   background:var(--surface-raised);color:var(--text);box-shadow:var(--shadow-2);animation:s-pop var(--dur-fast) var(--ease-out) both}
 .s-ws-pop[hidden]{display:none}
-.s-ws-i{display:flex;align-items:center;gap:var(--gap-tight);min-height:var(--nt-ctl);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm);
-  color:var(--text);text-decoration:none}
-.s-ws-i:hover{background:var(--bg-muted);text-decoration:none}
+.s-ws-i{display:flex;align-items:center;gap:var(--gap-tight);width:100%;min-height:var(--nt-ctl);padding:var(--space-1) var(--space-2);border:0;
+  border-radius:var(--radius-sm);background:transparent;color:var(--text);text-align:start;text-decoration:none}
+a.s-ws-i,button.s-ws-i{cursor:pointer}
+a.s-ws-i:hover,button.s-ws-i:hover{background:var(--bg-muted);text-decoration:none}
 .s-ws-i .s-ws-m{background:var(--accent-subtle);color:var(--accent-text)}
 .s-ws-t{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .s-ws-t b{font-weight:var(--weight-medium)}
@@ -718,10 +719,10 @@ div.s-select[aria-disabled="true"]{cursor:not-allowed}
 /* Marks: one set for where a person is in a sequence, in the index, the strip, a path and steps
    (C6). A green tick is done, a blue disc with its number is here, a ring with its number is to
    come, a red mark is a problem. */
-.s-mark{display:grid;place-items:center;flex:0 0 auto;width:1.375rem;height:1.375rem;border-radius:50%;
+.s-mark{display:grid;place-items:center;flex:0 0 auto;width:var(--nt-mark);height:var(--nt-mark);border-radius:50%;
   border:1.5px solid var(--border-strong);background:var(--surface);color:var(--text-secondary);
   font-size:var(--text-xs);line-height:1;font-weight:var(--weight-bold);font-variant-numeric:tabular-nums}
-.s-mark svg{width:.875rem;height:.875rem}
+.s-mark svg{width:var(--nt-mark-ico);height:var(--nt-mark-ico)}
 .s-mark[data-s="done"]{background:var(--success);border-color:var(--success);color:var(--on-success)}
 .s-mark[data-s="now"]{background:var(--accent);border-color:var(--accent);color:var(--text-on-accent)}
 .s-mark[data-s="bad"]{background:var(--danger);border-color:var(--danger);color:var(--text-on-accent)}
@@ -1114,7 +1115,8 @@ table.s-tbl{width:100%;border-collapse:collapse;font-size:var(--text-sm);line-he
 .s-rows>li+li{border-top:1px solid var(--border)}
 .s-rows-i{display:flex;align-items:center;gap:var(--gap-peer);min-height:var(--nt-target);padding:var(--space-2) var(--nt-inset);
   color:var(--text);text-decoration:none}
-a.s-rows-i:hover{background:var(--bg-subtle);text-decoration:none}
+button.s-rows-i{width:100%;border:0;background:transparent;text-align:start;cursor:pointer}
+a.s-rows-i:hover,button.s-rows-i:hover{background:var(--bg-subtle);text-decoration:none}
 .s-rows-i>.ico{color:var(--text-muted)}
 .s-rows-m{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .s-rows-t{font-weight:var(--weight-medium);overflow-wrap:anywhere}
@@ -1361,46 +1363,69 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
 .s-help .s-kv dt{color:var(--text);font-weight:var(--weight-medium)}
 .s-help .s-kv dd{color:var(--text-secondary);font-weight:var(--weight-regular)}
 
-/* The journey line. A ring a station is made of, a segment between two of them, and the
-   fold: the line is horizontal from a 560 pixel container and vertical below it, decided by
-   the container and not by the window, so a line in a narrow column folds with it. */
-.s-line-wrap{container-type:inline-size;container-name:s-line}
-.s-line{display:flex;align-items:flex-start;list-style:none;margin:0;padding:0}
-.s-line-st{display:flex;flex-direction:column;align-items:center;gap:var(--gap-join);
-  flex:0 0 auto;min-width:0}
-.s-line-btn{display:flex;flex-direction:column;align-items:center;gap:var(--gap-join);
-  min-height:var(--nt-ctl);padding:0;border:0;background:transparent;color:var(--text-secondary);cursor:pointer;
-  font-size:var(--nt-text-label);line-height:var(--nt-lh-label);font-weight:var(--weight-bold)}
-.s-line-ring{display:grid;place-items:center;width:var(--space-4);height:var(--space-4)}
-.s-line-dot{width:var(--space-3);height:var(--space-3);border:2px solid var(--text-secondary);
-  border-radius:var(--radius-pill);background:var(--surface)}
-.s-line-l{color:var(--text-secondary);text-align:center}
-.s-line-sub{font-size:var(--nt-text-body);line-height:var(--nt-lh-body);font-weight:var(--weight-regular);
-  text-transform:none;letter-spacing:normal;color:var(--text-secondary)}
-.s-line-seg{flex:0 0 auto;width:var(--space-5);height:2px;margin-top:calc(var(--space-4) / 2 - 1px);
-  background:var(--text-secondary)}
-.s-line-seg[data-state="next"]{height:0;background:none;border-top:2px dashed var(--border-strong)}
-.s-line-st[data-state="passed"] .s-line-dot{background:var(--nt-ink);border-color:var(--nt-ink)}
-.s-line-st[data-state="current"] .s-line-dot{width:var(--space-4);height:var(--space-4);
-  border-color:var(--nt-ink);box-shadow:var(--nt-halo)}
-.s-line-st[data-state="next"] .s-line-dot{border-style:dashed;background:var(--surface)}
-.s-line-st[data-ink="approve"]{--nt-ink:var(--success)}
-.s-line-st[data-ink="challenge"]{--nt-ink:var(--info)}
-.s-line-st[data-ink="review"]{--nt-ink:var(--warning)}
-.s-line-st[data-ink="decline"]{--nt-ink:var(--danger)}
-.s-line-st[data-burn="true"] .s-line-dot{border-color:var(--danger)}
+/* The journey line (1.14). Stations stand in equal columns, each a soft mark with words under it at the start of its column,
+   joined by a thin line: light blue as far as the record has come, grey after. A mark's ground and icon say what the station
+   said itself (approve, review, decline, challenge), quietly; nothing is solid. The station that matters now, where a record
+   is or what decided it, has a ring in its ink and a bold name. Below 40rem of room the line is a strip of marks with one
+   caption under it, which names the station picked: the current one at first, then the one pressed (lines.js). The segment
+   items of 1.13 markup are still read, and hidden. */
+.s-line-wrap{container-type:inline-size;container-name:s-line;display:flex;flex-direction:column;gap:var(--gap-tight)}
+.s-line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;list-style:none;margin:0;padding:0}
+.s-line-seg{display:none}
+.s-line-st{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-join);min-width:0;padding:var(--space-1) var(--space-2)}
+.s-line-st:has(>.s-line-btn){padding:0}
+.s-line-btn{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap-join);width:100%;min-width:0;min-height:var(--nt-ctl);
+  padding:var(--space-1) var(--space-2);border:0;border-radius:var(--radius-md);background:transparent;color:var(--text);font:inherit;text-align:start;
+  text-decoration:none;transition:background var(--dur-fast) var(--ease-out)}
+:is(a,button).s-line-btn{cursor:pointer}
+:is(a,button).s-line-btn:hover{background:var(--bg-muted);text-decoration:none}
+/* The line to the next station: from just after this mark to just before the next one. */
+.s-line-st::after{content:"";position:absolute;top:calc(var(--space-1) + var(--nt-mark) / 2 - var(--line-focus) / 2);
+  inset-inline:calc(var(--space-2) * 2 + var(--nt-mark)) 0;height:var(--line-focus);border-radius:var(--radius-pill);background:var(--border);pointer-events:none}
+.s-line-st:last-of-type::after{display:none}
+.s-line-st:has(+ .s-line-st:is([data-state="passed"],[data-state="current"],[data-state="skipped"]))::after,
+.s-line-st:has(+ .s-line-seg[data-state="passed"])::after{background:var(--line-done)}
+.s-line-ring{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 auto;width:var(--nt-mark);height:var(--nt-mark);margin-block-end:var(--gap-join);
+  border-radius:50%;background:var(--surface);color:var(--text-secondary);box-shadow:inset 0 0 0 var(--line-firm) var(--border-strong);
+  transition:box-shadow var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.s-line-ring .ico{width:var(--nt-mark-ico);height:var(--nt-mark-ico);stroke-width:2.25}
+.s-line-dot{display:none}
+.s-line-l{font-size:var(--nt-text-body);line-height:var(--lh-sm);font-weight:var(--weight-medium);color:var(--text);overflow-wrap:anywhere}
+.s-line-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:var(--text-xs);line-height:var(--lh-xs);
+  font-weight:var(--weight-regular);color:var(--text-secondary);overflow-wrap:anywhere}
+/* What a station said: a soft ground and the icon in the matching ink. */
+.s-line-st:is([data-state="passed"],[data-state="current"],[data-state="skipped"]) .s-line-ring{background:var(--mark-bg,var(--bg-muted));color:var(--mark-ink,var(--text-secondary));box-shadow:none}
+.s-line-st[data-ink="approve"]{--mark-bg:var(--success-subtle);--mark-ink:var(--success-text);--mark-edge:var(--success)}
+.s-line-st[data-ink="review"]{--mark-bg:var(--warning-subtle);--mark-ink:var(--warning-text);--mark-edge:var(--warning)}
+.s-line-st[data-ink="decline"]{--mark-bg:var(--danger-subtle);--mark-ink:var(--danger-text);--mark-edge:var(--danger)}
+.s-line-st[data-ink="challenge"]{--mark-bg:var(--info-subtle);--mark-ink:var(--info-text);--mark-edge:var(--info)}
+.s-line-st[data-state="skipped"]{--mark-bg:var(--bg-muted);--mark-ink:var(--text-muted)}
+.s-line-st[data-state="skipped"] .s-line-l{color:var(--text-secondary)}
+/* Where the record is, or what decided it: a ring in its ink, a dot when it carries no icon, and a bold name. */
+.s-line-st[data-state="current"] .s-line-ring{background:var(--mark-bg,var(--accent-subtle));color:var(--mark-ink,var(--accent-text));
+  box-shadow:0 0 0 var(--line-firm) var(--mark-edge,var(--accent)),0 0 0 calc(var(--line-firm) + 3px) var(--mark-bg,var(--accent-subtle))}
+.s-line-st[data-state="current"] .s-line-ring:not(:has(.ico))::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--mark-edge,var(--accent))}
+.s-line-st[data-state="current"] .s-line-l{font-weight:var(--weight-bold)}
+.s-line-st[data-state="next"] .s-line-l{color:var(--text-secondary);font-weight:var(--weight-regular)}
+.s-line-st[data-state="next"] .s-line-sub{color:var(--text-muted)}
+/* Late: the ring and the name in the danger ink, so a lapsed service level is seen without reading. */
+.s-line-st[data-burn="true"]{--mark-edge:var(--danger)}
+.s-line-st[data-burn="true"] .s-line-ring{box-shadow:0 0 0 var(--line-firm) var(--danger)}
 .s-line-st[data-burn="true"] .s-line-l{color:var(--danger-text)}
-/* A station is a control a person rides, so by touch it is a target on both sides. */
-@media (max-width:860px),(pointer:coarse){.s-line-btn{min-width:var(--nt-target)}}
-@container s-line (max-width:560px){
-  .s-line{flex-direction:column;align-items:stretch}
-  .s-line-st{flex-direction:row;align-items:center;gap:var(--gap-peer);width:100%}
-  .s-line-btn{flex-direction:row;align-items:center;gap:var(--gap-peer);text-align:start}
-  .s-line-l{text-align:start}
-  .s-line-seg{width:2px;height:var(--space-2);margin-top:0;
-    margin-inline-start:calc(var(--space-4) / 2 - 1px)}
-  .s-line-seg[data-state="next"]{width:0;height:0;margin-inline-start:calc(var(--space-4) / 2 - 1px);
-    border-top:0;border-inline-start:2px dashed var(--border-strong)}
+.s-line-cap{display:none;margin:0;font-size:var(--nt-text-body);line-height:var(--lh-sm);color:var(--text-secondary)}
+.s-line-cap b{color:var(--text);font-weight:var(--weight-bold)}
+.s-line-cap a{margin-inline-start:var(--gap-tight)}
+/* A station is a control a person rides, so by touch it is a target. */
+@media (pointer:coarse){.s-line-btn{min-height:var(--nt-target)}}
+@container s-line (max-width:40rem){
+  .s-line{grid-auto-columns:minmax(var(--nt-target),1fr)}
+  .s-line-st,.s-line-btn{align-items:center;justify-content:center}
+  .s-line-btn{min-height:var(--nt-target);padding:var(--space-1)}
+  .s-line-ring{margin:0}
+  .s-line-l,.s-line-sub{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .s-line-st::after{top:calc(50% - var(--line-focus) / 2);inset-inline:calc(50% + var(--nt-mark) / 2 + var(--space-1)) calc(var(--nt-mark) / 2 + var(--space-1) - 50%)}
+  .s-line-cap{display:block}
+  .s-line-st[data-pick] .s-line-btn{background:var(--accent-subtle)}
 }
 
 /* 16. Narrow, touch, forced colours ----------------------------------------------------------- */

@@ -535,7 +535,7 @@ SHOW = {"example-head": lambda _: '<h2 class="s-sr" id="example">Example</h2>', 
 # ---- The example screens.
 SCREENS = {}
 TABS = {"loading": "Loading", "empty": "Empty", "no-match": "No match", "error": "Error", "not-allowed": "Not allowed", "not-found": "Not found",
-        "sign-in": "Sign in", "sign-in-mistake": "Mistake", "sign-in-code": "Code", "signed-out": "Signed out", "list": "List", "record": "Record",
+        "sign-in": "Sign in", "sign-in-mistake": "Mistake", "sign-in-code": "Code", "signed-out": "Signed out", "choose": "Choose", "list": "List", "record": "Record",
         "dashboard": "Dashboard", "form": "Form", "settings": "Settings", "approve": "Decision",
         "roles": "Roles", "import": "File", "import-columns": "Columns", "import-check": "Check", "import-running": "Importing",
         "audit": "Audit log", "audit-entry": "One entry", "account": "Account", "notifications": "Notifications",
@@ -1157,7 +1157,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "design").mkdir(parents=True)
     (OUT / "screens").mkdir()
-    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js"):
+    for name in ("kit.css", "kit.min.js", "tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js", "lines.js"):
         shutil.copy(HERE / name, OUT / "design" / name)
     for name in ("design.json", "tokens.json", "llms.txt"):
         shutil.copy(HERE / name, OUT / name)

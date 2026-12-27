@@ -156,31 +156,38 @@ src/requests.html:5: a second solid button on the page (C2): Send for approval
 
   <section class="s-pub-band s-pub-band--tint" aria-labelledby="h-new">
     <div class="s-pub-in">
-      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.13</h2><p class="s-pub-lede">Counts of work over a list that filter it in one press, and the rows that need attention first.</p>
-        <a class="s-btn s-btn3" href="changes.html">Everything in 1.13</a></div>
+      <div class="s-pub-head"><h2 class="s-pub-h2" id="h-new">New in 1.14</h2><p class="s-pub-lede">A journey line that says what each step said, and a calm way to choose a workspace.</p>
+        <a class="s-btn s-btn3" href="changes.html">Everything in 1.14</a></div>
       <div class="doc-bento">
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--grey" aria-hidden="true">
-            <div class="doc-art-nums"><span><b>4</b>Unassigned</span><span><b>2</b>Due today</span><span><b>1</b>Late</span></div>
+            <div class="doc-art-line"><div class="s-line-wrap"><ol class="s-line">
+              <li class="s-line-st" data-state="passed"><span class="s-line-btn"><span class="s-line-ring">{{i:check}}</span><span class="s-line-l">Sent</span><span class="s-line-sub">18 Dec</span></span></li>
+              <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-btn"><span class="s-line-ring">{{i:check}}</span><span class="s-line-l">Budget</span><span class="s-line-sub">Within it</span></span></li>
+              <li class="s-line-st" data-state="current"><span class="s-line-btn"><span class="s-line-ring"></span><span class="s-line-l">Manager</span><span class="s-line-sub">Waiting</span></span></li>
+              <li class="s-line-st" data-state="next"><span class="s-line-btn"><span class="s-line-ring"></span><span class="s-line-l">Paid</span><span class="s-line-sub">Not yet</span></span></li>
+            </ol></div></div>
           </div>
-          <div class="doc-tile-t"><h3><a href="filter-cards.html">Filter cards</a></h3><p>Up to four counts of work over a list. A press shows only those rows.</p></div>
+          <div class="doc-tile-t"><h3><a href="journey-line.html">Journey line</a></h3><p>Each step in its own soft mark, the one that matters now ringed, the way travelled in light blue.</p></div>
         </article>
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--pale" aria-hidden="true">
-            <ul class="doc-art-rules"><li><b>REQ-1047</b>Late</li><li><b>REQ-1051</b>Due today</li><li><b>REQ-1049</b>Due today</li></ul>
+            <ul class="s-rows s-signin-list doc-art-choose">
+              <li><span class="s-rows-i"><span class="s-ws-m">EL</span><span class="s-rows-m"><span class="s-rows-t">Example Ltd</span><span class="s-rows-s">Approver</span></span><span class="s-rows-go">{{i:chevron-right}}</span></span></li>
+              <li><span class="s-rows-i"><span class="s-ws-m">SG</span><span class="s-rows-m"><span class="s-rows-t">Sample Group</span><span class="s-rows-s">Reviewer</span></span><span class="s-rows-go">{{i:chevron-right}}</span></span></li>
+            </ul>
           </div>
-          <div class="doc-tile-t"><h3><a href="show-all.html">What needs attention first</a></h3><p>Five rows over the list, then Show all, which filters the list to them.</p></div>
+          <div class="doc-tile-t"><h3><a href="screens/choose.html">Choose a workspace</a></h3><p>After signing in, one row for each organisation, the last used first.</p></div>
         </article>
         <article class="doc-tile">
           <div class="doc-tile-art doc-tile-art--navy" aria-hidden="true">
             <div class="doc-art-heard">
-              <span>look --budget</span>
-              <span>measured as a list</span>
-              <span>the first row at 402 px</span>
-              <span>Nothing over the budget</span>
+              <span>Header: search, AI, tray, person</span>
+              <span>Menu top: where you work</span>
+              <span>Phone: nothing cut off</span>
             </div>
           </div>
-          <div class="doc-tile-t"><h3><a href="screens/list.html">Tabs and cards in one screen</a></h3><p>The list screen has both, and its first row still starts within 420 px.</p></div>
+          <div class="doc-tile-t"><h3><a href="workspace-switcher.html">Workspace switcher</a></h3><p>At the top of the menu, never in the header. On a phone it comes with the menu.</p></div>
         </article>
       </div>
     </div>

@@ -1,4 +1,4 @@
-/* Novus design system 1.13, tokens. The only place a colour, a size, a radius, a shadow or a
+/* Novus design system 1.14, tokens. The only place a colour, a size, a radius, a shadow or a
    typeface is decided. Copy this file and the fonts folder beside it into a product as they are;
    change a value here first, never in the product. Read CLAUDE.md before editing. */
 
@@ -9,7 +9,7 @@
 
 :root{
   /* Which version these values are from. kit.js reads it and says so when two versions meet. */
-  --novus-kit:"1.13.0";
+  --novus-kit:"1.14.0";
 
   /* Ramps. Charts and the few marks that need a step of a hue read these; a component reads a
      role below and never a ramp. */
@@ -99,6 +99,8 @@
   --nt-lh-title:var(--lh-2xl);--nt-lh-body:var(--lh-sm);--nt-lh-section:var(--lh-md);
   --nt-lh-dialog:var(--lh-xl);--nt-lh-label:var(--lh-xs);--nt-lh-figure:var(--lh-2xl);
   --nt-lh-score:var(--lh-3xl);
+  /* A mark: a step, a station, a check, and the icon in it. */
+  --nt-mark:1.375rem;--nt-mark-ico:.875rem;
 }
 
 @media (pointer:coarse){
@@ -118,6 +120,8 @@
   --field-filled:#EAEFF5;--field-filled-hover:#DFE5ED;
   /* A value chosen in a field: a blue tint inside a blue edge. */
   --chip:#E5F2FE;--chip-edge:#73AADB;--chip-ink:#015991;--chip-x:#0368A7;--chip-x-hover:#C4E2FE;
+  /* The part of a journey already travelled: light blue, as a highlight is (D27). */
+  --line-done:#73AADB;
   --danger-hover:#A1211A;--on-success:#FFFFFF;--ai-edge:#7C70DD;--field-filled-edge:transparent;
   --chart-1:#0B63B0;--chart-2:#0FA08C;--chart-3:#86BDED;--chart-4:#F3C010;--chart-other:#7C8A9D;
   /* A light series has an edge of 3:1 on its ground (G6, WCAG 1.4.11); a dark one is its own edge. */
@@ -158,6 +162,7 @@
   --field-off:#35495F;--field-line:#2B3D52;--field-lift:0 1px 2px rgba(0,0,0,.35);
   --field-filled:#1C2D40;--field-filled-hover:#35495F;
   --chip:#16334A;--chip-edge:#4686BB;--chip-ink:#C4E2FE;--chip-x:#86BEEF;--chip-x-hover:#264560;
+  --line-done:#4686BB;
   --danger-hover:#A8352D;--on-success:#0A1420;--ai-edge:#7A72C9;--field-filled-edge:transparent;
   --chart-1:#2F7FD0;--chart-2:#1FAE9A;--chart-3:#9CCBF2;--chart-4:#F5C842;--chart-other:#5C6C81;
   --chart-1-edge:#2F7FD0;--chart-2-edge:#1FAE9A;--chart-3-edge:#9CCBF2;--chart-4-edge:#F5C842;
@@ -195,6 +200,7 @@
     --field-off:#35495F;--field-line:#2B3D52;--field-lift:0 1px 2px rgba(0,0,0,.35);
     --field-filled:#1C2D40;--field-filled-hover:#35495F;
     --chip:#16334A;--chip-edge:#4686BB;--chip-ink:#C4E2FE;--chip-x:#86BEEF;--chip-x-hover:#264560;
+    --line-done:#4686BB;
     --danger-hover:#A8352D;--on-success:#0A1420;--ai-edge:#7A72C9;--field-filled-edge:transparent;
     --chart-1:#2F7FD0;--chart-2:#1FAE9A;--chart-3:#9CCBF2;--chart-4:#F5C842;--chart-other:#5C6C81;
     --chart-1-edge:#2F7FD0;--chart-2-edge:#1FAE9A;--chart-3-edge:#9CCBF2;--chart-4-edge:#F5C842;

@@ -43,7 +43,7 @@ export function show(name, { jsx: asJsx = false, whole = false } = {}) {
   const rule = design.rules[q.toUpperCase()]; if (rule) return `${q.toUpperCase()}. ${rule.title}\n\n${rule.text}\n\nFrom ${rule.file}`;
   if (/^guides\/|\.md$/.test(q) && guide(q)) return readFileSync(join(ROOT, guide(q)), "utf8");
   const MARKUP = { "charts.js": "show Chart, show guides/CHARTS.md", "tables.js": "show Columns a person chooses, show Column widths, show Value edited in place, show List beside the record",
-    "colour.js": "show Colour picker, show guides/CUSTOMISE.md", "fields.js": "show Formatted text, show Mention, show Time zone", "filters.js": "show Filter bar" };
+    "colour.js": "show Colour picker, show guides/CUSTOMISE.md", "fields.js": "show Formatted text, show Mention, show Time zone", "filters.js": "show Filter bar", "lines.js": "show Journey line" };
   if (/^(tools\/)?budget\.mjs$/.test(q)) return readFileSync(join(ROOT, "tools/budget.mjs"), "utf8").match(/\/\*([\s\S]*?)\*\//)[1].trim().replace(/^ {2,3}/gm, "");
   if (/^(tools\/)?look\.mjs$/.test(q)) return [...readFileSync(join(ROOT, "tools/look.mjs"), "utf8").matchAll(/\/\* ---- ((?:What the drawn|look --budget)[\s\S]*?)\*\//g)].map(m => m[1].trim().replace(/^ {2,3}/gm, "")).join("\n\n");
   if (SCRIPTS.includes(q)) return `${q}, at /design/${q}. Load it once, at the end of the body: <script src="/design/${q}"></script>\n\n${readFileSync(join(ROOT, q), "utf8").match(/\/\*([\s\S]*?)\*\//)[1].trim().replace(/^ {2,3}/gm, "")}${MARKUP[q] ? "\n\nIts markup and rules: " + MARKUP[q] : ""}`;

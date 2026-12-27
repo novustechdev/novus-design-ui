@@ -1,6 +1,6 @@
 # Components
 
-Version 1.13, 25 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.14, 27 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -1338,6 +1338,8 @@ others this person belongs to, with their role in each. Only for people with mor
   The work of one workspace never shows in another.
 - A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.
 - Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25).
+- Right after signing in, a person with more than one workspace chooses one on the sign-in screen's own card, in the same rows
+  (`s-signin-list`, S10). The switcher is the way to change later. A row may be a `button` when changing needs the product's own act.
 
 ### Pages of a list
 
@@ -1808,25 +1810,35 @@ who may stands in their place. It is drawn on a record and in the drawer beside 
 
 ### Journey line
 
-The route one record took, station by station: what passed, where it is, what comes next. A
-station's ink is the outcome it gave. The line is horizontal from 560 px of room and turns into a
-column below it, decided by its container.
+The route one record took, station by station: what passed, where it is, what comes next. Each station says what it said itself
+(approved, sent to review, declined, challenged, skipped), in a soft mark with its icon, never the colour of the final outcome. The one that
+matters now, where the record is or what decided it, has a ring and a bold name. The way already travelled is light blue. Below 40rem of room
+the line is a strip of marks with one caption under it.
 
 ```html
 <div class="s-line-wrap">
-  <ol class="s-line">
-    <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Rules</span></li>
-    <li class="s-line-seg" data-state="passed" aria-hidden="true"></li>
-    <li class="s-line-st" data-state="passed" data-ink="approve"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Model</span></li>
-    <li class="s-line-seg" data-state="passed" aria-hidden="true"></li>
-    <li class="s-line-st" data-state="current" data-ink="review"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Review</span></li>
-    <li class="s-line-seg" data-state="next" aria-hidden="true"></li>
-    <li class="s-line-st" data-state="next"><span class="s-line-ring"><span class="s-line-dot"></span></span><span class="s-line-l">Outcome</span></li>
+  <ol class="s-line" aria-label="Where REQ-1047 is">
+    <li class="s-line-st" data-state="passed"><a class="s-line-btn" href="#" tabindex="-1"><span class="s-line-ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#check"/></svg></span><span class="s-line-l">Sent</span><span class="s-line-sub">By Priya Shah, 18 Dec</span></a></li>
+    <li class="s-line-st" data-state="passed" data-ink="approve"><a class="s-line-btn" href="#" tabindex="-1"><span class="s-line-ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#check"/></svg></span><span class="s-line-l">Budget</span><span class="s-line-sub">Within the team's budget</span><span class="s-sr">, approved</span></a></li>
+    <li class="s-line-st" data-state="skipped"><a class="s-line-btn" href="#" tabindex="-1"><span class="s-line-ring"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#minus"/></svg></span><span class="s-line-l">Supplier</span><span class="s-line-sub">Not needed, an approved supplier</span><span class="s-sr">, skipped</span></a></li>
+    <li class="s-line-st" data-state="current"><a class="s-line-btn" href="#" aria-current="step"><span class="s-line-ring"></span><span class="s-line-l">Manager</span><span class="s-line-sub">Waiting for Alex Morgan</span></a></li>
+    <li class="s-line-st" data-state="next"><a class="s-line-btn" href="#" tabindex="-1"><span class="s-line-ring"></span><span class="s-line-l">Paid</span><span class="s-line-sub">Not yet</span></a></li>
   </ol>
+  <p class="s-line-cap" aria-live="polite"><b>Manager</b>, 4 of 5. Waiting for Alex Morgan</p>
 </div>
 ```
 
-- It shows where a record went. Where a person is in their own work uses the marks (Index and marks).
+- A station's state is `data-state`: `passed`, `current`, `skipped` or `next`. What it said is `data-ink`: `approve` (`check` on green),
+  `review` (`eye` on amber), `decline` (`close` on red) or `challenge` (`key` on blue); without one a passed station is a grey tick. A skipped
+  station is `minus` on grey, and its line says why. Hidden words say what the mark shows (`s-sr`, ", approved").
+- The station that matters now is `current`, with `aria-current="step"`: where a case is, or the step that decided. It carries its ink, or a
+  blue dot when it has none. `data-burn="true"` rings it in red when its time has run out.
+- `s-line-sub` is one short line, two at most. It is the station's own fact: "1 of 52 fired", "Not drafted yet".
+- A station that opens something is a link, or a `button` with `data-href` for the way in and `data-go` for its words ("Open alert").
+  The line is one Tab stop: every station but the current one has `tabindex="-1"`. `lines.js` gives the arrows, Home and End, and on a strip
+  names a station in `s-line-cap` before it opens it. Write the caption for the current station, so it reads before any script has run.
+- Seven stations at most. It shows where a record went; where a person is in their own work uses the marks ([Steps](#steps), the index).
+- 1.13 markup, with `s-line-seg` between the stations and `s-line-dot` in the rings, still draws, without its segments and dots.
 
 ### Code
 
@@ -2879,7 +2891,8 @@ The menu's navy with a moving cover on one side, one card on the other; on a pho
   is how long one run takes, `--d` where it starts, below zero, and `--loops` how many runs it makes: the whole number that ends it
   nearest to 85 seconds, so every part rests at about the same time. `s-hero-pause` is the button that stops it, and is never left out (S5).
   Once the cover rests, `kit.js` marks it `data-rested` and the same button plays it once more.
-- `s-otp` is the field for a code. `s-signin-list` holds rows to choose an account.
+- `s-otp` is the field for a code. `s-signin-list` holds the rows to choose where to work (S10): each a `button.s-rows-i` with the
+  workspace's mark (`s-ws-m`), its name and what the person is there, and `s-rows-go` for the way in. The one used last stands first.
 
 ## 12. Names from other kits
 

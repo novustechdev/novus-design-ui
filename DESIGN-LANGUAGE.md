@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.13, 25 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.14, 27 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 
@@ -338,7 +338,8 @@ help.
 
 **C6. One set of marks for where a person is.** A green tick is done, a blue disc with its number is here, a
 ring with its number is to come, a red mark is a problem. The index, the strip, a path and steps all use
-them. A journey line shows where a record went, and its stations are coloured by the outcome they gave.
+them. A journey line shows where a record went: each station says what it said itself, in a soft mark with its icon,
+the one that matters now has a ring and a bold name, and the way already travelled is light blue.
 
 **C7. One size for each kind of thing.** The sizes in section 4. A count has one look, a tile one look
 (`s-figure`), a banner one look (`s-callout`), a key one look (`kbd`, and `s-key` for the same key on a
