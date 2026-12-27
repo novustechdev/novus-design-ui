@@ -1,4 +1,4 @@
-/* Novus design system 1.14, lines. Optional, beside kit.js. A journey line is one Tab stop that the arrow keys ride, Home
+/* Novus design system 1.15, lines. Optional, beside kit.js. A journey line is one Tab stop that the arrow keys ride, Home
    and End at its ends. Below 40rem of room only its marks stand, so the first press on a mark names that station in the
    caption under the line, and the caption holds the way in; a second press opens it. The markup is in COMPONENTS.md,
    Journey line. It loads nothing and sends nothing. Load it after kit.js on a page with a line:

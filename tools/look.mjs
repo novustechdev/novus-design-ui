@@ -186,7 +186,7 @@ export function judge(m, { kind: given } = {}) {
   if (m.banners !== undefined) { for (let i = found.length - 1; i >= 0; i--) if (found[i].code === "U26" && / banners$/.test(found[i].what)) found.splice(i, 1); if (m.banners > 1) say("U26", `${m.banners} banners`, "one at a time: the most serious"); }
   if (m.toasts > 1) say("U26", `${m.toasts} toasts`, "one at a time: the most serious");
   for (const name of m.readOnly || []) say("U26", "a dialog that only asks to be read", "a toast, or a note on the page");
-  return { kind, as, from: b.from || (message ? (/\bs-err\b/.test(m.html) ? "s-err" : "s-empty") : null), message, counts: b.counts, names: b.names, screens: Math.round(screens * 100) / 100, words: m.words, prose, owns: m.owns, url: m.url, found };
+  return { kind, as, from: b.from || (message ? (/\bs-err\b/.test(m.html) ? "s-err" : "s-empty") : null), message, counts: b.counts, names: b.names, holds: b.holds, screens: Math.round(screens * 100) / 100, words: m.words, prose, owns: m.owns, url: m.url, found };
 }
 
 /* R2: a whole record holds four tables, over its tabs. The states of one look, at one width, that are a record are its tabs: each
@@ -275,12 +275,14 @@ export async function look(what, { widths = [1440, 390], themes = ["light", "dar
    beside the product's code (R7). A count over the budget may fall and never rise; it rises only with a reason, --why. What is not a
    count (R4, P4, P16, U25, a segmented control beside tabs, U26), lengths, the first screen and the prose are held to the budget
    itself, on a kept page too. The presses of each top task, which the product's own browser test counts and writes with --tasks, may
-   fall and never rise (R8). A figure or a list title on two pages is said, for a person to decide (R6).
+   fall and never rise (R8). A figure or a list title on two pages is said, for a person to decide (R6). The charts, tables, columns and
+   tabs of each page, open or closed, are kept under holds: one that is on no page any more is a finding, unless --why says why (R9).
 
      { "look": ["public/list.html", "/requests/1062"], "origin": "http://localhost:5173",
        "pages": { "/requests/1062": { "kind": "record", "counts": { "sections": 8 }, "names": { "sections": [...] }, "why": "History moves to a tab in May" } },
        "states": { "/requests?view=empty": "/requests" },
-       "tasks": { "Approve a request": { "presses": 3, "pages": 2 } } }
+       "tasks": { "Approve a request": { "presses": 3, "pages": 2 } },
+       "holds": { "/requests": { "charts": [], "tables": ["Requests"], "columns": ["Requests: Amount"], "tabs": ["Open", "Closed"] } } }
 
    A file is named from the folder of novus-budget.json, an address by its path, and an address given as /path is read on --origin.
    A file's entry also keeps static, what the checker counts in the file, so the checker compares the file with the file (R7).
@@ -358,9 +360,24 @@ export async function lookBudget(addresses = [], { file = budgetFile(), write = 
     for (const [k, word] of [["presses", "presses"], ["pages", "page changes"]]) if (was && typeof now[k] === "number" && typeof was[k] === "number" && now[k] > was[k] && !(write && why)) found.push({ page: tasks, code: "R8", what: `${task}: ${now[k]} ${word}, ${was[k]} kept`, fix: "the cut moved a top task: cut something else (R5)" });
     if (write) nextTasks[task] = Object.fromEntries(Object.entries(now).map(([k, n]) => [k, was && typeof was[k] === "number" && n > was[k] && !why ? was[k] : n]));
   }
+  // R9: the charts, tables, columns and tabs the product holds, on every page looked at, open or closed. A part may move to another page,
+  // a tab, Show all or a closed part at the end. One that is on no page now is a finding, unless --why keeps the cut as a decision.
+  const holdsNow = {};
+  for (const st of states) { const h = (holdsNow[keyOf(st.page) + (role ? ` as ${role}` : "")] ||= {}); for (const [k, list] of Object.entries(st.holds || {})) h[k] = [...new Set([...(h[k] || []), ...list])].sort(); }
+  const wasHeld = json.holds || {}, lookedAt = Object.keys(holdsNow);
+  const union = (inv, keys) => { const u = {}; for (const key of keys) for (const [k, list] of Object.entries(inv[key] || {})) for (const n of list) (u[k] ||= new Set()).add(n); return u; };
+  const heldNow = union(holdsNow, lookedAt), heldElsewhere = union(wasHeld, Object.keys(wasHeld).filter(key => !holdsNow[key])), heldBefore = union(wasHeld, lookedAt);
+  const PART = { charts: "the chart", tables: "the table", columns: "the column", tabs: "the tab" };
+  let gone = 0;
+  for (const [k, set] of Object.entries(heldBefore)) for (const n of set) if (!heldNow[k]?.has(n) && !heldElsewhere[k]?.has(n)) {
+    gone++;
+    if (!(write && why)) found.push({ page: lookedAt.find(key => (wasHeld[key]?.[k] || []).includes(n)), code: "R9", what: `${PART[k] || k} ${n} is on no page now`, fix: "arrange it, never remove it: a tab, Show all, a drawer or a closed part at the end (R4). Or keep the cut as a decision: --write --why" });
+  }
+  const nextHeld = { ...wasHeld };
+  for (const key of lookedAt) nextHeld[key] = why || !gone ? holdsNow[key] : Object.fromEntries([...new Set([...Object.keys(wasHeld[key] || {}), ...Object.keys(holdsNow[key])])].map(k => [k, [...new Set([...(wasHeld[key]?.[k] || []), ...(holdsNow[key][k] || [])])].sort()]));
   if (write) {
     const look1 = [...new Set([...(json.look || []), ...given.map(keyOf)])], hosts = given.filter(a => /^https?:/.test(a)).map(a => new URL(a).origin);
-    const data = { look: look1, ...(hosts[0] || json.origin ? { origin: hosts[0] || json.origin } : {}), pages: next, ...(json.states ? { states: json.states } : {}), ...(Object.keys(nextTasks).length ? { tasks: nextTasks } : {}) };
+    const data = { look: look1, ...(hosts[0] || json.origin ? { origin: hosts[0] || json.origin } : {}), pages: next, ...(json.states ? { states: json.states } : {}), ...(Object.keys(nextTasks).length ? { tasks: nextTasks } : {}), ...(Object.keys(nextHeld).length ? { holds: nextHeld } : {}) };
     writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
   }
   // One line for a finding, with the widths and tabs it stands at.

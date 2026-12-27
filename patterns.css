@@ -1,4 +1,4 @@
-/* Novus product design system 1.14, patterns. Compositions of the components for one job each:
+/* Novus product design system 1.15, patterns. Compositions of the components for one job each:
    waiting, failure, reasons, steps, a model's work, the reading of a form, the condition builder and
    its field picker, and code. Load order: tokens.css, components.css, patterns.css, then the
    product's own. */
@@ -350,6 +350,23 @@ body:not(:has(.s-app)){overflow:auto}
 .s-tray-row-t{font-size:var(--text-sm)}
 .s-tray-row-m,.s-tray-empty{font-size:var(--text-xs);color:var(--text-secondary)}
 .s-tray-empty{padding:var(--space-2) var(--space-4)}
+/* Opening: what the panel last read shows at once, and a line runs under its head while it reads again (V17). The first
+   time, before anything was read, its rows are the shapes of rows (s-skel-line), never a word that says it is loading. */
+.s-tray-h{position:relative}
+.s-tray[aria-busy="true"]>.s-tray-h::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:var(--nt-loadbar);background:var(--accent);
+  transform:scaleX(0);transform-origin:left;animation:s-fill 1.2s var(--ease-out) var(--wait) infinite}
+[dir="rtl"] .s-tray[aria-busy="true"]>.s-tray-h::after{transform-origin:right}
+@keyframes s-fill{70%{transform:scaleX(1);opacity:1}to{transform:scaleX(1);opacity:0}}
+.s-tray-row .s-skel-line+.s-skel-line{margin-top:var(--space-1)}
+/* What the header opens drops from the header, at the whole width, for every button alike (M26). Not a sheet from the foot:
+   the panel stays beside the button that opened it, and that button stays in sight, pressed. */
+@media (max-width:520px){
+  .s-menu-pop,.s-menu-pop.s-up,.s-menu-pop.s-in,.s-tray,.s-tray.s-up,.s-tray.s-in,.s-apps-panel{position:fixed;top:calc(var(--nt-hdr) + var(--space-1));
+    bottom:auto;inset-inline:var(--space-3);width:auto;max-height:calc(100dvh - var(--nt-hdr) - var(--space-1) - var(--space-3));overflow:auto;
+    box-shadow:var(--shadow-3)}
+  .s-tray-b{max-height:none;overflow:visible}
+  .s-pop-x{display:grid;flex:0 0 auto;margin-inline-start:auto}
+}
 
 /* The command menu: every screen and record one search away. The browser's own dialog holds the
    focus and Escape. Each result is a row: an optional icon in a tile, its name and one line under it that wraps

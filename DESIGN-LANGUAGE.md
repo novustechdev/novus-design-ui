@@ -1,6 +1,6 @@
 # Design language
 
-Version 1.14, 27 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
+Version 1.15, 27 December 2026. How a Novus product screen looks, reads and moves. This file holds the rules every screen
 follows. `COMPONENTS.md` holds the parts, and `guides/` goes deeper into one subject at a time. Each rule has a code, so a
 review, a test or a commit can point to it.
 

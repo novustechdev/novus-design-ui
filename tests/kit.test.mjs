@@ -60,7 +60,8 @@ test("links say where they go, and a new tab is only for leaving (M21 to M23)", 
 });
 test("each component says what other kits call it", () => {
   assert.deepEqual(design.components.find(c => c.name === "Way back").called, ["breadcrumb"]);
-  assert.deepEqual(design.components.find(c => c.name === "Person menu").called, [], "an example is not a name");
+  const pm = design.components.find(c => c.name === "Person menu").called;
+  assert.ok(pm.includes("user menu") && pm.includes("tenant switcher"), pm.join(", ")); assert.ok(!pm.includes("popover"), "an example is not a name");
   assert.ok(design.components.filter(c => c.called.length).length >= 30);
   assert.match(show("way back"), /Other kits call it breadcrumb\./);
   assert.match(readFileSync(join(ROOT, "site/way-back.html"), "utf8"), /<p class="doc-also">Other kits call it breadcrumb\.<\/p>/);
@@ -489,4 +490,23 @@ test("every finished page with the header has its Help panel, of 150 words at mo
     const words = help.replace(/<header[\s\S]*?<\/header>/, "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     assert.ok(words > 20 && words <= 150, `${f}: its help has ${words} words`); assert.match(help, /<h3 data-keys tabindex="-1">/, `${f}: ? has no keys to open at`);
   }
+});
+/* ---- 1.15: who and where in the person menu (M25), one kind of header panel (M26, V17), and arranging, never removing (R9). */
+test("the workspace at the top of the side menu is leaving, and check says what replaces it (M25)", () => {
+  const old = '<nav class="s-nav"><div class="s-ws"><button class="s-ws-btn" type="button"><span class="s-ws-m">EL</span><span class="s-ws-n">Example Ltd</span></button></div></nav>';
+  const hits = found(old, "OLD").map(h => `${h.what}: ${h.fix}`);
+  for (const c of ["s-ws", "s-ws-btn", "s-ws-n"]) assert.ok(hits.some(h => h.startsWith(`${c} is leaving`)), hits.join(" | "));
+  assert.ok(hits.some(h => /s-who-w/.test(h)), "it names the person's button");
+  const now = '<div class="s-menu-pop"><div class="s-menu-ws" role="group" aria-label="Where you work"><div class="s-ws-h">Where you work</div><div class="s-ws-i" aria-current="true"><span class="s-ws-m s-c2">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver</small></span></div><a class="s-menu-ws-all" href="choose.html">All 9 workspaces</a></div></div>';
+  assert.deepEqual(checkText(now, "a.html").filter(h => h.code === "OLD" || h.code === "C1"), []);
+  assert.match(show("person menu"), /s-menu-ws/); assert.match(find("tenant switcher"), /Person menu/);
+});
+test("what a page holds is kept by name, closed, hidden or behind a tab too, with its numbers taken out (R9)", () => {
+  const page = `<main><div class="s-view" data-page="list"><nav class="s-tabs" aria-label="Parts"><ul class="s-tabs-list"><li class="s-tab-i"><a class="s-tab" href="#a"><span>Open</span><span class="s-tab-n">12</span></a></li></ul></nav>
+    <section class="s-card"><table class="s-tbl" aria-label="Requests"><thead><tr><th>Amount</th><th>Due in 3 days</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></section>
+    <details class="s-det"><summary>More</summary><div class="s-chart" aria-label="Spend by month"><table class="s-tbl" aria-label="Its own table"><tbody><tr><td>1</td></tr></tbody></table></div></details>
+    <template><div class="s-chart" aria-label="Not drawn"></div></template></div></main>`;
+  const h = budget(page).holds;
+  assert.deepEqual(h.charts, ["Spend by month"]); assert.deepEqual(h.tables, ["Requests"]);
+  assert.deepEqual(h.columns, ["Requests: Amount", "Requests: Due in # days"]); assert.deepEqual(h.tabs, ["Open#"]);
 });

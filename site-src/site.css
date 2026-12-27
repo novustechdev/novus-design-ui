@@ -297,6 +297,8 @@
 /* New in 1.14: a journey line, the choose page, and the switcher. */
 .doc-art-line{width:min(22rem,100%);padding:var(--space-4);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1)}
 .doc-art-choose{width:min(18rem,100%)}
+.doc-art-pm,.doc-art-tray{position:static;width:min(19rem,100%);animation:none}
+.doc-art-tray .s-tray-b{max-height:none}
 /* New in 1.8: a stacked chart, a slide, and colour by kind. */
 .doc-art-stack{align-items:stretch;width:min(18rem,100%)}
 .doc-art-bars{display:flex;align-items:flex-end;justify-content:space-around;height:7rem;border-bottom:var(--line) solid var(--chart-axis)}

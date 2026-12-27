@@ -1,4 +1,4 @@
-/* Novus product design system 1.14, components. Every shared component, written once. A value comes
+/* Novus product design system 1.15, components. Every shared component, written once. A value comes
    from tokens.css, and a screen places a component without restyling it. How to use each one is in
    COMPONENTS.md. Load order: tokens.css, components.css, patterns.css, then the product's own. */
 
@@ -126,6 +126,13 @@ hr{height:0;margin:0;border:0;border-top:1px solid var(--border)}
 .s-who:active{transform:scale(.97)}
 .s-who-n{max-width:10rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-who-ch{display:flex;color:var(--text-muted)}
+/* Who and where, together at the right of the header (M25): the name, and under it the workspace. Where the words do not fit,
+   the scope line names the workspace instead, so it is never named twice. */
+.s-who-t{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:start}
+.s-who-t .s-who-n{line-height:var(--lh-sm)}
+.s-who-w{max-width:10rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--text-xs);line-height:var(--lh-xs);
+  font-weight:var(--weight-regular);color:var(--text-secondary)}
+@media (min-width:1241px){.s-hdr:has(.s-who-w) .s-scope-tn{display:none}}
 .s-av{display:grid;place-items:center;flex:0 0 auto;width:2.25rem;height:2.25rem;border-radius:var(--radius-pill);
   background:var(--accent-subtle);color:var(--accent-text);font-size:var(--text-xs);font-weight:var(--weight-bold)}
 /* A person's initials take blue, teal or light blue from their name, the same on every page; never gold (G14).
@@ -1281,11 +1288,29 @@ a.s-callout:hover .s-callout-h{text-decoration:underline}
 .s-menu-rowt{color:var(--text-secondary)}
 .s-menu-pop .s-menu-row .s-btn{min-height:var(--nt-ctl-sm);padding:0 var(--space-3)}
 /* A menu is a list of rows, so its actions are rows and not a stack of buttons. */
-.s-btn.s-menu-act{width:100%;justify-content:flex-start;gap:var(--gap-peer);box-shadow:none;padding:0 var(--space-3);border-color:transparent;
+.s-btn.s-menu-act{width:calc(100% + var(--space-3) * 2);margin-inline:calc(var(--space-3) * -1);justify-content:flex-start;gap:var(--gap-peer);box-shadow:none;padding:0 var(--space-3);border-color:transparent;
   background:transparent;font-weight:var(--weight-medium)}
 .s-btn.s-menu-act:hover{background:var(--bg-muted);border-color:transparent}
 .s-menu-act svg{color:var(--text-muted)}
 .s-menu-narrow,.s-menu-phone{display:none}
+/* Where the person works, in their menu (M25): the workspace they are in, ticked, then up to four others to change to, the one
+   used last first. Past five, the last row opens the page that lists them all (S10). With one workspace it is the one row. */
+.s-menu-ws{display:flex;flex-direction:column;gap:2px;padding-top:var(--gap-tight);border-top:1px solid var(--border)}
+.s-menu-ws .s-ws-h{padding-inline:0}
+.s-menu-ws .s-ws-i{width:calc(100% + var(--space-4));margin-inline:calc(var(--space-2) * -1)}
+.s-menu-ws .s-ws-i[aria-current="true"]{margin-bottom:var(--space-1)}
+/* The workspace they are in is marked strongly, so nobody works in the wrong one: its two letters are solid. */
+.s-menu-ws .s-ws-i[aria-current="true"] .s-ws-m{background:var(--accent);color:var(--text-on-accent)}
+.s-menu-ws-all{display:flex;align-items:center;min-height:var(--nt-ctl);padding-inline:var(--space-2);margin-inline:calc(var(--space-2) * -1);
+  border-radius:var(--radius-sm);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--accent-text);text-decoration:none}
+.s-menu-ws-all:hover{background:var(--bg-muted);text-decoration:none}
+.s-ws-m:is(.s-c1,.s-c2,.s-c3){background:color-mix(in srgb,var(--c) 16%,var(--surface));color:color-mix(in srgb,var(--ce) 62%,var(--text))}
+/* A workspace being opened: its row turns, and cannot be pressed twice. */
+.s-ws-i[aria-busy="true"]{cursor:progress;pointer-events:none}
+.s-ws-i[aria-busy="true"]::after{content:"";flex:0 0 auto;width:.875rem;height:.875rem;border-radius:50%;
+  border:2px solid currentColor;border-right-color:transparent;animation:s-spin .8s linear infinite}
+/* The close button of a panel the header opens. It shows on a phone, where the panel covers the page (M26). */
+.s-pop-x{display:none}
 dialog{font:inherit;color:var(--text)}
 dialog::backdrop{background:var(--scrim)}
 dialog.s-dialog{width:calc(100% - 2 * var(--space-5));max-width:35rem;padding:var(--space-6);border:0;
@@ -1431,7 +1456,7 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
 /* 16. Narrow, touch, forced colours ----------------------------------------------------------- */
 @media (max-width:1240px){
   :root{--nt-page:var(--space-5)}
-  .s-who-n,.s-who-ch{display:none}
+  .s-who-n,.s-who-t,.s-who-ch{display:none}
 }
 @media (max-width:1100px){
   .s-app,.s-app[data-rail="closed"],.s-app[data-col="split"],.s-app[data-col="split"][data-rail="closed"]{grid-template-columns:minmax(0,1fr)}
@@ -1537,8 +1562,6 @@ body[data-drawer="open"]::after{content:"";position:fixed;inset:0;z-index:var(--
 @media (max-width:520px){
   :root{--nt-page:var(--space-4);--nt-inset:var(--space-4)}
   .s-menu-phone{display:flex}
-  .s-menu-pop{position:fixed;top:auto;inset-inline:var(--space-3);bottom:var(--space-3);width:auto;
-    max-height:calc(100dvh - 2 * var(--space-3));overflow:auto;box-shadow:var(--shadow-3)}
 }
 @media (forced-colors:active){
   .s-card,.s-figure,.s-fcard,.s-callout,.s-tag,.s-chip,.s-btn,.s-btn3,.s-fsel>summary,.s-filterbar-search .s-input,

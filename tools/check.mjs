@@ -13,6 +13,9 @@ const TOKENS = new Set([...design.tokens.map(t => t.name), ...design.variables])
 const OWN = new Set(["tokens.css", "components.css", "patterns.css", "public.css", "documents.css", "kit.css", "kit.js", "kit.min.js", "charts.js", "tables.js", "colour.js", "fields.js", "filters.js", "lines.js"]);
 
 /* ---- Names that are gone, and what to write now: from 1.1 to 1.3, and from the 0.x package. */
+/* Names that still draw in this middle version and go in the next (GOVERNANCE): check says what replaces them. */
+const LEAVING = { "s-ws": "the person menu's s-menu-ws (M25); s-ws goes in 1.16", "s-ws-btn": "the person's button, s-who, names the workspace in s-who-w (M25); s-ws-btn goes in 1.16",
+  "s-ws-pop": "the workspace rows in the person menu, s-menu-ws (M25); s-ws-pop goes in 1.16", "s-ws-n": "s-who-w in the person's button (M25); s-ws-n goes in 1.16", "s-ws-ch": "nothing: the person's button has its own chevron (M25); s-ws-ch goes in 1.16" };
 const GONE = { "s-note": "s-callout", "s-kpi": "s-figure", "s-formsteps": "s-index", "s-btn2": "s-btn3", "s-btn--ghost": "s-btn3", "s-card-toolbar": "s-toolbar", "s-table": "s-tbl", "s-lock": "s-logo", "s-pill": "s-tag" };
 const OLD = { "vdialog": "s-dialog", "modal-close": "s-icbtn", "vlogo": "s-logo", "vmark": "s-logo-m", "btn--primary": "s-btn", "btn--secondary": "s-btn s-btn3", "btn--ghost": "s-btn s-btn3", "btn--danger": "s-btn s-btn--danger", "btn--sm": "nothing: it is small by itself in a table",
   "linkbtn": "s-add, or a link", "field__help": "s-hint", "field__error": "s-field__error", "selectwrap": "s-select", "pwtoggle": "s-signin-eye", "pwgroup": "s-signin-pw", "cardhead": "a header in s-card", "card--flush": "s-card", "pagehead": "s-pg-head", "tablewrap": "s-scroll", "table--stack": "s-tbl",
@@ -110,6 +113,7 @@ function checkMarkup(text, path, known) {
   const unknown = (word, at) => {
     if (!/^s-[a-z][\w-]*$/i.test(word) || /-$/.test(word)) return;
     if (GONE[word]) return add(at, "OLD", `${word} is gone`, GONE[word], word);
+    if (LEAVING[word]) return add(at, "OLD", `${word} is leaving`, LEAVING[word], word);
     if (known.has("." + word) || CLASSES.has(word)) return;
     const m = meant(word), n = !m && near(word, CLASSES); add(at, "C1", `${word} is not a class of the kit`, m || (n ? `did you mean ${n}?` : `there is none. Run find "${word.replace(/^s-/, "").replace(/-/g, " ")}"`), word);
   };

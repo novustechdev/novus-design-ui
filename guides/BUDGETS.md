@@ -14,6 +14,7 @@ slides D15.
 | R6 | one home for each list, count, setting and decision | `look --budget`, then a person |
 | R7 | a count over the budget only falls | `look --budget`, `check` |
 | R8 | a cut never costs a top task a press | the product's own test, then `look --budget` |
+| R9 | simplify by arranging, never by removing | `look --budget` |
 
 ## How the numbers are set
 
@@ -102,8 +103,8 @@ The face is chosen for the role, and stays where it is (M16).
 
 **R5. A busy page is cut in this order.** Stop as soon as the page fits R2 and R3.
 
-1. Take out what nobody acts on: a figure nobody opens, a filter card that filters nothing, a column nobody reads, a line that
-   repeats the title.
+1. Take out only what is not a part: a line that repeats the title, a second copy of something that has a home (R6), a filter card
+   that filters nothing. A figure, a column, a chart or an act that some role uses is arranged, never cut (R9).
 2. On a record, move what does not change to the facts column (P8).
 3. Close raw data at the end (P7). Past six sections, history moves to its own tab.
 4. Move a second table or a chart to a tab, to Show all, or to the dashboard.
@@ -169,6 +170,24 @@ page moves, about five people of that role try them.
 
 The product's own browser test runs the scripts, and writes the presses and page changes of each, such as
 `{ "Approve a request": { "presses": 3, "pages": 2 } }`. `look --budget --tasks` keeps them, and they may fall and never rise (R7).
+
+**R9. Simplify by arranging, never by removing.** A product with many features is made simple by where things stand and how much
+shows first, not by taking features away. Every chart, table, column, tab, figure and act a role uses stays in the product, one
+press away (R4): the most used on the face, the rest in a tab, behind Show all, in the row's drawer, or in a closed part at the end.
+
+- Before a page changes, list what it holds, and after the change find each item a place. `look --budget` keeps what each page
+  holds under `holds` in `novus-budget.json`, open or closed, and stops when a chart, table, column or tab is on no page any more.
+- A part leaves the product only by a decision written down: who uses it, the evidence that nobody does, and who decided. It goes
+  into `--why`, and into the product's own record of decisions.
+- Never take out a chart because the dashboard is long, a column because the table is wide, or a tab because there are many. Move
+  them (R5), and keep a top task's presses (R8).
+- Never hide or reorder by use: what a person used last does not climb, and what they did not use does not sink (M16).
+- Never two ways to the same hidden part: one place, named in the words of the part.
+
+People use different parts of a large product, and most of them want what they do not use tucked away, not removed: in a study of 53
+people using a word processor, each used about a quarter of its functions, and only one in four wanted the rest taken out (McGrenere
+and Moore, 2000). Menus that shortened themselves to what each person used were withdrawn, because one person's short list was the
+wrong list for the next. NN/g puts it as reducing clutter without reducing capability.
 
 ## A busy record, cut
 
@@ -280,3 +299,4 @@ press more. That is allowed: printing is not one of the role's three tasks.
 | R7 | none: how a product with many old pages takes the budgets without stopping | | counting is sound: [Reinecke and others, 2013](https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf). A design system that checks by program: [the Lightning linter](https://www.lightningdesignsystem.com/2e1ef8501/p/012d73-slds-linter) |
 | R8 | no added press or page change on a top task | weak | each press and each page load is a cost: [NN/g](https://www.nngroup.com/articles/interaction-cost-definition/). No study gives zero |
 | R8 | about five people a round, then another round | moderate | [Nielsen](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) |
+| R9 | arrange, never remove | moderate | [McGrenere and Moore, 2000](https://www.dgp.toronto.edu/~joanna/papers/gi_2000_bloat.pdf): 53 people, each used 27% of the functions, 24.5% wanted the rest removed and 45.3% wanted it tucked away. Office's adaptive menus were dropped: [Harris](https://learn.microsoft.com/en-us/archive/blogs/jensenh/combating-the-perception-of-bloat-why-the-ui-part-3). [NN/g on complex applications](https://www.nngroup.com/articles/complex-application-design/) |

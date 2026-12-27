@@ -1,6 +1,6 @@
 {
  "name": "Novus design system",
- "version": "1.14.0",
+ "version": "1.15.0",
  "site": "https://ui-kit.novustech.dev/",
  "package": "novus-design-kit",
  "note": "Everything that exists is in this file. A class, token or icon that is not here does not exist: do not write it.",
@@ -382,7 +382,7 @@
   },
   "R5": {
    "title": "A busy page is cut in this order",
-   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out what nobody acts on: a figure nobody opens, a filter card that filters nothing, a column nobody reads, a line that\n   repeats the title.\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
+   "text": "Stop as soon as the page fits R2 and R3.\n\n1. Take out only what is not a part: a line that repeats the title, a second copy of something that has a home (R6), a filter card\n   that filters nothing. A figure, a column, a chart or an act that some role uses is arranged, never cut (R9).\n2. On a record, move what does not change to the facts column (P8).\n3. Close raw data at the end (P7). Past six sections, history moves to its own tab.\n4. Move a second table or a chart to a tab, to Show all, or to the dashboard.\n5. Split by the question each part answers: tabs (M20), or two pages (R1). Never split what one decision, one comparison or a\n   top task needs (R8).\n6. A form: L8.\n\nNever smaller type, tighter gaps, a disclosure inside a disclosure (P16), or compact rows to start with (U10). The way to the\nrest is called Show all, with its count: Show all 46 (C5).\n\n`look` names the step that fits in each finding of R2, R3 and P6.",
    "file": "guides/BUDGETS.md"
   },
   "R6": {
@@ -398,6 +398,11 @@
   "R8": {
    "title": "A cut never costs a top task a press",
    "text": "Each role names its three most frequent tasks. The product scripts them, and\ncounts the presses and page changes each takes. A change may not add a press or a page change to one of them. Before and after a\npage moves, about five people of that role try them.\n\nThe product's own browser test runs the scripts, and writes the presses and page changes of each, such as\n`{ \"Approve a request\": { \"presses\": 3, \"pages\": 2 } }`. `look --budget --tasks` keeps them, and they may fall and never rise (R7).",
+   "file": "guides/BUDGETS.md"
+  },
+  "R9": {
+   "title": "Simplify by arranging, never by removing",
+   "text": "A product with many features is made simple by where things stand and how much\nshows first, not by taking features away. Every chart, table, column, tab, figure and act a role uses stays in the product, one\npress away (R4): the most used on the face, the rest in a tab, behind Show all, in the row's drawer, or in a closed part at the end.\n\n- Before a page changes, list what it holds, and after the change find each item a place. `look --budget` keeps what each page\n  holds under `holds` in `novus-budget.json`, open or closed, and stops when a chart, table, column or tab is on no page any more.\n- A part leaves the product only by a decision written down: who uses it, the evidence that nobody does, and who decided. It goes\n  into `--why`, and into the product's own record of decisions.\n- Never take out a chart because the dashboard is long, a column because the table is wide, or a tab because there are many. Move\n  them (R5), and keep a top task's presses (R8).\n- Never hide or reorder by use: what a person used last does not climb, and what they did not use does not sink (M16).\n- Never two ways to the same hidden part: one place, named in the words of the part.\n\nPeople use different parts of a large product, and most of them want what they do not use tucked away, not removed: in a study of 53\npeople using a word processor, each used about a quarter of its functions, and only one in four wanted the rest taken out (McGrenere\nand Moore, 2000). Menus that shortened themselves to what each person used were withdrawn, because one person's short list was the\nwrong list for the next. NN/g puts it as reducing clutter without reducing capability.",
    "file": "guides/BUDGETS.md"
   },
   "G1": {
@@ -1007,7 +1012,7 @@
   },
   "M15": {
    "title": "What is not in the menu",
-   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher, and other workspaces behind the workspace's name at the top (M25). Links to\nother sites are on the page that needs them.",
+   "text": "The person's own settings and sign out are in their menu in the header. Help, notices and search are in the\nheader. Other Novus products are behind the product switcher, and other workspaces in the person's menu (M25). Links to\nother sites are on the page that needs them.",
    "file": "guides/MENU.md"
   },
   "M16": {
@@ -1016,8 +1021,13 @@
    "file": "guides/MENU.md"
   },
   "M25": {
-   "title": "The workspace stands at the top of the menu",
-   "text": "A person who works in more than one organisation, or workspace, sees its name under\nthe product's, and changes it there. It is part of where they are, as the menu is, and it stays in sight while the menu scrolls. The\nheader keeps the product switcher on its left and the person on its right, so a workspace is never there, and never a row of the menu.\nEach workspace is a link with the person's role in it, and the page that opens is the same screen in that workspace. The\n[workspace switcher](../COMPONENTS.md#workspace-switcher) draws it.",
+   "title": "Who and where are one button, at the right of the header",
+   "text": "The person's button shows their name, and under it the\nworkspace, or organisation, they work in. Where the window is too narrow for the words, it is their initials, and the scope line\nnames the workspace instead. Their menu opens with who they are and their role, then where they work: the workspace they are in,\nticked, with its role, country and money. A person in more than one workspace changes it there, in one press: up to four others,\nthe one used last first, each with their role in it. Past five, the last row is All workspaces, which opens the page that lists\nthem all with a search ([Choose a workspace](SIGN-IN.md), S10). The row being opened turns and cannot be pressed twice. Work that\nis not saved asks first. The page that opens is the same screen in that workspace, or its list when a record of the old one was\nopen. The workspace is never a row of the menu, a third button in the header, or a dropdown inside the person's menu. The\n[person menu](../COMPONENTS.md#person-menu) draws it.\n\nAzure's Switch directory, the AWS account menu and SAP Fiori's user menu keep the organisation with the person, because who you\nare and where you act go together, and a bank's staff switch rarely and on purpose. The tick, the role and the name in the header\nkeep anyone from working in the wrong one.",
+   "file": "guides/MENU.md"
+  },
+  "M26": {
+   "title": "What the header opens behaves the same, and drops from the header",
+   "text": "The person's menu, the work tray and the product\nswitcher are panels of one kind. Each opens under its own button, which shows it is pressed. One is open at a time: opening\nanother closes the first. Each closes on Escape, on a press outside, on a second press of its button, and after a choice, and\nthe focus goes back to the button. On a phone, below 520 px, each drops from the header at the whole width, with a close button\nin its head, and scrolls inside itself when it is taller than the screen. It is never a sheet from the foot of the screen: the\npanel stays next to the button that opened it, and the header stays in sight. A sheet from the foot is for what the page opens\nfrom its own lower half. Each opens at once with what it last read (V17).\n\n`behaviour.mjs` opens each panel at 1440 and 390 px and checks that they stand in the same place, that one closes the other, and\nthat each gives the focus back.",
    "file": "guides/MENU.md"
   },
   "M17": {
@@ -1107,7 +1117,12 @@
   },
   "V12": {
    "title": "Each sign of waiting has one movement",
-   "text": "| Sign | How it moves | Class |\n|---|---|---|\n| The shapes of what is coming | they fade in, then breathe together, 1.6 s each way, six times, and stand still | `s-skel`, `s-skel-line`, `s-skel-title`, `s-skel-av` |\n| A page or a list on its way, the old one in sight | a 3 px bar at the top of the region; a part goes across in 1.2 s; it fills and fades when the page is there | `s-loadbar`, `NovusKit.wait()` |\n| Work whose end is known | the bar only grows, and never goes back | `s-meter` with `--f` |\n| Work whose end is not known yet | a part goes across, as above | `s-meter s-meter--wait` |\n| No room for a shape | it turns, once in 0.8 s, at an even speed | `s-spinner` |\n| The button that was pressed | its own small spinner, and it cannot be pressed twice | `aria-busy=\"true\"` |\n\nThe shapes move together, not in a wave, and never shimmer: a wave across ten blocks is the loudest thing on a page, and it repaints them all at every step. Breathing changes\nonly their opacity.",
+   "text": "| Sign | How it moves | Class |\n|---|---|---|\n| The shapes of what is coming | they fade in, then breathe together, 1.6 s each way, six times, and stand still | `s-skel`, `s-skel-line`, `s-skel-title`, `s-skel-av` |\n| A page or a list on its way, the old one in sight | a 3 px bar at the top of the region; a part goes across in 1.2 s; it fills and fades when the page is there | `s-loadbar`, `NovusKit.wait()` |\n| Work whose end is known | the bar only grows, and never goes back | `s-meter` with `--f` |\n| Work whose end is not known yet | a part goes across, as above | `s-meter s-meter--wait` |\n| No room for a shape | it turns, once in 0.8 s, at an even speed | `s-spinner` |\n| The button that was pressed | its own small spinner, and it cannot be pressed twice | `aria-busy=\"true\"` |\n| A panel that reads again what it already shows | a line under its head fills and fades, over and over, until the read is done | `aria-busy=\"true\"` on `s-tray` |\n| A workspace being opened from the person's menu | its row's own small spinner, and it cannot be pressed twice | `aria-busy=\"true\"` on `s-ws-i` |\n\nThe shapes move together, not in a wave, and never shimmer: a wave across ten blocks is the loudest thing on a page, and it repaints them all at every step. Breathing changes\nonly their opacity.",
+   "file": "guides/MOTION.md"
+  },
+  "V17": {
+   "title": "A panel opens at once, with what it last read",
+   "text": "A press on a header button, a row or a tab shows its panel within 100 ms,\nthe time a person takes for at once (Nielsen). A panel never waits for the network to open, and never empties itself to say it is\nloading.\n\n1. It opens with what it read last time, and reads again in the background only when that is older than 30 seconds. While it reads,\n   `aria-busy=\"true\"` runs a line under its head (V12). The rows change in place when the answer comes; a row that is new waits\n   behind a button that says how many, and nothing moves under the pointer (V8).\n2. The first time, before anything was read, it shows the shapes of its rows (`s-skel-line`), in the size the rows will have, so\n   nothing jumps when they come. Never a word like Loading.\n3. It starts to read before the press: when the pointer rests on the button, when the button takes the focus, or when a finger\n   touches it. That is 100 to 300 ms that nobody waits for.\n4. The panel's frame is in the page from the start, hidden, so opening it draws nothing new but its rows.\n5. A read that failed keeps what was shown, says so in one line, and offers Try again.\n\nThe product's own test presses the button and measures. `behaviour.mjs` checks the kit's panels open within one frame of the press.",
    "file": "guides/MOTION.md"
   },
   "V13": {
@@ -3006,7 +3021,7 @@
     "On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.",
     "`data-col=\"split\"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.",
     "A new screen is a tab of the row that owns its job. A new row needs a decision (M14).",
-    "A person who works in more than one organisation sees it at the top of the menu, in the [workspace switcher](#workspace-switcher) (M25)."
+    "Who is signed in and where they work is one button at the right of the header, and a person in more than one organisation changes it in that [person menu](#person-menu) (M25)."
    ],
    "classes": [
     "s-app",
@@ -3100,7 +3115,7 @@
    ],
    "rules": [
     "In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.",
-    "It changes the product, never the organisation the person works in: that is the [workspace switcher](#workspace-switcher)."
+    "It changes the product, never the organisation the person works in: that is the [person menu](#person-menu)."
    ],
    "classes": [
     "s-apps-panel",
@@ -3120,47 +3135,29 @@
   {
    "name": "Workspace switcher",
    "section": "Moving around",
-   "about": "The organisation, or the workspace, a person works in, under the product's name at the top of the menu (M25). Its button lists the others this person belongs to, with their role in each. Only for people with more than one.",
+   "about": "The workspaces, or organisations, a person works in are rows of their [person menu](#person-menu) (M25): `s-ws-i`, with the workspace's two letters (`s-ws-m`), its name and the person's role there (`s-ws-t`). The one they are in is `aria-current=\"true\"`, ticked and tinted. The same rows list every workspace on the [Choose a workspace](#sign-in) page (S10).",
    "markup": [
-    "<div class=\"s-app\" data-rail=\"open\"><nav class=\"s-nav\" aria-label=\"Main\">\n  <div class=\"s-nav-head\"><a class=\"s-logo\" href=\"#\" aria-label=\"novasample, dashboard\"><svg class=\"s-logo-m\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5\"/></svg><span class=\"s-logo-n\"><b>nova</b>sample</span></a></div>\n  <div class=\"s-ws\">\n    <button class=\"s-ws-btn\" type=\"button\" data-pop=\"ws-1\" aria-expanded=\"false\" aria-controls=\"ws-1\" aria-label=\"Workspace: Example Ltd. Change\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-n\">Example Ltd</span><svg class=\"ico s-ws-ch\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></button>\n    <div class=\"s-ws-pop\" id=\"ws-1\" hidden>\n      <div class=\"s-ws-h\">Your workspaces</div>\n      <a class=\"s-ws-i\" href=\"#\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">ET</span><span class=\"s-ws-t\"><b>Example Ltd training</b><small>Admin</small></span></a>\n      <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m\" aria-hidden=\"true\">SG</span><span class=\"s-ws-t\"><b>Sample Group</b><small>Reviewer</small></span></a>\n    </div>\n  </div>\n  <div class=\"s-nav-list\">\n    <div class=\"s-nav-landmarks\"><a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#home\"/></svg></span><span class=\"s-navlink-t\">Dashboard</span></a></div>\n    <div class=\"s-navgroup\"><span class=\"s-navhead\">Requests</span>\n      <a class=\"s-navlink\" href=\"#\" aria-current=\"page\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#inbox\"/></svg></span><span class=\"s-navlink-t\">To approve</span><span class=\"s-badge-n\">4</span></a>\n      <a class=\"s-navlink\" href=\"#\"><span class=\"s-navlink-ic\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#list\"/></svg></span><span class=\"s-navlink-t\">All requests</span></a>\n    </div>\n  </div>\n</nav></div>"
+    "<div class=\"s-menu-pop\">\n  <div class=\"s-menu-ws\" role=\"group\" aria-labelledby=\"ws-h1\">\n    <div class=\"s-ws-h\" id=\"ws-h1\">Where you work</div>\n    <div class=\"s-ws-i\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div>\n    <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m s-c2\" aria-hidden=\"true\">ET</span><span class=\"s-ws-t\"><b>Example Ltd training</b><small>Admin</small></span></a>\n    <button class=\"s-ws-i\" type=\"button\" aria-busy=\"true\"><span class=\"s-ws-m s-c3\" aria-hidden=\"true\">SG</span><span class=\"s-ws-t\"><b>Sample Group</b><small>Opening Sample Group</small></span></button>\n  </div>\n</div>"
    ],
    "rules": [
-    "It stands in `s-nav`, after `s-nav-head` and before `s-nav-list`, and stays in sight while the menu scrolls. Folded, it is the workspace's mark, and its list opens beside the menu.",
-    "`s-ws-m` is the workspace's two letters, or its own small logo as an `img` with `alt=\"\"`. Write the name in full: a long one is cut with an ellipsis on the button and wraps in the list.",
-    "Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.",
-    "Changing the workspace reloads the page, and the browser's tab title names it: \"To approve - Example Ltd training - novasample\". The work of one workspace never shows in another.",
-    "A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.",
-    "Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25).",
-    "Right after signing in, a person with more than one workspace chooses one on the sign-in screen's own card, in the same rows (`s-signin-list`, S10). The switcher is the way to change later. A row may be a `button` when changing needs the product's own act."
+    "A row being opened is `aria-busy=\"true\"`: it turns, says what it does, and cannot be pressed twice.",
+    "`s-c1`, `s-c2` or `s-c3` on `s-ws-m` colours the two letters as a person's initials are coloured. Never gold (G14).",
+    "Until 1.15 the workspace stood at the top of the side menu, as `s-ws` with `s-ws-btn` and `s-ws-pop`. That still works in 1.15, `check` says what replaces it, and it goes in 1.16."
    ],
    "classes": [
-    "s-app",
-    "s-nav",
-    "s-nav-head",
-    "s-logo",
-    "s-logo-m",
-    "s-logo-n",
-    "s-ws",
-    "s-ws-btn",
-    "s-ws-m",
-    "s-ws-n",
-    "s-ws-ch",
-    "s-ws-pop",
+    "s-menu-pop",
+    "s-menu-ws",
     "s-ws-h",
     "s-ws-i",
+    "s-ws-m",
     "s-ws-t",
-    "s-nav-list",
-    "s-nav-landmarks",
-    "s-navlink",
-    "s-navlink-ic",
-    "s-navlink-t",
-    "s-navgroup",
-    "s-navhead",
-    "s-badge-n"
+    "s-c2",
+    "s-c3"
    ],
    "codes": [
     "M25",
-    "S10"
+    "S10",
+    "G14"
    ],
    "also": [
     "workspace",
@@ -5202,23 +5199,38 @@
   {
    "name": "Work tray",
    "section": "Shared parts of a product",
-   "about": "What waits for this person, behind the bell in the header: grouped by what they must do, newest first, with a way to the full list.",
+   "about": "What waits for this person, behind the bell in the header: grouped by what they must do, newest first, with a way to the full list. It opens at once with what it last read (V17).",
    "markup": [
-    "<div>\n  <div class=\"s-tray\">\n    <div class=\"s-tray-h\"><span>Your work</span><span class=\"s-tray-n\" data-mine>3</span></div>\n    <div class=\"s-tray-b\">\n      <div class=\"s-tray-sec-h\"><span>To approve</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">Rule: many requests at once</span><span class=\"s-tray-row-m\">Alex Morgan, 2 hours ago</span></a>\n      <div class=\"s-tray-sec-h\"><span>Your requests</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">REQ-1051, new laptops</span><span class=\"s-tray-row-m\">Due today, 17:00</span></a>\n    </div>\n    <div class=\"s-tray-f\"><a href=\"#\">Open your work</a></div>\n  </div>\n</div>"
+    "<div>\n  <div class=\"s-tray\" aria-busy=\"true\" role=\"dialog\" aria-label=\"Your work\">\n    <div class=\"s-tray-h\"><span>Your work</span><span class=\"s-tray-n\" data-mine>3</span><button class=\"s-icbtn s-pop-x\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n    <div class=\"s-tray-b\">\n      <div class=\"s-tray-sec-h\"><span>To approve</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">Rule: many requests at once</span><span class=\"s-tray-row-m\">Alex Morgan, 2 hours ago</span></a>\n      <div class=\"s-tray-sec-h\"><span>Your requests</span></div>\n      <a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">REQ-1051, new laptops</span><span class=\"s-tray-row-m\">Due today, 17:00</span></a>\n    </div>\n    <div class=\"s-tray-f\"><a href=\"#\">Open your work</a></div>\n  </div>\n</div>",
+    "<div>\n  <div class=\"s-tray\" role=\"dialog\" aria-label=\"Your work\" aria-busy=\"true\">\n    <div class=\"s-tray-h\"><span>Your work</span></div>\n    <div class=\"s-tray-b\">\n      <div class=\"s-tray-row\"><span class=\"s-skel s-skel-line\" style=\"--w:70%\"></span><span class=\"s-skel s-skel-line\" style=\"--w:40%\"></span></div>\n      <div class=\"s-tray-row\"><span class=\"s-skel s-skel-line\" style=\"--w:60%\"></span><span class=\"s-skel s-skel-line\" style=\"--w:35%\"></span></div>\n    </div>\n  </div>\n</div>"
    ],
-   "rules": [],
+   "rules": [
+    "In the header it stands in `s-more` after its button, `s-icbtn s-tray-btn` with `data-pop` and the count `s-tray-n`. `kit.js` opens and closes it like every panel of the header (M26).",
+    "It opens with what it read last, and reads again only when that is older than 30 seconds. While it reads, `aria-busy=\"true\"` runs a line under its head; the rows change in place. A new row waits behind a button with its count (V8).",
+    "The first time, before anything was read, each row is two `s-skel-line`, the size of a row's two lines. Never the word Loading.",
+    "It starts to read when the pointer rests on the bell, when the bell takes the focus, or when a finger touches it.",
+    "A read that failed keeps what was shown, with one line under the head and Try again."
+   ],
    "classes": [
     "s-tray",
     "s-tray-h",
     "s-tray-n",
+    "s-icbtn",
+    "s-pop-x",
     "s-tray-b",
     "s-tray-sec-h",
     "s-tray-row",
     "s-tray-row-t",
     "s-tray-row-m",
-    "s-tray-f"
+    "s-tray-f",
+    "s-skel",
+    "s-skel-line"
    ],
-   "codes": [],
+   "codes": [
+    "V17",
+    "M26",
+    "V8"
+   ],
    "also": [],
    "id": "work-tray",
    "called": [
@@ -5229,18 +5241,34 @@
   {
    "name": "Person menu",
    "section": "Shared parts of a product",
-   "about": "Who is signed in, where, and the few settings that are theirs: theme, clearer edges, sign out.",
+   "about": "Who is signed in and where they work, at the right of the header (M25), and the few settings that are theirs. A person in more than one workspace changes it here, in one press.",
    "markup": [
-    "<div class=\"s-menu-pop\">\n  <div class=\"s-menu-id\"><span class=\"s-av\">AM</span><span class=\"s-menu-idt\"><span class=\"who\">Alex Morgan</span><span class=\"s-menu-role\">Reviewer</span></span></div>\n  <dl class=\"s-menu-kv\"><dt>Company</dt><dd>Example Ltd</dd></dl>\n  <div class=\"s-menu-row\"><span class=\"s-menu-rowt\">Theme</span><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Theme\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\" checked>Light</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Dark</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Device</label></span></div>\n  <label class=\"s-menu-row s-switch\"><span class=\"s-menu-rowt\">Clearer edges</span><input type=\"checkbox\" role=\"switch\"></label>\n  <button class=\"s-btn s-btn3 s-menu-act\" type=\"button\">Sign out</button>\n</div>"
+    "<div class=\"s-menu-pop\" role=\"dialog\" aria-label=\"Alex Morgan\">\n  <div class=\"s-menu-id\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span class=\"s-menu-idt\"><span class=\"who\">Alex Morgan</span><span class=\"s-menu-role\">Approver</span></span><button class=\"s-icbtn s-pop-x\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n  <div class=\"s-menu-ws\" role=\"group\" aria-labelledby=\"pm-ws\">\n    <div class=\"s-ws-h\" id=\"pm-ws\">Where you work</div>\n    <div class=\"s-ws-i\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div>\n    <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m s-c2\" aria-hidden=\"true\">ET</span><span class=\"s-ws-t\"><b>Example Ltd training</b><small>Admin</small></span></a>\n    <a class=\"s-ws-i\" href=\"#\"><span class=\"s-ws-m s-c3\" aria-hidden=\"true\">SG</span><span class=\"s-ws-t\"><b>Sample Group</b><small>Reviewer</small></span></a>\n  </div>\n  <div class=\"s-menu-row\"><span class=\"s-menu-rowt\">Theme</span><span class=\"s-viewsw\" role=\"radiogroup\" aria-label=\"Theme\"><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\" checked>Light</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Dark</label><label class=\"s-viewsw-s\"><input type=\"radio\" name=\"pm-t\">Device</label></span></div>\n  <label class=\"s-menu-row s-switch\"><span class=\"s-menu-rowt\">Clearer edges</span><input type=\"checkbox\" role=\"switch\"></label>\n  <a class=\"s-btn s-btn3 s-menu-act\" href=\"#\">Your settings</a>\n  <button class=\"s-btn s-btn3 s-menu-act\" type=\"button\">Sign out</button>\n</div>",
+    "<header class=\"s-hdr\">\n  <div class=\"s-hdr-sp\">\n    <div class=\"s-more\">\n      <button class=\"s-icbtn s-tray-btn\" type=\"button\" data-pop=\"pm-tray\" aria-expanded=\"false\" aria-label=\"Your work, 2 waiting\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#bell\"/></svg><span class=\"s-tray-n\" data-mine>2</span></button>\n      <div class=\"s-tray\" id=\"pm-tray\" role=\"dialog\" aria-label=\"Your work\" hidden>\n        <div class=\"s-tray-h\"><span>Your work</span><span class=\"s-tray-n\" data-mine>2</span><button class=\"s-icbtn s-pop-x\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n        <div class=\"s-tray-b\"><div class=\"s-tray-sec-h\"><span>To approve</span></div><a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">REQ-1062, office chairs</span><span class=\"s-tray-row-m\">Daniel Ruiz, 1 hour ago</span></a><a class=\"s-tray-row\" href=\"#\"><span class=\"s-tray-row-t\">REQ-1058, travel to the trade fair</span><span class=\"s-tray-row-m\">Mei Chen, yesterday</span></a></div>\n        <div class=\"s-tray-f\"><a href=\"#\">Open your work</a></div>\n      </div>\n    </div>\n    <div class=\"s-more\">\n      <button class=\"s-who\" type=\"button\" data-pop=\"pm-who\" aria-expanded=\"false\" aria-label=\"Alex Morgan, in Example Ltd. Your menu\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span class=\"s-who-t\"><span class=\"s-who-n\">Alex Morgan</span><span class=\"s-who-w\">Example Ltd</span></span><span class=\"s-who-ch\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#chevron-down\"/></svg></span></button>\n      <div class=\"s-menu-pop\" id=\"pm-who\" role=\"dialog\" aria-label=\"Alex Morgan\" hidden>\n        <div class=\"s-menu-id\"><span class=\"s-av\" aria-hidden=\"true\">AM</span><span class=\"s-menu-idt\"><span class=\"who\">Alex Morgan</span><span class=\"s-menu-role\">Approver</span></span><button class=\"s-icbtn s-pop-x\" type=\"button\" aria-label=\"Close\"><svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#close\"/></svg></button></div>\n        <div class=\"s-menu-ws\" role=\"group\" aria-labelledby=\"pm-ws2\"><div class=\"s-ws-h\" id=\"pm-ws2\">Where you work</div><div class=\"s-ws-i\" aria-current=\"true\"><span class=\"s-ws-m\" aria-hidden=\"true\">EL</span><span class=\"s-ws-t\"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div></div>\n        <a class=\"s-btn s-btn3 s-menu-act\" href=\"#\">Your settings</a>\n        <button class=\"s-btn s-btn3 s-menu-act\" type=\"button\">Sign out</button>\n      </div>\n    </div>\n  </div>\n</header>"
    ],
-   "rules": [],
+   "rules": [
+    "The button, `s-who`: the initials, then `s-who-t` with the name (`s-who-n`) and the workspace (`s-who-w`). Below 1,240 px it is the initials only, and the scope line's `s-scope-tn` names the workspace; wider, the kit hides that one, so the name is never there twice. Its `aria-label` says both.",
+    "The menu: who and their role, then `s-menu-ws`, where they work. The workspace they are in is ticked, with its role, country and money. Up to four others follow, the one used last first. Past five, the last row is `s-menu-ws-all`, All 9 workspaces, which opens the [Choose a workspace](#sign-in) page. A person with one workspace sees the one row.",
+    "Changing: the row turns (`aria-busy=\"true\"`) while the product opens it. Work that is not saved asks first. The same screen opens in that workspace, or its list when a record of the old one was open.",
+    "Then theme and clearer edges, then the person's own pages, and Sign out last.",
+    "It opens like every panel of the header (M26): under its button, one at a time, and on a phone it drops from the header with its close button, `s-pop-x`. `data-pop` in `kit.js` opens it, closes it on Escape, outside, on a choice or on `s-pop-x`, and gives the focus back.",
+    "Never a dropdown inside the menu, and never a second panel out of it: the workspaces are its rows."
+   ],
    "classes": [
     "s-menu-pop",
     "s-menu-id",
     "s-av",
     "s-menu-idt",
     "s-menu-role",
-    "s-menu-kv",
+    "s-icbtn",
+    "s-pop-x",
+    "s-menu-ws",
+    "s-ws-h",
+    "s-ws-i",
+    "s-ws-m",
+    "s-ws-t",
+    "s-c2",
+    "s-c3",
     "s-menu-row",
     "s-menu-rowt",
     "s-viewsw",
@@ -5248,12 +5276,42 @@
     "s-switch",
     "s-btn",
     "s-btn3",
-    "s-menu-act"
+    "s-menu-act",
+    "s-hdr",
+    "s-hdr-sp",
+    "s-more",
+    "s-tray-btn",
+    "s-tray-n",
+    "s-tray",
+    "s-tray-h",
+    "s-tray-b",
+    "s-tray-sec-h",
+    "s-tray-row",
+    "s-tray-row-t",
+    "s-tray-row-m",
+    "s-tray-f",
+    "s-who",
+    "s-who-t",
+    "s-who-n",
+    "s-who-w",
+    "s-who-ch"
    ],
-   "codes": [],
+   "codes": [
+    "M25",
+    "M26"
+   ],
    "also": [],
    "id": "person-menu",
-   "called": []
+   "called": [
+    "account switcher",
+    "organisation switcher",
+    "team switcher",
+    "tenant switcher",
+    "account menu",
+    "user menu",
+    "profile menu",
+    "avatar menu"
+   ]
   },
   {
    "name": "Command menu",
@@ -5400,10 +5458,14 @@
   "chat": "Conversation",
   "copilot": "Conversation",
   "comments": "Notes on a record",
-  "account switcher": "Workspace switcher",
-  "organisation switcher": "Workspace switcher",
-  "team switcher": "Workspace switcher",
-  "tenant switcher": "Workspace switcher",
+  "account switcher": "Person menu, with its workspace rows",
+  "organisation switcher": "Person menu, with its workspace rows",
+  "team switcher": "Person menu, with its workspace rows",
+  "tenant switcher": "Person menu, with its workspace rows",
+  "account menu": "Person menu",
+  "user menu": "Person menu",
+  "profile menu": "Person menu",
+  "avatar menu": "Person menu",
   "chart.js": "Chart, drawn by charts.js",
   "graph": "Chart, drawn by charts.js",
   "histogram": "Chart, drawn by charts.js",
@@ -5526,7 +5588,7 @@
   {
    "name": "--novus-kit",
    "group": "version",
-   "value": "\"1.14.0\""
+   "value": "\"1.15.0\""
   },
   {
    "name": "--neutral-0",
@@ -8746,6 +8808,8 @@
   "s-menu-role",
   "s-menu-row",
   "s-menu-rowt",
+  "s-menu-ws",
+  "s-menu-ws-all",
   "s-meter",
   "s-meter--fill",
   "s-meter--wait",
@@ -8820,6 +8884,7 @@
   "s-pick-r",
   "s-pick-t",
   "s-pics",
+  "s-pop-x",
   "s-props-k",
   "s-props-l",
   "s-props-r",
@@ -9023,6 +9088,8 @@
   "s-who",
   "s-who-ch",
   "s-who-n",
+  "s-who-t",
+  "s-who-w",
   "s-ws",
   "s-ws-btn",
   "s-ws-ch",

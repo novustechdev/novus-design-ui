@@ -1,6 +1,6 @@
 # Components
 
-Version 1.14, 27 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
+Version 1.15, 27 December 2026. Each component has one job, one markup and one look. Copy the markup as it stands, then change the
 words and the values. The web site (`python3 build_site.py`, then `site/index.html`) draws every example here. The rules are in
 `DESIGN-LANGUAGE.md` and `guides/`, and a code such as F6 or L3 points to one of them. Whole screens are in `templates/`.
 
@@ -1259,7 +1259,8 @@ scripts, is `templates/shell.html`. The rules of the menu are in [Navigation](gu
 - On a phone the search is only its icon, so `s-cmdbtn` has an `aria-label`.
 - `data-col="split"` on `s-app` gives the row drawer a column beside the page at 1100 px and wider.
 - A new screen is a tab of the row that owns its job. A new row needs a decision (M14).
-- A person who works in more than one organisation sees it at the top of the menu, in the [workspace switcher](#workspace-switcher) (M25).
+- Who is signed in and where they work is one button at the right of the header, and a person in more than one organisation
+  changes it in that [person menu](#person-menu) (M25).
 
 ### Menu with children
 
@@ -1299,47 +1300,29 @@ The other Novus products this person may open, behind a button at the left of th
 ```
 
 - In a product it stands in `s-apps` after its button, `s-apps-btn`, and floats. A product this person may not open is not shown.
-- It changes the product, never the organisation the person works in: that is the [workspace switcher](#workspace-switcher).
+- It changes the product, never the organisation the person works in: that is the [person menu](#person-menu).
 
 ### Workspace switcher
 
-The organisation, or the workspace, a person works in, under the product's name at the top of the menu (M25). Its button lists the
-others this person belongs to, with their role in each. Only for people with more than one.
+The workspaces, or organisations, a person works in are rows of their [person menu](#person-menu) (M25): `s-ws-i`, with the
+workspace's two letters (`s-ws-m`), its name and the person's role there (`s-ws-t`). The one they are in is `aria-current="true"`,
+ticked and tinted. The same rows list every workspace on the [Choose a workspace](#sign-in) page (S10).
 
-```html frame
-<div class="s-app" data-rail="open"><nav class="s-nav" aria-label="Main">
-  <div class="s-nav-head"><a class="s-logo" href="#" aria-label="novasample, dashboard"><svg class="s-logo-m" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M13.5 10h3.5M13.5 14h3.5"/></svg><span class="s-logo-n"><b>nova</b>sample</span></a></div>
-  <div class="s-ws">
-    <button class="s-ws-btn" type="button" data-pop="ws-1" aria-expanded="false" aria-controls="ws-1" aria-label="Workspace: Example Ltd. Change"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-n">Example Ltd</span><svg class="ico s-ws-ch" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></button>
-    <div class="s-ws-pop" id="ws-1" hidden>
-      <div class="s-ws-h">Your workspaces</div>
-      <a class="s-ws-i" href="#" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver</small></span></a>
-      <a class="s-ws-i" href="#"><span class="s-ws-m" aria-hidden="true">ET</span><span class="s-ws-t"><b>Example Ltd training</b><small>Admin</small></span></a>
-      <a class="s-ws-i" href="#"><span class="s-ws-m" aria-hidden="true">SG</span><span class="s-ws-t"><b>Sample Group</b><small>Reviewer</small></span></a>
-    </div>
+```html narrow still
+<div class="s-menu-pop">
+  <div class="s-menu-ws" role="group" aria-labelledby="ws-h1">
+    <div class="s-ws-h" id="ws-h1">Where you work</div>
+    <div class="s-ws-i" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div>
+    <a class="s-ws-i" href="#"><span class="s-ws-m s-c2" aria-hidden="true">ET</span><span class="s-ws-t"><b>Example Ltd training</b><small>Admin</small></span></a>
+    <button class="s-ws-i" type="button" aria-busy="true"><span class="s-ws-m s-c3" aria-hidden="true">SG</span><span class="s-ws-t"><b>Sample Group</b><small>Opening Sample Group</small></span></button>
   </div>
-  <div class="s-nav-list">
-    <div class="s-nav-landmarks"><a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#home"/></svg></span><span class="s-navlink-t">Dashboard</span></a></div>
-    <div class="s-navgroup"><span class="s-navhead">Requests</span>
-      <a class="s-navlink" href="#" aria-current="page"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#inbox"/></svg></span><span class="s-navlink-t">To approve</span><span class="s-badge-n">4</span></a>
-      <a class="s-navlink" href="#"><span class="s-navlink-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#list"/></svg></span><span class="s-navlink-t">All requests</span></a>
-    </div>
-  </div>
-</nav></div>
+</div>
 ```
 
-- It stands in `s-nav`, after `s-nav-head` and before `s-nav-list`, and stays in sight while the menu scrolls. Folded, it is the
-  workspace's mark, and its list opens beside the menu.
-- `s-ws-m` is the workspace's two letters, or its own small logo as an `img` with `alt=""`. Write the name in full: a long one is cut
-  with an ellipsis on the button and wraps in the list.
-- Each workspace is a link to the same screen in that workspace, or to its first screen when this one is not there. The list opens and
-  closes as any panel of the kit (`data-pop`): Tab and Shift+Tab move through it, Escape closes it and gives the focus back.
-- Changing the workspace reloads the page, and the browser's tab title names it: "To approve - Example Ltd training - novasample".
-  The work of one workspace never shows in another.
-- A test or training workspace says so in its name, and the product shows the [banner](#banner) for it on every page.
-- Not in the header: the header's left is the [product switcher](#product-switcher), and its right is the person (M25).
-- Right after signing in, a person with more than one workspace chooses one on the sign-in screen's own card, in the same rows
-  (`s-signin-list`, S10). The switcher is the way to change later. A row may be a `button` when changing needs the product's own act.
+- A row being opened is `aria-busy="true"`: it turns, says what it does, and cannot be pressed twice.
+- `s-c1`, `s-c2` or `s-c3` on `s-ws-m` colours the two letters as a person's initials are coloured. Never gold (G14).
+- Until 1.15 the workspace stood at the top of the side menu, as `s-ws` with `s-ws-btn` and `s-ws-pop`. That still works in 1.15,
+  `check` says what replaces it, and it goes in 1.16.
 
 ### Pages of a list
 
@@ -2778,12 +2761,12 @@ takes.
 ### Work tray
 
 What waits for this person, behind the bell in the header: grouped by what they must do, newest
-first, with a way to the full list.
+first, with a way to the full list. It opens at once with what it last read (V17).
 
 ```html frame still
 <div>
-  <div class="s-tray">
-    <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>3</span></div>
+  <div class="s-tray" aria-busy="true" role="dialog" aria-label="Your work">
+    <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>3</span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
     <div class="s-tray-b">
       <div class="s-tray-sec-h"><span>To approve</span></div>
       <a class="s-tray-row" href="#"><span class="s-tray-row-t">Rule: many requests at once</span><span class="s-tray-row-m">Alex Morgan, 2 hours ago</span></a>
@@ -2795,19 +2778,88 @@ first, with a way to the full list.
 </div>
 ```
 
-### Person menu
+- In the header it stands in `s-more` after its button, `s-icbtn s-tray-btn` with `data-pop` and the count `s-tray-n`. `kit.js`
+  opens and closes it like every panel of the header (M26).
+- It opens with what it read last, and reads again only when that is older than 30 seconds. While it reads, `aria-busy="true"`
+  runs a line under its head; the rows change in place. A new row waits behind a button with its count (V8).
+- The first time, before anything was read, each row is two `s-skel-line`, the size of a row's two lines. Never the word Loading.
+- It starts to read when the pointer rests on the bell, when the bell takes the focus, or when a finger touches it.
+- A read that failed keeps what was shown, with one line under the head and Try again.
 
-Who is signed in, where, and the few settings that are theirs: theme, clearer edges, sign out.
+The first time, before anything was read:
 
 ```html frame still
-<div class="s-menu-pop">
-  <div class="s-menu-id"><span class="s-av">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Reviewer</span></span></div>
-  <dl class="s-menu-kv"><dt>Company</dt><dd>Example Ltd</dd></dl>
+<div>
+  <div class="s-tray" role="dialog" aria-label="Your work" aria-busy="true">
+    <div class="s-tray-h"><span>Your work</span></div>
+    <div class="s-tray-b">
+      <div class="s-tray-row"><span class="s-skel s-skel-line" style="--w:70%"></span><span class="s-skel s-skel-line" style="--w:40%"></span></div>
+      <div class="s-tray-row"><span class="s-skel s-skel-line" style="--w:60%"></span><span class="s-skel s-skel-line" style="--w:35%"></span></div>
+    </div>
+  </div>
+</div>
+```
+
+### Person menu
+
+Who is signed in and where they work, at the right of the header (M25), and the few settings that are theirs. A person in more than
+one workspace changes it here, in one press.
+
+```html frame still
+<div class="s-menu-pop" role="dialog" aria-label="Alex Morgan">
+  <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Approver</span></span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+  <div class="s-menu-ws" role="group" aria-labelledby="pm-ws">
+    <div class="s-ws-h" id="pm-ws">Where you work</div>
+    <div class="s-ws-i" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div>
+    <a class="s-ws-i" href="#"><span class="s-ws-m s-c2" aria-hidden="true">ET</span><span class="s-ws-t"><b>Example Ltd training</b><small>Admin</small></span></a>
+    <a class="s-ws-i" href="#"><span class="s-ws-m s-c3" aria-hidden="true">SG</span><span class="s-ws-t"><b>Sample Group</b><small>Reviewer</small></span></a>
+  </div>
   <div class="s-menu-row"><span class="s-menu-rowt">Theme</span><span class="s-viewsw" role="radiogroup" aria-label="Theme"><label class="s-viewsw-s"><input type="radio" name="pm-t" checked>Light</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Dark</label><label class="s-viewsw-s"><input type="radio" name="pm-t">Device</label></span></div>
   <label class="s-menu-row s-switch"><span class="s-menu-rowt">Clearer edges</span><input type="checkbox" role="switch"></label>
+  <a class="s-btn s-btn3 s-menu-act" href="#">Your settings</a>
   <button class="s-btn s-btn3 s-menu-act" type="button">Sign out</button>
 </div>
 ```
+
+Its button names who and where. Press it:
+
+```html frame
+<header class="s-hdr">
+  <div class="s-hdr-sp">
+    <div class="s-more">
+      <button class="s-icbtn s-tray-btn" type="button" data-pop="pm-tray" aria-expanded="false" aria-label="Your work, 2 waiting"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#bell"/></svg><span class="s-tray-n" data-mine>2</span></button>
+      <div class="s-tray" id="pm-tray" role="dialog" aria-label="Your work" hidden>
+        <div class="s-tray-h"><span>Your work</span><span class="s-tray-n" data-mine>2</span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+        <div class="s-tray-b"><div class="s-tray-sec-h"><span>To approve</span></div><a class="s-tray-row" href="#"><span class="s-tray-row-t">REQ-1062, office chairs</span><span class="s-tray-row-m">Daniel Ruiz, 1 hour ago</span></a><a class="s-tray-row" href="#"><span class="s-tray-row-t">REQ-1058, travel to the trade fair</span><span class="s-tray-row-m">Mei Chen, yesterday</span></a></div>
+        <div class="s-tray-f"><a href="#">Open your work</a></div>
+      </div>
+    </div>
+    <div class="s-more">
+      <button class="s-who" type="button" data-pop="pm-who" aria-expanded="false" aria-label="Alex Morgan, in Example Ltd. Your menu"><span class="s-av" aria-hidden="true">AM</span><span class="s-who-t"><span class="s-who-n">Alex Morgan</span><span class="s-who-w">Example Ltd</span></span><span class="s-who-ch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#chevron-down"/></svg></span></button>
+      <div class="s-menu-pop" id="pm-who" role="dialog" aria-label="Alex Morgan" hidden>
+        <div class="s-menu-id"><span class="s-av" aria-hidden="true">AM</span><span class="s-menu-idt"><span class="who">Alex Morgan</span><span class="s-menu-role">Approver</span></span><button class="s-icbtn s-pop-x" type="button" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="/design/icons.svg#close"/></svg></button></div>
+        <div class="s-menu-ws" role="group" aria-labelledby="pm-ws2"><div class="s-ws-h" id="pm-ws2">Where you work</div><div class="s-ws-i" aria-current="true"><span class="s-ws-m" aria-hidden="true">EL</span><span class="s-ws-t"><b>Example Ltd</b><small>Approver, United Kingdom, GBP</small></span></div></div>
+        <a class="s-btn s-btn3 s-menu-act" href="#">Your settings</a>
+        <button class="s-btn s-btn3 s-menu-act" type="button">Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+```
+
+- The button, `s-who`: the initials, then `s-who-t` with the name (`s-who-n`) and the workspace (`s-who-w`). Below 1,240 px it is
+  the initials only, and the scope line's `s-scope-tn` names the workspace; wider, the kit hides that one, so the name is never
+  there twice. Its `aria-label` says both.
+- The menu: who and their role, then `s-menu-ws`, where they work. The workspace they are in is ticked, with its role, country and
+  money. Up to four others follow, the one used last first. Past five, the last row is `s-menu-ws-all`, All 9 workspaces, which
+  opens the [Choose a workspace](#sign-in) page. A person with one workspace sees the one row.
+- Changing: the row turns (`aria-busy="true"`) while the product opens it. Work that is not saved asks first. The same screen
+  opens in that workspace, or its list when a record of the old one was open.
+- Then theme and clearer edges, then the person's own pages, and Sign out last.
+- It opens like every panel of the header (M26): under its button, one at a time, and on a phone it drops from the header with its
+  close button, `s-pop-x`. `data-pop` in `kit.js` opens it, closes it on Escape, outside, on a choice or on `s-pop-x`, and gives the
+  focus back.
+- Never a dropdown inside the menu, and never a second panel out of it: the workspaces are its rows.
 
 ### Command menu
 
@@ -2911,7 +2963,8 @@ What people and assistants call things elsewhere, and what it is here. If a name
 | Card, tile, panel | [Section](#section) |
 | Chat, copilot | [Conversation](#conversation) |
 | Comments | [Notes on a record](#notes-on-a-record) |
-| Account switcher, organisation switcher, team switcher, tenant switcher | [Workspace switcher](#workspace-switcher) |
+| Account switcher, organisation switcher, team switcher, tenant switcher | [Person menu](#person-menu), with its [workspace rows](#workspace-switcher) |
+| Account menu, user menu, profile menu, avatar menu | [Person menu](#person-menu) |
 | Chart.js, graph, histogram | [Chart](#chart), drawn by `charts.js` |
 | Color picker, color input, swatch picker | [Colour picker](#colour-picker) |
 | Column chooser, column picker, column visibility, column management | [Columns a person chooses](#columns-a-person-chooses) |
